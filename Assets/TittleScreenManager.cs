@@ -1,10 +1,6 @@
 using UnityEngine;
 using Unity.Netcode;
 
-namespace InicialScreen
-{
-    
-
 public class TittleScreenManager : MonoBehaviour
 {
 
@@ -18,4 +14,4 @@ public class TittleScreenManager : MonoBehaviour
         StartCoroutine(WorldSaveGameManager.instance.LoadNewGame());
     }
 }
-}
+
