@@ -19,7 +19,7 @@ public class WorldSaveGameManager : MonoBehaviour
             Destroy(gameObject);
         }
     }
-    void Start()
+    private void Start()
     {
         DontDestroyOnLoad(gameObject);
     }
