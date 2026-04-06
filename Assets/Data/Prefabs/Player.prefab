@@ -111,6 +111,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: be3776e9bd6e31341b3490a035f6ea50, type: 3}
+      propertyPath: m_Icon
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: be3776e9bd6e31341b3490a035f6ea50, type: 3}
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
@@ -146,7 +150,10 @@ PrefabInstance:
       addedObject: {fileID: -8178620653280254556}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: be3776e9bd6e31341b3490a035f6ea50, type: 3}
       insertIndex: -1
-      addedObject: {fileID: -2356193706652423677}
+      addedObject: {fileID: 8198340179563309127}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: be3776e9bd6e31341b3490a035f6ea50, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -3415767294611262013}
   m_SourcePrefab: {fileID: 100100000, guid: be3776e9bd6e31341b3490a035f6ea50, type: 3}
 --- !u!4 &4377832337785935510 stripped
 Transform:
@@ -183,7 +190,7 @@ MonoBehaviour:
   AutoObjectParentSync: 1
   SyncOwnerTransformWhenParented: 1
   AllowOwnerToParent: 0
---- !u!114 &-2356193706652423677
+--- !u!114 &8198340179563309127
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -192,6 +199,18 @@ MonoBehaviour:
   m_GameObject: {fileID: 7625517551023611054}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b438877ee2c021441b8a1220234fd1a7, type: 3}
+  m_Script: {fileID: 11500000, guid: 12dbaf1916f5d1640a1da1eb55a55028, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &-3415767294611262013
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7625517551023611054}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4bcc69b27c6e1948ae4d8ea5197bae3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 

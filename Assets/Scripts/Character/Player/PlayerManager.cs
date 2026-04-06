@@ -1,0 +1,22 @@
+using UnityEngine;
+
+public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
+{
+    PlayerLocomotionManager playerLocomotionManager;
+    protected override void Awake()
+    {
+        base.Awake();
+
+        // FAZER MAIS COISAS APENAS PARA O PLAYER AQUI
+
+        playerLocomotionManager = GetComponent<PlayerLocomotionManager>();
+    }
+
+    protected override void Update()
+    {
+        base.Update();
+
+        // PEGA TODO O MOVIMENTO DO PLAYER AQUI
+        playerLocomotionManager.HandleAllMovement();
+    }
+}
