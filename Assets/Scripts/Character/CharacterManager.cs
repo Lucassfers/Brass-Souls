@@ -1,15 +1,44 @@
 using Unity.VisualScripting;
 using UnityEngine;
+using Unity.Netcode;
+using UnityEngine.TextCore.Text;
 
-public class CharacterManager : MonoBehaviour
+public class CharacterManager : NetworkBehaviour
 {
+
+    public CharacterController characterController;
+    CharacterNetworkManager characterNetworkManager;
     protected virtual void Awake()
     {
         DontDestroyOnLoad(this);
+
+        characterController = GetComponent<CharacterController>();
+        characterNetworkManager = GetComponent<CharacterNetworkManager>();
     }
 
     protected virtual void Update()
     {
-        
+        // SE O CHARACTER ESTA SENDO CONTROLADO POR NÓS, ENTÃO ATUALIZAMOS A POSIÇÃO DELE PARA OS OUTROS, 
+        if (IsOwner)
+        {
+            characterNetworkManager.networkPostion.Value = transform.position;
+            characterNetworkManager.networkRotation.Value = transform.rotation;
+        }
+        else
+        // SE NÃO, ENTÃO ATUALIZAMOS A POSIÇÃO DELE PARA NÓS MESMOS, USANDO O VALOR QUE ESTÁ SENDO ENVIADO PELO DONO DO PERSONAGEM
+        {
+            // POSITION
+            transform.position = Vector3.SmoothDamp
+                (transform.position, 
+                characterNetworkManager.networkPostion.Value, 
+                ref characterNetworkManager.networkPositionVelocity, 
+                characterNetworkManager.networkPositionSmoothTime);
+            // ROTATION
+            transform.rotation = Quaternion.Slerp
+                (transform.rotation, 
+                characterNetworkManager.networkRotation.Value, 
+                characterNetworkManager.networkRotationSmoothTime);
+
+        }
     }
 }
