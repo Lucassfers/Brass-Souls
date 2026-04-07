@@ -1,9 +1,84 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
-public class PlayerLocomotionManager : MonoBehaviour
+public class PlayerLocomotionManager : CharacterLocomotionManager
 {
+    PlayerManager player;
+
+    // Esses valores estão sendo pegos do PlayerInputManager
+    public float verticalMovement;
+    public float horizontalMovement;
+    public float moveAmount;
+
+    private Vector3 moveDirection;
+    private Vector3 targetRotationDirection;
+    [SerializeField] float walkingSpeed = 2;
+    [SerializeField] float runningSpeed = 5;
+    [SerializeField] float rotationSpeed = 15;
+
+    // override é usado para sobrescrever a função virtual da classe pai, nesse caso a função Awake da CharacterLocomotionManager
+    protected override void Awake()
+    {
+        base.Awake();
+
+        player = GetComponent<PlayerManager>();
+    }
     public void HandleAllMovement()
     {
-        
+        HandleGroundedMovement();
+        HandleRotation();
+    }
+
+    private void GetVerticalAndHorizontalInputs()
+    {
+        verticalMovement = PlayerInputManager.instance.verticalInput;
+        horizontalMovement = PlayerInputManager.instance.horizontalInput;
+    } 
+
+    // HandleGroundedMovement é a função que vai lidar com o movimento do player quando ele estiver no chão, como andar, correr, pular, etc
+    private void HandleGroundedMovement()
+    {
+        GetVerticalAndHorizontalInputs();
+
+        // O movimento é baseado na direção da camera e nos inputs do player, 
+        // então o player sempre vai se mover para a direção que a camera estiver olhando, 
+        // e os inputs do player vão determinar a velocidade do movimento
+        moveDirection = PlayerCamera.instance.transform.forward * verticalMovement;
+        moveDirection = moveDirection + PlayerCamera.instance.transform.right * horizontalMovement;
+        moveDirection.Normalize(); // Isso é para evitar que o player se mova mais rápido quando ele estiver se movendo na diagonal, porque a soma dos vetores forward e right pode resultar em um vetor com magnitude maior que 1
+        moveDirection.y = 0; // Isso é para evitar que o player se mova para cima ou para baixo quando a câmera estiver inclinada para cima ou para baixo 
+    
+        if (PlayerInputManager.instance.moveAmount > 0.5f)
+        {
+            // CORRE
+            // Time.deltaTime é usado para tornar o movimento independente do frame rate, 
+            // ou seja, o player vai se mover a mesma velocidade em qualquer máquina, 
+            // mesmo que a máquina tenha um frame rate mais baixo ou mais alto
+            player.characterController.Move(moveDirection * runningSpeed * Time.deltaTime);
+        }
+        else if (PlayerInputManager.instance.moveAmount <= 0.5f)
+        {
+            // CAMINHA
+            player.characterController.Move(moveDirection * walkingSpeed * Time.deltaTime);
+
+        }
+    }
+    private void HandleRotation()
+    {
+        targetRotationDirection = Vector3.zero;
+        targetRotationDirection = PlayerCamera.instance.cameraObject.transform.forward * verticalMovement;
+        targetRotationDirection = targetRotationDirection + PlayerCamera.instance.cameraObject.transform.right * horizontalMovement;
+        targetRotationDirection.Normalize();
+        targetRotationDirection.y = 0;
+
+
+        if (targetRotationDirection == Vector3.zero)
+        {
+            targetRotationDirection = transform.forward;
+        }
+
+        Quaternion newRotation = Quaternion.LookRotation(targetRotationDirection);
+        Quaternion targetRotation = Quaternion.Slerp(transform.rotation, newRotation, rotationSpeed * Time.deltaTime);
+        transform.rotation = targetRotation;
     }
 }

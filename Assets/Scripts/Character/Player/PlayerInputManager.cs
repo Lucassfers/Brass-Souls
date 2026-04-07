@@ -7,6 +7,9 @@ public class PlayerInputManager : MonoBehaviour
     PlayerControls playerControls;
 
     [SerializeField] Vector2 movementInput;
+    public float horizontalInput;
+    public float verticalInput;
+    public float moveAmount;
 
     private void Awake()
     {
@@ -63,5 +66,44 @@ public class PlayerInputManager : MonoBehaviour
     {
         // A CENA ANTIGA É DESTRUIDA, IMPORTANTE PARA NÃO HAVER EXCESSO DE MEMORIA
         SceneManager.activeSceneChanged -= OnSceneChange;
+    }
+
+    // SE MINIMIZAR O JOGO PARA DE LER OS INPUTS
+    private void OnApplicationFocus(bool focus)
+    {
+        if (enabled)
+        {
+            if (focus)
+            {
+                playerControls.Enable();
+            }
+            else
+            {
+                playerControls.Disable();
+            }
+        }
+    }
+    private void Update()
+    {
+        HandleMovementInput();
+    }
+
+    private void HandleMovementInput()
+    {
+        verticalInput = movementInput.y;
+        horizontalInput = movementInput.x;
+
+        // Clamp01 é usado para limitar o valor entre 0 e 1 E FICA MAIS PARECIDO COM DARK SOULS E ELDEN RING
+        // Mathf.Abs é usado para pegar o valor absoluto, ou seja, transformar valores negativos em positivos, isso é importante para que o moveAmount seja sempre positivo, mesmo quando o player estiver se movendo para trás ou para os lados    
+        moveAmount = Mathf.Clamp01(Mathf.Abs(verticalInput) + Mathf.Abs(horizontalInput));
+
+        if (moveAmount <= 0.5 && moveAmount > 0)
+        {
+            moveAmount = 0.5f;
+        }
+        else if (moveAmount > 0.5 && moveAmount <= 1)
+        {
+            moveAmount = 1f;
+        }
     }
 }

@@ -16,6 +16,8 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
     {
         base.Update();
 
+        if (!IsOwner) return;
+
         // PEGA TODO O MOVIMENTO DO PLAYER AQUI
         playerLocomotionManager.HandleAllMovement();
     }
