@@ -84,6 +84,34 @@
                     "isPartOfComposite": true
                 }
             ]
+        },
+        {
+            "name": "Player Camera",
+            "id": "aa96885a-4ef8-4aa5-bf8d-264f0f919cff",
+            "actions": [
+                {
+                    "name": "Camera",
+                    "type": "Value",
+                    "id": "e4ad6278-e9d6-4c37-afbf-d61ab45b3b4c",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "02e48339-e90c-4f06-a16c-f09c974e0deb",
+                    "path": "<Mouse>/delta",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Camera",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
         }
     ],
     "controlSchemes": []

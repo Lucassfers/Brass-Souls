@@ -21,4 +21,24 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
         // PEGA TODO O MOVIMENTO DO PLAYER AQUI
         playerLocomotionManager.HandleAllMovement();
     }
+
+    protected override void LateUpdate()
+    {
+        if (!IsOwner) return;
+
+        base.LateUpdate();
+
+        PlayerCamera.instance.HandleAllCameraActions();
+    }
+
+    public override void OnNetworkSpawn()
+    {
+        base.OnNetworkSpawn();
+
+        // SE ESSE É O PLAYER OBJECT CONTROLADO POR ESSE CLIENT
+        if (IsOwner)
+        {
+            PlayerCamera.instance.player = this;
+        }
+    }
 }
