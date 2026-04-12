@@ -1,15 +1,23 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
 
 public class PlayerInputManager : MonoBehaviour
 {
     public static PlayerInputManager instance;
     PlayerControls playerControls;
 
+    [Header("MOVEMENT INPUT")]
     [SerializeField] Vector2 movementInput;
     public float horizontalInput;
     public float verticalInput;
     public float moveAmount;
+
+    [Header("CAMERA MOVEMENT INPUT")]
+    [SerializeField] Vector2 cameraInput;
+    public float cameraHorizontalInput;
+    public float cameraVerticalInput;
+    public bool IsCurrentDeviceMouse { get; private set; }
 
     private void Awake()
     {
@@ -57,6 +65,8 @@ public class PlayerInputManager : MonoBehaviour
             playerControls = new PlayerControls();
 
             playerControls.PlayerMovement.Movement.performed += i => movementInput = i.ReadValue<Vector2>();
+            playerControls.PlayerCamera.Camera.performed += OnCameraInput;
+            playerControls.PlayerCamera.Camera.canceled += OnCameraInput;
         }
 
         playerControls.Enable();
@@ -86,6 +96,7 @@ public class PlayerInputManager : MonoBehaviour
     private void Update()
     {
         HandleMovementInput();
+        HandleCameraMovementInput();
     }
 
     private void HandleMovementInput()
@@ -105,5 +116,17 @@ public class PlayerInputManager : MonoBehaviour
         {
             moveAmount = 1f;
         }
+    }
+
+    private void HandleCameraMovementInput()
+    {
+        cameraVerticalInput = cameraInput.y;
+        cameraHorizontalInput = cameraInput.x;
+    }
+
+    private void OnCameraInput(InputAction.CallbackContext context)
+    {
+        cameraInput = context.ReadValue<Vector2>();
+        IsCurrentDeviceMouse = context.control != null && context.control.device is Mouse;
     }
 }
