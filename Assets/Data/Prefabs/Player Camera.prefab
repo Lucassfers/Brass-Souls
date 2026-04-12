@@ -47,6 +47,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   player: {fileID: 0}
   cameraObject: {fileID: 66240865282568788}
+  cameraPivotTransform: {fileID: 8306841285704166366}
+  leftAndRightRotationSpeed: 220
+  upAndDownRotationSpeed: 220
+  mouseSensitivityMultiplier: 0.0005
+  minimumPivot: -30
+  maximumPivot: 60
+  cameraCollisionRadius: 0.2
+  colliderWithLayers:
+    serializedVersion: 2
+    m_Bits: 1
+  leftAndRightLookAngle: 0
+  upAndDownLookAngle: 0
 --- !u!1 &6282097934828611686
 GameObject:
   m_ObjectHideFlags: 0
