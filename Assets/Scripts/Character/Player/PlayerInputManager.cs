@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 public class PlayerInputManager : MonoBehaviour
 {
     public static PlayerInputManager instance;
+    public PlayerManager player;
     PlayerControls playerControls;
 
     [Header("MOVEMENT INPUT")]
@@ -116,6 +117,15 @@ public class PlayerInputManager : MonoBehaviour
         {
             moveAmount = 1f;
         }
+
+        // PASSAMOS 0 NA HORIZONTAL, PORQUE APENAS QUEREMOS CONTROLAR A ANIMAÇÃO DE MOVIMENTO PARA FRENTE E PARA TRÁS, NÃO PARA OS LADOS, PORQUE AS ANIMAÇÕES DE MOVIMENTO PARA OS LADOS SÃO CONTROLADAS PELA ROTAÇÃO DO PERSONAGEM, ENTÃO O HORIZONTAL VAI FICAR SEMPRE 0, E O VERTICAL VAI CONTROLAR AS ANIMAÇÕES DE MOVIMENTO PARA FRENTE E PARA TRÁS
+        // USAMOS O HORIZONTAL QUANDO O PERSONAGEM ESTA SE MOVENDO PARA OS LADOS OU LOCKADO
+
+        if (player == null) return;
+        // SE NÃO ESTIVERMOS LOCKADO, EVAI USAR APENAS O MOVE AMOUNT
+        player.playerAnimatorManager.UpdateAnimatorMovementParameters(0, moveAmount);
+
+        // SE ESTIVERMOS LOCKADOS, EVAI USAR O HORIZONTAL E O VERTICAL PARA CONTROLAR AS ANIMAÇÕES DE MOVIMENTO PARA OS LADOS E PARA FRENTE E PARA TRÁS
     }
 
     private void HandleCameraMovementInput()
