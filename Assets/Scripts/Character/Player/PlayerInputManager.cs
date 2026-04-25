@@ -8,17 +8,22 @@ public class PlayerInputManager : MonoBehaviour
     public PlayerManager player;
     PlayerControls playerControls;
 
+    [Header("CAMERA MOVEMENT INPUT")]
+    [SerializeField] Vector2 cameraInput;
+    public float cameraHorizontalInput;
+    public float cameraVerticalInput;
+    public bool IsCurrentDeviceMouse { get; private set; }
+
     [Header("MOVEMENT INPUT")]
     [SerializeField] Vector2 movementInput;
     public float horizontalInput;
     public float verticalInput;
     public float moveAmount;
 
-    [Header("CAMERA MOVEMENT INPUT")]
-    [SerializeField] Vector2 cameraInput;
-    public float cameraHorizontalInput;
-    public float cameraVerticalInput;
-    public bool IsCurrentDeviceMouse { get; private set; }
+    [Header("PLAYER ACTION INPUT")]
+    [SerializeField] bool dodgeInput = false;
+
+
 
     private void Awake()
     {
@@ -68,6 +73,7 @@ public class PlayerInputManager : MonoBehaviour
             playerControls.PlayerMovement.Movement.performed += i => movementInput = i.ReadValue<Vector2>();
             playerControls.PlayerCamera.Camera.performed += OnCameraInput;
             playerControls.PlayerCamera.Camera.canceled += OnCameraInput;
+            playerControls.PlayerActions.Dodge.performed += i => dodgeInput = true;
         }
 
         playerControls.Enable();
@@ -96,10 +102,17 @@ public class PlayerInputManager : MonoBehaviour
     }
     private void Update()
     {
-        HandleMovementInput();
-        HandleCameraMovementInput();
+        HandleAllInputs();
     }
 
+    private void HandleAllInputs()
+    {
+        HandleMovementInput();
+        HandleCameraMovementInput();
+        HandleDodgeInput();
+    }
+
+    // MOVEMENT
     private void HandleMovementInput()
     {
         verticalInput = movementInput.y;
@@ -138,5 +151,17 @@ public class PlayerInputManager : MonoBehaviour
     {
         cameraInput = context.ReadValue<Vector2>();
         IsCurrentDeviceMouse = context.control != null && context.control.device is Mouse;
+    }
+
+    // ACTION
+    private void HandleDodgeInput()
+    {
+        if (dodgeInput)
+        {
+            dodgeInput = false;
+            
+
+            player.playerLocomotionManager.AttemptToPerformDodge();
+        }
     }
 }
