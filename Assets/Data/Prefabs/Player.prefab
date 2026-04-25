@@ -123,6 +123,10 @@ PrefabInstance:
       value: M_Skeleton.Body
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: be3776e9bd6e31341b3490a035f6ea50, type: 3}
+      propertyPath: m_Avatar
+      value: 
+      objectReference: {fileID: 9000000, guid: be3776e9bd6e31341b3490a035f6ea50, type: 3}
+    - target: {fileID: 5866666021909216657, guid: be3776e9bd6e31341b3490a035f6ea50, type: 3}
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: c83e1257e4999264390d433b0c3160e9, type: 2}
