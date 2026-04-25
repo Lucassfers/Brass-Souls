@@ -19,6 +19,7 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
 
     [Header("DODGE")]
     private Vector3 rollDirection;
+    [SerializeField] float rollSpeed = 4.5f;
 
     // override é usado para sobrescrever a função virtual da classe pai, nesse caso a função Awake da CharacterLocomotionManager
     protected override void Awake()
@@ -71,7 +72,10 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
     private void HandleGroundedMovement()
     {
         if (!player.canMove)
+        {
+            HandleActionMovement();
             return;
+        }
 
         GetMovementValues();
 
@@ -98,6 +102,20 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
 
         }
     }
+
+    private void HandleActionMovement()
+    {
+        // Enquanto o personagem estiver em uma ação (ex: roll), ele se desloca
+        // apenas na direção capturada no momento do dodge.
+        if (!player.isPerformingAction)
+            return;
+
+        if (rollDirection == Vector3.zero)
+            return;
+
+        player.characterController.Move(rollDirection * rollSpeed * Time.deltaTime);
+    }
+
     private void HandleRotation()
     {
         if (!player.canRotate)
