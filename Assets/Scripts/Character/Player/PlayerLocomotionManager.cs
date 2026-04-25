@@ -6,15 +6,19 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
     PlayerManager player;
 
     // Esses valores estão sendo pegos do PlayerInputManager
-    public float verticalMovement;
-    public float horizontalMovement;
-    public float moveAmount;
+    [HideInInspector] public float verticalMovement;
+    [HideInInspector] public float horizontalMovement;
+    [HideInInspector] public float moveAmount;
 
+    [Header("MOVEMENT SETTINGS")]
     private Vector3 moveDirection;
     private Vector3 targetRotationDirection;
     [SerializeField] float walkingSpeed = 2;
     [SerializeField] float runningSpeed = 5;
     [SerializeField] float rotationSpeed = 15;
+
+    [Header("DODGE")]
+    private Vector3 rollDirection;
 
     // override é usado para sobrescrever a função virtual da classe pai, nesse caso a função Awake da CharacterLocomotionManager
     protected override void Awake()
@@ -49,6 +53,7 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
     }
     public void HandleAllMovement()
     {
+
         HandleGroundedMovement();
         HandleRotation();
     }
@@ -65,6 +70,9 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
     // HandleGroundedMovement é a função que vai lidar com o movimento do player quando ele estiver no chão, como andar, correr, pular, etc
     private void HandleGroundedMovement()
     {
+        if (!player.canMove)
+            return;
+
         GetMovementValues();
 
         // O movimento é baseado na direção da camera e nos inputs do player, 
@@ -92,6 +100,9 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
     }
     private void HandleRotation()
     {
+        if (!player.canRotate)
+            return;
+
         targetRotationDirection = Vector3.zero;
         targetRotationDirection = PlayerCamera.instance.cameraObject.transform.forward * verticalMovement;
         targetRotationDirection = targetRotationDirection + PlayerCamera.instance.cameraObject.transform.right * horizontalMovement;
@@ -107,5 +118,30 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
         Quaternion newRotation = Quaternion.LookRotation(targetRotationDirection);
         Quaternion targetRotation = Quaternion.Slerp(transform.rotation, newRotation, rotationSpeed * Time.deltaTime);
         transform.rotation = targetRotation;
+    }
+
+    public void AttemptToPerformDodge()
+    {
+        if (player.isPerformingAction)
+            return;
+
+        // SE ESTAMOS MOVENDO ENQUANTO APERTAMOS PARA DAR UM DODGE, O PERSONAGEM VAI DAR UM ROLL
+        if (PlayerInputManager.instance.moveAmount > 0)
+        {
+            rollDirection = PlayerCamera.instance.cameraObject.transform.forward * PlayerInputManager.instance.verticalInput;
+            rollDirection += PlayerCamera.instance.cameraObject.transform.right * PlayerInputManager.instance.horizontalInput;
+            rollDirection.y = 0;
+            rollDirection.Normalize();
+
+            Quaternion playerRotation = Quaternion.LookRotation(rollDirection);
+            player.transform.rotation = playerRotation;
+
+            player.playerAnimatorManager.PlayTargetActionAnimation("Roll_Forward_01", true, true);
+        }
+        // SE NÃO ESTAMOS MOVENDO ENQUANTO APERTAMOS PARA DAR UM DODGE, O PERSONAGEM VAI DAR UM BACKSTEP
+        else
+        {
+            
+        }
     }
 }
