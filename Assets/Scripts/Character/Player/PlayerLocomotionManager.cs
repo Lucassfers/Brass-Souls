@@ -15,11 +15,14 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
     private Vector3 targetRotationDirection;
     [SerializeField] float walkingSpeed = 2;
     [SerializeField] float runningSpeed = 5;
+    [SerializeField] float sprintingSpeed = 7;
     [SerializeField] float rotationSpeed = 15;
 
     [Header("DODGE")]
     private Vector3 rollDirection;
     [SerializeField] float rollSpeed = 4.5f;
+    [SerializeField] float backstepSpeed = 3f;
+    private float currentActionMoveSpeed;
 
     // override é usado para sobrescrever a função virtual da classe pai, nesse caso a função Awake da CharacterLocomotionManager
     protected override void Awake()
@@ -27,6 +30,7 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
         base.Awake();
 
         player = GetComponent<PlayerManager>();
+        currentActionMoveSpeed = rollSpeed;
     }
 
     protected override void Update()
@@ -87,20 +91,30 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
         moveDirection.Normalize(); // Isso é para evitar que o player se mova mais rápido quando ele estiver se movendo na diagonal, porque a soma dos vetores forward e right pode resultar em um vetor com magnitude maior que 1
         moveDirection.y = 0; // Isso é para evitar que o player se mova para cima ou para baixo quando a câmera estiver inclinada para cima ou para baixo 
     
-        if (PlayerInputManager.instance.moveAmount > 0.5f)
+        if (player.playerNetworkManager.isSprinting.Value)
         {
-            // CORRE
-            // Time.deltaTime é usado para tornar o movimento independente do frame rate, 
-            // ou seja, o player vai se mover a mesma velocidade em qualquer máquina, 
-            // mesmo que a máquina tenha um frame rate mais baixo ou mais alto
-            player.characterController.Move(moveDirection * runningSpeed * Time.deltaTime);
+            player.characterController.Move(moveDirection * sprintingSpeed * Time.deltaTime);
         }
-        else if (PlayerInputManager.instance.moveAmount <= 0.5f)
+        else
         {
-            // CAMINHA
-            player.characterController.Move(moveDirection * walkingSpeed * Time.deltaTime);
+            
+            if (PlayerInputManager.instance.moveAmount > 0.5f)
+            {
+                // CORRE
+                // Time.deltaTime é usado para tornar o movimento independente do frame rate, 
+                // ou seja, o player vai se mover a mesma velocidade em qualquer máquina, 
+                // mesmo que a máquina tenha um frame rate mais baixo ou mais alto
+                player.characterController.Move(moveDirection * runningSpeed * Time.deltaTime);
+            }
+            else if (PlayerInputManager.instance.moveAmount <= 0.5f)
+            {
+                // CAMINHA
+                player.characterController.Move(moveDirection * walkingSpeed * Time.deltaTime);
 
+            }
+            
         }
+
     }
 
     private void HandleActionMovement()
@@ -113,7 +127,7 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
         if (rollDirection == Vector3.zero)
             return;
 
-        player.characterController.Move(rollDirection * rollSpeed * Time.deltaTime);
+        player.characterController.Move(rollDirection * currentActionMoveSpeed * Time.deltaTime);
     }
 
     private void HandleRotation()
@@ -138,6 +152,23 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
         transform.rotation = targetRotation;
     }
 
+    public void HandleSprinting()
+    {
+        if (player.isPerformingAction)
+        {
+            player.playerNetworkManager.isSprinting.Value = false;
+        }
+
+        if (moveAmount > 0.5f)
+        {
+            player.playerNetworkManager.isSprinting.Value = true;
+        }
+        else
+        {
+            player.playerNetworkManager.isSprinting.Value = false;
+        }
+    }
+
     public void AttemptToPerformDodge()
     {
         if (player.isPerformingAction)
@@ -155,11 +186,18 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
             player.transform.rotation = playerRotation;
 
             player.playerAnimatorManager.PlayTargetActionAnimation("Roll_Forward_01", true, true);
+            currentActionMoveSpeed = rollSpeed;
         }
         // SE NÃO ESTAMOS MOVENDO ENQUANTO APERTAMOS PARA DAR UM DODGE, O PERSONAGEM VAI DAR UM BACKSTEP
         else
         {
-            
+            // Define a direção do roll para o backstep (mover para trás do próprio jogador)
+            rollDirection = -transform.forward;
+            rollDirection.y = 0;
+            rollDirection.Normalize();
+            currentActionMoveSpeed = backstepSpeed;
+
+            player.playerAnimatorManager.PlayTargetActionAnimation("Back_Step_01", true, true);
         }
     }
 }

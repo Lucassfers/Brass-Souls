@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: a629cc332c372fd4a8028f9cbbe5c247
+guid: 9b3ba34966fe7f245bb196ef786aca19
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
@@ -924,6 +924,6 @@ AssetOrigin:
   serializedVersion: 1
   productId: 288783
   packageName: RPG_Animations_Pack_FREE
-  packageVersion: 1.7
-  assetPath: Assets/DoubleL/One Hand Up/Movement/Run/Base/InPlace/1Hand_Up_Run_A_F_L90_A_InPlace.fbx
-  uploadId: 891772
+  packageVersion: 1.8
+  assetPath: Assets/Addons/DoubleL/One Hand Up/Movement/Run/Base/InPlace/1Hand_Up_Run_A_F_L90_A_InPlace.fbx
+  uploadId: 904194
