@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class CharacterNetworkManager : NetworkBehaviour
 {
+    CharacterManager character;
+
     [Header("Position")]
     // VECTOR3 É USADO PARA GUARDAR A POSIÇÃO DO PERSONAGEM, QUATERNION É USADO PARA GUARDAR A ROTAÇÃO DO PERSONAGEM
     public NetworkVariable<Vector3> networkPostion = new NetworkVariable<Vector3>(Vector3.zero, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
@@ -15,4 +17,44 @@ public class CharacterNetworkManager : NetworkBehaviour
     public NetworkVariable<float> horizontalMovement = new NetworkVariable<float>(0f, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
     public NetworkVariable<float> verticalMovement = new NetworkVariable<float>(0f, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
     public NetworkVariable<float> moveAmount = new NetworkVariable<float>(0f, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
+
+    [Header("Flags")]
+    public NetworkVariable<bool> isSprinting = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
+    
+    
+    protected virtual void Awake()
+    {
+        character = GetComponent<CharacterManager>();
+    }
+
+    // UM SERVER RPC É UMA FUNÇÃO QUE PODE SER CHAMADA PELO CLIENTE PARA EXECUTAR NO SERVIDOR (NO NOSSO CASO O HOST)
+    [ServerRpc]
+    public void NotifyTheServerOFActionAnimationServerRpc(ulong clientID, string animationID, bool applyRootMotion)
+    {
+        // SE ESSE CHARACTER É O HOST/SERVER, ENTÃO ATIVA O CLIENT RPC
+        if (IsServer)
+        {
+            PlayActionAnimationForAllClientsClientRpc(clientID, animationID, applyRootMotion);
+        }   
+    }
+
+    // UM CLIENT RPC É UMA FUNÇÃO QUE PODE SER CHAMADA PELO SERVIDOR PARA EXECUTAR EM TODOS OS CLIENTES (NO NOSSO CASO O HOST E OS CLIENTES)
+    [ClientRpc]
+    public void PlayActionAnimationForAllClientsClientRpc(ulong clientID, string animationID, bool applyRootMotion)
+    {
+        // TENDO CERTEZA QUE A FUNÇÃO NO CHARACTER QUE ENVIOU ISSO PARA NÃO EXECUTAR A ANIMAÇÃO DUAS VEZES
+        if (IsClient)
+        {
+            if (clientID != NetworkManager.Singleton.LocalClientId)
+            {
+                PerformActionAnimationFromServer(animationID, applyRootMotion);
+            }
+        }
+
+    }
+        private void PerformActionAnimationFromServer(string animationID, bool applyRootMotion)
+        {
+            character.applyRootMotion = applyRootMotion;
+            character.animator.CrossFade(animationID, 0.2f);
+        }
 }

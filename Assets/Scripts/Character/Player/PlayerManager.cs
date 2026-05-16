@@ -5,6 +5,7 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
 {
     [HideInInspector] public PlayerAnimatorManager playerAnimatorManager;
     [HideInInspector] public PlayerLocomotionManager playerLocomotionManager;
+    [HideInInspector] public PlayerNetworkManager playerNetworkManager;
     
     protected override void Awake()
     {
@@ -14,6 +15,7 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
 
         playerLocomotionManager = GetComponent<PlayerLocomotionManager>();
         playerAnimatorManager = GetComponent<PlayerAnimatorManager>();
+        playerNetworkManager = GetComponent<PlayerNetworkManager>();
     }
 
     protected override void Update()
