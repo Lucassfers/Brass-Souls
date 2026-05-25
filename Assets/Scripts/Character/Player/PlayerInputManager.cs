@@ -142,7 +142,7 @@ public class PlayerInputManager : MonoBehaviour
 
         if (player == null) return;
         // SE NÃO ESTIVERMOS LOCKADO, EVAI USAR APENAS O MOVE AMOUNT
-        player.playerAnimatorManager.UpdateAnimatorMovementParameters(0, moveAmount);
+        player.playerAnimatorManager.UpdateAnimatorMovementParameters(0, moveAmount, player.playerNetworkManager.isSprinting.Value);
 
         // SE ESTIVERMOS LOCKADOS, EVAI USAR O HORIZONTAL E O VERTICAL PARA CONTROLAR AS ANIMAÇÕES DE MOVIMENTO PARA OS LADOS E PARA FRENTE E PARA TRÁS
     }
@@ -176,6 +176,10 @@ public class PlayerInputManager : MonoBehaviour
         if (sprintInput)
         {
             player.playerLocomotionManager.HandleSprinting();
+        }
+        else
+        {
+            player.playerNetworkManager.isSprinting.Value = false;
         }
     }
 }
