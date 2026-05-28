@@ -1,0 +1,59 @@
+using UnityEngine;
+
+public class CharacterStatsManager : MonoBehaviour
+{
+    CharacterManager character;
+    [Header("Stamina Regeneration")]
+    [SerializeField] float staminaRegenerationAmount = 2f;
+    private float staminaRegenerationTimer = 0f;
+    private float staminaTickTimer = 0f;
+    [SerializeField] float staminaRegenerationDelay = 2f;
+
+    protected virtual void Awake()
+    {
+        character = GetComponent<CharacterManager>();
+    }
+
+    public int CalculateStaminaBasedOnEnduranceLevel(int endurance)
+    {
+        float stamina = 0;
+
+        stamina = endurance * 10;
+
+        return Mathf.RoundToInt(stamina);
+    }
+
+    public virtual void RegenerateStamina()
+    {
+        if (!character.IsOwner) return;
+
+        // STAMINA NÃO DEVE REGENERAR SE ESTIVER USANDO ALGO
+        if (character.characterNetworkManager.isSprinting.Value) return;
+
+        if (character.isPerformingAction) return;
+
+        staminaRegenerationTimer += Time.deltaTime;
+
+        if (staminaRegenerationTimer >= staminaRegenerationDelay)
+        {
+            if (character.characterNetworkManager.currentStamina.Value < character.characterNetworkManager.maxStamina.Value)
+            {
+                staminaTickTimer += Time.deltaTime;
+
+                if (staminaTickTimer >= 0.1f) // REGENERA 10 DE STAMINA A CADA 0.1 SEGUNDOS, O QUE É 100 DE STAMINA POR SEGUNDOS
+                {
+                    staminaTickTimer = 0f;
+                    character.characterNetworkManager.currentStamina.Value += staminaRegenerationAmount;
+                }
+            }
+        }
+    }
+
+    public virtual void ResetStaminaRegenTimer(float previousStaminaAmount, float currentStaminaAmount)
+    {
+        if (currentStaminaAmount < previousStaminaAmount)
+        {
+            staminaRegenerationTimer = 0;
+        }
+    }
+}
