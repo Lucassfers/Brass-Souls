@@ -17,9 +17,11 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
     [SerializeField] float runningSpeed = 5;
     [SerializeField] float sprintingSpeed = 6.5f;
     [SerializeField] float rotationSpeed = 15;
+    [SerializeField] float sprintingStaminaCost = 2;
 
     [Header("DODGE")]
     private Vector3 rollDirection;
+    [SerializeField] float dodgeStaminaCost = 25;
     [SerializeField] float rollSpeed = 4.5f;
     [SerializeField] float backstepSpeed = 3f;
     private float currentActionMoveSpeed;
@@ -159,6 +161,12 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
             player.playerNetworkManager.isSprinting.Value = false;
         }
 
+        if (player.playerNetworkManager.currentStamina.Value <= 0)
+        {
+            player.playerNetworkManager.isSprinting.Value = false;
+            return;
+        }
+
         if (moveAmount > 0.5f)
         {
             player.playerNetworkManager.isSprinting.Value = true;
@@ -167,12 +175,22 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
         {
             player.playerNetworkManager.isSprinting.Value = false;
         }
+
+        if (player.playerNetworkManager.isSprinting.Value)
+        {
+            player.playerNetworkManager.currentStamina.Value -= sprintingStaminaCost * Time.deltaTime;
+        }
     }
 
     public void AttemptToPerformDodge()
     {
         if (player.isPerformingAction)
             return;
+
+        if (player.playerNetworkManager.currentStamina.Value <= 0)
+        {
+            return;
+        }
 
         // SE ESTAMOS MOVENDO ENQUANTO APERTAMOS PARA DAR UM DODGE, O PERSONAGEM VAI DAR UM ROLL
         if (PlayerInputManager.instance.moveAmount > 0)
@@ -199,5 +217,7 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
 
             player.playerAnimatorManager.PlayTargetActionAnimation("Back_Step_01", true, true);
         }
+
+        player.playerNetworkManager.currentStamina.Value -= dodgeStaminaCost;
     }
 }

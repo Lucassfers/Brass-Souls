@@ -7,6 +7,9 @@ public class PlayerUIManager : MonoBehaviour
     [Header("NETWORK JOIN")]
     [SerializeField] bool startGameAsClient;
 
+    [HideInInspector] public PlayerUIHudManager playerUIHudManager;
+
+
     private void Awake()
     {
         if (instance == null)
@@ -16,6 +19,8 @@ public class PlayerUIManager : MonoBehaviour
         else         {
             Destroy(gameObject);
         }
+
+        playerUIHudManager = GetComponentInChildren<PlayerUIHudManager>();
 
     }
 
