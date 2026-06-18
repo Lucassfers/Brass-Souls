@@ -6,7 +6,7 @@ public class WorldSaveGameManager : MonoBehaviour
 {
     public static WorldSaveGameManager instance;
 
-    [SerializeField] PlayerManager player;
+    public PlayerManager player;
 
     [Header("SAVE/LOAD")]
     [SerializeField] bool saveGame;
@@ -112,12 +112,119 @@ public class WorldSaveGameManager : MonoBehaviour
         return fileName;
     }
 
-    public void CreateNewGame()
+    public void AttemptToCreateNewGame()
     {
-        // CREATE UM NOVO ARQUIVO, COM UM NOME DE ARQUIVO DEPENDENDO DO SLOT QUE ESTAMOS USANDO
-        saveFileName = DecideCharacterFileNameBasedOnCharacterSlotBeingUsed(currentCharacterSlotBeingUsed);
+        saveFileDataWriter = new SaveFileDataWriter();
+        // CHECAR SE PODEMOS CRIAR UM NOVO ARQUIVO DE SAVE (VERIFICAR SE EXISTEM OUTROS ARQUIVOS PRIMEIRO)
+        saveFileName = DecideCharacterFileNameBasedOnCharacterSlotBeingUsed(CharacterSlot.CharacterSlot_01);
 
-        currentCharacterData = new CharacterSaveData();
+        if (!saveFileDataWriter.CheckToSeeIfFileExists())
+        {
+            // SE ESSE SLOT DE PERFIL NÃO ESTIVER OCUPADO, CRIE UM NOVO USANDO ESSE SLOT
+            currentCharacterSlotBeingUsed = CharacterSlot.CharacterSlot_01;
+            currentCharacterData = new CharacterSaveData();
+            StartCoroutine(LoadWorldScene());
+            return;
+        }
+
+        // CREATE UM NOVO ARQUIVO, COM UM NOME DE ARQUIVO DEPENDENDO DO SLOT QUE ESTAMOS USANDO
+        saveFileName = DecideCharacterFileNameBasedOnCharacterSlotBeingUsed(CharacterSlot.CharacterSlot_02);
+
+        if (!saveFileDataWriter.CheckToSeeIfFileExists())
+        {
+            // SE ESSE SLOT DE PERFIL NÃO ESTIVER OCUPADO, CRIE UM NOVO USANDO ESSE SLOT
+            currentCharacterSlotBeingUsed = CharacterSlot.CharacterSlot_02;
+            currentCharacterData = new CharacterSaveData();
+            StartCoroutine(LoadWorldScene());
+            return;
+        }
+
+        // CREATE UM NOVO ARQUIVO, COM UM NOME DE ARQUIVO DEPENDENDO DO SLOT QUE ESTAMOS USANDO
+        saveFileName = DecideCharacterFileNameBasedOnCharacterSlotBeingUsed(CharacterSlot.CharacterSlot_03);
+
+        if (!saveFileDataWriter.CheckToSeeIfFileExists())
+        {
+            // SE ESSE SLOT DE PERFIL NÃO ESTIVER OCUPADO, CRIE UM NOVO USANDO ESSE SLOT
+            currentCharacterSlotBeingUsed = CharacterSlot.CharacterSlot_03;
+            currentCharacterData = new CharacterSaveData();
+            StartCoroutine(LoadWorldScene());
+            return;
+        }
+
+        // CREATE UM NOVO ARQUIVO, COM UM NOME DE ARQUIVO DEPENDENDO DO SLOT QUE ESTAMOS USANDO
+        saveFileName = DecideCharacterFileNameBasedOnCharacterSlotBeingUsed(CharacterSlot.CharacterSlot_04);
+
+        if (!saveFileDataWriter.CheckToSeeIfFileExists())
+        {
+            // SE ESSE SLOT DE PERFIL NÃO ESTIVER OCUPADO, CRIE UM NOVO USANDO ESSE SLOT
+            currentCharacterSlotBeingUsed = CharacterSlot.CharacterSlot_04;
+            currentCharacterData = new CharacterSaveData();
+            StartCoroutine(LoadWorldScene());
+            return;
+        }
+
+        // CREATE UM NOVO ARQUIVO, COM UM NOME DE ARQUIVO DEPENDENDO DO SLOT QUE ESTAMOS USANDO
+        saveFileName = DecideCharacterFileNameBasedOnCharacterSlotBeingUsed(CharacterSlot.CharacterSlot_05);
+
+        if (!saveFileDataWriter.CheckToSeeIfFileExists())
+        {
+            // SE ESSE SLOT DE PERFIL NÃO ESTIVER OCUPADO, CRIE UM NOVO USANDO ESSE SLOT
+            currentCharacterSlotBeingUsed = CharacterSlot.CharacterSlot_05;
+            currentCharacterData = new CharacterSaveData();
+            StartCoroutine(LoadWorldScene());
+            return;
+        }
+
+        // CREATE UM NOVO ARQUIVO, COM UM NOME DE ARQUIVO DEPENDENDO DO SLOT QUE ESTAMOS USANDO
+        saveFileName = DecideCharacterFileNameBasedOnCharacterSlotBeingUsed(CharacterSlot.CharacterSlot_06);
+
+        if (!saveFileDataWriter.CheckToSeeIfFileExists())
+        {
+            // SE ESSE SLOT DE PERFIL NÃO ESTIVER OCUPADO, CRIE UM NOVO USANDO ESSE SLOT
+            currentCharacterSlotBeingUsed = CharacterSlot.CharacterSlot_06;
+            currentCharacterData = new CharacterSaveData();
+            StartCoroutine(LoadWorldScene());
+            return;
+        }
+
+        // CREATE UM NOVO ARQUIVO, COM UM NOME DE ARQUIVO DEPENDENDO DO SLOT QUE ESTAMOS USANDO
+        saveFileName = DecideCharacterFileNameBasedOnCharacterSlotBeingUsed(CharacterSlot.CharacterSlot_07);
+
+        if (!saveFileDataWriter.CheckToSeeIfFileExists())
+        {
+            // SE ESSE SLOT DE PERFIL NÃO ESTIVER OCUPADO, CRIE UM NOVO USANDO ESSE SLOT
+            currentCharacterSlotBeingUsed = CharacterSlot.CharacterSlot_07;
+            currentCharacterData = new CharacterSaveData();
+            StartCoroutine(LoadWorldScene());
+            return;
+        }
+
+        // CREATE UM NOVO ARQUIVO, COM UM NOME DE ARQUIVO DEPENDENDO DO SLOT QUE ESTAMOS USANDO
+        saveFileName = DecideCharacterFileNameBasedOnCharacterSlotBeingUsed(CharacterSlot.CharacterSlot_08);
+
+        if (!saveFileDataWriter.CheckToSeeIfFileExists())
+        {
+            // SE ESSE SLOT DE PERFIL NÃO ESTIVER OCUPADO, CRIE UM NOVO USANDO ESSE SLOT
+            currentCharacterSlotBeingUsed = CharacterSlot.CharacterSlot_08;
+            currentCharacterData = new CharacterSaveData();
+            StartCoroutine(LoadWorldScene());
+            return;
+        }
+
+        // CREATE UM NOVO ARQUIVO, COM UM NOME DE ARQUIVO DEPENDENDO DO SLOT QUE ESTAMOS USANDO
+        saveFileName = DecideCharacterFileNameBasedOnCharacterSlotBeingUsed(CharacterSlot.CharacterSlot_09);
+
+        if (!saveFileDataWriter.CheckToSeeIfFileExists())
+        {
+            // SE ESSE SLOT DE PERFIL NÃO ESTIVER OCUPADO, CRIE UM NOVO USANDO ESSE SLOT
+            currentCharacterSlotBeingUsed = CharacterSlot.CharacterSlot_09;
+            currentCharacterData = new CharacterSaveData();
+            StartCoroutine(LoadWorldScene());
+            return;
+        }
+
+        // SE NÃO HOUVER SLOTS LIVRES, NOTIFIQUE O JOGADOR
+        TittleScreenManager.Instance.DisplayNoFreeCharacterSlotsPopUp();
     }
 
     public void LoadGame()
@@ -193,6 +300,8 @@ public class WorldSaveGameManager : MonoBehaviour
     public IEnumerator LoadWorldScene()
     {
         AsyncOperation loadOperation = SceneManager.LoadSceneAsync(worldSceneIndex);
+
+        player.LoadGameDataFromCurrentCharacterData(ref currentCharacterData);
         
         yield return null;
     }

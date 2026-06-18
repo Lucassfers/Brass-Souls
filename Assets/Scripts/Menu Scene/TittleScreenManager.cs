@@ -4,6 +4,7 @@ using UnityEngine.UI;
 
 public class TittleScreenManager : MonoBehaviour
 {
+    public static TittleScreenManager Instance;
     [Header("Menus")]
     [SerializeField] GameObject tittleScreenMainMenu;
     [SerializeField] GameObject tittleScreenLoadMenu;
@@ -11,6 +12,23 @@ public class TittleScreenManager : MonoBehaviour
     [Header("Buttons")]
     [SerializeField] Button loadMenuReturnButton;
     [SerializeField] Button mainMenuLoadGameButton;
+    [SerializeField] Button mainMenuNewGameButton;
+
+    [Header("Pop Ups")]
+    [SerializeField] GameObject noCharacterSlotsPopUp;
+    [SerializeField] Button noCharacterSlotsOkayButton;
+
+    private void Awake()
+    {
+        if (Instance = null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
 
     public void StartNetworkAsHost()
     {
@@ -19,8 +37,7 @@ public class TittleScreenManager : MonoBehaviour
 
     public void StartNewGame()
     {
-        WorldSaveGameManager.instance.CreateNewGame();
-        StartCoroutine(WorldSaveGameManager.instance.LoadWorldScene());
+        WorldSaveGameManager.instance.AttemptToCreateNewGame();
     }
 
     public void OpenLoadGameMenu()
@@ -45,6 +62,18 @@ public class TittleScreenManager : MonoBehaviour
 
         // SELECIONA O BOTÃO DE RETORNO
         mainMenuLoadGameButton.Select();
+    }
+
+    public void DisplayNoFreeCharacterSlotsPopUp()
+    {
+        noCharacterSlotsPopUp.SetActive(true);
+        noCharacterSlotsOkayButton.Select();
+    }
+
+    public void CloseNoFreeCharacterSlotsPopUp()
+    {
+        noCharacterSlotsPopUp.SetActive(false);
+        mainMenuNewGameButton.Select();
     }
 }
 
