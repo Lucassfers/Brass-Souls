@@ -1442,7 +1442,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2116667934870338717, guid: c3ffe26dfd07104429462ea9adb194ca, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.1082325
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2116667934870338717, guid: c3ffe26dfd07104429462ea9adb194ca, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1480,6 +1480,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: World Network Manager
       objectReference: {fileID: 0}
+    - target: {fileID: 3760437786335412308, guid: c3ffe26dfd07104429462ea9adb194ca, type: 3}
+      propertyPath: NetworkConfig.PlayerPrefab
+      value: 
+      objectReference: {fileID: 7625517551023611054, guid: 9bca2e2e1c1408748be6a92901a4c797, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1592,15 +1596,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 19030731266131934, guid: 7b1a3af56f83d5b4ca495d07046096c1, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -10.61057
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 19030731266131934, guid: 7b1a3af56f83d5b4ca495d07046096c1, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -7.7239475
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 19030731266131934, guid: 7b1a3af56f83d5b4ca495d07046096c1, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -11.683222
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 19030731266131934, guid: 7b1a3af56f83d5b4ca495d07046096c1, type: 3}
       propertyPath: m_LocalRotation.w

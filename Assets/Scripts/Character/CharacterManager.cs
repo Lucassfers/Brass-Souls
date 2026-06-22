@@ -17,6 +17,8 @@ public class CharacterManager : NetworkBehaviour
     public bool applyRootMotion = false;
     public bool canRotate = true;
     public bool canMove = true;
+    public bool isJumping = false;
+    public bool isGrounded = true;
 
     protected virtual void Awake()
     {
@@ -30,6 +32,7 @@ public class CharacterManager : NetworkBehaviour
 
     protected virtual void Update()
     {
+        animator.SetBool("isGrounded", isGrounded);
         // SE O CHARACTER ESTA SENDO CONTROLADO POR NÓS, ENTÃO ATUALIZAMOS A POSIÇÃO DELE PARA OS OUTROS, 
         if (IsOwner)
         {

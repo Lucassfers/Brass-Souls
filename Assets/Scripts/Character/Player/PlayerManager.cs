@@ -7,7 +7,7 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
     [HideInInspector] public PlayerLocomotionManager playerLocomotionManager;
     [HideInInspector] public PlayerNetworkManager playerNetworkManager;
     [HideInInspector] public PlayerStatsManager playerStatsManager;
-    
+
     protected override void Awake()
     {
         base.Awake();
