@@ -13,10 +13,18 @@ public class TittleScreenManager : MonoBehaviour
     [SerializeField] Button loadMenuReturnButton;
     [SerializeField] Button mainMenuLoadGameButton;
     [SerializeField] Button mainMenuNewGameButton;
+    [SerializeField] Button deleteCharacterPopUpConfirmButton;
 
     [Header("Pop Ups")]
     [SerializeField] GameObject noCharacterSlotsPopUp;
     [SerializeField] Button noCharacterSlotsOkayButton;
+    [SerializeField] GameObject deleteCharacterSlotPopUp;
+
+    [Header("Character Slots")]
+    public CharacterSlot currentSelectedSlot = CharacterSlot.NO_SLOT;
+
+    [Header("Title Screen Inputs")]
+    [SerializeField] bool deleteCharacterSlot = false;
 
     private void Awake()
     {
@@ -74,6 +82,45 @@ public class TittleScreenManager : MonoBehaviour
     {
         noCharacterSlotsPopUp.SetActive(false);
         mainMenuNewGameButton.Select();
+    }
+
+    // CHARACTER SLOTS
+
+    public void SelectCharacterSlot(CharacterSlot characterSlot)
+    {
+        currentSelectedSlot = characterSlot;
+    }
+
+    public void SelectNoSlot()
+    {
+        currentSelectedSlot = CharacterSlot.NO_SLOT;
+    }
+
+    public void AttemptToDeleteCharacterSlot()
+    {
+        if (currentSelectedSlot != CharacterSlot.NO_SLOT)
+        {
+            deleteCharacterSlotPopUp.SetActive(true);
+            deleteCharacterPopUpConfirmButton.Select();
+        }
+    }
+
+    public void DeleteCharacterSlot()
+    {
+        deleteCharacterSlotPopUp.SetActive(false);
+        WorldSaveGameManager.instance.DeleteGame(currentSelectedSlot);
+
+
+        // DESATIVA E ATIVA O LOAD MENU PARA RECARREGAR APÓS DELETAR
+        tittleScreenLoadMenu.SetActive(false);
+        tittleScreenMainMenu.SetActive(true);
+        loadMenuReturnButton.Select();
+    }
+
+    public void CloseDeleteCharacterPopUp()
+    {
+        deleteCharacterSlotPopUp.SetActive(false);
+        loadMenuReturnButton.Select();
     }
 }
 

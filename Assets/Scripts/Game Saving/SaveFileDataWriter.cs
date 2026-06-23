@@ -83,6 +83,7 @@ public class SaveFileDataWriter
             }
             catch (Exception ex)
             {
+                Debug.LogError("ERRO AO CARREGAR O SAVE FILE: " + loadPath + "\n" + ex.Message);
             }
 
         }

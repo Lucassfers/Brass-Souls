@@ -115,8 +115,10 @@ public class WorldSaveGameManager : MonoBehaviour
     public void AttemptToCreateNewGame()
     {
         saveFileDataWriter = new SaveFileDataWriter();
+        saveFileDataWriter.saveDataDirectoryPath = Application.persistentDataPath;
+
         // CHECAR SE PODEMOS CRIAR UM NOVO ARQUIVO DE SAVE (VERIFICAR SE EXISTEM OUTROS ARQUIVOS PRIMEIRO)
-        saveFileName = DecideCharacterFileNameBasedOnCharacterSlotBeingUsed(CharacterSlot.CharacterSlot_01);
+        saveFileDataWriter.saveFileName = DecideCharacterFileNameBasedOnCharacterSlotBeingUsed(CharacterSlot.CharacterSlot_01);
 
         if (!saveFileDataWriter.CheckToSeeIfFileExists())
         {
@@ -128,7 +130,7 @@ public class WorldSaveGameManager : MonoBehaviour
         }
 
         // CREATE UM NOVO ARQUIVO, COM UM NOME DE ARQUIVO DEPENDENDO DO SLOT QUE ESTAMOS USANDO
-        saveFileName = DecideCharacterFileNameBasedOnCharacterSlotBeingUsed(CharacterSlot.CharacterSlot_02);
+        saveFileDataWriter.saveFileName = DecideCharacterFileNameBasedOnCharacterSlotBeingUsed(CharacterSlot.CharacterSlot_02);
 
         if (!saveFileDataWriter.CheckToSeeIfFileExists())
         {
@@ -140,7 +142,7 @@ public class WorldSaveGameManager : MonoBehaviour
         }
 
         // CREATE UM NOVO ARQUIVO, COM UM NOME DE ARQUIVO DEPENDENDO DO SLOT QUE ESTAMOS USANDO
-        saveFileName = DecideCharacterFileNameBasedOnCharacterSlotBeingUsed(CharacterSlot.CharacterSlot_03);
+        saveFileDataWriter.saveFileName = DecideCharacterFileNameBasedOnCharacterSlotBeingUsed(CharacterSlot.CharacterSlot_03);
 
         if (!saveFileDataWriter.CheckToSeeIfFileExists())
         {
@@ -152,7 +154,7 @@ public class WorldSaveGameManager : MonoBehaviour
         }
 
         // CREATE UM NOVO ARQUIVO, COM UM NOME DE ARQUIVO DEPENDENDO DO SLOT QUE ESTAMOS USANDO
-        saveFileName = DecideCharacterFileNameBasedOnCharacterSlotBeingUsed(CharacterSlot.CharacterSlot_04);
+        saveFileDataWriter.saveFileName = DecideCharacterFileNameBasedOnCharacterSlotBeingUsed(CharacterSlot.CharacterSlot_04);
 
         if (!saveFileDataWriter.CheckToSeeIfFileExists())
         {
@@ -164,7 +166,7 @@ public class WorldSaveGameManager : MonoBehaviour
         }
 
         // CREATE UM NOVO ARQUIVO, COM UM NOME DE ARQUIVO DEPENDENDO DO SLOT QUE ESTAMOS USANDO
-        saveFileName = DecideCharacterFileNameBasedOnCharacterSlotBeingUsed(CharacterSlot.CharacterSlot_05);
+        saveFileDataWriter.saveFileName = DecideCharacterFileNameBasedOnCharacterSlotBeingUsed(CharacterSlot.CharacterSlot_05);
 
         if (!saveFileDataWriter.CheckToSeeIfFileExists())
         {
@@ -176,7 +178,7 @@ public class WorldSaveGameManager : MonoBehaviour
         }
 
         // CREATE UM NOVO ARQUIVO, COM UM NOME DE ARQUIVO DEPENDENDO DO SLOT QUE ESTAMOS USANDO
-        saveFileName = DecideCharacterFileNameBasedOnCharacterSlotBeingUsed(CharacterSlot.CharacterSlot_06);
+        saveFileDataWriter.saveFileName = DecideCharacterFileNameBasedOnCharacterSlotBeingUsed(CharacterSlot.CharacterSlot_06);
 
         if (!saveFileDataWriter.CheckToSeeIfFileExists())
         {
@@ -188,7 +190,7 @@ public class WorldSaveGameManager : MonoBehaviour
         }
 
         // CREATE UM NOVO ARQUIVO, COM UM NOME DE ARQUIVO DEPENDENDO DO SLOT QUE ESTAMOS USANDO
-        saveFileName = DecideCharacterFileNameBasedOnCharacterSlotBeingUsed(CharacterSlot.CharacterSlot_07);
+        saveFileDataWriter.saveFileName = DecideCharacterFileNameBasedOnCharacterSlotBeingUsed(CharacterSlot.CharacterSlot_07);
 
         if (!saveFileDataWriter.CheckToSeeIfFileExists())
         {
@@ -200,7 +202,7 @@ public class WorldSaveGameManager : MonoBehaviour
         }
 
         // CREATE UM NOVO ARQUIVO, COM UM NOME DE ARQUIVO DEPENDENDO DO SLOT QUE ESTAMOS USANDO
-        saveFileName = DecideCharacterFileNameBasedOnCharacterSlotBeingUsed(CharacterSlot.CharacterSlot_08);
+        saveFileDataWriter.saveFileName = DecideCharacterFileNameBasedOnCharacterSlotBeingUsed(CharacterSlot.CharacterSlot_08);
 
         if (!saveFileDataWriter.CheckToSeeIfFileExists())
         {
@@ -212,7 +214,7 @@ public class WorldSaveGameManager : MonoBehaviour
         }
 
         // CREATE UM NOVO ARQUIVO, COM UM NOME DE ARQUIVO DEPENDENDO DO SLOT QUE ESTAMOS USANDO
-        saveFileName = DecideCharacterFileNameBasedOnCharacterSlotBeingUsed(CharacterSlot.CharacterSlot_09);
+        saveFileDataWriter.saveFileName = DecideCharacterFileNameBasedOnCharacterSlotBeingUsed(CharacterSlot.CharacterSlot_09);
 
         if (!saveFileDataWriter.CheckToSeeIfFileExists())
         {
@@ -244,7 +246,7 @@ public class WorldSaveGameManager : MonoBehaviour
     public void SaveGame()
     {
         // SALVA O ARQUIVO ATUAL COM UM NOME DE ARQUIVO DEPENDENDO DO SLOT QUE ESTAMOS USANDO
-        DecideCharacterFileNameBasedOnCharacterSlotBeingUsed(currentCharacterSlotBeingUsed);
+        saveFileName = DecideCharacterFileNameBasedOnCharacterSlotBeingUsed(currentCharacterSlotBeingUsed);
 
         saveFileDataWriter = new SaveFileDataWriter();
         // GERALMENTE FUNCIONA EM DIVERSOS TIPOS DE PLATAFORMAS, POIS O UNITY DEFINE O Application.persistentDataPath PARA UM LOCAL APROPRIADO EM CADA PLATAFORMA
@@ -256,6 +258,16 @@ public class WorldSaveGameManager : MonoBehaviour
 
         // ESCREVE ESSA INFORMAÇÃO EM UM ARQUIVO JSON, SALVO NESTA MÁQUINA
         saveFileDataWriter.CreateNewCharacterSaveFile(currentCharacterData);
+    }
+
+    public void DeleteGame(CharacterSlot characterSlot)
+    {
+        // ESCOLHE O ARQUIVO BASEADO NO NOME
+        saveFileDataWriter = new SaveFileDataWriter();
+        saveFileDataWriter.saveDataDirectoryPath = Application.persistentDataPath;
+        saveFileDataWriter.saveFileName = DecideCharacterFileNameBasedOnCharacterSlotBeingUsed(characterSlot);
+
+        saveFileDataWriter.DeleteSaveFile();
     }
 
     // CARREGA TODOS OS PERFIS DE PERSONAGEM NO DISPOSITIVO QUANDO INICIA O JOGO
@@ -299,12 +311,19 @@ public class WorldSaveGameManager : MonoBehaviour
 
     public IEnumerator LoadWorldScene()
     {
+        // ESSE PRA UMA CENA APENAS
         AsyncOperation loadOperation = SceneManager.LoadSceneAsync(worldSceneIndex);
+
+        // SE FORMOS USAR DIFERENTES CENAS NO PROJETO DEVEMOS USAR ESSE CÓDIGO
+        //AsyncOperation loadOperation = SceneManager.LoadSceneAsync(currentCharacterData.sceneIndex);
+        player.LoadGameDataFromCurrentCharacterData(ref currentCharacterData);
 
         player.LoadGameDataFromCurrentCharacterData(ref currentCharacterData);
         
         yield return null;
     }
+
+    
 
     public int GetWorldSceneIndex()
     {

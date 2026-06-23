@@ -4,6 +4,9 @@ using UnityEngine;
 // DESTE QUE QUEREMOS REFERENCIAR ESSE SCRIPT PARA TODO SAVE FILE, ESSE SCRIPT NÃO É UM MONOBEHAVIOUR, NA VERDADE É UM SERIALIZABLE
 public class CharacterSaveData
 {
+    [Header("SCENE INDEX")]
+    public int sceneIndex = 1;
+
     [Header("Character Name")]
     public string characterName = "Character";
     

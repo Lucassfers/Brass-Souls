@@ -34,7 +34,7 @@ public class PlayerUIManager : MonoBehaviour
         if (startGameAsClient)
         {
             startGameAsClient = false;
-            // DEVEMOS PRIMEIRO DESLIGAR, PORQUE NOS DEVEMOS INICIAR COMO UM HOST DURANTE A TITTLE SCREEN
+            // DEVEMOS PRIMEIRO DESLIGAR, PORQUE NOS DEVEMOS INICIAR COMO UM HOST DURANTE A TITLE SCREEN
             NetworkManager.Singleton.Shutdown();
             // ENTÃO RESTARTAR, COMO CLIENT
             NetworkManager.Singleton.StartClient();
