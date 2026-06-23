@@ -180,6 +180,34 @@
                     "isPartOfComposite": false
                 }
             ]
+        },
+        {
+            "name": "UI",
+            "id": "f1f53ff7-cf3a-4ef6-a831-044ec844749e",
+            "actions": [
+                {
+                    "name": "Delete",
+                    "type": "Button",
+                    "id": "b2de307b-d7ee-4901-9dce-e5b60d8e2835",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "Tap",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "c4099c3a-f445-4000-b31e-4f7a99908b34",
+                    "path": "<Keyboard>/delete",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Delete",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
         }
     ],
     "controlSchemes": []
