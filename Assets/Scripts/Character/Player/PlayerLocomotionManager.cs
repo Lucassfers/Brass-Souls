@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-
+using UnityEngine.SceneManagement;
 public class PlayerLocomotionManager : CharacterLocomotionManager
 {
     PlayerManager player;
@@ -19,9 +19,17 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
     [SerializeField] float rotationSpeed = 15;
     [SerializeField] float sprintingStaminaCost = 2;
 
+    [Header("Jump")]
+    [SerializeField] float jumpStaminaCost = 5;
+    [SerializeField] float jumpHeight = 4;
+    [SerializeField] float jumpForwardSpeed = 5;
+    [SerializeField] float freeFallSpeed = 2;
+    private Vector3 jumpDirection;
+
     [Header("DODGE")]
-    private Vector3 rollDirection;
     [SerializeField] float dodgeStaminaCost = 25;
+
+    private Vector3 rollDirection;
     [SerializeField] float rollSpeed = 4.5f;
     [SerializeField] float backstepSpeed = 3f;
     private float currentActionMoveSpeed;
@@ -37,10 +45,12 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
 
     protected override void Update()
     {
-        base.Update();
-
         if (player.IsOwner)
         {
+            if (SceneManager.GetActiveScene().name != "Scene_World_01")
+                return;
+            base.Update();
+
             player.characterNetworkManager.verticalMovement.Value = verticalMovement;
             player.characterNetworkManager.horizontalMovement.Value = horizontalMovement;
             player.characterNetworkManager.moveAmount.Value = moveAmount;
@@ -51,18 +61,42 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
             horizontalMovement = player.characterNetworkManager.horizontalMovement.Value;
             moveAmount = player.characterNetworkManager.moveAmount.Value;
 
-            // SE NÃO ESTIVERMOS LOCKADO, VAI USAR APENAS O MOVE AMOUNT
-            player.playerAnimatorManager.UpdateAnimatorMovementParameters(0, moveAmount, player.playerNetworkManager.isSprinting.Value);
-
-            // SE ESTIVERMOS LOCKADOS, VAI USAR O HORIZONTAL E O VERTICAL PARA CONTROLAR AS ANIMAÇÕES DE MOVIMENTO PARA OS LADOS E PARA FRENTE E PARA TRÁS
+            player.playerAnimatorManager.UpdateAnimatorMovementParameters(
+                0,
+                moveAmount,
+                player.playerNetworkManager.isSprinting.Value);
         }
-         
     }
+    // protected override void Update()
+    // {
+    //     base.Update();
+
+    //     if (player.IsOwner)
+    //     {
+    //         player.characterNetworkManager.verticalMovement.Value = verticalMovement;
+    //         player.characterNetworkManager.horizontalMovement.Value = horizontalMovement;
+    //         player.characterNetworkManager.moveAmount.Value = moveAmount;
+    //     }
+    //     else
+    //     {
+    //         verticalMovement = player.characterNetworkManager.verticalMovement.Value;
+    //         horizontalMovement = player.characterNetworkManager.horizontalMovement.Value;
+    //         moveAmount = player.characterNetworkManager.moveAmount.Value;
+
+    //         // SE NÃO ESTIVERMOS LOCKADO, VAI USAR APENAS O MOVE AMOUNT
+    //         player.playerAnimatorManager.UpdateAnimatorMovementParameters(0, moveAmount, player.playerNetworkManager.isSprinting.Value);
+
+    //         // SE ESTIVERMOS LOCKADOS, VAI USAR O HORIZONTAL E O VERTICAL PARA CONTROLAR AS ANIMAÇÕES DE MOVIMENTO PARA OS LADOS E PARA FRENTE E PARA TRÁS
+    //     }
+
+    // }
     public void HandleAllMovement()
     {
 
         HandleGroundedMovement();
         HandleRotation();
+        HandleJumpingMovement();
+        HandleFreeFallMovement();
     }
 
     private void GetMovementValues()
@@ -72,7 +106,7 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
         moveAmount = PlayerInputManager.instance.moveAmount;
 
 
-    } 
+    }
 
     // HandleGroundedMovement é a função que vai lidar com o movimento do player quando ele estiver no chão, como andar, correr, pular, etc
     private void HandleGroundedMovement()
@@ -92,14 +126,14 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
         moveDirection = moveDirection + PlayerCamera.instance.transform.right * horizontalMovement;
         moveDirection.Normalize(); // Isso é para evitar que o player se mova mais rápido quando ele estiver se movendo na diagonal, porque a soma dos vetores forward e right pode resultar em um vetor com magnitude maior que 1
         moveDirection.y = 0; // Isso é para evitar que o player se mova para cima ou para baixo quando a câmera estiver inclinada para cima ou para baixo 
-    
+
         if (player.playerNetworkManager.isSprinting.Value)
         {
             player.characterController.Move(moveDirection * sprintingSpeed * Time.deltaTime);
         }
         else
         {
-            
+
             if (PlayerInputManager.instance.moveAmount > 0.5f)
             {
                 // CORRE
@@ -114,9 +148,29 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
                 player.characterController.Move(moveDirection * walkingSpeed * Time.deltaTime);
 
             }
-            
+
         }
 
+    }
+
+    private void HandleJumpingMovement()
+    {
+        if (player.isJumping)
+        {
+            player.characterController.Move(jumpDirection * jumpForwardSpeed * Time.deltaTime);
+        }
+    }
+
+    private void HandleFreeFallMovement()
+    {
+        if (!player.isGrounded)
+        {
+            Vector3 freeFallDirection;
+            freeFallDirection = PlayerCamera.instance.transform.forward * PlayerInputManager.instance.verticalInput;
+            freeFallDirection = freeFallDirection + PlayerCamera.instance.transform.right * PlayerInputManager.instance.horizontalInput;
+            freeFallDirection.y = 0;
+            player.characterController.Move(freeFallDirection * freeFallSpeed * Time.deltaTime);
+        }
     }
 
     private void HandleActionMovement()
@@ -220,4 +274,56 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
 
         player.playerNetworkManager.currentStamina.Value -= dodgeStaminaCost;
     }
+
+    public void AttemptToPerformJump()
+    {
+        // Se tiver executando alguma ação, nao vai conseguir pular 
+        if (player.isPerformingAction)
+            return;
+
+        if (player.playerNetworkManager.currentStamina.Value <= 0)
+            return;
+
+        if (player.isJumping)
+            return;
+
+        if (!player.isGrounded)
+            return;
+        // Se estivermos usando a arma com as duas mãos, execute a animação de salto com as duas mãos; caso contrário, execute a animação com uma mão (a fazer).
+        // player.playerAnimatorManager.PlayTargetActionAnimation("Main_Jump_Lift_01", false);
+        player.playerAnimatorManager.PlayTargetActionAnimation("Main_Jump_Lift_01", false, false, true, true);
+
+        player.isJumping = true;
+        ApplyJumpingVelocity();
+
+        player.playerNetworkManager.currentStamina.Value -= jumpStaminaCost;
+
+        jumpDirection = PlayerCamera.instance.cameraObject.transform.forward * PlayerInputManager.instance.verticalInput;
+        jumpDirection += PlayerCamera.instance.cameraObject.transform.right * PlayerInputManager.instance.horizontalInput;
+        jumpDirection.y = 0;
+
+        if (jumpDirection != Vector3.zero)
+        {
+
+            if (player.playerNetworkManager.isSprinting.Value)
+            {
+                jumpDirection *= 1;
+            }
+            else if (PlayerInputManager.instance.moveAmount > 0.5f)
+            {
+                jumpDirection *= 0.5f;
+            }
+            else if (PlayerInputManager.instance.moveAmount <= 0.5f)
+            {
+                jumpDirection *= 0.5f;
+            }
+        }
+    }
+
+    public void ApplyJumpingVelocity()
+    {
+        // Aplicando velocidade com base na força da gravidade
+        yVelocity.y = Mathf.Sqrt(jumpHeight * -2 * gravityForce);
+    }
+
 }

@@ -23,6 +23,7 @@ public class PlayerInputManager : MonoBehaviour
     [Header("PLAYER ACTION INPUT")]
     [SerializeField] bool dodgeInput = false;
     [SerializeField] bool sprintInput = false;
+    [SerializeField] bool jumpInput = false;
 
 
 
@@ -75,6 +76,7 @@ public class PlayerInputManager : MonoBehaviour
             playerControls.PlayerCamera.Camera.performed += OnCameraInput;
             playerControls.PlayerCamera.Camera.canceled += OnCameraInput;
             playerControls.PlayerActions.Dodge.performed += i => dodgeInput = true;
+            playerControls.PlayerActions.Jump.performed += i => jumpInput = true;
 
             // SEGURAR O BOTÃO DE SPRINT VAI DEIXAR O SPRINT INPUT COMO TRUE, E SOLTAR O BOTÃO VAI DEIXAR O SPRINT INPUT COMO FALSE
             playerControls.PlayerActions.Sprint.performed += i => sprintInput = true;
@@ -107,6 +109,7 @@ public class PlayerInputManager : MonoBehaviour
     }
     private void Update()
     {
+        
         HandleAllInputs();
     }
 
@@ -116,6 +119,7 @@ public class PlayerInputManager : MonoBehaviour
         HandleCameraMovementInput();
         HandleDodgeInput();
         HandleSprinting();
+        HandleJumpInput();
     }
 
     // MOVEMENT
@@ -182,4 +186,15 @@ public class PlayerInputManager : MonoBehaviour
             player.playerNetworkManager.isSprinting.Value = false;
         }
     }
+
+    private void HandleJumpInput()
+    {
+        if (jumpInput)
+        {
+            jumpInput = false;
+            //
+            player.playerLocomotionManager.AttemptToPerformJump();
+        }
+    }
+    
 }
