@@ -125,7 +125,7 @@ public class WorldSaveGameManager : MonoBehaviour
             // SE ESSE SLOT DE PERFIL NÃO ESTIVER OCUPADO, CRIE UM NOVO USANDO ESSE SLOT
             currentCharacterSlotBeingUsed = CharacterSlot.CharacterSlot_01;
             currentCharacterData = new CharacterSaveData();
-            NewGame();
+            StartCoroutine(LoadWorldScene());
             return;
         }
 
@@ -137,7 +137,7 @@ public class WorldSaveGameManager : MonoBehaviour
             // SE ESSE SLOT DE PERFIL NÃO ESTIVER OCUPADO, CRIE UM NOVO USANDO ESSE SLOT
             currentCharacterSlotBeingUsed = CharacterSlot.CharacterSlot_02;
             currentCharacterData = new CharacterSaveData();
-            NewGame();
+            StartCoroutine(LoadWorldScene());
             return;
         }
 
@@ -149,7 +149,7 @@ public class WorldSaveGameManager : MonoBehaviour
             // SE ESSE SLOT DE PERFIL NÃO ESTIVER OCUPADO, CRIE UM NOVO USANDO ESSE SLOT
             currentCharacterSlotBeingUsed = CharacterSlot.CharacterSlot_03;
             currentCharacterData = new CharacterSaveData();
-            NewGame();
+            StartCoroutine(LoadWorldScene());
             return;
         }
 
@@ -161,7 +161,7 @@ public class WorldSaveGameManager : MonoBehaviour
             // SE ESSE SLOT DE PERFIL NÃO ESTIVER OCUPADO, CRIE UM NOVO USANDO ESSE SLOT
             currentCharacterSlotBeingUsed = CharacterSlot.CharacterSlot_04;
             currentCharacterData = new CharacterSaveData();
-            NewGame();
+            StartCoroutine(LoadWorldScene());
             return;
         }
 
@@ -173,7 +173,7 @@ public class WorldSaveGameManager : MonoBehaviour
             // SE ESSE SLOT DE PERFIL NÃO ESTIVER OCUPADO, CRIE UM NOVO USANDO ESSE SLOT
             currentCharacterSlotBeingUsed = CharacterSlot.CharacterSlot_05;
             currentCharacterData = new CharacterSaveData();
-            NewGame();
+            StartCoroutine(LoadWorldScene());
             return;
         }
 
@@ -185,7 +185,7 @@ public class WorldSaveGameManager : MonoBehaviour
             // SE ESSE SLOT DE PERFIL NÃO ESTIVER OCUPADO, CRIE UM NOVO USANDO ESSE SLOT
             currentCharacterSlotBeingUsed = CharacterSlot.CharacterSlot_06;
             currentCharacterData = new CharacterSaveData();
-            NewGame();
+            StartCoroutine(LoadWorldScene());
             return;
         }
 
@@ -197,7 +197,7 @@ public class WorldSaveGameManager : MonoBehaviour
             // SE ESSE SLOT DE PERFIL NÃO ESTIVER OCUPADO, CRIE UM NOVO USANDO ESSE SLOT
             currentCharacterSlotBeingUsed = CharacterSlot.CharacterSlot_07;
             currentCharacterData = new CharacterSaveData();
-            NewGame();
+            StartCoroutine(LoadWorldScene());
             return;
         }
 
@@ -209,7 +209,7 @@ public class WorldSaveGameManager : MonoBehaviour
             // SE ESSE SLOT DE PERFIL NÃO ESTIVER OCUPADO, CRIE UM NOVO USANDO ESSE SLOT
             currentCharacterSlotBeingUsed = CharacterSlot.CharacterSlot_08;
             currentCharacterData = new CharacterSaveData();
-            NewGame();
+            StartCoroutine(LoadWorldScene());
             return;
         }
 
@@ -221,7 +221,7 @@ public class WorldSaveGameManager : MonoBehaviour
             // SE ESSE SLOT DE PERFIL NÃO ESTIVER OCUPADO, CRIE UM NOVO USANDO ESSE SLOT
             currentCharacterSlotBeingUsed = CharacterSlot.CharacterSlot_09;
             currentCharacterData = new CharacterSaveData();
-            NewGame();
+            StartCoroutine(LoadWorldScene());
             return;
         }
 
@@ -324,7 +324,7 @@ public class WorldSaveGameManager : MonoBehaviour
         // SE FORMOS USAR DIFERENTES CENAS NO PROJETO DEVEMOS USAR ESSE CÓDIGO
         // AsyncOperation loadOperation = SceneManager.LoadSceneAsync(currentCharacterData.sceneIndex);
         // player.LoadGameDataFromCurrentCharacterData(ref currentCharacterData);
-
+        //AsyncOperation loadOperation = SceneManager.LoadSceneAsync(currentCharacterData.sceneIndex);
         player.LoadGameDataFromCurrentCharacterData(ref currentCharacterData);
         
         yield return null;

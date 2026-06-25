@@ -1,16 +1,21 @@
 using UnityEngine;
 
-public class TakeDamageEffect : MonoBehaviour
+[CreateAssetMenu(menuName = "Character Effects/Instant Effects/Take Damage")]
+public class TakeDamageEffect : InstantCharacterEffect
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public float healthDamage;
+
+    public override void ProcessEffect(CharacterManager character)
     {
-        
+        CalculateHealthDamage(character);
     }
 
-    // Update is called once per frame
-    void Update()
+    private void CalculateHealthDamage(CharacterManager character)
     {
-        
+        if (character.IsOwner)
+        {
+            Debug.Log("CHARACTER IS TAKING: " + healthDamage + " HEALTH DAMAGE");
+            character.characterNetworkManager.currentHealth.Value -= healthDamage;
+        }
     }
 }

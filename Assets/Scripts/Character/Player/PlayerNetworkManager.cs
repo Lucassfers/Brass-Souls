@@ -28,5 +28,4 @@ public class PlayerNetworkManager : CharacterNetworkManager
         PlayerUIManager.instance.playerUIHudManager.SetMaxStaminaValue(maxStamina.Value);
         currentStamina.Value = maxStamina.Value;
     }
-    
 }

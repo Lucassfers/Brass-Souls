@@ -27,5 +27,4 @@ public class CharacterSaveData
     [Header("Stats")]
     public int vitality;
     public int endurance;
-
 }
