@@ -787,13 +787,13 @@ MonoBehaviour:
   verticalMovement: 0
   horizontalMovement: 0
   moveAmount: 0
+  jumpHeight: 4
   walkingSpeed: 1.5
   runningSpeed: 3.5
   sprintingSpeed: 7
   rotationSpeed: 15
   sprintingStaminaCost: 2
   jumpStaminaCost: 5
-  jumpHeight: 4
   jumpForwardSpeed: 5
   freeFallSpeed: 2
   dodgeStaminaCost: 25
