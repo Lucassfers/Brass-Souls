@@ -232,6 +232,9 @@ public class WorldSaveGameManager : MonoBehaviour
     public void NewGame()
     {
         // SALVA OS NOVOS STATUS E ITENS DO PERSONAGEM CRIADO (QUANDO A TELA DE CRIAÇÃO FOR ADICIONADA)
+        player.playerNetworkManager.vitality.Value = 15;
+        player.playerNetworkManager.endurance.Value = 10;
+
         SaveGame();
         StartCoroutine(LoadWorldScene());
     }
