@@ -2,7 +2,6 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 
-namespace SG {
 public class ResetIsJumping : StateMachineBehaviour
 {
     CharacterManager character;
@@ -40,5 +39,4 @@ public class ResetIsJumping : StateMachineBehaviour
     //{
     //    // Implement code that sets up animation IK (inverse kinematics)
     //}
-}
 }
