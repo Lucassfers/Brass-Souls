@@ -2,12 +2,14 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
+
 public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
 {
     [HideInInspector] public PlayerAnimatorManager playerAnimatorManager;
     [HideInInspector] public PlayerLocomotionManager playerLocomotionManager;
     [HideInInspector] public PlayerNetworkManager playerNetworkManager;
     [HideInInspector] public PlayerStatsManager playerStatsManager;
+    [HideInInspector] public PlayerInventoryManager playerInventoryManager;
 
     protected override void Awake()
     {
@@ -19,7 +21,8 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
         playerAnimatorManager = GetComponent<PlayerAnimatorManager>();
         playerNetworkManager = GetComponent<PlayerNetworkManager>();
         playerStatsManager = GetComponent<PlayerStatsManager>();
-        
+        playerInventoryManager = GetComponent<PlayerInventoryManager>();
+
     }
 
     protected override void Update()
@@ -67,7 +70,7 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
     public void SaveGameDataToCurrentCharacterData(ref CharacterSaveData currentCharacterData)
     {
         currentCharacterData.sceneIndex = SceneManager.GetActiveScene().buildIndex;
-        
+
         currentCharacterData.characterName = playerNetworkManager.characterName.Value.ToString();
         currentCharacterData.xPosition = transform.position.x;
         currentCharacterData.yPosition = transform.position.y;
