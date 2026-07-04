@@ -7,6 +7,11 @@ public class PlayerEquipmentManager : CharacterEquipmentManager
     PlayerManager player;
     public WeaponModelInstantiationSlot rightHandSlot;
     public WeaponModelInstantiationSlot leftHandSlot;
+
+    [SerializeField] WeaponManager rightWeaponManager;
+    [SerializeField] WeaponManager leftWeaponManager;
+
+
     public GameObject rightHandWeaponModel;
     public GameObject leftHandWeaponModel;
 
@@ -49,10 +54,76 @@ public class PlayerEquipmentManager : CharacterEquipmentManager
     {
         if (player.playerInventoryManager.currentRightHandWeapon != null)
         {
+            rightHandSlot.UnloadWeapon();
             rightHandWeaponModel = Instantiate(player.playerInventoryManager.currentRightHandWeapon.weaponModel);
             rightHandSlot.LoadWeapon(rightHandWeaponModel);
+            rightWeaponManager = rightHandWeaponModel.GetComponent<WeaponManager>();
+            rightWeaponManager.SetWeaponDamage(player, player.playerInventoryManager.currentRightHandWeapon);
         }
     }
+
+    public void SwitchRightWeapon()
+    {
+        if (!player.IsOwner)
+            return;
+
+        player.playerAnimatorManager.PlayTargetActionAnimation("Swap_Right_Weapon_01", false, true, true, true);
+
+        WeaponItem selectedWeapon = null;
+
+        player.playerInventoryManager.rightHandWeaponIndex += 1;
+        // Se o lot vai para mais que 2 ou para menor que 0, já volta para 0 que seria o slot inicial
+        if (player.playerInventoryManager.rightHandWeaponIndex < 0 || player.playerInventoryManager.rightHandWeaponIndex > 2)
+        {
+            player.playerInventoryManager.rightHandWeaponIndex = 0;
+            float weaponCount = 0;
+            WeaponItem firstWeapon = null;
+            int firstWeaponPosition = 0;
+
+            for (int i = 0; i < player.playerInventoryManager.weaponInRightHandSlots.Length; i++)
+            {
+                if (player.playerInventoryManager.weaponInRightHandSlots[i].itemID != WorldItemDatabase.Instance.unarmedWeapon.itemID)
+                {
+                    weaponCount += 1; 
+                    if (firstWeapon == null)
+                    {
+                        firstWeapon = player.playerInventoryManager.weaponInRightHandSlots[i];
+                        firstWeaponPosition = i;
+                    }
+                }
+            }
+
+            if (weaponCount <= 1)
+            {
+                player.playerInventoryManager.rightHandWeaponIndex = -1;
+                selectedWeapon = WorldItemDatabase.Instance.unarmedWeapon;
+                player.playerNetworkManager.currentRightHandWeaponID.Value = selectedWeapon.itemID;
+            }
+            else
+            {
+                player.playerInventoryManager.rightHandWeaponIndex = firstWeaponPosition;
+                player.playerNetworkManager.currentRightHandWeaponID.Value = firstWeapon.itemID;
+            }
+            return;
+        }
+
+        foreach (WeaponItem weapon in player.playerInventoryManager.weaponInRightHandSlots)
+        {
+            // Se essa arma nao for igual a arma desarmada, então seleciona ela
+            if (player.playerInventoryManager.weaponInRightHandSlots[player.playerInventoryManager.rightHandWeaponIndex].itemID != WorldItemDatabase.Instance.unarmedWeapon.itemID)
+            {
+                selectedWeapon = player.playerInventoryManager.weaponInRightHandSlots[player.playerInventoryManager.rightHandWeaponIndex];
+                player.playerNetworkManager.currentRightHandWeaponID.Value = player.playerInventoryManager.weaponInRightHandSlots[player.playerInventoryManager.rightHandWeaponIndex].itemID;
+                return;
+            }
+
+        }
+        if (selectedWeapon == null && player.playerInventoryManager.rightHandWeaponIndex <= 2)
+        {
+            SwitchRightWeapon();
+        }
+    }
+
 
     public void LoadLeftWeapon()
     {
@@ -60,6 +131,13 @@ public class PlayerEquipmentManager : CharacterEquipmentManager
         {
             leftHandWeaponModel = Instantiate(player.playerInventoryManager.currentLeftHandWeapon.weaponModel);
             leftHandSlot.LoadWeapon(leftHandWeaponModel);
+            leftWeaponManager = leftHandWeaponModel.GetComponent<WeaponManager>();
+            leftWeaponManager.SetWeaponDamage(player, player.playerInventoryManager.currentLeftHandWeapon);
         }
+    }
+
+    public void SwitchLeftWeapon()
+    {
+
     }
 }

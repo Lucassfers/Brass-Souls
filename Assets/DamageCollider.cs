@@ -3,12 +3,15 @@ using UnityEngine;
 
 public class DamageCollider : MonoBehaviour
 {
+    [Header("Collider")]
+    protected Collider damageCollider;
+
     [Header("Damage")]
     public float physicalDamage = 0; // (No futuro será dividido em "Padrão"(Standard), "Golpe"(Strike), "Corte"(Slash) e "Perfurante"(Pierce))
-    public float magicDamage = 0;
+    public float magicalDamage = 0;
     public float fireDamage = 0;
     public float lightningDamage = 0;
-    public float holyDamage = 0;
+    public float eterDamage = 0;
 
     [Header("Contact Point")]
     protected Vector3 contactPoint;
@@ -45,12 +48,21 @@ public class DamageCollider : MonoBehaviour
 
         TakeDamageEffect damageEffect = Instantiate(WorldCharacterEffectsManager.instance.takeDamageEffect);
         damageEffect.physicalDamage = physicalDamage;
-        damageEffect.magicDamage = magicDamage;
+        damageEffect.magicalDamage = magicalDamage;
         damageEffect.fireDamage = fireDamage;
-        //damageEffect.lightningDamage = lightningDamage;
-        damageEffect.holyDamage = holyDamage;
+        damageEffect.eterDamage = eterDamage;
         damageEffect.contactPoint = contactPoint;
 
         damageTarget.characterEffectsManager.ProcessInstantEffect(damageEffect);
+    }
+    public virtual void EnableDamageCollider()
+    {
+        damageCollider.enabled = true;
+    }
+
+    public virtual void DisableDamageCollider()
+    {
+        damageCollider.enabled = false;
+        charactersDamaged.Clear(); // Possibilita causar dano a um mesmo alvo em ataques diferentes, mas não no mesmo ataque
     }
 }

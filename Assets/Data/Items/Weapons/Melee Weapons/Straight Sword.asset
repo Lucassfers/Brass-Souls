@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7180a4058f1b2014da7ec983b0a77070, type: 3}
   m_Name: Straight Sword
   m_EditorClassIdentifier: 
-  itemName: 
+  itemName: Straightsword
   itemIcon: {fileID: 21300000, guid: c3986009ab4b420449a7e1d1d37ba0a1, type: 3}
   itemDescription: A Simple Sword
-  itemID: 0
-  weaponModel: {fileID: 1197936925196268135, guid: 8d43d3737bbaf824cb4aa227dfdc7529, type: 3}
+  itemID: 1
+  weaponModel: {fileID: 919132149155446097, guid: e040318947d859d4bb6fc432a68191b9, type: 3}
   strengthREQ: 10
   dexREQ: 10
   intREQ: 0

@@ -1,16 +1,7 @@
 using UnityEngine;
 
-public class MeleeWeaponDamageCollider : MonoBehaviour
+public class MeleeWeaponDamageCollider : DamageCollider
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    [Header("Attacking Character")]
+    public CharacterManager characterCausingDamage;
 }

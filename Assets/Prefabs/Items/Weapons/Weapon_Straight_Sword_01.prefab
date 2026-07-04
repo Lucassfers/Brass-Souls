@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5446975429552717725}
+  - component: {fileID: 4555061638417249898}
   m_Layer: 0
   m_Name: Weapon_Straight_Sword_01
   m_TagString: Untagged
@@ -32,6 +33,19 @@ Transform:
   - {fileID: 7103457852099424393}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4555061638417249898
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1197936925196268135}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a259d44422794243890901676faabe5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  meleeDamageCollider: {fileID: 0}
 --- !u!1 &2116354621733779102
 GameObject:
   m_ObjectHideFlags: 0
@@ -98,6 +112,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4646eedff37db645a09cd063ebbf2c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  physicalDamage: 0
+  magicalDamage: 0
+  fireDamage: 0
+  lightningDamage: 0
+  eterDamage: 0
+  characterCausingDamage: {fileID: 0}
 --- !u!1 &2695167142434301048
 GameObject:
   m_ObjectHideFlags: 0

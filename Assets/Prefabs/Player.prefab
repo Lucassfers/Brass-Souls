@@ -622,6 +622,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: be3776e9bd6e31341b3490a035f6ea50, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6872409478942539252}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: be3776e9bd6e31341b3490a035f6ea50, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3699113199725788223}
     - targetCorrespondingSourceObject: {fileID: 5521799952914733443, guid: be3776e9bd6e31341b3490a035f6ea50, type: 3}
       insertIndex: -1
       addedObject: {fileID: 692149959509399020}
@@ -726,11 +729,16 @@ MonoBehaviour:
       MinSecondsBetweenUpdates: 0
       MaxSecondsBetweenUpdates: 0
     m_InternalValue: 0
-  endurance:
+  currentHealth:
     UpdateTraits:
       MinSecondsBetweenUpdates: 0
       MaxSecondsBetweenUpdates: 0
-    m_InternalValue: 1
+    m_InternalValue: 0
+  maxHealth:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 100
   currentStamina:
     UpdateTraits:
       MinSecondsBetweenUpdates: 0
@@ -741,6 +749,16 @@ MonoBehaviour:
       MinSecondsBetweenUpdates: 0
       MaxSecondsBetweenUpdates: 0
     m_InternalValue: 100
+  vitality:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 1
+  endurance:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 1
   characterName:
     UpdateTraits:
       MinSecondsBetweenUpdates: 0
@@ -813,6 +831,16 @@ MonoBehaviour:
         byte0059: 0
         byte0060: 0
         byte0061: 0
+  currentRightHandWeaponID:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 0
+  currentLeftHandWeaponID:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 0
 --- !u!114 &8198340179563309127
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -826,20 +854,28 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ShowTopMostFoldoutHeaderGroup: 1
+  isDead:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 0
   characterController: {fileID: 0}
   animator: {fileID: 0}
   characterNetworkManager: {fileID: 0}
+  characterEffectsManager: {fileID: 0}
   isPerformingAction: 0
   applyRootMotion: 0
   canRotate: 1
   canMove: 1
   isJumping: 0
   isGrounded: 1
+  switchRightWeapon: 0
   playerAnimatorManager: {fileID: 0}
   playerLocomotionManager: {fileID: 0}
   playerNetworkManager: {fileID: 0}
   playerStatsManager: {fileID: 0}
   playerInventoryManager: {fileID: 0}
+  playerEquipmentManager: {fileID: 0}
 --- !u!114 &-434536970015983482
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -877,13 +913,13 @@ MonoBehaviour:
   verticalMovement: 0
   horizontalMovement: 0
   moveAmount: 0
-  jumpHeight: 4
   walkingSpeed: 1.5
   runningSpeed: 3.5
   sprintingSpeed: 7
   rotationSpeed: 15
   sprintingStaminaCost: 2
   jumpStaminaCost: 5
+  jumpHeight: 4
   jumpForwardSpeed: 5
   freeFallSpeed: 2
   dodgeStaminaCost: 25
@@ -901,8 +937,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 042a262167eeb2949aadbaaf85cccc08, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  currentRightHandWeapon: {fileID: 11400000, guid: b380a3245107f1047a4c4e0c6fde6758, type: 2}
-  currentLeftHandWeapon: {fileID: 11400000, guid: b380a3245107f1047a4c4e0c6fde6758, type: 2}
+  currentRightHandWeapon: {fileID: 11400000, guid: 3c7021346d2bcd4419dd3ca4dc7bea2b, type: 2}
+  currentLeftHandWeapon: {fileID: 11400000, guid: 3c7021346d2bcd4419dd3ca4dc7bea2b, type: 2}
+  weaponInRightHandSlots:
+  - {fileID: 11400000, guid: 3c7021346d2bcd4419dd3ca4dc7bea2b, type: 2}
+  - {fileID: 11400000, guid: b380a3245107f1047a4c4e0c6fde6758, type: 2}
+  - {fileID: 11400000, guid: ce4a35fbcc6125549a30a9085099894a, type: 2}
+  rightHandWeaponIndex: 0
+  weaponInLeftHandSlots:
+  - {fileID: 11400000, guid: 3c7021346d2bcd4419dd3ca4dc7bea2b, type: 2}
+  - {fileID: 0}
+  - {fileID: 0}
+  leftHandWeaponIndex: 0
 --- !u!114 &-3644200957325024884
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -917,6 +963,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rightHandSlot: {fileID: 0}
   leftHandSlot: {fileID: 0}
+  rightWeaponManager: {fileID: 0}
+  leftWeaponManager: {fileID: 0}
   rightHandWeaponModel: {fileID: 0}
   leftHandWeaponModel: {fileID: 0}
 --- !u!114 &6031204948715495996
@@ -1065,6 +1113,20 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &3699113199725788223
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7625517551023611054}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41b8d73fca855a54fb5a1edccaad3de4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  effectToTest: {fileID: 0}
+  processEffect: 0
 --- !u!1001 &7907396085962954421
 PrefabInstance:
   m_ObjectHideFlags: 0
