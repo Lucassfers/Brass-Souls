@@ -136,10 +136,3 @@ Projeto desenvolvido para atividade acadêmica do curso de Análise e Desenvolvi
 * Lucas Fernandes da Silva
 * Henrique Laroque
 
-## Licença
-
-Este projeto foi desenvolvido com fins acadêmicos.
-
-Todos os direitos sobre artes, códigos e materiais produzidos pertencem aos autores do projeto, salvo assets externos utilizados com suas respectivas licenças.
-
-Esse readme aqui serve pro projeto?
