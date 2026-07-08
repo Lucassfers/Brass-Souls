@@ -229,6 +229,16 @@ public class WorldSaveGameManager : MonoBehaviour
         TittleScreenManager.Instance.DisplayNoFreeCharacterSlotsPopUp();
     }
 
+    public void NewGame()
+    {
+        // SALVA OS NOVOS STATUS E ITENS DO PERSONAGEM CRIADO (QUANDO A TELA DE CRIAÇÃO FOR ADICIONADA)
+        player.playerNetworkManager.vitality.Value = 15;
+        player.playerNetworkManager.endurance.Value = 10;
+
+        SaveGame();
+        StartCoroutine(LoadWorldScene());
+    }
+
     public void LoadGame()
     {
         // CARREGA O ARQUIVO ANTEERIOR COM UM FILE NAME DEPENDENDO DO SLOT QUE ESTAMOS USANDO
@@ -315,9 +325,9 @@ public class WorldSaveGameManager : MonoBehaviour
         AsyncOperation loadOperation = SceneManager.LoadSceneAsync(worldSceneIndex);
 
         // SE FORMOS USAR DIFERENTES CENAS NO PROJETO DEVEMOS USAR ESSE CÓDIGO
+        // AsyncOperation loadOperation = SceneManager.LoadSceneAsync(currentCharacterData.sceneIndex);
+        // player.LoadGameDataFromCurrentCharacterData(ref currentCharacterData);
         //AsyncOperation loadOperation = SceneManager.LoadSceneAsync(currentCharacterData.sceneIndex);
-        player.LoadGameDataFromCurrentCharacterData(ref currentCharacterData);
-
         player.LoadGameDataFromCurrentCharacterData(ref currentCharacterData);
         
         yield return null;

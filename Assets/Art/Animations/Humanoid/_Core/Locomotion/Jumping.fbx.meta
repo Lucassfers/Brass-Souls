@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 8c082d3776e51cf4d9da23d9095fdca8
+guid: d8858b8ed8ed7ea4594cbcb7abc2a4d9
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
@@ -14,7 +14,7 @@ ModelImporter:
     bakeSimulation: 0
     resampleCurves: 1
     optimizeGameObjects: 0
-    removeConstantScaleCurves: 0
+    removeConstantScaleCurves: 1
     motionNodeName: 
     animationImportErrors: 
     animationImportWarnings: 
