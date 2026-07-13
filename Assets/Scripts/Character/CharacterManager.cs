@@ -1,3 +1,4 @@
+using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 using Unity.Netcode;
@@ -12,7 +13,7 @@ public class CharacterManager : NetworkBehaviour
     [HideInInspector] public Animator animator;
     [HideInInspector] public CharacterNetworkManager characterNetworkManager;
     [HideInInspector] public CharacterEffectsManager characterEffectsManager;
-
+    [HideInInspector] public CharacterAnimatorManager characterAnimatorManager;
 
 
     [Header("FLAGS")]
@@ -29,8 +30,10 @@ public class CharacterManager : NetworkBehaviour
 
         characterController = GetComponent<CharacterController>();
         animator = GetComponent<Animator>();
+
         characterNetworkManager = GetComponent<CharacterNetworkManager>();
         characterEffectsManager = GetComponent<CharacterEffectsManager>();
+        characterAnimatorManager = GetComponent<CharacterAnimatorManager>();
     }
 
     protected virtual void Update()
@@ -61,6 +64,38 @@ public class CharacterManager : NetworkBehaviour
     }
 
     protected virtual void LateUpdate()
+    {
+        
+    }
+
+    public virtual IEnumerator ProcessDeathEvent(bool manuallySelectDeathAnimation = false)
+    {
+        if (IsOwner)
+        {
+            characterNetworkManager.currentHealth.Value = 0;
+            isDead.Value = true;
+
+            // RESETE QUAISQUER FLAGS AQUI QUE PRECISAM SER RESETADAS
+            // NADA AQUI AINDA
+
+            // SE NÃO ESTIVERMOS NO CHÃO, TOQUE UMA ANIMAÇÃO DE MORTE AÉREA
+
+            if (!manuallySelectDeathAnimation)
+            {
+                characterAnimatorManager.PlayTargetActionAnimation("Dead_01", true);
+            }
+        }
+
+        // TOQUE ALGUM EFEITO SONORO DE MORTE
+
+        yield return new WaitForSeconds(5);
+
+        // RECOMPENSE OS JOGADORES COM RUNAS
+
+        // DESATIVA O CHARACTER
+    }
+
+    public virtual void ReviveCharacter()
     {
         
     }

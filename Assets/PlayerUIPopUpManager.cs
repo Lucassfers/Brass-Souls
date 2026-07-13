@@ -1,0 +1,91 @@
+using UnityEngine;
+using TMPro;
+using System.Collections;
+
+public class PlayerUIPopUpManager : MonoBehaviour
+{
+    [Header("YOU DIED Pop Up")]
+    [SerializeField] GameObject youDiedPopUpGameObject;
+    [SerializeField] TextMeshProUGUI youDiedPopUpBackgroundText;
+    [SerializeField] TextMeshProUGUI youDiedPopUpText;
+    [SerializeField] CanvasGroup youDiedPopUpCanvasGroup;   // Permite definir o alfa para desvanecer ao longo do tempo
+
+    public void SendYouDiedPopUp()
+    {
+        // ATIVA OS EFEITOS DE PÓS-PROCESSAMENTO
+
+        youDiedPopUpGameObject.SetActive(true);
+        youDiedPopUpBackgroundText.characterSpacing = 0;
+        StartCoroutine(StretchPopUpTextOverTime(youDiedPopUpBackgroundText, 8, 19f));
+        StartCoroutine(FadeInPopUpOverTime(youDiedPopUpCanvasGroup, 5f));
+        StartCoroutine(WaitThenFadeOutPopUpOverTime(youDiedPopUpCanvasGroup, 2f, 5f));
+    }
+
+    private IEnumerator StretchPopUpTextOverTime(TextMeshProUGUI text, float duration, float stretchAmount)
+    {
+        if (duration > 0f)
+        {
+            text.characterSpacing = 0f; // RESETA O ESPAÇAMENTO DE CARACTERES PARA 0
+            float timer = 0;
+            
+            yield return null;
+
+            while (timer < duration)
+            {
+                timer = timer + Time.deltaTime;
+                text.characterSpacing = Mathf.Lerp(text.characterSpacing, stretchAmount, duration * (Time.deltaTime / 20));
+                yield return null;
+            }
+        }
+    }
+
+    private IEnumerator FadeInPopUpOverTime(CanvasGroup canvas, float duration)
+    {
+        if (duration > 0f)
+        {
+            canvas.alpha = 0; // RESETA O ALFA PARA 0
+            float timer = 0;
+
+            yield return null;
+
+            while (timer < duration)
+            {
+                timer = timer + Time.deltaTime;
+                canvas.alpha = Mathf.Lerp(canvas.alpha, 1f, duration * Time.deltaTime);
+                yield return null;
+            }
+        }
+
+        canvas.alpha = 1; // GARANTE QUE O ALFA SEJA DEFINIDO PARA 1 NO FINAL
+
+        yield return null;
+    }
+
+    private IEnumerator WaitThenFadeOutPopUpOverTime(CanvasGroup canvas, float duration, float delay)
+    {
+        if (duration > 0)
+        {
+            while (delay > 0)
+            {
+                delay = delay - Time.deltaTime;
+                yield return null;
+            }
+
+            canvas.alpha = 1; // RESETA O ALFA PARA 1
+            float timer = 0;
+
+            yield return null;
+
+            while (timer < duration)
+            {
+                timer = timer + Time.deltaTime;
+                canvas.alpha = Mathf.Lerp(canvas.alpha, 0f, duration * Time.deltaTime);
+                yield return null;
+            }
+        }
+
+        canvas.alpha = 0; // GARANTE QUE O ALFA SEJA DEFINIDO PARA 0 NO FINAL
+
+        yield return null;
+    }
+}
