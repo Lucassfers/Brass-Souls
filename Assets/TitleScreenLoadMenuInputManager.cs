@@ -23,8 +23,8 @@ public class TitleScreenLoadMenuInputManager : MonoBehaviour
             playerControls = new PlayerControls();
             playerControls.UI.Delete.performed += i => deleteCharacterSlot = true;
         }
-            
-            playerControls.Enable();
+
+        playerControls.Enable();
     }
 
     private void OnDisable()

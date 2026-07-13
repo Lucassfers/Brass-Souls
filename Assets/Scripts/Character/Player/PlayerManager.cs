@@ -3,15 +3,18 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using System.Collections;
 
+
 public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
 {
     [Header("DEBUG MENU")]
     [SerializeField] bool respawnCharacter = false;
-
+    [SerializeField] bool switchRightWeapon = false;
     [HideInInspector] public PlayerAnimatorManager playerAnimatorManager;
     [HideInInspector] public PlayerLocomotionManager playerLocomotionManager;
     [HideInInspector] public PlayerNetworkManager playerNetworkManager;
     [HideInInspector] public PlayerStatsManager playerStatsManager;
+    [HideInInspector] public PlayerInventoryManager playerInventoryManager;
+    [HideInInspector] public PlayerEquipmentManager playerEquipmentManager;
 
     protected override void Awake()
     {
@@ -23,7 +26,9 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
         playerAnimatorManager = GetComponent<PlayerAnimatorManager>();
         playerNetworkManager = GetComponent<PlayerNetworkManager>();
         playerStatsManager = GetComponent<PlayerStatsManager>();
-        
+        playerInventoryManager = GetComponent<PlayerInventoryManager>();
+        playerEquipmentManager = GetComponent<PlayerEquipmentManager>();
+
     }
 
     protected override void Update()
@@ -72,6 +77,10 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
         }
 
         playerNetworkManager.currentHealth.OnValueChanged += playerNetworkManager.CheckHP;
+
+        // ATUALIZA A ARMA EQUIPADA QUANDO O ID DA ARMA MUDAR
+        playerNetworkManager.currentRightHandWeaponID.OnValueChanged += playerNetworkManager.OnCurrentRightHandWeaponIDChange;
+        playerNetworkManager.currentLeftHandWeaponID.OnValueChanged += playerNetworkManager.OnCurrentLeftHandWeaponIDChange;
     }
 
     public override IEnumerator ProcessDeathEvent(bool manuallySelectDeathAnimation = false)
@@ -104,7 +113,7 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
     public void SaveGameDataToCurrentCharacterData(ref CharacterSaveData currentCharacterData)
     {
         currentCharacterData.sceneIndex = SceneManager.GetActiveScene().buildIndex;
-        
+
         currentCharacterData.characterName = playerNetworkManager.characterName.Value.ToString();
         currentCharacterData.xPosition = transform.position.x;
         currentCharacterData.yPosition = transform.position.y;
@@ -140,6 +149,12 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
         {
             respawnCharacter = false;
             ReviveCharacter();
+        }
+
+        if (switchRightWeapon)
+        {
+            switchRightWeapon = false;
+            playerEquipmentManager.SwitchRightWeapon();
         }
     }
 }

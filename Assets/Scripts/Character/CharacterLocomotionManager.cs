@@ -7,7 +7,7 @@ public class CharacterLocomotionManager : MonoBehaviour
 
     [Header("Ground Check & Jumping")]
 
-    [SerializeField] protected float gravityForce = -5.55f;
+    [SerializeField] protected float gravityForce = -20;
     [SerializeField] LayerMask groundLayer;
     [SerializeField] float groundCheckSphereRadius = 1;
     [SerializeField] protected Vector3 yVelocity;  // Força de pulo e queda

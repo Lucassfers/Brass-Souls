@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+
+
 public class PlayerLocomotionManager : CharacterLocomotionManager
 {
     PlayerManager player;
