@@ -8,10 +8,10 @@ public class TakeDamageEffect : InstantCharacterEffect
 
     [Header("Damage")]
     public float physicalDamage = 0; // (No futuro será dividido em "Padrão"(Standard), "Golpe"(Strike), "Corte"(Slash) e "Perfurante"(Pierce))
-    public float magicDamage = 0;
+    public float magicalDamage = 0;
     public float fireDamage = 0;
     public float lightningDamage = 0;
-    public float holyDamage = 0;
+    public float eterDamage = 0;
 
     [Header("Final Damage")]
     private int finalDamageDealt = 0; // O dano que o personagem recebe depois de TODOS os cálculos terem sido feitos
@@ -73,7 +73,7 @@ public class TakeDamageEffect : InstantCharacterEffect
         // CHECA O PERSONAGEM PARA ABSORÇÕES DE ARMADURA E SUBTRAI A PERCENTAGEM DO DANO
 
         // ADICIONE TODOS OS TIPOS DE DANO JUNTOS E APLIQUE O DANO FINAL
-        finalDamageDealt = Mathf.RoundToInt(physicalDamage + magicDamage + fireDamage + lightningDamage + holyDamage);
+        finalDamageDealt = Mathf.RoundToInt(physicalDamage + magicalDamage + fireDamage + lightningDamage + eterDamage);
 
         if (finalDamageDealt <= 0)
         {
