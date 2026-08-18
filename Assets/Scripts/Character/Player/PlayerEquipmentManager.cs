@@ -67,7 +67,7 @@ public class PlayerEquipmentManager : CharacterEquipmentManager
         if (!player.IsOwner)
             return;
 
-        player.playerAnimatorManager.PlayTargetActionAnimation("Swap_Right_Weapon_01", false, true, true, true);
+        player.playerAnimatorManager.PlayTargetActionAnimation("Upperbody Override.Swap_Right_Weapon_01", false, true, true, true);
 
         WeaponItem selectedWeapon = null;
 
