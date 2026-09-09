@@ -11,3 +11,11 @@
 *.sln
 
 AGENTS.md
+
+# Local backups created by the AI-Memory instruction installer.
+/AGENTS.md.bak-*
+
+# AI-Memory local configuration, skills and documentation.
+/.ai-memory.toml
+/.agents/skills/ai-memory-*/
+/docs/ai-memory.md
