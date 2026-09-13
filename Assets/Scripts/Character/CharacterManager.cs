@@ -3,6 +3,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using Unity.Netcode;
 using UnityEngine.TextCore.Text;
+using System.Collections.Generic;
 
 public class CharacterManager : NetworkBehaviour
 {
@@ -34,6 +35,11 @@ public class CharacterManager : NetworkBehaviour
         characterNetworkManager = GetComponent<CharacterNetworkManager>();
         characterEffectsManager = GetComponent<CharacterEffectsManager>();
         characterAnimatorManager = GetComponent<CharacterAnimatorManager>();
+    }
+
+    protected virtual void Start()
+    {
+        IgnoreMyOwnColliders();
     }
 
     protected virtual void Update()
@@ -98,5 +104,29 @@ public class CharacterManager : NetworkBehaviour
     public virtual void ReviveCharacter()
     {
         
+    }
+
+    protected virtual void IgnoreMyOwnColliders()
+    {
+        Collider characterControllerCollider = GetComponent<Collider>();
+        Collider[] damageableCharacterColliders = GetComponentsInChildren<Collider>();
+        List<Collider> ignoreColliders = new List<Collider>();
+
+        // ADICIONA TODO O DAMAGEABLE CHARACTER COLLIDERS PARA A LISTA QUE VAI SER USADA PARA IGNORAR COLISÕES
+        foreach (var collider in damageableCharacterColliders)
+        {
+            ignoreColliders.Add(collider);
+        }
+
+        ignoreColliders.Add(characterControllerCollider);
+
+        // PASSA POR TODO COLLIDER NA LISTA, E IGNORA A COLISÃO ENTRE CADA UM
+        foreach (var collider in ignoreColliders)
+        {
+            foreach (var otherCollider in ignoreColliders)
+            {
+                Physics.IgnoreCollision(collider, otherCollider, true);
+            }
+        }
     }
 }
