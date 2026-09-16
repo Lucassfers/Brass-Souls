@@ -19,11 +19,10 @@ public class CharacterManager : NetworkBehaviour
 
     [Header("FLAGS")]
     public bool isPerformingAction = false;
+    public bool isGrounded = true;
     public bool applyRootMotion = false;
     public bool canRotate = true;
     public bool canMove = true;
-    public bool isJumping = false;
-    public bool isGrounded = true;
 
     protected virtual void Awake()
     {

@@ -48,6 +48,11 @@ public class PlayerInputManager : MonoBehaviour
         SceneManager.activeSceneChanged += OnSceneChange;
         
         instance.enabled = false;
+
+        if (playerControls != null)
+        {
+            playerControls.Disable();
+        }
     }
 
     // QUANDO UMA CENA MUDA ESSA FUNÇÃO RODA
@@ -57,12 +62,22 @@ public class PlayerInputManager : MonoBehaviour
         if (newScene.buildIndex == WorldSaveGameManager.instance.GetWorldSceneIndex())
         {
             instance.enabled = true;
+
+            if (playerControls != null)
+            {
+                playerControls.Enable();
+            }
         }
         // SE A NOVA CENA NÃO FOR A CENA DO MUNDO, O SCRIPT DO CONTROLE DO PLAYER É DESABILITADO
         // ISSO É IMPORTANTE PARA QUE O CONTROLE DO PLAYER NÃO INTERFIRA NAS OUTRAS CENAS, COMO O MENU PRINCIPAL
         else
         {
             instance.enabled = false;
+
+            if (playerControls != null)
+            {
+                playerControls.Disable();
+            }
         }
     }
 

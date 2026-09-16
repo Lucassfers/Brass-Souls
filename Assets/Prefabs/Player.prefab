@@ -4402,6 +4402,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5498533603964515534}
   - component: {fileID: 5446867150449330542}
+  - component: {fileID: 3992548410428695730}
   m_Layer: 7
   m_Name: Ball_R
   m_TagString: Untagged
@@ -4448,6 +4449,19 @@ CapsuleCollider:
   m_Height: 31.1
   m_Direction: 0
   m_Center: {x: 1.7, y: 3.4, z: 0}
+--- !u!114 &3992548410428695730
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5501448652150954016}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e870d836b69a68645ac034fb50125210, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  radius: 0.25
 --- !u!1 &5501450087958817350
 GameObject:
   m_ObjectHideFlags: 0
@@ -12371,6 +12385,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5499187874972655604}
   - component: {fileID: 6300149994658126019}
+  - component: {fileID: 2074858795850860149}
   m_Layer: 7
   m_Name: Ball_L
   m_TagString: Untagged
@@ -12417,6 +12432,19 @@ CapsuleCollider:
   m_Height: 31.1
   m_Direction: 0
   m_Center: {x: -1.7, y: -3.4, z: 0}
+--- !u!114 &2074858795850860149
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5501562893835090712}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e870d836b69a68645ac034fb50125210, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  radius: 0.25
 --- !u!1 &5501565178719061296
 GameObject:
   m_ObjectHideFlags: 0
@@ -16184,7 +16212,7 @@ CapsuleCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Radius: 0.12
   m_Height: 0.33
