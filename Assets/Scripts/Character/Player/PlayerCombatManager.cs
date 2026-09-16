@@ -17,6 +17,6 @@ public class PlayerCombatManager : CharacterCombatManager
     {
         weaponAction.AttemptToPerformAction(player, weaponPerformingAction);
 
-        
+
     }
 }
