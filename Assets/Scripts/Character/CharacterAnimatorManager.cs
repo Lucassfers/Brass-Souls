@@ -37,6 +37,8 @@ public class CharacterAnimatorManager : MonoBehaviour
         bool applyRootMotion = true, 
         bool canRotate = false, 
         bool canMove = false)
+
+        
     {
         character.applyRootMotion = applyRootMotion;
         character.animator.CrossFade(targetAnimation, 0.2f);
@@ -49,6 +51,24 @@ public class CharacterAnimatorManager : MonoBehaviour
         character.canMove = canMove;
 
         character.characterNetworkManager.NotifyTheServerOFActionAnimationServerRpc(NetworkManager.Singleton.LocalClientId, targetAnimation, applyRootMotion);
+
+        
+    }
+
+      public virtual void PlayTargetAttackActionAnimation(
+        string targetAnimation, 
+        bool isPerformingAction, 
+        bool applyRootMotion = true, 
+        bool canRotate = false, 
+        bool canMove = false)
+    {
+        character.applyRootMotion = applyRootMotion;
+        character.animator.CrossFade(targetAnimation, 0.2f);
+        character.isPerformingAction = isPerformingAction;
+        character.canRotate = canRotate;
+        character.canMove = canMove;
+
+        character.characterNetworkManager.NotifyTheServerOFAttackActionAnimationServerRpc(NetworkManager.Singleton.LocalClientId, targetAnimation, applyRootMotion);
 
         
     }

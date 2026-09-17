@@ -84,4 +84,36 @@ public class CharacterNetworkManager : NetworkBehaviour
             character.applyRootMotion = applyRootMotion;
             character.animator.CrossFade(animationID, 0.2f);
         }
+
+        // ATTACK ---------------------------
+
+        [ServerRpc]
+    public void NotifyTheServerOFAttackActionAnimationServerRpc(ulong clientID, string animationID, bool applyRootMotion)
+    {
+        // SE ESSE CHARACTER É O HOST/SERVER, ENTÃO ATIVA O CLIENT RPC
+        if (IsServer)
+        {
+            PlayAttackActionAnimationForAllClientsClientRpc(clientID, animationID, applyRootMotion);
+        }   
+    }
+
+    // UM CLIENT RPC É UMA FUNÇÃO QUE PODE SER CHAMADA PELO SERVIDOR PARA EXECUTAR EM TODOS OS CLIENTES (NO NOSSO CASO O HOST E OS CLIENTES)
+    [ClientRpc]
+    public void PlayAttackActionAnimationForAllClientsClientRpc(ulong clientID, string animationID, bool applyRootMotion)
+    {
+        // TENDO CERTEZA QUE A FUNÇÃO NO CHARACTER QUE ENVIOU ISSO PARA NÃO EXECUTAR A ANIMAÇÃO DUAS VEZES
+        if (IsClient)
+        {
+            if (clientID != NetworkManager.Singleton.LocalClientId)
+            {
+                PerformAttackActionAnimationFromServer(animationID, applyRootMotion);
+            }
+        }
+
+    }
+        private void PerformAttackActionAnimationFromServer(string animationID, bool applyRootMotion)
+        {
+            character.applyRootMotion = applyRootMotion;
+            character.animator.CrossFade(animationID, 0.2f);
+        }
 }
