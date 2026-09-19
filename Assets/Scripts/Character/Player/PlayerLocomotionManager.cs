@@ -115,7 +115,7 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
     {
         if (!player.canMove)
         {
-            HandleActionMovement();
+            //HandleActionMovement();
             return;
         }
 

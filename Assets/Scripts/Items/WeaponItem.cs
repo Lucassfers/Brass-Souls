@@ -26,8 +26,12 @@ public class WeaponItem : Item
     [Header("Weapon Base Poise Damage")]
     public float poiseDamage = 10;
 
+    [Header("Attack Modifiers")]
+    public float light_Attack_01_Modifier = 1.1f; // aumento do dano
+
     [Header("Stamina Costs")]
     public int baseStaminaCost = 20;
+    public float lightAttackStaminaCostMultiplier = 1f;
 
     [Header("Actions")]
     public WeaponItemAction oh_M1_Action; // ONE HAND, MOUSE 1
