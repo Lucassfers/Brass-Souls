@@ -9,6 +9,8 @@
 .vs/
 *.csproj
 *.sln
+*.unitypackage
+*.unitypackage.meta
 
 # AGENTS.md
 
