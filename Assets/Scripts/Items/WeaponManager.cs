@@ -15,9 +15,11 @@ public class WeaponManager : MonoBehaviour
     {
         meleeDamageCollider.characterCausingDamage = characterWieldingWeapon;
         meleeDamageCollider.physicalDamage = weapon.physicalDamage;
-        meleeDamageCollider.magicalDamage = weapon.magicalDamage;
+        meleeDamageCollider.magicDamage = weapon.magicDamage;
         meleeDamageCollider.fireDamage = weapon.fireDamage;
         meleeDamageCollider.lightningDamage = weapon.lightningDamage;
         meleeDamageCollider.eterDamage = weapon.eterDamage;
+
+        meleeDamageCollider.light_Attack_01_Modifier = weapon.light_Attack_01_Modifier;
     }
 }

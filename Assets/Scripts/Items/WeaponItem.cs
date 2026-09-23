@@ -17,7 +17,8 @@ public class WeaponItem : Item
 
     [Header("Weapon Base Damage")]
     public int physicalDamage = 0;
-    public int magicalDamage = 0;
+    [UnityEngine.Serialization.FormerlySerializedAs("magicalDamage")]
+    public int magicDamage = 0;
     public int fireDamage = 0;
     public int lightningDamage = 0;
     public int eterDamage = 0;
