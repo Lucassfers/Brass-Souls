@@ -20,6 +20,7 @@ public class CharacterNetworkManager : NetworkBehaviour
 
     [Header("Flags")]
     public NetworkVariable<bool> isSprinting = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
+    public NetworkVariable<bool> isJumping = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
     
     [Header("Resources")]
     public NetworkVariable<int> currentHealth = new NetworkVariable<int>(0, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
@@ -83,4 +84,105 @@ public class CharacterNetworkManager : NetworkBehaviour
             character.applyRootMotion = applyRootMotion;
             character.animator.CrossFade(animationID, 0.2f);
         }
+
+        // ATTACK ---------------------------
+
+        [ServerRpc]
+    public void NotifyTheServerOFAttackActionAnimationServerRpc(ulong clientID, string animationID, bool applyRootMotion)
+    {
+        // SE ESSE CHARACTER É O HOST/SERVER, ENTÃO ATIVA O CLIENT RPC
+        if (IsServer)
+        {
+            PlayAttackActionAnimationForAllClientsClientRpc(clientID, animationID, applyRootMotion);
+        }   
+    }
+
+    // UM CLIENT RPC É UMA FUNÇÃO QUE PODE SER CHAMADA PELO SERVIDOR PARA EXECUTAR EM TODOS OS CLIENTES (NO NOSSO CASO O HOST E OS CLIENTES)
+    [ClientRpc]
+    public void PlayAttackActionAnimationForAllClientsClientRpc(ulong clientID, string animationID, bool applyRootMotion)
+    {
+        // TENDO CERTEZA QUE A FUNÇÃO NO CHARACTER QUE ENVIOU ISSO PARA NÃO EXECUTAR A ANIMAÇÃO DUAS VEZES
+        if (IsClient)
+        {
+            if (clientID != NetworkManager.Singleton.LocalClientId)
+            {
+                PerformAttackActionAnimationFromServer(animationID, applyRootMotion);
+            }
+        }
+
+    }
+        private void PerformAttackActionAnimationFromServer(string animationID, bool applyRootMotion)
+        {
+            character.applyRootMotion = applyRootMotion;
+            character.animator.CrossFade(animationID, 0.2f);
+        }
+
+    [ServerRpc(RequireOwnership = false)]
+    public void NotifyTheServerOfCharacterDamageServerRpc(
+        ulong damagedCharacterID, 
+        ulong characterCausingDamageID,
+        float physicalDamage, 
+        float magicDamage, 
+        float fireDamage, 
+        float eterDamage, 
+        float poiseDamage, // não decidi ainda se vou usar poiseDamage
+        float angleHitFrom, 
+        float contactPointX,
+        float contactPointY,
+        float contactPointZ
+        )
+    {
+        if (IsServer)
+        {
+            NotifyTheServerOfCharacterDamageClientRpc(damagedCharacterID, characterCausingDamageID, physicalDamage, magicDamage, fireDamage, eterDamage, poiseDamage, angleHitFrom, contactPointX, contactPointY, contactPointZ);
+        }
+    }
+
+    [ClientRpc]
+    public void NotifyTheServerOfCharacterDamageClientRpc(
+        ulong damagedCharacterID, 
+        ulong characterCausingDamageID,
+        float physicalDamage, 
+        float magicDamage, 
+        float fireDamage, 
+        float eterDamage, 
+        float poiseDamage, // não decidi ainda se vou usar poiseDamage
+        float angleHitFrom, 
+        float contactPointX,
+        float contactPointY,
+        float contactPointZ
+        )
+    {
+        ProcessCharacterDamageFromServer(damagedCharacterID, characterCausingDamageID, physicalDamage, magicDamage, fireDamage, eterDamage, poiseDamage, angleHitFrom, contactPointX, contactPointY, contactPointZ);
+    }
+
+    public void ProcessCharacterDamageFromServer(
+        ulong damagedCharacterID, 
+        ulong characterCausingDamageID,
+        float physicalDamage, 
+        float magicDamage, 
+        float fireDamage, 
+        float eterDamage, 
+        float poiseDamage, // não decidi ainda se vou usar poiseDamage
+        float angleHitFrom, 
+        float contactPointX,
+        float contactPointY,
+        float contactPointZ
+        )
+    {
+        CharacterManager damagedCharacter = NetworkManager.Singleton.SpawnManager.SpawnedObjects[damagedCharacterID].gameObject.GetComponent<CharacterManager>();
+        CharacterManager characterCausingDamage = NetworkManager.Singleton.SpawnManager.SpawnedObjects[characterCausingDamageID].gameObject.GetComponent<CharacterManager>();
+        TakeDamageEffect damageEffect = Instantiate(WorldCharacterEffectsManager.instance.takeDamageEffect);
+
+        damageEffect.physicalDamage = physicalDamage;
+        damageEffect.magicDamage = magicDamage;
+        damageEffect.fireDamage = fireDamage;
+        damageEffect.eterDamage = eterDamage;
+        damageEffect.poiseDamage = poiseDamage;
+        damageEffect.angleHitFrom = angleHitFrom;
+        damageEffect.contactPoint = new Vector3(contactPointX, contactPointY, contactPointZ);
+        damageEffect.characterCausingDamage = characterCausingDamage;
+
+        damagedCharacter.characterEffectsManager.ProcessInstantEffect(damageEffect);
+    }
 }

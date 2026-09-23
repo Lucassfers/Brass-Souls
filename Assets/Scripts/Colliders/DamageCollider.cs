@@ -4,11 +4,12 @@ using UnityEngine;
 public class DamageCollider : MonoBehaviour
 {
     [Header("Collider")]
-    protected Collider damageCollider;
+    [SerializeField] protected Collider damageCollider;
 
     [Header("Damage")]
     public float physicalDamage = 0; // (No futuro será dividido em "Padrão"(Standard), "Golpe"(Strike), "Corte"(Slash) e "Perfurante"(Pierce))
-    public float magicalDamage = 0;
+    [UnityEngine.Serialization.FormerlySerializedAs("magicalDamage")]
+    public float magicDamage = 0;
     public float fireDamage = 0;
     public float lightningDamage = 0;
     public float eterDamage = 0;
@@ -19,7 +20,12 @@ public class DamageCollider : MonoBehaviour
     [Header("Characters Damaged")]
     protected List<CharacterManager> charactersDamaged = new List<CharacterManager>(); 
 
-    private void OnTriggerEnter(Collider other)
+    protected virtual void Awake()
+    {
+        
+    }
+
+    protected virtual void OnTriggerEnter(Collider other)
     {
         CharacterManager damageTarget = other.GetComponentInParent<CharacterManager>();
  
@@ -39,8 +45,6 @@ public class DamageCollider : MonoBehaviour
 
     protected virtual void DamageTarget(CharacterManager damageTarget)
     {
-        // WE DON'T WANT TO DAMAGE THE SAME TARGET MORE THAN ONCE IN A SINGLE ATTACK
-        // SO WE ADD THEM TO A LIST THAT CHECKS BEFORE APPLYING DAMAGE
 
         if (charactersDamaged.Contains(damageTarget))
             return;
@@ -49,7 +53,7 @@ public class DamageCollider : MonoBehaviour
 
         TakeDamageEffect damageEffect = Instantiate(WorldCharacterEffectsManager.instance.takeDamageEffect);
         damageEffect.physicalDamage = physicalDamage;
-        damageEffect.magicalDamage = magicalDamage;
+        damageEffect.magicDamage = magicDamage;
         damageEffect.fireDamage = fireDamage;
         damageEffect.eterDamage = eterDamage;
         damageEffect.contactPoint = contactPoint;

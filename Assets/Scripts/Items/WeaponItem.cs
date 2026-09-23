@@ -17,7 +17,8 @@ public class WeaponItem : Item
 
     [Header("Weapon Base Damage")]
     public int physicalDamage = 0;
-    public int magicalDamage = 0;
+    [UnityEngine.Serialization.FormerlySerializedAs("magicalDamage")]
+    public int magicDamage = 0;
     public int fireDamage = 0;
     public int lightningDamage = 0;
     public int eterDamage = 0;
@@ -26,8 +27,13 @@ public class WeaponItem : Item
     [Header("Weapon Base Poise Damage")]
     public float poiseDamage = 10;
 
+    [Header("Attack Modifiers")]
+    public float light_Attack_01_Modifier = 1.1f; // aumento do dano
+
     [Header("Stamina Costs")]
     public int baseStaminaCost = 20;
+    public float lightAttackStaminaCostMultiplier = 1f;
 
-
+    [Header("Actions")]
+    public WeaponItemAction oh_M1_Action; // ONE HAND, MOUSE 1
 }

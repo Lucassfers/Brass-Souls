@@ -31,7 +31,7 @@ public class CharacterLocomotionManager : MonoBehaviour
         {
             if (yVelocity.y < 0)
             {
-                character.isJumping = false;
+                //character.isJumping = false;
                 inAirTimer = 0;
                 fallingVelocityHasBeenSet = false;
                 yVelocity.y = groundedYVelocity;
@@ -39,7 +39,7 @@ public class CharacterLocomotionManager : MonoBehaviour
         }
         else
         {
-            if (!character.isJumping && !fallingVelocityHasBeenSet)
+            if (!character.characterNetworkManager.isJumping.Value && !fallingVelocityHasBeenSet)
             {
                 fallingVelocityHasBeenSet = true;
                 yVelocity.y = fallStartYVelocity;

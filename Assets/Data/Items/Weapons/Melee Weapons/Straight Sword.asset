@@ -28,3 +28,4 @@ MonoBehaviour:
   eterDamage: 0
   poiseDamage: 25
   baseStaminaCost: 20
+  oh_M1_Action: {fileID: 11400000, guid: df50ad9b96675ba4987084fde133a087, type: 2}

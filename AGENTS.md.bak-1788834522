@@ -1,0 +1,119 @@
+# AGENTS.md
+
+# Instruções do projeto Brass Souls
+
+## Projeto
+
+- Este é um jogo desenvolvido em Unity.
+- Preserve compatibilidade com a versão atual da Unity usada pelo projeto.
+- Não modifique arquivos de cenas, prefabs ou configurações do projeto sem necessidade.
+- Nunca altere arquivos dentro de `Library/`, `Temp/`, `Logs/` ou `obj/`.
+- Não instale pacotes sem pedir autorização.
+
+## Desenvolvimento
+
+- Antes de alterar um sistema, identifique os scripts relacionados.
+- Prefira alterações pequenas e focadas.
+- Não reescreva sistemas inteiros quando uma correção localizada for suficiente.
+- Preserve o funcionamento do multiplayer com Netcode.
+- Evite referências quebradas em cenas, prefabs e componentes.
+- Ao finalizar, informe quais arquivos foram alterados e como testar na Unity.
+
+## Git
+
+## Git
+
+### Estrutura de branches
+
+- `main` representa somente versões estáveis do jogo.
+- `dev` é a branch principal de desenvolvimento.
+- Nunca desenvolva diretamente na `main`.
+- Nunca desenvolva diretamente na `dev`, exceto quando eu autorizar explicitamente.
+- Toda branch de implementação deve ser criada a partir da `dev`.
+- Branches de funcionalidade e correção devem retornar para a `dev`.
+- A integração da `dev` na `main` somente pode acontecer com minha autorização explícita.
+
+### Antes de criar uma branch
+
+- Execute `git status` e verifique se existem alterações locais.
+- Execute `git branch --show-current` para confirmar a branch atual.
+- Não troque de branch se houver alterações que possam ser perdidas ou misturadas.
+- Atualize a referência remota antes de criar a branch:
+  `git fetch origin`
+- Crie novas branches a partir da `dev` atualizada.
+- Se atualizar a `dev` exigir merge, rebase ou descarte de alterações locais, pare e solicite autorização.
+
+### Nomes das branches
+
+Use nomes em letras minúsculas, sem espaços e sem acentos:
+
+- `feat/descricao-curta`
+- `fix/descricao-curta`
+- `refactor/descricao-curta`
+- `chore/descricao-curta`
+- `docs/descricao-curta`
+
+Exemplos:
+
+- `feat/sistema-de-stamina`
+- `feat/animacao-de-morte`
+- `fix/colisao-da-camera`
+- `fix/sincronizacao-multiplayer`
+
+### Commits
+
+- Antes de criar um commit, execute `git status` e confira todas as alterações.
+- Nunca inclua arquivos gerados pela Unity.
+- Não misture alterações não relacionadas no mesmo commit.
+- Não inclua alterações preexistentes feitas pelo usuário sem confirmar que pertencem à tarefa.
+- Não utilize `git add .` sem antes conferir os arquivos.
+- Adicione somente os arquivos relacionados à tarefa.
+- Use mensagens de commit em português seguindo Conventional Commits:
+  - `feat: descrição`
+  - `fix: descrição`
+  - `refactor: descrição`
+  - `docs: descrição`
+  - `chore: descrição`
+  - `test: descrição`
+- Use mensagens curtas, específicas e no infinitivo.
+
+Exemplos:
+
+- `feat: adicionar regeneração de stamina`
+- `fix: corrigir colisão da câmera com paredes`
+- `refactor: separar movimentação e animação do jogador`
+
+### Autorização para commit e push
+
+- Alterar código não autoriza automaticamente a criação de um commit.
+- O Codex pode preparar os arquivos e sugerir uma mensagem de commit.
+- Somente execute `git commit` quando eu pedir para criar, salvar ou enviar o commit.
+- Somente execute `git push` depois de mostrar o resumo e receber minha confirmação.
+- Quando eu disser "envie as alterações", prepare o commit e apresente o resumo antes do push.
+
+### Antes do push
+
+Apresente:
+
+- branch atual;
+- branch de origem;
+- arquivos incluídos;
+- resumo das alterações;
+- mensagem do commit;
+- repositório remoto;
+- comando de push que será executado.
+
+Depois da minha confirmação, utilize:
+
+`git push -u origin <nome-da-branch>`
+
+### Restrições
+
+- Nunca faça push diretamente para `main`.
+- Nunca faça push diretamente para `dev`, salvo autorização explícita.
+- Nunca utilize `git push --force` ou `git push --force-with-lease`.
+- Nunca faça merge, rebase, reset, revert, cherry-pick ou exclusão de branch sem autorização.
+- Nunca descarte alterações locais.
+- Nunca altere o histórico de uma branch remota.
+- Nunca execute comandos destrutivos para limpar o repositório.
+- Se houver conflito, alterações desconhecidas ou dúvida sobre a branch correta, pare e solicite orientação.

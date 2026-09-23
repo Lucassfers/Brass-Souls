@@ -115,7 +115,7 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
     {
         if (!player.canMove)
         {
-            HandleActionMovement();
+            //HandleActionMovement();
             return;
         }
 
@@ -157,7 +157,7 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
 
     private void HandleJumpingMovement()
     {
-        if (player.isJumping)
+        if (player.playerNetworkManager.isJumping.Value)
         {
             player.characterController.Move(jumpDirection * jumpForwardSpeed * Time.deltaTime);
         }
@@ -286,7 +286,7 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
         if (player.playerNetworkManager.currentStamina.Value <= 0)
             return;
 
-        if (player.isJumping)
+        if (player.playerNetworkManager.isJumping.Value)
             return;
 
         if (!player.isGrounded)
@@ -295,7 +295,7 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
         // player.playerAnimatorManager.PlayTargetActionAnimation("Main_Jump_Lift_01", false);
         player.playerAnimatorManager.PlayTargetActionAnimation("Main_Jump_Lift_01", false, false, true, true);
 
-        player.isJumping = true;
+        player.playerNetworkManager.isJumping.Value = true;
         ApplyJumpingVelocity();
 
         player.playerNetworkManager.currentStamina.Value -= jumpStaminaCost;

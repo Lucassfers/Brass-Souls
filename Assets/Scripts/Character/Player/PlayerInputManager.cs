@@ -24,6 +24,7 @@ public class PlayerInputManager : MonoBehaviour
     [SerializeField] bool dodgeInput = false;
     [SerializeField] bool sprintInput = false;
     [SerializeField] bool jumpInput = false;
+    [SerializeField] bool M1_Input  = false;
 
 
 
@@ -48,6 +49,11 @@ public class PlayerInputManager : MonoBehaviour
         SceneManager.activeSceneChanged += OnSceneChange;
         
         instance.enabled = false;
+
+        if (playerControls != null)
+        {
+            playerControls.Disable();
+        }
     }
 
     // QUANDO UMA CENA MUDA ESSA FUNÇÃO RODA
@@ -57,12 +63,22 @@ public class PlayerInputManager : MonoBehaviour
         if (newScene.buildIndex == WorldSaveGameManager.instance.GetWorldSceneIndex())
         {
             instance.enabled = true;
+
+            if (playerControls != null)
+            {
+                playerControls.Enable();
+            }
         }
         // SE A NOVA CENA NÃO FOR A CENA DO MUNDO, O SCRIPT DO CONTROLE DO PLAYER É DESABILITADO
         // ISSO É IMPORTANTE PARA QUE O CONTROLE DO PLAYER NÃO INTERFIRA NAS OUTRAS CENAS, COMO O MENU PRINCIPAL
         else
         {
             instance.enabled = false;
+
+            if (playerControls != null)
+            {
+                playerControls.Disable();
+            }
         }
     }
 
@@ -77,6 +93,7 @@ public class PlayerInputManager : MonoBehaviour
             playerControls.PlayerCamera.Camera.canceled += OnCameraInput;
             playerControls.PlayerActions.Dodge.performed += i => dodgeInput = true;
             playerControls.PlayerActions.Jump.performed += i => jumpInput = true;
+            playerControls.PlayerActions.M1.performed += i => M1_Input = true;
 
             // SEGURAR O BOTÃO DE SPRINT VAI DEIXAR O SPRINT INPUT COMO TRUE, E SOLTAR O BOTÃO VAI DEIXAR O SPRINT INPUT COMO FALSE
             playerControls.PlayerActions.Sprint.performed += i => sprintInput = true;
@@ -120,6 +137,7 @@ public class PlayerInputManager : MonoBehaviour
         HandleDodgeInput();
         HandleSprinting();
         HandleJumpInput();
+        HandleM1Input();
     }
 
     // MOVEMENT
@@ -197,4 +215,15 @@ public class PlayerInputManager : MonoBehaviour
         }
     }
     
+    private void HandleM1Input()
+    {
+        if (M1_Input)
+        {
+            M1_Input = false;
+
+            player.playerNetworkManager.SetCharacterActionHand(true);
+
+            player.playerCombatManager.PerformWeaponBasedAction(player.playerInventoryManager.currentRightHandWeapon.oh_M1_Action, player.playerInventoryManager.currentRightHandWeapon);
+        }
+    }
 }

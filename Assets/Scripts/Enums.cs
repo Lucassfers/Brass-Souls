@@ -26,3 +26,8 @@ public enum WeaponModelSlot
     LeftHand,
     
 }
+
+public enum AttackType 
+{
+    LightAttack01
+}

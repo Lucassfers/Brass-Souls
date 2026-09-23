@@ -67,7 +67,9 @@ public class PlayerEquipmentManager : CharacterEquipmentManager
         if (!player.IsOwner)
             return;
 
-        player.playerAnimatorManager.PlayTargetActionAnimation("Upperbody Override.Swap_Right_Weapon_01", false, true, true, true);
+        //player.playerAnimatorManager.PlayTargetActionAnimation("Swap_Right_Weapon_01", false);
+        //player.playerAnimatorManager.PlayTargetActionAnimation("Upperbody Override.Swap_Right_Weapon_01", false, true, true, true);
+        player.playerAnimatorManager.PlayTargetActionAnimation("Upperbody Override.Swap_Right_Weapon_01", false, false, true, true);
 
         WeaponItem selectedWeapon = null;
 
@@ -139,5 +141,31 @@ public class PlayerEquipmentManager : CharacterEquipmentManager
     public void SwitchLeftWeapon()
     {
 
+    }
+
+    public void OpenDamageCollider()
+    {
+        if (player.playerNetworkManager.isUsingRightHand.Value)
+        {
+            rightWeaponManager.meleeDamageCollider.EnableDamageCollider();
+        }
+        else if (player.playerNetworkManager.isUsingLeftHand.Value)
+        {
+            leftWeaponManager.meleeDamageCollider.EnableDamageCollider();
+
+        }
+    }
+
+    public void CloseDamageCollider()
+    {
+        if (player.playerNetworkManager.isUsingRightHand.Value)
+        {
+            rightWeaponManager.meleeDamageCollider.DisableDamageCollider();
+        }
+        else if (player.playerNetworkManager.isUsingLeftHand.Value)
+        {
+            leftWeaponManager.meleeDamageCollider.DisableDamageCollider();
+
+        }
     }
 }

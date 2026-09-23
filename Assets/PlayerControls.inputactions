@@ -136,6 +136,15 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "M1",
+                    "type": "Button",
+                    "id": "91b0f2a8-41d0-4da4-bdf3-65e1d1e33ac2",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "Tap",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "Sprint",
                     "type": "PassThrough",
                     "id": "29593bf0-00e1-450e-855b-a110196bbb5e",
@@ -165,6 +174,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "Jump",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "119715b9-ba7b-472b-908c-43d0379b75c5",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "M1",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
