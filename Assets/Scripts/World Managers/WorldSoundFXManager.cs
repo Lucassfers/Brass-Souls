@@ -27,7 +27,7 @@ public class WorldSoundFXManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
-    private AudioClip ChooseRandomSFXFromArray(AudioClip[] array)
+    public AudioClip ChooseRandomSFXFromArray(AudioClip[] array)
     {
         int index = Random.Range(0, array.Length);
         return array[index];

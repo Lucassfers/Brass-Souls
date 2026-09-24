@@ -4397,6 +4397,24 @@ MonoBehaviour:
   deleteCharacterSlotPopUp: {fileID: 389826618}
   currentSelectedSlot: 10
   deleteCharacterSlot: 0
+--- !u!1 &2010714644 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3118271005391909884, guid: c3ffe26dfd07104429462ea9adb194ca, type: 3}
+  m_PrefabInstance: {fileID: 1277103502768205294}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2010714648
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2010714644}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3facbc49a250a1146a40cde78796295b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  players: []
 --- !u!1 &2048214291
 GameObject:
   m_ObjectHideFlags: 0
@@ -5007,7 +5025,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3118271005391909884, guid: c3ffe26dfd07104429462ea9adb194ca, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2010714648}
   m_SourcePrefab: {fileID: 100100000, guid: c3ffe26dfd07104429462ea9adb194ca, type: 3}
 --- !u!222 &1278392833820309283
 CanvasRenderer:
@@ -5847,6 +5868,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7331132438883665277, guid: 5d8f68bc94c8317499d2b131425865aa, type: 3}
+      propertyPath: physicalDamageSFX.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7331132438883665277, guid: 5d8f68bc94c8317499d2b131425865aa, type: 3}
+      propertyPath: 'physicalDamageSFX.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 930f2512efcff6746a0a96ff73d7ad96, type: 3}
+    - target: {fileID: 7331132438883665277, guid: 5d8f68bc94c8317499d2b131425865aa, type: 3}
+      propertyPath: 'physicalDamageSFX.Array.data[1]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 7e75c714fce1fcd4fb440078fd92245d, type: 3}
+    - target: {fileID: 7331132438883665277, guid: 5d8f68bc94c8317499d2b131425865aa, type: 3}
+      propertyPath: 'physicalDamageSFX.Array.data[2]'
+      value: 
+      objectReference: {fileID: 8300000, guid: ed8029f790178024494f71b69411b224, type: 3}
     - target: {fileID: 8661193604256237337, guid: 5d8f68bc94c8317499d2b131425865aa, type: 3}
       propertyPath: m_Name
       value: World Sound FX Manager
