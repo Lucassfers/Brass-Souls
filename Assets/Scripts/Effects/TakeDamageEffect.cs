@@ -52,8 +52,8 @@ public class TakeDamageEffect : InstantCharacterEffect
         // CHECA A DIREÇÃO DE ONDE O DANO VEIO
         // TOCA A ANIMAÇÃO DE DANO
         // CHECA POR BUILD UPS (VENENO, SANGRAMENTO ETC)
-        // TOCA O SFX DE DANO
-        // TOCA O VFX DE DANO (SANGUE)
+        playDamageSFX(character);
+        PlayDamageVFX(character);
 
         // Se o personagem que está recebendo dano for um inimigo, ele irá checar se o personagem que causou o dano está presente e irá mudar seu alvo para ele.
         
@@ -85,5 +85,17 @@ public class TakeDamageEffect : InstantCharacterEffect
         character.characterNetworkManager.currentHealth.Value -= finalDamageDealt;
 
         // CALCULA O DANO DE POISE PARA DETERMINAR SE O PERSONAGEM SERÁ ATORDOADO
+    }
+
+    private void PlayDamageVFX(CharacterManager character)
+    {
+        character.characterEffectsManager.PlayBloodSplatterVFX(contactPoint);
+    }
+
+    private void PlayDamageSFX(CharacterManager character)
+    {
+        AudioClip physicalDamageSFX = WorldSoundFXManager.instance.ChooseRandomSFXFromArray(WorldSoundFXManager.instance.physicalDamageSFX);
+
+        character.characterSoundFXManager.PlaySoundFX(physicalDamageSFX);
     }
 }

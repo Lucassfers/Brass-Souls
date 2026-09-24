@@ -11,6 +11,9 @@ public class WorldCharacterEffectsManager : MonoBehaviour
 
     [SerializeField] List<InstantCharacterEffect> instantEffects;
 
+    [Header("VFX")]
+    public GameObject bloodSplatterVFX;
+
     private void Awake()
     {
         if (instance == null)
