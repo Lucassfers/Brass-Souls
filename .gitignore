@@ -21,3 +21,7 @@
 # /.ai-memory.toml
 # /.agents/skills/ai-memory-*/
 # /docs/ai-memory.md
+
+# Imported third-party assets
+/Assets/Addons/
+/Assets/Addons.meta
