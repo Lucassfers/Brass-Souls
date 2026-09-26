@@ -12,6 +12,9 @@
 *.unitypackage
 *.unitypackage.meta
 
+# Local UI review captures and preserved asset-recovery backups.
+/UIReview/
+
 # AGENTS.md
 
 # # Local backups created by the AI-Memory instruction installer.
