@@ -22,7 +22,10 @@ namespace BrassSouls.UI
             subscription=InputSystem.onAnyButtonPress.Call(control =>
             {
                 if (startButton && startButton.gameObject.activeInHierarchy && Time.unscaledTime-entered>.3f)
+                {
+                    BrassButtonVisual.UseNavigationInput(!(control.device is Pointer));
                     pending=true;
+                }
             });
         }
         void OnDisable() { subscription?.Dispose(); subscription=null; pending=false; }
