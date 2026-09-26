@@ -6,7 +6,7 @@ public class csShowAllEffect : MonoBehaviour
     public string[] EffectNames;
     public string[] Effect2Names;
     public Transform[] Effect;
-    public GUIText Text1;
+    public UnityEngine.UI.Text Text1;
     int i = 0;
     int a = 0;
 
@@ -19,7 +19,8 @@ public class csShowAllEffect : MonoBehaviour
 
     void Update()
     {
-        Text1.text = i + 1 + ":" + EffectNames[i];
+        if (Text1 != null)
+            Text1.text = i + 1 + ":" + EffectNames[i];
 
         if (Input.GetKeyDown(KeyCode.Z))
         {
