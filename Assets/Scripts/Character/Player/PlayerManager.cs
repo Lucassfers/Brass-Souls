@@ -81,7 +81,12 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
             playerNetworkManager.currentStamina.OnValueChanged += playerStatsManager.ResetStaminaRegenTimer;
         }
 
+        // STATUS
         playerNetworkManager.currentHealth.OnValueChanged += playerNetworkManager.CheckHP;
+
+        // LOCK ON
+        playerNetworkManager.isLockedOn.OnValueChanged += playerNetworkManager.OnIsLockedOnChanged;
+        playerNetworkManager.currentTargetNetworkObjectID.OnValueChanged += playerNetworkManager.OnLockOnTargetIDChange;
 
         // ATUALIZA A ARMA EQUIPADA QUANDO O ID DA ARMA MUDAR
         playerNetworkManager.currentRightHandWeaponID.OnValueChanged += playerNetworkManager.OnCurrentRightHandWeaponIDChange;
@@ -129,6 +134,7 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
 
         if (IsOwner)
         {
+            isDead.Value = false;
             playerNetworkManager.currentHealth.Value = playerNetworkManager.maxHealth.Value;
             playerNetworkManager.currentStamina.Value = playerNetworkManager.maxStamina.Value;
             // RESTAURAR PONTOS DE FOCO
@@ -175,6 +181,11 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
     {
         playerNetworkManager.OnCurrentRightHandWeaponIDChange(0, playerNetworkManager.currentRightHandWeaponID.Value);
         playerNetworkManager.OnCurrentLeftHandWeaponIDChange(0, playerNetworkManager.currentLeftHandWeaponID.Value);
+
+        if (playerNetworkManager.isLockedOn.Value)
+        {
+            playerNetworkManager.OnLockOnTargetIDChange(0, playerNetworkManager.currentTargetNetworkObjectID.Value);
+        }
     }
 
     public void DebugMenu()

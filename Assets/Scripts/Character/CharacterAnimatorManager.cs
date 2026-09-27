@@ -80,15 +80,15 @@ public class CharacterAnimatorManager : MonoBehaviour
     {
         // atualize os parâmetros do animator com base nos valores de horizontal e vertical
         // você pode usar esses valores para controlar as animações de movimento do personagem
-        float horizontalAmount = horizontalMovement;
-        float verticalAmount = verticalMovement;
+        float snappedHorizontal = horizontalMovement;
+        float snappedVertical = verticalMovement;
 
         if (isSprinting)
         {
-            verticalAmount = 2;
+            snappedVertical = 2;
         }
-            character.animator.SetFloat(horizontal, horizontalAmount, 0.1f, Time.deltaTime);
-            character.animator.SetFloat(vertical, verticalAmount, 0.1f, Time.deltaTime);
+            character.animator.SetFloat(horizontal, snappedHorizontal, 0.1f, Time.deltaTime);
+            character.animator.SetFloat(vertical, snappedVertical, 0.1f, Time.deltaTime);
        
     }
 

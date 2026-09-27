@@ -46,7 +46,6 @@ public class TakeDamageEffect : InstantCharacterEffect
         {
             return;
         }
-        // CHEK FOR "IVULNERABILITY"
 
         CalculateDamage(character);
         PlayDirectionalBasedDamageAnimation(character);
@@ -102,6 +101,9 @@ public class TakeDamageEffect : InstantCharacterEffect
     private void PlayDirectionalBasedDamageAnimation(CharacterManager character)
     {
         if(!character.IsOwner)
+            return;
+
+        if (character.isDead.Value)
             return;
 
         poiseIsBroken = true;
