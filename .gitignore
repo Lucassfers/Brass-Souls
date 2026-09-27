@@ -26,5 +26,29 @@
 # /docs/ai-memory.md
 
 # Imported third-party assets
-/Assets/Addons/
+/Assets/Addons/*
 /Assets/Addons.meta
+
+# TextMesh Pro resources are required by the game's UI and retain serialized GUIDs.
+!/Assets/Addons/TextMesh Pro/
+!/Assets/Addons/TextMesh Pro.meta
+
+# Models and animations referenced by the player prefab and animator.
+!/Assets/Addons/SazenGames/
+!/Assets/Addons/SazenGames.meta
+/Assets/Addons/SazenGames/*
+!/Assets/Addons/SazenGames/Skeleton/
+!/Assets/Addons/SazenGames/Skeleton.meta
+/Assets/Addons/SazenGames/Skeleton/*
+!/Assets/Addons/SazenGames/Skeleton/Art/
+!/Assets/Addons/SazenGames/Skeleton/Art.meta
+!/Assets/Addons/Nephilite Studios/
+!/Assets/Addons/Nephilite Studios.meta
+/Assets/Addons/Nephilite Studios/*
+!/Assets/Addons/Nephilite Studios/Straight Sword Animation Set/
+!/Assets/Addons/Nephilite Studios/Straight Sword Animation Set.meta
+/Assets/Addons/Nephilite Studios/Straight Sword Animation Set/*
+!/Assets/Addons/Nephilite Studios/Straight Sword Animation Set/Animations/
+!/Assets/Addons/Nephilite Studios/Straight Sword Animation Set/Animations.meta
+!/Assets/Addons/Nephilite Studios/Straight Sword Animation Set/Models/
+!/Assets/Addons/Nephilite Studios/Straight Sword Animation Set/Models.meta

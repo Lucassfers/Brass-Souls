@@ -29,6 +29,12 @@ public class PlayerCamera : MonoBehaviour
     private float cameraZPosition;
     private float targetCameraZPosition;
 
+    [Header("Lock On Target")]
+    [SerializeField] private float lockOnRadius = 26f;
+    [SerializeField] private float minimumViewableAngle = -60f;
+    [SerializeField] private float maximumViewableAngle = 60f;
+    [SerializeField] private float maximumLockOnDistance = 26f;
+
     private void Awake()
     {
         if (instance == null)
@@ -121,5 +127,54 @@ public class PlayerCamera : MonoBehaviour
         // LERP SERVE PARA FAZER A CAMERA SE MOVER SUAVEMENTE PARA A POSIÇÃO DE COLISÃO, AO INVÉS DE SE MOVER INSTANTANEAMENTE
         cameraObjectPosition.z = Mathf.Lerp(cameraObject.transform.localPosition.z, targetCameraZPosition, 0.2f);
         cameraObject.transform.localPosition = cameraObjectPosition;
+    }
+
+    public void HandleLocatingLockOnTargets()
+    {
+        float shortestDistance = Mathf.Infinity;
+        float shortestDistanceOfRightTarget = Mathf.Infinity;
+        float shortestDistanteOfLeftTarget = -Mathf.Infinity;
+
+        Collider[] colliders = Physics.OverlapSphere(player.transform.position, lockOnRadius, WorldUtilityManager.Instance.GetCharacterLayers());
+
+        for (int i = 0; i < colliders.Length; i++)
+        {
+            CharacterManager lockOnTarget = colliders[i].GetComponent<CharacterManager>();
+
+            if (lockOnTarget != null)
+            {
+                Vector3 lockOnTargetsDirection = lockOnTarget.transform.position - player.transform.position;
+                float distanceFromTarget = Vector3.Distance(player.transform.position, lockOnTarget.transform.position);
+                float viewableAngle = Vector3.Angle(lockOnTargetsDirection, cameraObject.transform.forward);
+
+                if (lockOnTarget.isDead.Value)
+                    continue;
+
+                if (lockOnTarget.transform.root == player.transform.root)
+                    continue;
+
+                if (distanceFromTarget > maximumLockOnDistance)
+                    continue;
+
+                if (viewableAngle > minimumViewableAngle && viewableAngle < maximumViewableAngle)
+                {
+                    if (distanceFromTarget < shortestDistance)
+                    {
+                        RaycastHit hit;
+
+                        if (Physics.Linecast(player.playerCombatManager.lockOnTransform.position, 
+                            lockOnTarget.characterCombatManager.lockOnTransform.position, 
+                            out hit, WorldUtilityManager.Instance.GetEnviroLayers()))
+                        {
+                            continue;
+                        }
+                        else
+                        {
+                            Debug.Log("Lock On Target Found" + lockOnTarget.name);
+                        }
+                    }
+                }
+            }
+        }
     }
 }

@@ -26,6 +26,8 @@ public class PlayerInputManager : MonoBehaviour
     [SerializeField] bool jumpInput = false;
     [SerializeField] bool M1_Input  = false;
 
+    [Header("LOCK ON INPUT")]
+    [SerializeField] bool lockOn_Input = false;
 
 
     private void Awake()
@@ -95,6 +97,9 @@ public class PlayerInputManager : MonoBehaviour
             playerControls.PlayerActions.Jump.performed += i => jumpInput = true;
             playerControls.PlayerActions.M1.performed += i => M1_Input = true;
 
+            // LOCK ON INPUT
+            playerControls.PlayerActions.LockOn.performed += i => lockOn_Input = true;
+    
             // SEGURAR O BOTÃO DE SPRINT VAI DEIXAR O SPRINT INPUT COMO TRUE, E SOLTAR O BOTÃO VAI DEIXAR O SPRINT INPUT COMO FALSE
             playerControls.PlayerActions.Sprint.performed += i => sprintInput = true;
             playerControls.PlayerActions.Sprint.canceled += i => sprintInput = false;
@@ -132,12 +137,42 @@ public class PlayerInputManager : MonoBehaviour
 
     private void HandleAllInputs()
     {
+        HandleLockOnInput();
         HandleMovementInput();
         HandleCameraMovementInput();
         HandleDodgeInput();
         HandleSprinting();
         HandleJumpInput();
         HandleM1Input();
+    }
+
+    private void HandleLockOnInput()
+    {
+        if (player.playerNetworkManager.isLockedOn.Value)
+        {
+            if (player.playerCombatManager.currentTarget == null) 
+                return;
+            
+            if (player.playerCombatManager.currentTarget.isDead.Value)
+            {
+                player.playerNetworkManager.isLockedOn.Value = false;
+            }
+        }
+
+        if (lockOn_Input && player.playerNetworkManager.isLockedOn.Value)
+        {
+            lockOn_Input = false;  // DESATIVA O LOCK ON
+            return;
+        }
+
+        if (lockOn_Input && !player.playerNetworkManager.isLockedOn.Value)
+        {
+            lockOn_Input = false;
+            
+            PlayerCamera.instance.HandleLocatingLockOnTargets();
+        }
+
+
     }
 
     // MOVEMENT
@@ -221,9 +256,13 @@ public class PlayerInputManager : MonoBehaviour
         {
             M1_Input = false;
 
+            WeaponItem weapon = player.playerInventoryManager.currentRightHandWeapon;
+            if (weapon == null || weapon.oh_M1_Action == null)
+                return;
+
             player.playerNetworkManager.SetCharacterActionHand(true);
 
-            player.playerCombatManager.PerformWeaponBasedAction(player.playerInventoryManager.currentRightHandWeapon.oh_M1_Action, player.playerInventoryManager.currentRightHandWeapon);
+            player.playerCombatManager.PerformWeaponBasedAction(weapon.oh_M1_Action, weapon);
         }
     }
 }

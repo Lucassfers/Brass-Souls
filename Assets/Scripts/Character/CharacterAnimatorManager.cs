@@ -12,17 +12,17 @@ public class CharacterAnimatorManager : MonoBehaviour
     [Header("Damage Animations")]
     public string lastDamageAnimationPlayed;
 
-    [SerializeField] string hit_Forward_Medium_01 = "hit_Forward_Medium_01";
-    [SerializeField] string hit_Forward_Medium_02 = "hit_Forward_Medium_02";
+    [SerializeField] string hit_Forward_Medium_01 = "Hit_Forward_Medium_01";
+    [SerializeField] string hit_Forward_Medium_02 = "Hit_Forward_Medium_02";
 
-    [SerializeField] string hit_Backward_Medium_01 = "hit_Backward_Medium_01";
-    [SerializeField] string hit_Backward_Medium_02 = "hit_Backward_Medium_02";
+    [SerializeField] string hit_Backward_Medium_01 = "Hit_Backward_Medium_01";
+    [SerializeField] string hit_Backward_Medium_02 = "Hit_Backward_Medium_02";
 
-    [SerializeField] string hit_Left_Medium_01 = "hit_Left_Medium_01";
-    [SerializeField] string hit_Left_Medium_02 = "hit_Left_Medium_02";
+    [SerializeField] string hit_Left_Medium_01 = "Hit_Left_Medium_01";
+    [SerializeField] string hit_Left_Medium_02 = "Hit_Left_Medium_02";
     
-    [SerializeField] string hit_Right_Medium_01 = "hit_Right_Medium_01";
-    [SerializeField] string hit_Right_Medium_02 = "hit_Right_Medium_02";
+    [SerializeField] string hit_Right_Medium_01 = "Hit_Right_Medium_01";
+    [SerializeField] string hit_Right_Medium_02 = "Hit_Right_Medium_02";
 
     public List<string> forward_Medium_Damage = new List<string>();
     public List<string> backward_Medium_Damage = new List<string>();

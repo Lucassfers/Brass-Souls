@@ -126,6 +126,10 @@ public class TakeDamageEffect : InstantCharacterEffect
         {
             damageAnimation = character.characterAnimatorManager.GetRandomAnimationFromList(character.characterAnimatorManager.right_Medium_Damage);
         }
+        else // else temporario
+        {
+            damageAnimation = character.characterAnimatorManager.GetRandomAnimationFromList(character.characterAnimatorManager.forward_Medium_Damage); //teste do wall of pain 
+        }
     
         if (poiseIsBroken)
         {

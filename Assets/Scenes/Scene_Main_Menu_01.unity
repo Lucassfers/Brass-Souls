@@ -9714,6 +9714,71 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 63bc9fd106d175248b78e6eb2df74760, type: 3}
+--- !u!1001 &5537872179414976512
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2477251651128186937, guid: 198bf5cfb093d9c4ba5badacef20c00a, type: 3}
+      propertyPath: enviroLayers.m_Bits
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2477251651128186937, guid: 198bf5cfb093d9c4ba5badacef20c00a, type: 3}
+      propertyPath: characterLayers.m_Bits
+      value: 192
+      objectReference: {fileID: 0}
+    - target: {fileID: 3981998762199184486, guid: 198bf5cfb093d9c4ba5badacef20c00a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3981998762199184486, guid: 198bf5cfb093d9c4ba5badacef20c00a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3981998762199184486, guid: 198bf5cfb093d9c4ba5badacef20c00a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3981998762199184486, guid: 198bf5cfb093d9c4ba5badacef20c00a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3981998762199184486, guid: 198bf5cfb093d9c4ba5badacef20c00a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3981998762199184486, guid: 198bf5cfb093d9c4ba5badacef20c00a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3981998762199184486, guid: 198bf5cfb093d9c4ba5badacef20c00a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3981998762199184486, guid: 198bf5cfb093d9c4ba5badacef20c00a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3981998762199184486, guid: 198bf5cfb093d9c4ba5badacef20c00a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3981998762199184486, guid: 198bf5cfb093d9c4ba5badacef20c00a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4551215460859562894, guid: 198bf5cfb093d9c4ba5badacef20c00a, type: 3}
+      propertyPath: m_Name
+      value: World Utility Manager
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 198bf5cfb093d9c4ba5badacef20c00a, type: 3}
 --- !u!1 &6452624082823163828
 GameObject:
   m_ObjectHideFlags: 0
@@ -10075,6 +10140,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7331132438883665277, guid: 5d8f68bc94c8317499d2b131425865aa, type: 3}
+      propertyPath: physicalDamageSFX.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7331132438883665277, guid: 5d8f68bc94c8317499d2b131425865aa, type: 3}
+      propertyPath: 'physicalDamageSFX.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 930f2512efcff6746a0a96ff73d7ad96, type: 3}
+    - target: {fileID: 7331132438883665277, guid: 5d8f68bc94c8317499d2b131425865aa, type: 3}
+      propertyPath: 'physicalDamageSFX.Array.data[1]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 7e75c714fce1fcd4fb440078fd92245d, type: 3}
+    - target: {fileID: 7331132438883665277, guid: 5d8f68bc94c8317499d2b131425865aa, type: 3}
+      propertyPath: 'physicalDamageSFX.Array.data[2]'
+      value: 
+      objectReference: {fileID: 8300000, guid: ed8029f790178024494f71b69411b224, type: 3}
     - target: {fileID: 8661193604256237337, guid: 5d8f68bc94c8317499d2b131425865aa, type: 3}
       propertyPath: m_Name
       value: World Sound FX Manager
@@ -10101,3 +10182,4 @@ SceneRoots:
   - {fileID: 7694339742522597328}
   - {fileID: 517117997}
   - {fileID: 9096709512332226041}
+  - {fileID: 5537872179414976512}
