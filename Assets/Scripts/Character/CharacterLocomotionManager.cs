@@ -13,10 +13,11 @@ public class CharacterLocomotionManager : MonoBehaviour
     [SerializeField] protected Vector3 yVelocity;  // Força de pulo e queda
     [SerializeField] protected float groundedYVelocity = -20; // Força que prende o boneco no chão
     [SerializeField] protected float fallStartYVelocity = -5; // Força que o personagem vai cair ao sair do chão
-
     protected bool fallingVelocityHasBeenSet = false;
     protected float inAirTimer = 0;
 
+    [Header("Flags")]
+    public bool isRolling = false;
 
     // Virtual functions são funções que podem ser sobrescritas por classes filhas, como o PlayerLocomotionManager
     protected virtual void Awake()

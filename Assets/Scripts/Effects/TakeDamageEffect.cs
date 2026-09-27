@@ -46,13 +46,12 @@ public class TakeDamageEffect : InstantCharacterEffect
         {
             return;
         }
-        // CHEK FOR "IVULNERABILITY"
 
         CalculateDamage(character);
-        // CHECA A DIREÇÃO DE ONDE O DANO VEIO
+        PlayDirectionalBasedDamageAnimation(character);
         // TOCA A ANIMAÇÃO DE DANO
         // CHECA POR BUILD UPS (VENENO, SANGRAMENTO ETC)
-        playDamageSFX(character);
+        PlayDamageSFX(character);
         PlayDamageVFX(character);
 
         // Se o personagem que está recebendo dano for um inimigo, ele irá checar se o personagem que causou o dano está presente e irá mudar seu alvo para ele.
@@ -97,5 +96,47 @@ public class TakeDamageEffect : InstantCharacterEffect
         AudioClip physicalDamageSFX = WorldSoundFXManager.instance.ChooseRandomSFXFromArray(WorldSoundFXManager.instance.physicalDamageSFX);
 
         character.characterSoundFXManager.PlaySoundFX(physicalDamageSFX);
+    }
+
+    private void PlayDirectionalBasedDamageAnimation(CharacterManager character)
+    {
+        if(!character.IsOwner)
+            return;
+
+        if (character.isDead.Value)
+            return;
+
+        poiseIsBroken = true;
+
+        if (angleHitFrom >= 145 && angleHitFrom <= 180)
+        {
+            damageAnimation = character.characterAnimatorManager.GetRandomAnimationFromList(character.characterAnimatorManager.forward_Medium_Damage);
+        }
+        else if (angleHitFrom <= -145 && angleHitFrom >= -180)
+        {
+            damageAnimation = character.characterAnimatorManager.GetRandomAnimationFromList(character.characterAnimatorManager.forward_Medium_Damage);
+        }
+        else if (angleHitFrom >= -45 && angleHitFrom <= -145)
+        {
+            damageAnimation = character.characterAnimatorManager.GetRandomAnimationFromList(character.characterAnimatorManager.backward_Medium_Damage);
+        }
+        else if (angleHitFrom >= -144 && angleHitFrom <= -45)
+        {
+            damageAnimation = character.characterAnimatorManager.GetRandomAnimationFromList(character.characterAnimatorManager.left_Medium_Damage);
+        }
+        else if (angleHitFrom >= 45 && angleHitFrom <= 144)
+        {
+            damageAnimation = character.characterAnimatorManager.GetRandomAnimationFromList(character.characterAnimatorManager.right_Medium_Damage);
+        }
+        else // else temporario
+        {
+            damageAnimation = character.characterAnimatorManager.GetRandomAnimationFromList(character.characterAnimatorManager.forward_Medium_Damage); //teste do wall of pain 
+        }
+    
+        if (poiseIsBroken)
+        {
+            character.characterAnimatorManager.lastDamageAnimationPlayed = damageAnimation;
+            character.characterAnimatorManager.PlayTargetActionAnimation(damageAnimation, true);
+        }
     }
 }

@@ -27042,6 +27042,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5498929951227108658}
+  - {fileID: 3265379560948166410}
   m_Father: {fileID: 5499401416579293348}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!136 &2536595280553806289
@@ -71765,6 +71766,37 @@ SkinnedMeshRenderer:
     m_Center: {x: 0, y: 18.293472, z: -1.3294048}
     m_Extent: {x: 16.9001, y: 16.709839, z: 10.081596}
   m_DirtyAABB: 0
+--- !u!1 &5798194751776678109
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3265379560948166410}
+  m_Layer: 7
+  m_Name: Lock On Target
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3265379560948166410
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5798194751776678109}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -22.292648, y: 0.9936247, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5498388176334954658}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &7282934255897403903
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -72358,6 +72390,11 @@ MonoBehaviour:
       MinSecondsBetweenUpdates: 0
       MaxSecondsBetweenUpdates: 0
     m_InternalValue: 0
+  isLockedOn:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 0
   isSprinting:
     UpdateTraits:
       MinSecondsBetweenUpdates: 0
@@ -72518,6 +72555,8 @@ MonoBehaviour:
   characterNetworkManager: {fileID: 0}
   characterEffectsManager: {fileID: 0}
   characterAnimatorManager: {fileID: 0}
+  characterCombatManager: {fileID: 0}
+  characterSoundFXManager: {fileID: 0}
   isPerformingAction: 0
   isGrounded: 1
   applyRootMotion: 0
@@ -72544,6 +72583,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f6d77c2ca0e177041995e75ab53ef8c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  currentTarget: {fileID: 0}
+  currentAttackType: 0
+  lockOnTransform: {fileID: 3265379560948166410}
   currentWeaponBeingUsed: {fileID: 0}
 --- !u!114 &-434536970015983482
 MonoBehaviour:
@@ -72648,6 +72690,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f979d9702bfd554bbefbe7fc2954751, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  lastDamageAnimationPlayed: 
+  hit_Forward_Medium_01: Hit_Forward_Medium_01
+  hit_Forward_Medium_02: Hit_Forward_Medium_02
+  hit_Backward_Medium_01: Hit_Backward_Medium_01
+  hit_Backward_Medium_02: Hit_Backward_Medium_02
+  hit_Left_Medium_01: Hit_Left_Medium_01
+  hit_Left_Medium_02: Hit_Left_Medium_02
+  hit_Right_Medium_01: Hit_Right_Medium_01
+  hit_Right_Medium_02: Hit_Right_Medium_02
+  forward_Medium_Damage: []
+  backward_Medium_Damage: []
+  left_Medium_Damage: []
+  right_Medium_Damage: []
 --- !u!114 &-6443877020027783052
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -72794,6 +72849,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41b8d73fca855a54fb5a1edccaad3de4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  bloodSplatterVFX: {fileID: 0}
   effectToTest: {fileID: 0}
   processEffect: 0
 --- !u!54 &1588275797434895469
