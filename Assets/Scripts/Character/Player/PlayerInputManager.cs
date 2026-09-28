@@ -32,6 +32,16 @@ public class PlayerInputManager : MonoBehaviour
     [SerializeField] bool lockOn_Right_Input = false;
     private Coroutine lockOnCoroutine;
 
+    [Header("MOUSE LOCK ON SWITCHING")]
+    [Tooltip("Delta horizontal minimo por frame para trocar de alvo.")]
+    [SerializeField, Min(1f)] float mouseLockOnThreshold = 40f;
+    [Tooltip("O mouse precisa cair abaixo deste delta para permitir outra puxada.")]
+    [SerializeField, Min(0f)] float mouseLockOnResetThreshold = 10f;
+    [SerializeField, Min(0f)] float mouseLockOnCooldown = 0.25f;
+    private Vector2 mouseLockOnDelta;
+    private bool mouseLockOnReady = true;
+    private float nextMouseLockOnSwitchTime;
+
 
     private void Awake()
     {
@@ -102,8 +112,13 @@ public class PlayerInputManager : MonoBehaviour
 
             // LOCK ON INPUT
             playerControls.PlayerActions.LockOn.performed += i => lockOn_Input = true;
-            playerControls.PlayerActions.SeekLeftLockOnTarget.performed += i => lockOn_Left_Input = true;
-            playerControls.PlayerActions.SeekRightLockOnTarget.performed += i => lockOn_Right_Input = true;
+            // METODO ANTIGO: as duas actions de Mouse Delta acionavam ambos os lados.
+            // playerControls.PlayerActions.SeekLeftLockOnTarget.performed += i => lockOn_Left_Input = true;
+            // playerControls.PlayerActions.SeekRightLockOnTarget.performed += i => lockOn_Right_Input = true;
+            playerControls.PlayerActions.SeekLeftLockOnTarget.performed += i => OnLockOnSeekInput(i, true);
+            playerControls.PlayerActions.SeekLeftLockOnTarget.canceled += i => OnLockOnSeekInput(i, true);
+            playerControls.PlayerActions.SeekRightLockOnTarget.performed += i => OnLockOnSeekInput(i, false);
+            playerControls.PlayerActions.SeekRightLockOnTarget.canceled += i => OnLockOnSeekInput(i, false);
 
             // SEGURAR O BOTÃO DE SPRINT VAI DEIXAR O SPRINT INPUT COMO TRUE, E SOLTAR O BOTÃO VAI DEIXAR O SPRINT INPUT COMO FALSE
             playerControls.PlayerActions.Sprint.performed += i => sprintInput = true;
@@ -162,12 +177,17 @@ public class PlayerInputManager : MonoBehaviour
             if (player.playerCombatManager.currentTarget.isDead.Value)
             {
                 player.playerNetworkManager.isLockedOn.Value = false;
+
+                if (lockOnCoroutine != null)
+                    StopCoroutine(lockOnCoroutine);
+
+                lockOnCoroutine = StartCoroutine(PlayerCamera.instance.WaitThenFindNewTarget());
             }
 
-            if (lockOnCoroutine != null)
-                StopCoroutine(lockOnCoroutine);
-
-            lockOnCoroutine = StartCoroutine(PlayerCamera.instance.WaitThenFindNewTarget());
+            // METODO ANTIGO: voltava ao alvo mais proximo a cada frame, desfazendo a troca.
+            // if (lockOnCoroutine != null)
+            //     StopCoroutine(lockOnCoroutine);
+            // lockOnCoroutine = StartCoroutine(PlayerCamera.instance.WaitThenFindNewTarget());
         }
 
         if (lockOn_Input && player.playerNetworkManager.isLockedOn.Value)
@@ -194,6 +214,8 @@ public class PlayerInputManager : MonoBehaviour
 
     private void HandleLockOnSwitchTargetInput()
     {
+        HandleMouseLockOnSwitchInput();
+
         if (lockOn_Left_Input)
         {
             lockOn_Left_Input = false;
@@ -223,6 +245,59 @@ public class PlayerInputManager : MonoBehaviour
                 }
             }
         }
+    }
+
+    private void OnLockOnSeekInput(InputAction.CallbackContext context, bool seekLeft)
+    {
+        if (context.control.device is Mouse)
+        {
+            // Delta acumula no Input System: guarde o valor final, sem somar os callbacks.
+            // O cancelamento tambem atualiza para zero quando o mouse para.
+            mouseLockOnDelta = context.ReadValue<Vector2>();
+            return;
+        }
+
+        // Preserva o caminho das actions direcionais para controles que nao sejam mouse.
+        if (context.performed)
+        {
+            if (seekLeft)
+                lockOn_Left_Input = true;
+            else
+                lockOn_Right_Input = true;
+        }
+    }
+
+    private void HandleMouseLockOnSwitchInput()
+    {
+        if (!player.playerNetworkManager.isLockedOn.Value || player.playerCombatManager.currentTarget == null)
+        {
+            mouseLockOnReady = true;
+            return;
+        }
+
+        float horizontalDelta = Mathf.Abs(mouseLockOnDelta.x);
+        float verticalDelta = Mathf.Abs(mouseLockOnDelta.y);
+        float resetThreshold = Mathf.Min(mouseLockOnResetThreshold, mouseLockOnThreshold * 0.5f);
+
+        // Avalia uma vez por Update: o reset automatico do delta entre frames
+        // nao deve rearmar a troca dentro dos callbacks do Input System.
+        if (Mathf.Max(horizontalDelta, verticalDelta) <= resetThreshold)
+        {
+            mouseLockOnReady = true;
+            return;
+        }
+
+        if (!mouseLockOnReady || horizontalDelta <= mouseLockOnThreshold || horizontalDelta <= verticalDelta)
+            return;
+
+        // Consome a puxada mesmo durante o cooldown, evitando uma troca atrasada.
+        mouseLockOnReady = false;
+        if (Time.unscaledTime < nextMouseLockOnSwitchTime)
+            return;
+
+        nextMouseLockOnSwitchTime = Time.unscaledTime + mouseLockOnCooldown;
+        lockOn_Left_Input = mouseLockOnDelta.x < 0f;
+        lockOn_Right_Input = mouseLockOnDelta.x > 0f;
     }
 
     // MOVEMENT

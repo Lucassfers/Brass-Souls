@@ -80,15 +80,67 @@ public class CharacterAnimatorManager : MonoBehaviour
     {
         // atualize os parâmetros do animator com base nos valores de horizontal e vertical
         // você pode usar esses valores para controlar as animações de movimento do personagem
-        float snappedHorizontal = horizontalMovement;
-        float snappedVertical = verticalMovement;
+        float snappedHorizontal;
+        float snappedVertical;
 
+        // if (isSprinting)
+        // {
+        //     snappedVertical = 2;
+        // }
+        //character.animator.SetFloat(horizontal, snappedHorizontal, 0.1f, Time.deltaTime);
+        //character.animator.SetFloat(vertical, snappedVertical, 0.1f, Time.deltaTime);
+       
+
+       if (horizontalMovement > 0f && horizontalMovement <= 0.5f)
+        {
+            snappedHorizontal = 0.5f;
+        }
+        else if (horizontalMovement > 0.5f && horizontalMovement <= 1f)
+        {
+            snappedHorizontal = 1f;
+        }
+        else if (horizontalMovement < 0f && horizontalMovement >= -0.5f)
+        {
+            snappedHorizontal = -0.5f;
+        }
+        else if (horizontalMovement < -0.5f && horizontalMovement >= -1f)
+        {
+            snappedHorizontal = -1f;
+        }
+        else
+        {
+            snappedHorizontal = 0f;
+        }
+
+        if (verticalMovement > 0f && verticalMovement <= 0.5f)
+        {
+            snappedVertical = 0.5f;
+        }
+        else if (verticalMovement > 0.5f && verticalMovement <= 1f)
+        {
+            snappedVertical = 1f;
+        }
+        else if (verticalMovement < 0f && verticalMovement >= -0.5f)
+        {
+            snappedVertical = -0.5f;
+        }
+        else if (verticalMovement < -0.5f && verticalMovement >= -1f)
+        {
+            snappedVertical = -1f;
+        }
+        else
+        {
+            snappedVertical = 0f;
+        }
+
+        
         if (isSprinting)
         {
             snappedVertical = 2;
         }
-            character.animator.SetFloat(horizontal, snappedHorizontal, 0.1f, Time.deltaTime);
-            character.animator.SetFloat(vertical, snappedVertical, 0.1f, Time.deltaTime);
+
+        character.animator.SetFloat(horizontal, snappedHorizontal, 0.1f, Time.deltaTime);
+        character.animator.SetFloat(vertical, snappedVertical, 0.1f, Time.deltaTime);
        
     }
 

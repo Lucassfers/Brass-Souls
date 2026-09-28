@@ -164,6 +164,9 @@ public class PlayerCamera : MonoBehaviour
 
     public void HandleLocatingLockOnTargets()
     {
+        // Cada busca precisa usar apenas os candidatos que ainda estao validos.
+        ClearLockOnTargets();
+
         float shortestDistance = Mathf.Infinity;
         float shortestDistanceOfRightTarget = Mathf.Infinity;
         float shortestDistanteOfLeftTarget = -Mathf.Infinity;
@@ -223,21 +226,36 @@ public class PlayerCamera : MonoBehaviour
 
                 if (player.playerNetworkManager.isLockedOn.Value)
                 {
-                    Vector3 relativeEnemyPosition = player.transform.InverseTransformPoint(availableTargets[k].transform.position);
+                    // METODO ANTIGO: media os lados pela rotacao do personagem.
+                    // Vector3 relativeEnemyPosition = player.transform.InverseTransformPoint(availableTargets[k].transform.position);
+                    if (player.playerCombatManager.currentTarget == null)
+                        continue;
+
+                    Vector3 targetScreenPosition = cameraObject.WorldToViewportPoint(availableTargets[k].characterCombatManager.lockOnTransform.position);
+                    Vector3 currentTargetScreenPosition = cameraObject.WorldToViewportPoint(player.playerCombatManager.currentTarget.characterCombatManager.lockOnTransform.position);
+                    if (targetScreenPosition.z <= 0f)
+                        continue;
+
+                    Vector3 relativeEnemyPosition = targetScreenPosition - currentTargetScreenPosition;
                     var distanceFromLeftTarget = relativeEnemyPosition.x;
                     var distanceFromRightTarget = relativeEnemyPosition.x;
 
-                    if (availableTargets[k] != player.playerCombatManager.currentTarget)
+                    // METODO ANTIGO: descartava todos os alvos diferentes do atual.
+                    // if (availableTargets[k] != player.playerCombatManager.currentTarget)
+                    //     continue;
+                    if (availableTargets[k] == player.playerCombatManager.currentTarget)
                         continue;
 
                     // LADO ESQUERDO
-                    if (relativeEnemyPosition.x <= 0.00 && distanceFromLeftTarget > shortestDistanteOfLeftTarget)
+                    // METODO ANTIGO: if (relativeEnemyPosition.x <= 0.00 && distanceFromLeftTarget > shortestDistanteOfLeftTarget)
+                    if (relativeEnemyPosition.x < 0.00 && distanceFromLeftTarget > shortestDistanteOfLeftTarget)
                     {
                         shortestDistanteOfLeftTarget = distanceFromLeftTarget;
                         leftLockOnTarget = availableTargets[k];
                     }
                     // LADO DIREITO
-                    else if (relativeEnemyPosition.x >= 0.00 && distanceFromRightTarget < shortestDistanceOfRightTarget)
+                    // METODO ANTIGO: else if (relativeEnemyPosition.x >= 0.00 && distanceFromRightTarget < shortestDistanceOfRightTarget)
+                    else if (relativeEnemyPosition.x > 0.00 && distanceFromRightTarget < shortestDistanceOfRightTarget)
                     {
                         shortestDistanceOfRightTarget = distanceFromRightTarget;
                         rightLockOnTarget = availableTargets[k];
@@ -307,7 +325,8 @@ public class PlayerCamera : MonoBehaviour
                 if (player.playerCombatManager.currentTarget != null)
                 {
                     cameraPivotTransform.transform.localPosition = Vector3.SmoothDamp(cameraPivotTransform.transform.localPosition, newLockedCameraHeight, ref velocity, setCameraHeightSpeed);
-                    cameraPivotTransform.transform.localRotation = Quaternion.Slerp(cameraPivotTransform.transform.localRotation, Quaternion.Euler(0, 0, 0), lockOnTargetFollowSpeed); 
+                    // METODO ANTIGO: disputava a rotacao do pivo com HandleRotations durante o lock-on.
+                    // cameraPivotTransform.transform.localRotation = Quaternion.Slerp(cameraPivotTransform.transform.localRotation, Quaternion.Euler(0, 0, 0), lockOnTargetFollowSpeed);
                 }
                 else
                 {
@@ -324,7 +343,8 @@ public class PlayerCamera : MonoBehaviour
             if (player.playerCombatManager.currentTarget != null)
             {
                 cameraPivotTransform.transform.localPosition = newLockedCameraHeight;
-                cameraPivotTransform.transform.localRotation = Quaternion.Euler(0, 0, 0); 
+                // METODO ANTIGO: zerava a rotacao apos 1 segundo e causava o salto da camera.
+                // cameraPivotTransform.transform.localRotation = Quaternion.Euler(0, 0, 0);
             }
             else
             {

@@ -206,7 +206,9 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
             {
                 Vector3 targetDirection = Vector3.zero;
                 targetDirection = PlayerCamera.instance.cameraObject.transform.forward * verticalMovement;
-                targetDirection = PlayerCamera.instance.cameraObject.transform.right * horizontalMovement;
+                // METODO ANTIGO: substituia W/S por A/D e mantinha o personagem virado de lado nas diagonais.
+                // targetDirection = PlayerCamera.instance.cameraObject.transform.right * horizontalMovement;
+                targetDirection += PlayerCamera.instance.cameraObject.transform.right * horizontalMovement;
                 targetDirection.Normalize();
                 targetDirection.y = 0;
 
