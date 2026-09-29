@@ -29,6 +29,8 @@ public class WeaponItem : Item
 
     [Header("Attack Modifiers")]
     public float light_Attack_01_Modifier = 1.1f; // aumento do dano
+    public float heavy_Attack_01_Modifier = 1.4f; // aumento do dano
+    public float charge_Attack_01_Modifier = 2.0f; // aumento do dano
 
     [Header("Stamina Costs")]
     public int baseStaminaCost = 20;
@@ -36,4 +38,5 @@ public class WeaponItem : Item
 
     [Header("Actions")]
     public WeaponItemAction oh_M1_Action; // ONE HAND, MOUSE 1
+    public WeaponItemAction oh_M1Heavy_Action; 
 }

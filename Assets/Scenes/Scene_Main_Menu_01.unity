@@ -1283,9 +1283,17 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 3088478502352794345, guid: 526855b1624f11442973e4e36d2625ed, type: 3}
+      propertyPath: lockedCameraHeight
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3088478502352794345, guid: 526855b1624f11442973e4e36d2625ed, type: 3}
       propertyPath: cameraPivotTransform
       value: 
       objectReference: {fileID: 1878510430}
+    - target: {fileID: 3088478502352794345, guid: 526855b1624f11442973e4e36d2625ed, type: 3}
+      propertyPath: setCameraHeightSpeed
+      value: 0.05
+      objectReference: {fileID: 0}
     - target: {fileID: 3088478502352794345, guid: 526855b1624f11442973e4e36d2625ed, type: 3}
       propertyPath: collideWithLayers.m_Bits
       value: 1
@@ -9981,12 +9989,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8875504117329785717, guid: aa67990f8095df74e86a268dbe5100a2, type: 3}
       propertyPath: weaponItemActions.Array.size
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8875504117329785717, guid: aa67990f8095df74e86a268dbe5100a2, type: 3}
       propertyPath: 'weaponItemActions.Array.data[1]'
       value: 
       objectReference: {fileID: 11400000, guid: df50ad9b96675ba4987084fde133a087, type: 2}
+    - target: {fileID: 8875504117329785717, guid: aa67990f8095df74e86a268dbe5100a2, type: 3}
+      propertyPath: 'weaponItemActions.Array.data[2]'
+      value: 
+      objectReference: {fileID: 11400000, guid: f0ccf71fed5da0442be944c223597410, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

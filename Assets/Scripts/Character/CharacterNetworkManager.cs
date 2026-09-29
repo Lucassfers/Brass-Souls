@@ -25,6 +25,7 @@ public class CharacterNetworkManager : NetworkBehaviour
     public NetworkVariable<bool> isLockedOn = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
     public NetworkVariable<bool> isSprinting = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
     public NetworkVariable<bool> isJumping = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
+    public NetworkVariable<bool> isChargingAttack = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
     
     [Header("Resources")]
     public NetworkVariable<int> currentHealth = new NetworkVariable<int>(0, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
@@ -73,6 +74,12 @@ public class CharacterNetworkManager : NetworkBehaviour
             character.characterCombatManager.currentTarget = null;
         }
     }
+
+    public void OnIsChargingAttackChaged(bool oldStatus, bool newStatus)
+    {
+        character.animator.SetBool("isChargingAttack", isChargingAttack.Value);
+    }
+
     // UM SERVER RPC É UMA FUNÇÃO QUE PODE SER CHAMADA PELO CLIENTE PARA EXECUTAR NO SERVIDOR (NO NOSSO CASO O HOST)
     [ServerRpc]
     public void NotifyTheServerOFActionAnimationServerRpc(ulong clientID, string animationID, bool applyRootMotion)

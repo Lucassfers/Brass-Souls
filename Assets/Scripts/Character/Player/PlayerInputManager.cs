@@ -42,6 +42,10 @@ public class PlayerInputManager : MonoBehaviour
     private bool mouseLockOnReady = true;
     private float nextMouseLockOnSwitchTime;
 
+    [Header("HEAVY ATTACK INPUT")]
+    [SerializeField] bool M1Heavy_Input = false;
+    [SerializeField] bool Hold_M1Heavy_Input = false;
+
 
     private void Awake()
     {
@@ -108,7 +112,12 @@ public class PlayerInputManager : MonoBehaviour
             playerControls.PlayerCamera.Camera.canceled += OnCameraInput;
             playerControls.PlayerActions.Dodge.performed += i => dodgeInput = true;
             playerControls.PlayerActions.Jump.performed += i => jumpInput = true;
+
+            // ATACK INPUTS
             playerControls.PlayerActions.M1.performed += i => M1_Input = true;
+            playerControls.PlayerActions.M1Heavy.performed += i => M1Heavy_Input = true;
+            playerControls.PlayerActions.HoldM1Heavy.performed += i => Hold_M1Heavy_Input = true;
+            playerControls.PlayerActions.HoldM1Heavy.canceled += i => Hold_M1Heavy_Input = false;
 
             // LOCK ON INPUT
             playerControls.PlayerActions.LockOn.performed += i => lockOn_Input = true;
@@ -165,6 +174,8 @@ public class PlayerInputManager : MonoBehaviour
         HandleSprinting();
         HandleJumpInput();
         HandleM1Input();
+        HandleHeavyAttackInput();
+        HandleChargeHeavyAttackInput();
     }
 
     private void HandleLockOnInput()
@@ -396,6 +407,33 @@ public class PlayerInputManager : MonoBehaviour
             player.playerNetworkManager.SetCharacterActionHand(true);
 
             player.playerCombatManager.PerformWeaponBasedAction(weapon.oh_M1_Action, weapon);
+        }
+    }
+
+    private void HandleHeavyAttackInput()
+    {
+        if (M1Heavy_Input)
+        {
+            M1Heavy_Input = false;
+
+            WeaponItem weapon = player.playerInventoryManager.currentRightHandWeapon;
+            if (weapon == null || weapon.oh_M1Heavy_Action == null)
+                return;
+
+            player.playerNetworkManager.SetCharacterActionHand(true);
+
+            player.playerCombatManager.PerformWeaponBasedAction(weapon.oh_M1Heavy_Action, weapon);
+        }
+    }
+
+    private void HandleChargeHeavyAttackInput()
+    {
+        if (player.isPerformingAction)
+        {
+            if (player.playerNetworkManager.isUsingRightHand.Value)
+            {
+                player.playerNetworkManager.isChargingAttack.Value = Hold_M1Heavy_Input;
+            }
         }
     }
 }

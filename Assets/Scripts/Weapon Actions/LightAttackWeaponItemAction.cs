@@ -2,7 +2,7 @@ using UnityEngine;
 
 
 [CreateAssetMenu(menuName = "Character Actions/Weapon Actions/Light Attack Action")]
-public class LightAttackWeaponAction : WeaponItemAction
+public class LightAttackWeaponItemAction : WeaponItemAction
 {
     [SerializeField] string light_Attack_01 = "Main_Light_Attack_01"; // Main = mão principal, main hand
 
