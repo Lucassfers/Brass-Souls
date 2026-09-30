@@ -1,0 +1,344 @@
+using System;
+using System.Linq;
+using TMPro;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.TextCore.LowLevel;
+using UnityEngine.UI;
+
+namespace BrassSouls.UI.Editor
+{
+    /// <summary>Explicit, repeatable prefab migration. It never runs on import or during gameplay.</summary>
+    public static class BrassHudSkinBuilder
+    {
+        public const string HudPath = "Assets/Prefabs/World Managers/Player UI Manager.prefab";
+        public const string ThemePath = "Assets/UI/BrassSouls/HUD/BrassHudTheme.asset";
+        const string SlotPath = "Assets/Prefabs/UI/Quick Slot UI.prefab";
+        static readonly Vector2 Center = new Vector2(.5f, .5f);
+
+        [MenuItem("Tools/Brass Souls/UI/Apply refined HUD")]
+        public static void Apply()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Exit Play Mode before styling the HUD.");
+            BrassHudTheme theme = GetTheme();
+            theme.artwork = BrassHudSpriteAssets.Build();
+            EditorUtility.SetDirty(theme);
+            var slot = PrefabUtility.LoadPrefabContents(SlotPath);
+            try
+            {
+                ((RectTransform)slot.transform).sizeDelta = theme.equipmentSlotSize;
+                StyleSlot((RectTransform)slot.transform, theme, string.Empty, false);
+                PrefabUtility.SaveAsPrefabAsset(slot, SlotPath);
+            }
+            finally { PrefabUtility.UnloadPrefabContents(slot); }
+            var root = PrefabUtility.LoadPrefabContents(HudPath);
+            try { Style(root, theme); PrefabUtility.SaveAsPrefabAsset(root, HudPath); }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+            // Existing scene instances contain layout overrides; migrate their UI without reverting unrelated overrides.
+            foreach (var ui in UnityEngine.Object.FindObjectsByType<PlayerUIManager>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                if (EditorUtility.IsPersistent(ui)) continue;
+                Undo.RegisterFullObjectHierarchyUndo(ui.gameObject, "Refine Brass Souls HUD");
+                Style(ui.gameObject, theme);
+                foreach (var component in ui.GetComponentsInChildren<Component>(true))
+                    if (component && PrefabUtility.IsPartOfPrefabInstance(component)) PrefabUtility.RecordPrefabInstancePropertyModifications(component);
+                EditorSceneManager.MarkSceneDirty(ui.gameObject.scene);
+            }
+            AssetDatabase.SaveAssets();
+        }
+
+        public static BrassHudTheme GetTheme()
+        {
+            if (!AssetDatabase.IsValidFolder("Assets/UI/BrassSouls/HUD")) AssetDatabase.CreateFolder("Assets/UI/BrassSouls", "HUD");
+            var theme = AssetDatabase.LoadAssetAtPath<BrassHudTheme>(ThemePath);
+            if (!theme)
+            {
+                theme = ScriptableObject.CreateInstance<BrassHudTheme>();
+                AssetDatabase.CreateAsset(theme, ThemePath);
+            }
+            if (!theme.displayFont)
+            {
+                const string fontPath = "Assets/UI/BrassSouls/Fonts/Cinzel HUD SDF.asset";
+                theme.displayFont = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(fontPath);
+                if (!theme.displayFont)
+                {
+                    var font = AssetDatabase.LoadAssetAtPath<Font>("Assets/UI/BrassSouls/Fonts/Cinzel-Regular.ttf");
+                    if (!font) throw new InvalidOperationException("Cinzel-Regular.ttf must be imported before applying the HUD.");
+                    var sdf = TMP_FontAsset.CreateFontAsset(font, 64, 6, GlyphRenderMode.SDFAA, 1024, 1024, AtlasPopulationMode.Dynamic, true);
+                    sdf.name = "Cinzel HUD SDF";
+                    AssetDatabase.CreateAsset(sdf, fontPath);
+                    sdf.TryAddCharacters(string.Concat(Enumerable.Range(32, 224).Select(c => (char)c)));
+                    AssetDatabase.AddObjectToAsset(sdf.material, sdf);
+                    foreach (var texture in sdf.atlasTextures)
+                    {
+                        texture.name = "Cinzel HUD Atlas";
+                        AssetDatabase.AddObjectToAsset(texture, sdf);
+                    }
+                    EditorUtility.SetDirty(sdf);
+                    theme.displayFont = sdf;
+                }
+                EditorUtility.SetDirty(theme);
+            }
+            // A dynamic TMP atlas may have been cleared on reload; populate the preserved death text explicitly.
+            if (!theme.displayFont.HasCharacter('Ê'))
+            {
+                if (!theme.displayFont.TryAddCharacters("VOCÊ MORREU"))
+                    throw new InvalidOperationException("HUD display font cannot render the existing death text.");
+                EditorUtility.SetDirty(theme.displayFont);
+            }
+            if (!theme.categoryMaterial)
+            {
+                const string labelPath = "Assets/UI/BrassSouls/Fonts/Cinzel HUD Labels.mat";
+                theme.categoryMaterial = AssetDatabase.LoadAssetAtPath<Material>(labelPath);
+                if (!theme.categoryMaterial)
+                {
+                    var material = new Material(theme.displayFont.material) { name = "Cinzel HUD Labels" };
+                    material.SetColor("_OutlineColor", new Color(.01f, .014f, .018f, .95f));
+                    material.SetFloat("_OutlineWidth", .28f);
+                    material.SetFloat("_FaceDilate", .10f);
+                    material.EnableKeyword("OUTLINE_ON");
+                    AssetDatabase.CreateAsset(material, labelPath);
+                    theme.categoryMaterial = material;
+                }
+                EditorUtility.SetDirty(theme);
+            }
+            return theme;
+        }
+
+        public static void Style(GameObject root, BrassHudTheme theme)
+        {
+            var scaler = root.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1920, 1080);
+            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+            scaler.matchWidthOrHeight = .5f;
+            RectTransform hud = Find(root.transform, "HUD Manager");
+            Stretch(hud);
+            Add<BrassHudSafeArea>(hud.gameObject);
+            RectTransform bars = Find(hud, "Status Bars");
+            var layout = bars.GetComponent<LayoutGroup>();
+            if (layout) layout.enabled = false;
+            Place(bars, new Vector2(0, 1), new Vector2(theme.screenMargin.x, -theme.screenMargin.y), new Vector2(850, 108), new Vector2(0, 1));
+            StyleBar(Find(bars, "Health Bar"), theme, true);
+            StyleBar(Find(bars, "Stamina Bar"), theme, false);
+
+            RectTransform slots = Find(hud, "Quick Slots");
+            Vector2 slotSize = theme.equipmentSlotSize;
+            float centerX = slotSize.x * 1.5f + 18;
+            float bottomY = slotSize.y * .5f + 12;
+            float rowStep = slotSize.y + 4;
+            Place(slots, Vector2.zero, theme.screenMargin + theme.equipmentOffset,
+                new Vector2(centerX * 2, bottomY + rowStep * 2 + slotSize.y * .5f), Vector2.zero);
+            slots.localScale = Vector3.one * theme.equipmentScale;
+            foreach (var group in slots.GetComponentsInChildren<LayoutGroup>(true)) group.enabled = false;
+            Stretch(Find(slots, "Item Slot")); Stretch(Find(slots, "Weapon Slots"));
+            var spell = Find(slots, "Speel Item Quick Slot UI");
+            var item = Find(slots, "Item Quick Slot UI");
+            var left = Find(slots, "Left Weapon Quick Slot UI");
+            var right = Find(slots, "Right Quick Slot UI");
+            Place(left, Vector2.zero, new Vector2(slotSize.x * .5f, bottomY + rowStep), slotSize, Center);
+            Place(right, Vector2.zero, new Vector2(centerX * 2 - slotSize.x * .5f, bottomY + rowStep), slotSize, Center);
+            Place(spell, Vector2.zero, new Vector2(centerX, bottomY + rowStep * 2), slotSize, Center);
+            Place(item, Vector2.zero, new Vector2(centerX, bottomY), slotSize, Center);
+            var leftView = StyleSlot(left, theme, "ESQUERDA", false);
+            var rightView = StyleSlot(right, theme, "DIREITA", true);
+            var spellView = StyleSlot(spell, theme, "MAGIA", false);
+            var itemView = StyleSlot(item, theme, "ITEM", false);
+
+            var manager = hud.GetComponent<PlayerUIHudManager>();
+            var serialized = new SerializedObject(manager);
+            serialized.FindProperty("rightWeaponQuickSlotIcon").objectReferenceValue = rightView.icon;
+            serialized.FindProperty("leftWeaponQuickSlotIcon").objectReferenceValue = leftView.icon;
+            serialized.FindProperty("rightWeaponSlot").objectReferenceValue = rightView;
+            serialized.FindProperty("leftWeaponSlot").objectReferenceValue = leftView;
+            serialized.FindProperty("itemSlot").objectReferenceValue = itemView;
+            serialized.FindProperty("unarmedWeapon").objectReferenceValue = AssetDatabase.LoadAssetAtPath<WeaponItem>("Assets/Data/Items/Weapons/Melee Weapons/Unarmed.asset");
+            var spellArray = serialized.FindProperty("spellSlots");
+            spellArray.arraySize = 1;
+            spellArray.GetArrayElementAtIndex(0).objectReferenceValue = spellView;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+
+            var death = StyleDeath(root.transform, theme);
+            var binding = Add<BrassHudPlayerBinding>(hud.gameObject);
+            binding.hud = manager;
+            binding.death = death;
+            foreach (var graphic in root.GetComponentsInChildren<Graphic>(true)) graphic.raycastTarget = false;
+        }
+
+        // Sprite migration replaces only presentation components. Gameplay Slider/Image references remain valid.
+        static void StyleBar(RectTransform bar, BrassHudTheme theme, bool health)
+        {
+            var art = theme.artwork;
+            float height = health ? 38 : 32;
+            Place(bar, new Vector2(0, 1), new Vector2(46, health ? -4 : -53), new Vector2(health ? theme.healthWidth : theme.staminaWidth, height), new Vector2(0, 1));
+            var stat = new SerializedObject(bar.GetComponent<UI_StatBar>());
+            // Dedicated layout observes maxValue; legacy resizing toggled the whole HUD and reset animations.
+            stat.FindProperty("scaleBarLengthWithStats").boolValue = false;
+            stat.ApplyModifiedPropertiesWithoutUndo();
+            foreach (string name in new[] { "FrameBar", "Handle Slide Area" })
+            { var old = bar.Find(name); if (old) old.gameObject.SetActive(false); }
+            var slider = bar.GetComponent<Slider>();
+            slider.interactable = false;
+            slider.navigation = new Navigation { mode = Navigation.Mode.None };
+            slider.transition = Selectable.Transition.None;
+            var frame = Child(bar, "BS Relic Frame"); Stretch(frame);
+            float capWidth = height * art.barCap.rect.width / art.barCap.rect.height;
+            Color metal = new Color(.80f, .78f, .73f, 1);
+            var cap = SpritePicture(frame, "Left Cap", art.barCap, metal);
+            Place(cap.rectTransform, new Vector2(0, .5f), Vector2.zero, new Vector2(capWidth, height), new Vector2(0, .5f));
+            var end = SpritePicture(frame, "Right Cap", art.barCap, metal);
+            Place(end.rectTransform, new Vector2(1, .5f), Vector2.zero, new Vector2(capWidth, height), new Vector2(0, .5f));
+            end.rectTransform.localScale = new Vector3(-1, 1, 1);
+            var rail = SpritePicture(frame, "Rails", art.barRail, metal);
+            Stretch(rail.rectTransform, capWidth - .5f, 0);
+            var background = bar.Find("Background").GetComponent<Image>();
+            float insetX = capWidth * .86f;
+            float insetY = height * .275f;
+            Stretch(background.rectTransform, insetX, insetY);
+            background.sprite = art.barFill; background.color = new Color(.065f, .045f, .049f, 1);
+            var area = (RectTransform)bar.Find("Fill Area"); Stretch(area, insetX, insetY);
+            var fill = slider.fillRect.GetComponent<Image>();
+            fill.sprite = art.barFill; fill.type = Image.Type.Simple;
+            fill.color = health ? theme.health : theme.stamina;
+            fill.rectTransform.offsetMin = fill.rectTransform.offsetMax = Vector2.zero;
+            var sigil = SpritePicture(bar, "BS Living Sigil", health ? art.healthSeal : art.staminaSeal, Color.white);
+            sigil.preserveAspect = true;
+            Place(sigil.rectTransform, new Vector2(0, .5f), new Vector2(-25, 0), Vector2.one * (health ? 50 : 42), Center);
+            var present = Add<BrassStatPresentation>(bar.gameObject);
+            present.health = health; present.emblem = sigil;
+            if (health)
+            {
+                var trail = SpritePicture(area, "BS Recent Damage", art.barFill, theme.recentDamage);
+                Stretch(trail.rectTransform); trail.transform.SetAsFirstSibling(); present.damageTrail = trail.rectTransform;
+            }
+            frame.SetAsLastSibling(); sigil.transform.SetAsLastSibling();
+            var sizing = Add<BrassBarLayout>(bar.gameObject); sizing.theme = theme; sizing.health = health; sizing.Refresh();
+            slider.SetValueWithoutNotify(slider.value);
+        }
+
+        static BrassQuickSlotView StyleSlot(RectTransform slot, BrassHudTheme theme, string caption, bool selected)
+        {
+            var art = theme.artwork;
+            var old = slot.GetComponent<Image>(); if (old) { old.color = Color.clear; old.raycastTarget = false; }
+            var well = SpritePicture(slot, "BS Obsidian Well", art.slotWell, Color.white);
+            Stretch(well.rectTransform, 4, 5); well.transform.SetAsFirstSibling();
+            var frame = Child(slot, "BS Engraved Frame"); Stretch(frame);
+            var halves = MirroredFrame(frame, art.slotFrameHalf, Color.white);
+            var content = Child(slot, "BS Content"); Stretch(content, 12, 12);
+            var oldSigil = slot.Find("BS Empty Sigil"); if (oldSigil) oldSigil.SetParent(content, false);
+            // Retain the old objects for prefab context, but never use them as empty-item placeholders.
+            var sigilTransform = content.Find("BS Empty Sigil");
+            var sigil = sigilTransform ? sigilTransform.GetComponent<Graphic>() : null;
+            if (sigil) sigil.gameObject.SetActive(false);
+            var icon = Find(slot, "Item Icon").GetComponent<Image>();
+            icon.transform.SetParent(content, false);
+            icon.gameObject.SetActive(true); icon.preserveAspect = true; icon.raycastTarget = false; icon.color = Color.white;
+            icon.enabled = icon.sprite != null;
+            // An outline offset made narrow weapon silhouettes appear tilted. The sprite now stands on its own.
+            var outline = icon.GetComponent<Outline>(); if (outline) outline.enabled = false;
+            var active = Child(slot, "BS Selected"); Stretch(active);
+            // Selection previously doubled the entire metal frame. Keep only a quiet navigation marker.
+            foreach (string name in new[] { "Left", "Right" })
+            { var overlay = active.Find(name); if (overlay) overlay.gameObject.SetActive(false); }
+            var marker = SpritePicture(active, "Selection Marker", art.rule, new Color(.65f, .59f, .46f, .65f));
+            Place(marker.rectTransform, new Vector2(.5f, 0), new Vector2(0, -24), new Vector2(26, 2), Center);
+            var selection = Add<CanvasGroup>(active.gameObject); selection.alpha = selected ? 1 : 0; selection.blocksRaycasts = false;
+            var label = Label(slot, "BS Category", caption, theme, 16, 1.3f, theme.ivory);
+            label.fontStyle = FontStyles.Bold;
+            Place(label.rectTransform, new Vector2(.5f, 0), new Vector2(0, -12), new Vector2(108, 18), Center);
+            var cycle = Label(slot, "BS Cycle", string.Empty, theme, 12, 1.5f, theme.ivory);
+            Place(cycle.rectTransform, new Vector2(.5f, 1), new Vector2(0, 9), new Vector2(72, 16), Center);
+            var view = Add<BrassQuickSlotView>(slot.gameObject);
+            view.theme = theme; view.icon = icon; view.frame = halves[0]; view.frameMirror = halves[1]; view.emptySigil = sigil;
+            view.contentArea = content; view.selection = selection; view.cycleLabel = cycle;
+            view.SetItem(icon.sprite, icon.sprite != null); view.SetSelected(selected);
+            foreach (var graphic in slot.GetComponentsInChildren<Graphic>(true)) graphic.raycastTarget = false;
+            return view;
+        }
+
+        static BrassDeathPresentation StyleDeath(Transform root, BrassHudTheme theme)
+        {
+            var art = theme.artwork;
+            Stretch(Find(root, "Pop Up Manager"));
+            RectTransform popup = Find(root, "You Died Pop Up"); Stretch(popup);
+            var group = Add<CanvasGroup>(popup.gameObject); group.alpha = 0; group.blocksRaycasts = false; group.interactable = false;
+            var legacyBackground = popup.Find("Background"); if (legacyBackground) legacyBackground.gameObject.SetActive(false);
+            var backdrop = Child(popup, "BS Veil"); Stretch(backdrop); backdrop.SetAsFirstSibling();
+            var veil = Picture(backdrop, "Dimmer", new Color(.008f, .011f, .016f, theme.deathDarkness)); Stretch(veil.rectTransform);
+            var vignette = SpritePicture(backdrop, "Vignette", art.vignette, Color.white); Stretch(vignette.rectTransform);
+            var mist = SpritePicture(backdrop, "Ash Haze", art.deathMist, new Color(.66f, .61f, .61f, theme.deathMistOpacity));
+            Place(mist.rectTransform, Center, Vector2.zero, new Vector2(1700, 570), Center);
+            var composition = Child(popup, "BS Epitaph");
+            Place(composition, Center, new Vector2(0, -30), new Vector2(1000, 380), Center);
+            var title = Find(popup, "You Died Pop Up Text").GetComponent<TextMeshProUGUI>();
+            var echo = Find(popup, "You Died Background Text").GetComponent<TextMeshProUGUI>();
+            echo.transform.SetParent(composition, false); title.transform.SetParent(composition, false);
+            StyleText(title, theme, 72, theme.deathTextSpacing.x, theme.deathLettering); StyleText(echo, theme, 72, 18, theme.deathLettering);
+            title.enableAutoSizing = true; title.fontSizeMin = 38; title.fontSizeMax = 72;
+            echo.enableAutoSizing = true; echo.fontSizeMin = 38; echo.fontSizeMax = 72;
+            Place(title.rectTransform, Center, new Vector2(0, -13), new Vector2(960, 120), Center);
+            Place(echo.rectTransform, Center, new Vector2(0, -13), new Vector2(980, 120), Center);
+            echo.alpha = 0;
+            var crest = SpritePicture(composition, "Severed Ember", art.deathCrest, new Color(.80f, .75f, .68f, 1));
+            crest.preserveAspect = true;
+            Place(crest.rectTransform, Center, new Vector2(0, 140), new Vector2(164, 164), Center);
+            var line = SpritePicture(composition, "Epitaph Rule", art.rule, Color.white);
+            Place(line.rectTransform, Center, new Vector2(0, -92), new Vector2(640, 3), Center);
+            var manager = Find(root, "Pop Up Manager").GetComponent<PlayerUIPopUpManager>();
+            var view = Add<BrassDeathPresentation>(manager.gameObject);
+            view.theme = theme; view.root = group; view.title = title; view.echo = echo;
+            view.backdrop = Add<CanvasGroup>(backdrop.gameObject); view.lettering = Add<CanvasGroup>(composition.gameObject);
+            view.composition = composition; view.mist = mist.rectTransform;
+            var serialized = new SerializedObject(manager);
+            serialized.FindProperty("deathPresentation").objectReferenceValue = view;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            popup.gameObject.SetActive(false);
+            return view;
+        }
+
+        static Image SpritePicture(Transform parent, string name, Sprite sprite, Color color)
+        {
+            var image = Picture(parent, name, color); image.sprite = sprite; image.type = Image.Type.Simple;
+            return image;
+        }
+
+        static Image[] MirroredFrame(RectTransform parent, Sprite half, Color color)
+        {
+            var result = new Image[2];
+            for (int i = 0; i < 2; i++)
+            {
+                var image = SpritePicture(parent, i == 0 ? "Left" : "Right", half, color);
+                var rect = image.rectTransform;
+                Stretch(rect);
+                rect.anchorMin = new Vector2(i * .5f, 0); rect.anchorMax = new Vector2((i + 1) * .5f, 1);
+                rect.localScale = new Vector3(i == 0 ? 1 : -1, 1, 1);
+                result[i] = image;
+            }
+            return result;
+        }
+
+        static T Add<T>(GameObject go) where T : Component { var c = go.GetComponent<T>(); return c ? c : go.AddComponent<T>(); }
+        static RectTransform Find(Transform root, string name) => root.GetComponentsInChildren<RectTransform>(true).First(t => t.name == name);
+        static RectTransform Child(Transform parent, string name)
+        {
+            var existing = parent.Find(name) as RectTransform; if (existing) return existing;
+            var go = new GameObject(name, typeof(RectTransform)); go.layer = 5; go.transform.SetParent(parent, false); return (RectTransform)go.transform;
+        }
+        static Image Picture(Transform parent, string name, Color color)
+        { var g = Add<Image>(Child(parent, name).gameObject); g.color = color; g.raycastTarget = false; return g; }
+        static TMP_Text Label(Transform parent, string name, string text, BrassHudTheme theme, float size, float spacing, Color color)
+        { var t = Add<TextMeshProUGUI>(Child(parent, name).gameObject); t.text = text; StyleText(t, theme, size, spacing, color); if (theme.categoryMaterial) t.fontSharedMaterial = theme.categoryMaterial; return t; }
+        static void StyleText(TMP_Text text, BrassHudTheme theme, float size, float spacing, Color color)
+        {
+            text.font = theme.displayFont; text.fontSize = size; text.enableAutoSizing = false; text.characterSpacing = spacing;
+            text.color = color; text.fontStyle = FontStyles.Normal; text.alignment = TextAlignmentOptions.Center;
+            text.raycastTarget = false; text.enableVertexGradient = false; text.margin = Vector4.zero;
+            text.textWrappingMode = TextWrappingModes.NoWrap;
+        }
+        static void Place(RectTransform t, Vector2 anchor, Vector2 position, Vector2 size, Vector2 pivot)
+        { t.anchorMin = t.anchorMax = anchor; t.pivot = pivot; t.sizeDelta = size; t.anchoredPosition = position; t.localScale = Vector3.one; t.localRotation = Quaternion.identity; }
+        static void Stretch(RectTransform t, float x = 0, float y = 0)
+        { t.anchorMin = Vector2.zero; t.anchorMax = Vector2.one; t.pivot = Center; t.offsetMin = new Vector2(x, y); t.offsetMax = new Vector2(-x, -y); t.localScale = Vector3.one; t.localRotation = Quaternion.identity; }
+    }
+}

@@ -5,7 +5,6 @@ using TMPro;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace BrassSouls.UI.Editor
@@ -13,7 +12,6 @@ namespace BrassSouls.UI.Editor
     /// <summary>Repeatable, explicit editor styling; never runs on import or at runtime.</summary>
     public static class BrassUIStyler
     {
-        const string HudPath="Assets/Prefabs/World Managers/Player UI Manager.prefab";
         const string SlotPath="Assets/Prefabs/Save Slot (0).prefab";
         static readonly Color Brass=new Color(.52f,.39f,.22f,1);
         static readonly Color Ivory=new Color(.76f,.72f,.62f,1);
@@ -23,80 +21,8 @@ namespace BrassSouls.UI.Editor
         [MenuItem("Tools/Brass Souls/UI/Apply HUD skin")]
         public static void ApplyHud()
         {
-            RequireEditMode();
-            var root=PrefabUtility.LoadPrefabContents(HudPath);
-            try { StyleHud(root); PrefabUtility.SaveAsPrefabAsset(root,HudPath); }
-            finally { PrefabUtility.UnloadPrefabContents(root); }
-            foreach(var hud in UnityEngine.Object.FindObjectsByType<PlayerUIManager>(FindObjectsInactive.Include,FindObjectsSortMode.None))
-            {
-                StyleHud(hud.gameObject);
-                PrefabUtility.RecordPrefabInstancePropertyModifications(hud);
-                EditorSceneManager.MarkSceneDirty(hud.gameObject.scene);
-            }
-            AssetDatabase.SaveAssets();
-        }
-
-        static void StyleHud(GameObject root)
-        {
-            Scaler(root.GetComponent<CanvasScaler>());
-            var hud=Find(root.transform,"HUD Manager"); Stretch(hud);
-            Add<CanvasGroup>(hud.gameObject);
-            Add<BrassHudVisibility>(hud.gameObject);
-            var bars=Find(root.transform,"Status Bars");
-            var layout=bars.GetComponent<VerticalLayoutGroup>(); if(layout) layout.enabled=false;
-            Place(bars,new Vector2(0,1),new Vector2(54,-52),new Vector2(450,86),new Vector2(0,1));
-            StyleBar(Find(bars,"Health Bar"),true);
-            StyleBar(Find(bars,"Stamina Bar"),false);
-            foreach(var text in root.GetComponentsInChildren<TMP_Text>(true))
-            {
-                Text(text,52,9,TextAlignmentOptions.Center);
-                text.color=text.name.Contains("Background")?new Color(.35f,.15f,.1f,.17f):new Color(.66f,.35f,.22f);
-                Stretch(text.rectTransform);
-            }
-            var death=Find(root.transform,"You Died Pop Up");
-            death.anchorMin=new Vector2(0,.5f); death.anchorMax=new Vector2(1,.5f);
-            death.sizeDelta=new Vector2(0,180); death.anchoredPosition=Vector2.zero;
-            var back=death.GetComponentInChildren<Image>(true);
-            if(back){Stretch(back.rectTransform); back.sprite=null; back.color=new Color(.008f,.009f,.011f,.88f);back.raycastTarget=false;}
-        }
-
-        static void StyleBar(RectTransform bar,bool hp)
-        {
-            Place(bar,new Vector2(0,1),new Vector2(36,hp?-4:-40),new Vector2(hp?392:308,hp?23:19),new Vector2(0,1));
-            var stat=new SerializedObject(bar.GetComponent<UI_StatBar>());
-            stat.FindProperty("scaleBarLengthWithStats").boolValue=false;
-            stat.ApplyModifiedPropertiesWithoutUndo();
-            var slider=bar.GetComponent<Slider>();
-            slider.interactable=false;
-            slider.navigation=new Navigation { mode=Navigation.Mode.None };
-            slider.transition=Selectable.Transition.None;
-            var background=bar.Find("Background").GetComponent<Image>();
-            Stretch(background.rectTransform,4,3); background.sprite=null; background.color=new Color(.025f,.024f,.022f,1); background.raycastTarget=false;
-            var area=bar.Find("Fill Area") as RectTransform; Stretch(area,8,5);
-            var fill=slider.fillRect.GetComponent<Image>();
-            fill.sprite=null; fill.type=Image.Type.Simple; fill.color=hp?new Color(.49f,.14f,.18f):new Color(.30f,.41f,.23f);
-            fill.raycastTarget=false;
-            fill.rectTransform.offsetMin=Vector2.zero; fill.rectTransform.offsetMax=Vector2.zero;
-            Add<BrassFillShading>(fill.gameObject);
-            if(slider.handleRect) slider.handleRect.gameObject.SetActive(false);
-            var handleArea=bar.Find("Handle Slide Area"); if(handleArea) handleArea.gameObject.SetActive(false);
-            var frame=Metal(bar,"BS Forged Frame",hp?BrassGraphic.Shape.Reservoir:BrassGraphic.Shape.EnergyRail,Brass);
-            Stretch(frame.rectTransform); frame.transform.SetAsLastSibling();
-            var emblem=Metal(bar,"BS Vital Mechanism",hp?BrassGraphic.Shape.Vitality:BrassGraphic.Shape.Flywheel,Brass);
-            Place(emblem.rectTransform,new Vector2(0,.5f),new Vector2(-22,0),new Vector2(hp?30:24,hp?30:24),Center);
-            var presentation=Add<BrassStatPresentation>(bar.gameObject); presentation.health=hp; presentation.emblem=emblem;
-            if(hp)
-            {
-                var trail=CreateImage(area,"BS Recent Damage",new Color(.56f,.36f,.19f,.7f));
-                Stretch(trail.rectTransform); trail.transform.SetAsFirstSibling();
-                presentation.damageTrail=trail.rectTransform;
-            }
-            var highlight=CreateImage(fill.transform,"BS Reservoir Glint",new Color(1,.8f,.55f,.17f));
-            highlight.rectTransform.anchorMin=new Vector2(0,1); highlight.rectTransform.anchorMax=Vector2.one;
-            highlight.rectTransform.pivot=new Vector2(.5f,1); highlight.rectTransform.sizeDelta=new Vector2(0,1);
-            highlight.rectTransform.anchoredPosition=Vector2.zero;
-            foreach(var graphic in bar.GetComponentsInChildren<Graphic>(true)) graphic.raycastTarget=false;
-            EditorUtility.SetDirty(bar.gameObject);
+            // Preserve the existing menu command as an alias for the sprite HUD builder.
+            BrassHudSkinBuilder.Apply();
         }
 
         [MenuItem("Tools/Brass Souls/UI/Apply title and menu skin")]
