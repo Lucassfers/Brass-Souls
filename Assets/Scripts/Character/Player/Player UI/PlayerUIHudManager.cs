@@ -1,9 +1,24 @@
 using UnityEngine;
+using UnityEngine.UI;
+using BrassSouls.UI;
+using Unity.Netcode;
 
 public class PlayerUIHudManager : MonoBehaviour
 {
+    [Header("STAT BARS")]
     [SerializeField] UI_StatBar healthBar;
     [SerializeField] UI_StatBar staminaBar;
+
+    [Header("QUICK SLOTS")]
+    [SerializeField] Image rightWeaponQuickSlotIcon;
+    [SerializeField] Image leftWeaponQuickSlotIcon;
+
+    [Header("QUICK SLOT PRESENTATION")]
+    [SerializeField] BrassQuickSlotView rightWeaponSlot;
+    [SerializeField] BrassQuickSlotView leftWeaponSlot;
+    [SerializeField] BrassQuickSlotView[] spellSlots;
+    [SerializeField] BrassQuickSlotView itemSlot;
+    [SerializeField] WeaponItem unarmedWeapon;
 
     public void RefreshHUD()
     {
@@ -31,5 +46,74 @@ public class PlayerUIHudManager : MonoBehaviour
     public void SetMaxStaminaValue(int maxStamina)
     {
         staminaBar.SetMaxStat(maxStamina);
+    }
+
+    public void SetRightWeaponQuickSlotIcon(int weaponID)
+    {
+        SetWeaponIcon(weaponID, rightWeaponQuickSlotIcon, rightWeaponSlot, true);
+    }
+
+    public void SetLeftWeaponQuickSlotIcon(int weaponID)
+    {
+        SetWeaponIcon(weaponID, leftWeaponQuickSlotIcon, leftWeaponSlot, false);
+    }
+
+    // Keep the original network callbacks and Image references. The view adds states around them.
+    void SetWeaponIcon(int weaponID, Image icon, BrassQuickSlotView view, bool rightHand)
+    {
+        var database = WorldItemDatabase.Instance;
+        WeaponItem weapon = database ? database.GetWeaponByID(weaponID) : null;
+        // The title-scene database can be gone while the persistent player still owns its equipped item.
+        // Read only this client's inventory; remote players must never drive the local HUD.
+        if (!weapon)
+        {
+            var net = NetworkManager.Singleton;
+            var owner = net && net.IsListening && net.LocalClient != null ? net.LocalClient.PlayerObject : null;
+            var inventory = owner ? owner.GetComponent<PlayerInventoryManager>() : null;
+            var equippedItem = inventory ? (rightHand ? inventory.currentRightHandWeapon : inventory.currentLeftHandWeapon) : null;
+            if (equippedItem && equippedItem.itemID == weaponID) weapon = equippedItem;
+        }
+        var empty = unarmedWeapon ? unarmedWeapon : database ? database.unarmedWeapon : null;
+        bool equipped = weapon && (!empty || weapon.itemID != empty.itemID);
+        Sprite sprite = equipped ? weapon.itemIcon : null;
+        if (icon)
+        {
+            icon.sprite = sprite;
+            icon.enabled = sprite != null;
+            icon.gameObject.SetActive(true);
+            icon.preserveAspect = true;
+        }
+        if (view) view.SetItem(sprite, equipped);
+    }
+
+    public void SetSelectedWeapon(bool rightHand)
+    {
+        if (rightWeaponSlot) rightWeaponSlot.SetSelected(rightHand);
+        if (leftWeaponSlot) leftWeaponSlot.SetSelected(!rightHand);
+    }
+
+    public void SetWeaponCycle(bool rightHand, int index, int count)
+    {
+        var view = rightHand ? rightWeaponSlot : leftWeaponSlot;
+        if (view) view.SetCycle(index, count);
+    }
+
+    // The project has no spell inventory yet. These entry points accept its future data without coupling it to the skin.
+    public void SetSpellQuickSlotIcon(int index, Sprite sprite)
+    {
+        if (spellSlots == null || index < 0 || index >= spellSlots.Length || !spellSlots[index]) return;
+        spellSlots[index].SetItem(sprite, sprite != null);
+    }
+
+    public void SetSelectedSpellSlot(int index)
+    {
+        if (spellSlots == null) return;
+        for (int i = 0; i < spellSlots.Length; i++)
+            if (spellSlots[i]) spellSlots[i].SetSelected(i == index);
+    }
+
+    public void SetItemQuickSlotIcon(Sprite sprite)
+    {
+        if (itemSlot) itemSlot.SetItem(sprite, sprite != null);
     }
 }

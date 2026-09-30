@@ -44,18 +44,21 @@ public class CharacterNetworkManager : NetworkBehaviour
 
     public void CheckHP(int oldValue, int newValue)
     {
-        if (currentHealth.Value <= 0)
-        {
-            character.StartCoroutine(character.ProcessDeathEvent());
-        }
-
-        // IMPEDIR QUE O PLAYER SE CURE ALÉM DO MÁXIMO DE VIDA
         if (character.IsOwner)
         {
-            if (currentHealth.Value > maxHealth.Value)
+            // Normalizar antes da morte evita alternar entre zero e um máximo negativo.
+            int validHealth = Mathf.Clamp(currentHealth.Value, 0, Mathf.Max(0, maxHealth.Value));
+            if (currentHealth.Value != validHealth)
             {
-                currentHealth.Value = maxHealth.Value;
+                currentHealth.Value = validHealth;
+                // O Netcode chama OnValueChanged imediatamente; a nova chamada trata a morte.
+                return;
             }
+        }
+
+        if (currentHealth.Value <= 0 && !character.isDead.Value)
+        {
+            character.StartCoroutine(character.ProcessDeathEvent());
         }
     }
 

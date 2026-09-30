@@ -23,7 +23,8 @@ public class CharacterStatsManager : MonoBehaviour
     {
         float health = 0;
 
-        health = vitality * 15;
+        // Atributos editados no Inspector ou carregados do save não geram máximos negativos.
+        health = Mathf.Max(0, vitality) * 15f;
 
         return Mathf.RoundToInt(health);
     }
@@ -32,7 +33,7 @@ public class CharacterStatsManager : MonoBehaviour
     {
         float stamina = 0;
 
-        stamina = endurance * 10;
+        stamina = Mathf.Max(0, endurance) * 10f;
 
         return Mathf.RoundToInt(stamina);
     }

@@ -7,10 +7,6 @@ using System.Collections;
 
 public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
 {
-    [Header("DEBUG MENU")]
-    [SerializeField] bool respawnCharacter = false;
-    [SerializeField] bool switchRightWeapon = false;
-
     [HideInInspector] public PlayerAnimatorManager playerAnimatorManager;
     [HideInInspector] public PlayerLocomotionManager playerLocomotionManager;
     [HideInInspector] public PlayerNetworkManager playerNetworkManager;
@@ -47,7 +43,6 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
         // REGENERA A STAMINA DO PLAYER AQUI
         playerStatsManager.RegenerateStamina();
 
-        DebugMenu();
     }
 
     protected override void LateUpdate()
@@ -156,7 +151,7 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
 
     public override IEnumerator ProcessDeathEvent(bool manuallySelectDeathAnimation = false)
     {
-        if (IsOwner)
+        if (IsOwner && !isDead.Value)
         {
             PlayerUIManager.instance.playerUIPopUpManager.SendYouDiedPopUp();
         }
@@ -223,21 +218,6 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
         if (playerNetworkManager.isLockedOn.Value)
         {
             playerNetworkManager.OnLockOnTargetIDChange(0, playerNetworkManager.currentTargetNetworkObjectID.Value);
-        }
-    }
-
-    public void DebugMenu()
-    {
-        if (respawnCharacter)
-        {
-            respawnCharacter = false;
-            ReviveCharacter();
-        }
-
-        if (switchRightWeapon)
-        {
-            switchRightWeapon = false;
-            playerEquipmentManager.SwitchRightWeapon();
         }
     }
 }

@@ -321,6 +321,15 @@ public class WorldSaveGameManager : MonoBehaviour
 
     public IEnumerator LoadWorldScene()
     {
+        // StartHost pode falhar (por exemplo, se a porta ja estiver ocupada).
+        // Mantenha o menu aberto em vez de carregar um mundo sem jogador.
+        if (player == null || !player.IsSpawned || !player.IsOwner)
+        {
+            Debug.LogError("Nao foi possivel entrar no mundo: o jogador local ainda nao foi criado. " +
+                "Verifique se a sessao de rede iniciou e se a porta do host esta livre.", this);
+            yield break;
+        }
+
         // ESSE PRA UMA CENA APENAS
         AsyncOperation loadOperation = SceneManager.LoadSceneAsync(worldSceneIndex);
 

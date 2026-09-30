@@ -1,9 +1,12 @@
 using UnityEngine;
 using TMPro;
 using System.Collections;
+using BrassSouls.UI;
 
 public class PlayerUIPopUpManager : MonoBehaviour
 {
+    [Header("Death presentation")]
+    [SerializeField] BrassDeathPresentation deathPresentation;
     [Header("YOU DIED Pop Up")]
     [SerializeField] GameObject youDiedPopUpGameObject;
     [SerializeField] TextMeshProUGUI youDiedPopUpBackgroundText;
@@ -12,6 +15,13 @@ public class PlayerUIPopUpManager : MonoBehaviour
 
     public void SendYouDiedPopUp()
     {
+        // The dedicated view owns the full sequence; serialized legacy fields remain for older prefabs.
+        if (deathPresentation)
+        {
+            deathPresentation.Show();
+            return;
+        }
+        StopAllCoroutines();
         // ATIVA OS EFEITOS DE PÓS-PROCESSAMENTO
 
         youDiedPopUpGameObject.SetActive(true);
