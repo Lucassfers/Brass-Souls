@@ -81,10 +81,14 @@ public class CharacterManager : NetworkBehaviour
 
     public virtual IEnumerator ProcessDeathEvent(bool manuallySelectDeathAnimation = false)
     {
+        if (isDead.Value)
+            yield break;
+
         if (IsOwner)
         {
-            characterNetworkManager.currentHealth.Value = 0;
+            // Marcar primeiro: mudar a vida pode chamar CheckHP novamente no mesmo instante.
             isDead.Value = true;
+            characterNetworkManager.currentHealth.Value = 0;
 
             // RESETE QUAISQUER FLAGS AQUI QUE PRECISAM SER RESETADAS
             // NADA AQUI AINDA

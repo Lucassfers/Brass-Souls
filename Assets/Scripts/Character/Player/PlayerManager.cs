@@ -156,7 +156,7 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
 
     public override IEnumerator ProcessDeathEvent(bool manuallySelectDeathAnimation = false)
     {
-        if (IsOwner)
+        if (IsOwner && !isDead.Value)
         {
             PlayerUIManager.instance.playerUIPopUpManager.SendYouDiedPopUp();
         }
