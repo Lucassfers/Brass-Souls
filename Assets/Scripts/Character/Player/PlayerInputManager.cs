@@ -137,16 +137,28 @@ public class PlayerInputManager : MonoBehaviour
         playerControls.Enable();
     }
 
+    private void OnDisable()
+    {
+        playerControls?.Disable();
+        ResetInputs();
+    }
+
     private void OnDestroy()
     {
         // A CENA ANTIGA É DESTRUIDA, IMPORTANTE PARA NÃO HAVER EXCESSO DE MEMORIA
         SceneManager.activeSceneChanged -= OnSceneChange;
+        playerControls?.Disable();
+        playerControls?.Dispose();
+        playerControls = null;
+
+        if (instance == this)
+            instance = null;
     }
 
     // SE MINIMIZAR O JOGO PARA DE LER OS INPUTS
     private void OnApplicationFocus(bool focus)
     {
-        if (enabled)
+        if (enabled && playerControls != null)
         {
             if (focus)
             {
@@ -155,6 +167,7 @@ public class PlayerInputManager : MonoBehaviour
             else
             {
                 playerControls.Disable();
+                ResetInputs();
             }
         }
     }
@@ -166,6 +179,14 @@ public class PlayerInputManager : MonoBehaviour
 
     private void HandleAllInputs()
     {
+        // A cena pode ativar o input antes do spawn, ou depois que a sessao termina.
+        // Somente o jogador local conectado pode consumir inputs e escrever na rede.
+        if (player == null || !player.IsSpawned || !player.IsOwner || player.playerNetworkManager == null)
+        {
+            ResetInputs();
+            return;
+        }
+
         HandleLockOnInput();
         HandleLockOnSwitchTargetInput();
         HandleMovementInput();
@@ -176,6 +197,25 @@ public class PlayerInputManager : MonoBehaviour
         HandleM1Input();
         HandleHeavyAttackInput();
         HandleChargeHeavyAttackInput();
+    }
+
+    private void ResetInputs()
+    {
+        // Nao execute comandos acumulados no menu/carregamento no proximo spawn.
+        movementInput = cameraInput = mouseLockOnDelta = Vector2.zero;
+        horizontalInput = verticalInput = moveAmount = 0f;
+        cameraHorizontalInput = cameraVerticalInput = 0f;
+        dodgeInput = sprintInput = jumpInput = M1_Input = false;
+        M1Heavy_Input = Hold_M1Heavy_Input = false;
+        lockOn_Input = lockOn_Left_Input = lockOn_Right_Input = false;
+        mouseLockOnReady = true;
+        nextMouseLockOnSwitchTime = 0f;
+
+        if (lockOnCoroutine != null)
+        {
+            StopCoroutine(lockOnCoroutine);
+            lockOnCoroutine = null;
+        }
     }
 
     private void HandleLockOnInput()
