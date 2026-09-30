@@ -25,6 +25,8 @@ public class PlayerInputManager : MonoBehaviour
     [SerializeField] bool sprintInput = false;
     [SerializeField] bool jumpInput = false;
     [SerializeField] bool M1_Input  = false;
+    [SerializeField] bool switch_Right_Weapon_Input  = false;
+    [SerializeField] bool switch_Left_Weapon_Input  = false;
 
     [Header("LOCK ON INPUT")]
     [SerializeField] bool lockOn_Input = false;
@@ -110,8 +112,11 @@ public class PlayerInputManager : MonoBehaviour
             playerControls.PlayerMovement.Movement.performed += i => movementInput = i.ReadValue<Vector2>();
             playerControls.PlayerCamera.Camera.performed += OnCameraInput;
             playerControls.PlayerCamera.Camera.canceled += OnCameraInput;
+
             playerControls.PlayerActions.Dodge.performed += i => dodgeInput = true;
             playerControls.PlayerActions.Jump.performed += i => jumpInput = true;
+            playerControls.PlayerActions.SwitchRightWeapon.performed += i => switch_Right_Weapon_Input = true;
+            playerControls.PlayerActions.SwitchLeftWeapon.performed += i => switch_Left_Weapon_Input = true;
 
             // ATACK INPUTS
             playerControls.PlayerActions.M1.performed += i => M1_Input = true;
@@ -197,6 +202,8 @@ public class PlayerInputManager : MonoBehaviour
         HandleM1Input();
         HandleHeavyAttackInput();
         HandleChargeHeavyAttackInput();
+        HandleSwitchRightWeaponInput();
+        HandleSwitchLeftWeaponInput();
     }
 
     private void ResetInputs()
@@ -207,6 +214,7 @@ public class PlayerInputManager : MonoBehaviour
         cameraHorizontalInput = cameraVerticalInput = 0f;
         dodgeInput = sprintInput = jumpInput = M1_Input = false;
         M1Heavy_Input = Hold_M1Heavy_Input = false;
+        switch_Right_Weapon_Input = switch_Left_Weapon_Input = false;
         lockOn_Input = lockOn_Left_Input = lockOn_Right_Input = false;
         mouseLockOnReady = true;
         nextMouseLockOnSwitchTime = 0f;
@@ -474,6 +482,24 @@ public class PlayerInputManager : MonoBehaviour
             {
                 player.playerNetworkManager.isChargingAttack.Value = Hold_M1Heavy_Input;
             }
+        }
+    }
+
+    private void HandleSwitchRightWeaponInput()
+    {
+        if (switch_Right_Weapon_Input)
+        {
+            switch_Right_Weapon_Input = false;
+            player.playerEquipmentManager.SwitchRightWeapon();
+        }
+    }
+
+    private void HandleSwitchLeftWeaponInput()
+    {
+        if (switch_Left_Weapon_Input)
+        {
+            switch_Left_Weapon_Input = false;
+            player.playerEquipmentManager.SwitchLeftWeapon();
         }
     }
 }
