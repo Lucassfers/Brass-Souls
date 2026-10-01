@@ -28,9 +28,12 @@ public class WeaponItem : Item
     public float poiseDamage = 10;
 
     [Header("Attack Modifiers")]
-    public float light_Attack_01_Modifier = 1.1f; // aumento do dano
+    public float light_Attack_01_Modifier = 1f; // aumento do dano
+    public float light_Attack_02_Modifier = 1.2f; // aumento do dano
     public float heavy_Attack_01_Modifier = 1.4f; // aumento do dano
+    public float heavy_Attack_02_Modifier = 1.6f; // aumento do dano
     public float charge_Attack_01_Modifier = 2.0f; // aumento do dano
+    public float charge_Attack_02_Modifier = 2.2f; // aumento do dano
 
     [Header("Stamina Costs")]
     public int baseStaminaCost = 20;
