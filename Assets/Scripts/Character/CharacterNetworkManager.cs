@@ -14,6 +14,7 @@ public class CharacterNetworkManager : NetworkBehaviour
     public float networkRotationSmoothTime = 0.1f;
 
     [Header("Animator")]
+    public NetworkVariable<bool> isMoving = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
     public NetworkVariable<float> horizontalMovement = new NetworkVariable<float>(0f, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
     public NetworkVariable<float> verticalMovement = new NetworkVariable<float>(0f, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
     public NetworkVariable<float> moveAmount = new NetworkVariable<float>(0f, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
@@ -81,6 +82,11 @@ public class CharacterNetworkManager : NetworkBehaviour
     public void OnIsChargingAttackChaged(bool oldStatus, bool newStatus)
     {
         character.animator.SetBool("isChargingAttack", isChargingAttack.Value);
+    }
+
+    public void OnIsMovingChanged(bool oldStatus, bool newStatus)
+    {
+        character.animator.SetBool("isMoving", isMoving.Value);
     }
 
     // UM SERVER RPC É UMA FUNÇÃO QUE PODE SER CHAMADA PELO CLIENTE PARA EXECUTAR NO SERVIDOR (NO NOSSO CASO O HOST)
