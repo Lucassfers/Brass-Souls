@@ -71,13 +71,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 823090800000000003}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.331573129, y: 0.940547347, z: -0.07365609, w: -0.00219585234}
-  m_LocalPosition: {x: -1.10684633, y: 0.289804846, z: 2.237091}
+  m_LocalRotation: {x: -0.33157313, y: 0.94054735, z: -0.07365609, w: -0.0021958523}
+  m_LocalPosition: {x: -1.1068463, y: 0.28980485, z: 2.237091}
   m_LocalScale: {x: 100, y: 100, z: 100}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 5499004102920412362}
-  m_LocalEulerAnglesHint: {x: 8.04844, y: 177.411713, z: 320.9795}
+  m_LocalEulerAnglesHint: {x: 8.04844, y: 177.41171, z: 320.9795}
 --- !u!114 &4714486220931299726
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -72336,7 +72336,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  GlobalObjectIdHash: 3745592000
+  GlobalObjectIdHash: 4288309405
   InScenePlacedSourceGlobalObjectIdHash: 3745592000
   DeferredDespawnTick: 0
   Ownership: 1
@@ -72375,6 +72375,11 @@ MonoBehaviour:
   networkPositionVelocity: {x: 0, y: 0, z: 0}
   networkPositionSmoothTime: 0.1
   networkRotationSmoothTime: 0.1
+  isMoving:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 0
   horizontalMovement:
     UpdateTraits:
       MinSecondsBetweenUpdates: 0
@@ -72390,6 +72395,11 @@ MonoBehaviour:
       MinSecondsBetweenUpdates: 0
       MaxSecondsBetweenUpdates: 0
     m_InternalValue: 0
+  currentTargetNetworkObjectID:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 0
   isLockedOn:
     UpdateTraits:
       MinSecondsBetweenUpdates: 0
@@ -72401,6 +72411,11 @@ MonoBehaviour:
       MaxSecondsBetweenUpdates: 0
     m_InternalValue: 0
   isJumping:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 0
+  isChargingAttack:
     UpdateTraits:
       MinSecondsBetweenUpdates: 0
       MaxSecondsBetweenUpdates: 0
@@ -72557,13 +72572,9 @@ MonoBehaviour:
   characterAnimatorManager: {fileID: 0}
   characterCombatManager: {fileID: 0}
   characterSoundFXManager: {fileID: 0}
+  characterLocomotionManager: {fileID: 0}
+  characterGroup: 0
   isPerformingAction: 0
-  isGrounded: 1
-  applyRootMotion: 0
-  canRotate: 1
-  canMove: 1
-  respawnCharacter: 0
-  switchRightWeapon: 0
   playerAnimatorManager: {fileID: 0}
   playerLocomotionManager: {fileID: 0}
   playerNetworkManager: {fileID: 0}
@@ -72583,10 +72594,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f6d77c2ca0e177041995e75ab53ef8c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  ShowTopMostFoldoutHeaderGroup: 1
+  lastAttackAnimationPerformed: 
   currentTarget: {fileID: 0}
   currentAttackType: 0
   lockOnTransform: {fileID: 3265379560948166410}
   currentWeaponBeingUsed: {fileID: 0}
+  canComboWithMainHandWeapon: 0
 --- !u!114 &-434536970015983482
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -72621,6 +72635,10 @@ MonoBehaviour:
   yVelocity: {x: 0, y: 0, z: 0}
   groundedYVelocity: -20
   fallStartYVelocity: -5
+  isRolling: 0
+  canRotate: 1
+  canMove: 1
+  isGrounded: 1
   verticalMovement: 0
   horizontalMovement: 0
   moveAmount: 0
@@ -72690,6 +72708,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f979d9702bfd554bbefbe7fc2954751, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  applyRootMotion: 0
   lastDamageAnimationPlayed: 
   hit_Forward_Medium_01: Hit_Forward_Medium_01
   hit_Forward_Medium_02: Hit_Forward_Medium_02
@@ -72715,6 +72734,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0e9ada9c3e2d1c44a9b949ad4475d92, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  damageGrunts:
+  - {fileID: 8300000, guid: 9712f28e5c92fe446aba5991c531866b, type: 3}
+  - {fileID: 8300000, guid: e7a54e7319a45604cba6ad88a0e4b264, type: 3}
+  - {fileID: 8300000, guid: 6aecdb1822eed65418c8e1276386c96a, type: 3}
+  - {fileID: 8300000, guid: d58b2cdd1db345a408c3bb0c28183dd8, type: 3}
+  - {fileID: 8300000, guid: 701fb286dfbf9da47962a72634946190, type: 3}
+  - {fileID: 8300000, guid: 40e546c541d1e4c4cad2dc03226d6990, type: 3}
+  - {fileID: 8300000, guid: e3e87a47363e8534a9fc335d68cc1f0e, type: 3}
+  - {fileID: 8300000, guid: 6a4978ced38b8fa458399a7c65f27e10, type: 3}
+  attackGrunts:
+  - {fileID: 8300000, guid: 0e823f208059a02488ddbf612cdfebca, type: 3}
+  - {fileID: 8300000, guid: 160eba0a9d9242f46b4df6d0e29b0edc, type: 3}
+  - {fileID: 8300000, guid: 4caae054f6271ee4ea2e9486a33c40eb, type: 3}
+  - {fileID: 8300000, guid: 22116d4b5a7e3154b9f6cdc55c5b515d, type: 3}
+  - {fileID: 8300000, guid: 2a946e04bcd188a44a89e39624e3a558, type: 3}
+  - {fileID: 8300000, guid: a4a638d2996bda24cbc305f9369eec64, type: 3}
+  - {fileID: 8300000, guid: 81341f3eaae524448b76e3e06f67e635, type: 3}
+  - {fileID: 8300000, guid: 57da749f473bb124c87378dab31d5d83, type: 3}
+  - {fileID: 8300000, guid: b094e3c0e97a9d941aff7457eb31d0e6, type: 3}
+  - {fileID: 8300000, guid: aedc169a8eec23d4a8773e875d87fa4a, type: 3}
 --- !u!143 &6693204342018579262
 CharacterController:
   m_ObjectHideFlags: 0

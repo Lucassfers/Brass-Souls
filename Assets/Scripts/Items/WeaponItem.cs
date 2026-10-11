@@ -42,4 +42,7 @@ public class WeaponItem : Item
     [Header("Actions")]
     public WeaponItemAction oh_M1_Action; // ONE HAND, MOUSE 1
     public WeaponItemAction oh_M1Heavy_Action; 
+
+    [Header("Sword Swing Sounds")]
+    public AudioClip[] swordSwingSounds;
 }

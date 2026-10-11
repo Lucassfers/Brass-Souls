@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec55eea3b17e6d640a899bcb63e81b83, type: 3}
+  m_Name: BrassHudTheme
+  m_EditorClassIdentifier: 
+  artwork: {fileID: 11400000, guid: e029940a023539a40a8508cedcf30823, type: 2}
+  slotFrameTint: {r: 0.74, g: 0.72, b: 0.66, a: 1}
+  categoryMaterial: {fileID: 2100000, guid: 789474d7cf57ab14d8ba266ed2afe355, type: 2}
+  healthReferenceMax: 225
+  staminaReferenceMax: 100
+  manaReferenceMax: 100
+  healthGrowthPerPoint: 0.65
+  staminaGrowthPerPoint: 1.2
+  manaGrowthPerPoint: 1
+  minimumBarWidth: 160
+  maximumBarWidth: 780
+  brass: {r: 0.65, g: 0.49, b: 0.28, a: 1}
+  wornBrass: {r: 0.3, g: 0.24, b: 0.16, a: 1}
+  ivory: {r: 0.87, g: 0.8, b: 0.65, a: 1}
+  coal: {r: 0.025, g: 0.032, b: 0.032, a: 0.94}
+  health: {r: 0.76, g: 0.22, b: 0.24, a: 1}
+  stamina: {r: 0.42, g: 0.65, b: 0.38, a: 1}
+  recentDamage: {r: 0.68, g: 0.37, b: 0.26, a: 0.9}
+  spell: {r: 0.48, g: 0.63, b: 0.7, a: 1}
+  statFrameTint: {r: 0.78, g: 0.76, b: 0.7, a: 1}
+  mana: {r: 0.36, g: 0.53, b: 0.66, a: 1}
+  healthHeight: 18
+  staminaHeight: 14
+  manaHeight: 14
+  statBarGap: 5
+  statBarOffsetX: 30
+  statMedallionSize: 28
+  displayFont: {fileID: 11400000, guid: 839cd13eddf0bb14f9562905f6713656, type: 2}
+  screenMargin: {x: 48, y: 48}
+  equipmentOffset: {x: 48, y: 0}
+  equipmentSlotSize: {x: 84, y: 112}
+  healthWidth: 460
+  staminaWidth: 368
+  manaWidth: 332
+  equipmentScale: 1
+  deathFadeIn: 1.6
+  deathHold: 3.4
+  deathFadeOut: 1.5
+  deathDarkness: 0.8
+  deathLettering: {r: 0.84, g: 0.47, b: 0.35, a: 1}
+  deathTextSpacing: {x: 7, y: 12}
+  deathScale: {x: 0.975, y: 1.018}
+  deathMistOpacity: 0.28

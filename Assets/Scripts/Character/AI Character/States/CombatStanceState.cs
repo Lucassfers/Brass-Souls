@@ -26,19 +26,38 @@ public class CombatStanceState : AIState
         if (aiCharacter.isPerformingAction)
             return this;
 
+        // NOVO - PERSEGUICAO CONTINUA (2026-10-07): validar o alvo antes de medir a distancia.
+        if (aiCharacter.aiCharacterCombatManager.currentTarget == null)
+            return SwitchState(aiCharacter, aiCharacter.idle);
+
         if (!aiCharacter.navMeshAgent.enabled)
             aiCharacter.navMeshAgent.enabled = true;
 
-        if (!aiCharacter.aiCharacterNetworkManager.isMoving.Value)
+        // ANTES - PERSEGUICAO CONTINUA (2026-10-07): estar parado bastava para iniciar
+        // outro giro, mesmo quando o player ja tinha se afastado e era preciso andar.
+        // if (!aiCharacter.aiCharacterNetworkManager.isMoving.Value)
+        Vector3 directionToTarget = aiCharacter.aiCharacterCombatManager.currentTarget.transform.position
+            - aiCharacter.transform.position;
+        directionToTarget.y = 0;
+        bool isWithinStoppingDistance = directionToTarget.sqrMagnitude <=
+            aiCharacter.navMeshAgent.stoppingDistance * aiCharacter.navMeshAgent.stoppingDistance;
+
+        if (isWithinStoppingDistance && !aiCharacter.aiCharacterNetworkManager.isMoving.Value)
         {
             if (aiCharacter.aiCharacterCombatManager.viewableAngle < -30 || aiCharacter.aiCharacterCombatManager.viewableAngle > 30)
                 aiCharacter.aiCharacterCombatManager.PivotTowardsTarget(aiCharacter);
+
+            // NOVO - GIRO/COLISAO (2026-10-07): antes continuava ate a navegacao/ataque
+            // no mesmo Tick em que o giro era iniciado. Remover este bloco restaura isso.
+            if (aiCharacter.isPerformingAction)
+                return this;
         }
 
         aiCharacter.aiCharacterLocomotionManager.RotateTowardsAgent(aiCharacter);
 
-        if (aiCharacter.aiCharacterCombatManager.currentTarget == null)
-            return SwitchState(aiCharacter, aiCharacter.idle);
+        // ANTES - PERSEGUICAO CONTINUA (2026-10-07): verificacao movida para o inicio do Tick.
+        // if (aiCharacter.aiCharacterCombatManager.currentTarget == null)
+        //     return SwitchState(aiCharacter, aiCharacter.idle);
 
         if (!hasAttack)
         {

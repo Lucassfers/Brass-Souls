@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class AICharacterCombatManager : CharacterCombatManager
 {
+    protected AICharacterManager aiCharacter;
     [Header("Action Recovery")]
     public float actionRevoryTimer = 0f;
 
@@ -17,6 +18,14 @@ public class AICharacterCombatManager : CharacterCombatManager
 
     [Header("Attack Rotation Speed")]
     public float attackRotationSpeed = 25f;
+
+    protected override void Awake()
+    {
+        base.Awake();
+
+        aiCharacter = GetComponent<AICharacterManager>();
+        lockOnTransform = GetComponentInChildren<LockOnTransform>().transform;
+    }
 
     public void FindATargetViaLineOfSight(AICharacterManager aiCharacter)
     {
@@ -107,15 +116,15 @@ public class AICharacterCombatManager : CharacterCombatManager
         }
     }
     
-    public void RotateTowardsTargetWhilstAttackin(AICharacterManager aiCharacter)
+    public void RotateTowardsTargetWhilstAttacking(AICharacterManager aiCharacter)
     {
         if (currentTarget == null)
             return;
         
-        if (!aiCharacter.canRotate)
+        if (!aiCharacter.aiCharacterLocomotionManager.canRotate)
             return;
         
-        if (aiCharacter.isPerformingAction)
+        if (!aiCharacter.isPerformingAction)
             return;
 
         Vector3 targetDirection = currentTarget.transform.position - aiCharacter.transform.position;

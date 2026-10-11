@@ -52,7 +52,12 @@ public class AICharacterManager : CharacterManager
 
     private void ProcessStateMachine()
     {
-        AIState nextState = currentState?.Tick(this);
+        // ANTES - GIRO/COLISAO (2026-10-07): retomava a IA ainda durante a saida do giro.
+        // AIState nextState = currentState?.Tick(this);
+        AICharacterAnimatorManager aiAnimator = characterAnimatorManager as AICharacterAnimatorManager;
+        AIState nextState = aiAnimator != null && aiAnimator.IsPivoting
+            ? currentState
+            : currentState?.Tick(this);
 
         if (nextState != null)
         {

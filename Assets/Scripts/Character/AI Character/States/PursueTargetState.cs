@@ -14,6 +14,9 @@ public class PursueTargetState : AIState
         if (aiCharacter.characterCombatManager.currentTarget == null)
             return SwitchState(aiCharacter, aiCharacter.idle);
 
+        // ANTES - PERSEGUICAO CONTINUA (2026-10-07): cada mudanca de direcao do alvo
+        // podia iniciar outro giro antes de calcular o caminho, impedindo a aproximacao.
+        /*
         // Girar parado antes de deixar o NavMeshAgent orientar a perseguição.
         if (!aiCharacter.aiCharacterNetworkManager.isMoving.Value)
         {
@@ -21,6 +24,10 @@ public class PursueTargetState : AIState
             if (aiCharacter.isPerformingAction)
                 return this;
         }
+        */
+
+        // NOVO - PERSEGUICAO CONTINUA: na perseguicao, RotateTowardsAgent orienta
+        // o corpo enquanto ele anda. O giro parado fica a cargo do CombatStanceState.
 
         // CERTIFICA DE QUE NOSSO AGENTE NAVMESH ESTÁ ATIVO, SE NÃO ESTIVER, ATIVE-O
         if (!aiCharacter.navMeshAgent.enabled)

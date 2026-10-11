@@ -9862,15 +9862,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9173329989347738131, guid: 63bc9fd106d175248b78e6eb2df74760, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9173329989347738131, guid: 63bc9fd106d175248b78e6eb2df74760, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9173329989347738131, guid: 63bc9fd106d175248b78e6eb2df74760, type: 3}
       propertyPath: m_AnchorMin.x
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9191046904558308666, guid: 63bc9fd106d175248b78e6eb2df74760, type: 3}
       propertyPath: m_AnchoredPosition.x

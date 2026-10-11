@@ -28,9 +28,16 @@ MonoBehaviour:
   eterDamage: 0
   poiseDamage: 25
   light_Attack_01_Modifier: 1.1
+  light_Attack_02_Modifier: 1.2
   heavy_Attack_01_Modifier: 1.4
+  heavy_Attack_02_Modifier: 1.6
   charge_Attack_01_Modifier: 2
+  charge_Attack_02_Modifier: 2.2
   baseStaminaCost: 20
   lightAttackStaminaCostMultiplier: 1
   oh_M1_Action: {fileID: 11400000, guid: df50ad9b96675ba4987084fde133a087, type: 2}
   oh_M1Heavy_Action: {fileID: 11400000, guid: f0ccf71fed5da0442be944c223597410, type: 2}
+  swordSwingSounds:
+  - {fileID: 8300000, guid: 1337a290b9c1cce4297a693c783e4a7d, type: 3}
+  - {fileID: 8300000, guid: 2774fec9f82367f48894ed8101f32b13, type: 3}
+  - {fileID: 8300000, guid: b49701e88cc9d1244b5b165542d4b313, type: 3}

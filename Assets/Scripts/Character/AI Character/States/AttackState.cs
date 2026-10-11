@@ -22,6 +22,8 @@ public class AttackState : AIState
         if (aiCharacter.aiCharacterCombatManager.currentTarget.isDead.Value)
             return SwitchState(aiCharacter, aiCharacter.idle);
 
+        aiCharacter.aiCharacterCombatManager.RotateTowardsTargetWhilstAttacking(aiCharacter);
+
         aiCharacter.characterAnimatorManager.UpdateAnimatorMovementParameters(0, 0, false);
 
         if (willPerformCombo && !hasPerformedCombo)
@@ -34,13 +36,14 @@ public class AttackState : AIState
             }
         }
 
+        if (aiCharacter.isPerformingAction)
+            return this;
+
         if (!hasPerformedAttack)
         {
             if (aiCharacter.aiCharacterCombatManager.actionRevoryTimer > 0)
                 return this;
 
-            if (aiCharacter.isPerformingAction)
-                return this;
 
             PerformAttack(aiCharacter);
 

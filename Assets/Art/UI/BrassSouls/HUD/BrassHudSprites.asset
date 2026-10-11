@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4aa6b465c63ec24a82e77dfb6a49306, type: 3}
+  m_Name: BrassHudSprites
+  m_EditorClassIdentifier: 
+  slotFrameHalf: {fileID: 500207321, guid: 716b0d072f96e744299ca038b60749ac, type: 3}
+  slotWell: {fileID: 1039835827, guid: 938eff03c4d175a49a601fde47e6604e, type: 3}
+  barCap: {fileID: 1745505402, guid: 1b616b5085d775e4983fa749024e22eb, type: 3}
+  barRail: {fileID: 41727, guid: 1b616b5085d775e4983fa749024e22eb, type: 3}
+  barFill: {fileID: 1340528294, guid: de9c11cd1a9b7b24aae8441995719ef5, type: 3}
+  barFrameHalf: {fileID: 1713118106, guid: 843498f4919f4ae45a83e4d1ef8a9ecb, type: 3}
+  statFrameHalf: {fileID: -1507700162, guid: b980b6133a698c64dadc4ddf1af08cf1, type: 3}
+  statMedallionHalf: {fileID: -308996839, guid: 5cbdd8792a8bc784eb358ce3d405c2f2, type: 3}
+  statFill: {fileID: -118363149, guid: e88f9e1350c1baa48855f8c60c1c6264, type: 3}
+  statFillInsets: {x: 0.22004505, y: 0.19672132}
+  healthSeal: {fileID: -1302466727, guid: 5a5da01d177835745ab4aa590d82d0ec, type: 3}
+  staminaSeal: {fileID: 2143904518, guid: 332cc2222580d0040b83a9943841c939, type: 3}
+  sword: {fileID: -1742905261, guid: 1f42b5179cd72f047bbf34fc29db4fc4, type: 3}
+  spell: {fileID: 701199403, guid: 857b41c8e18d749479b25b4f336c78a6, type: 3}
+  item: {fileID: 1675612094, guid: 6a98966f2a9c6314199f8557330d6af8, type: 3}
+  deathCrest: {fileID: 766377835, guid: 922034c6fb1d5b44f985deae44d44b8f, type: 3}
+  deathMist: {fileID: 295016679, guid: 94e3ebdab6d8e3e4282c455d40cac168, type: 3}
+  vignette: {fileID: -739265287, guid: bc13d25f2b226444db2aea9787bc52d5, type: 3}
+  rule: {fileID: -1306226462, guid: cc35bdd8c45830243b4545f14c675293, type: 3}
+  iconBounds:
+  - sprite: {fileID: -1742905261, guid: 1f42b5179cd72f047bbf34fc29db4fc4, type: 3}
+    visiblePixels:
+      serializedVersion: 2
+      x: 0.000012460127
+      y: 0
+      width: 147.80223
+      height: 462.1882
+  - sprite: {fileID: 701199403, guid: 857b41c8e18d749479b25b4f336c78a6, type: 3}
+    visiblePixels:
+      serializedVersion: 2
+      x: 0.0000062300637
+      y: 0.0000031150319
+      width: 310.30304
+      height: 456.88037
+  - sprite: {fileID: 1675612094, guid: 6a98966f2a9c6314199f8557330d6af8, type: 3}
+    visiblePixels:
+      serializedVersion: 2
+      x: 0
+      y: 0.0000031150319
+      width: 264.98245
+      height: 434.01596
+  - sprite: {fileID: 21300000, guid: c3986009ab4b420449a7e1d1d37ba0a1, type: 3}
+    visiblePixels:
+      serializedVersion: 2
+      x: 245
+      y: 26
+      width: 151
+      height: 548

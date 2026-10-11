@@ -117,7 +117,7 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
     // HandleGroundedMovement é a função que vai lidar com o movimento do player quando ele estiver no chão, como andar, correr, pular, etc
     private void HandleGroundedMovement()
     {
-        if (!player.canMove)
+        if (!canMove)
         {
             //HandleActionMovement();
             return;
@@ -169,7 +169,7 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
 
     private void HandleFreeFallMovement()
     {
-        if (!player.isGrounded)
+        if (!isGrounded)
         {
             Vector3 freeFallDirection;
             freeFallDirection = PlayerCamera.instance.transform.forward * PlayerInputManager.instance.verticalInput;
@@ -197,7 +197,7 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
         if (player.isDead.Value)
             return;
 
-        if (!player.canRotate)
+        if (!canRotate)
             return;
 
         if (player.playerNetworkManager.isLockedOn.Value)
@@ -336,7 +336,7 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
         if (player.playerNetworkManager.isJumping.Value)
             return;
 
-        if (!player.isGrounded)
+        if (!isGrounded)
             return;
         // Se estivermos usando a arma com as duas mãos, execute a animação de salto com as duas mãos; caso contrário, execute a animação com uma mão (a fazer).
         // player.playerAnimatorManager.PlayTargetActionAnimation("Main_Jump_Lift_01", false);
