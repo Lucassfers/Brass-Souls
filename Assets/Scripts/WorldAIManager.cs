@@ -13,7 +13,7 @@ public class WorldAIManager : MonoBehaviour
     [SerializeField] bool spawnCharacters = false;
 
     [Header("Characters")]
-    [SerializeField] GameObject[] aiCharacters;
+    [SerializeField] List<AICharacterSpawner> aiCharacterSpawners;
     [SerializeField] List<GameObject> spawnedInCharacters;
 
     private void Awake()
@@ -28,46 +28,13 @@ public class WorldAIManager : MonoBehaviour
         }
     }
 
-    private void Start()
+
+    public void SpawnCharacter(AICharacterSpawner aiCharacterSpawner)
     {
         if (NetworkManager.Singleton.IsServer)
-        {
-            StartCoroutine(WaitForSceneToLoadThenSpawnCharacters());
-        }
-    }
-
-    private void Update()
-    {
-        if (spawnCharacters)
-        {
-            spawnCharacters = false;
-            SpawnAllCharacters();
-        }
-        
-        if (despawnCharacters)
-        {
-            despawnCharacters = false;
-            DespawnAllCharacters();
-        }
-    }
-
-    private IEnumerator WaitForSceneToLoadThenSpawnCharacters()
-    {
-        while (!SceneManager.GetActiveScene().isLoaded)
-        {
-            yield return null;
-        }
-
-        SpawnAllCharacters();
-    }
-
-    private void SpawnAllCharacters()
-    {
-        foreach (var character in aiCharacters)
-        {
-            GameObject instantiatedCharacter = Instantiate(character);
-            instantiatedCharacter.GetComponent<NetworkObject>().Spawn();
-            spawnedInCharacters.Add(instantiatedCharacter);
+        {            
+            aiCharacterSpawners.Add(aiCharacterSpawner);
+            aiCharacterSpawner.AttemptToSpawnCharacter();
         }
     }
 
