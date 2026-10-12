@@ -1,3 +1,15 @@
+// PASSOS NO GIRO PROCEDURAL (2026-10-11)
+// O que mudou:
+// - Novo Update: mede a velocidade de giro real do inimigo e envia ao parametro "TurnDirection"
+//   do Enemy.controller. Com ele parado e girando, a Base Layer toca TurnInPlace_Left/Right
+//   (clip Turn90, so para as pernas). Quem gira o corpo continua sendo AICharacterLocomotionManager.
+// - Enemy.controller (Base Layer): parametro TurnDirection, estados TurnInPlace_Left/Right e
+//   transicoes com Idle/Locomation. Os estados Turn_* antigos (tag Pivot) nao foram alterados.
+// Como voltar para a logica antiga:
+// - Comente o bloco "MÉTODO NOVO" deste arquivo. Sem ele, TurnDirection fica em 0 e os estados
+//   TurnInPlace nunca sao usados. Nada mais neste arquivo foi alterado.
+// - Opcional: apagar no Animator os estados TurnInPlace_Left/Right e o parametro TurnDirection.
+
 using UnityEngine;
 
 public class AICharacterAnimatorManager : CharacterAnimatorManager
@@ -14,6 +26,45 @@ public class AICharacterAnimatorManager : CharacterAnimatorManager
 
         aiCharacter = GetComponent<AICharacterManager>();
     }
+
+    // ===== MÉTODO NOVO - INÍCIO =====
+    [Header("Turn In Place (passos, so visual)")]
+    [Tooltip("Velocidade de giro (graus/s) que equivale a TurnDirection = 1. Use o mesmo valor do Idle Turn Speed.")]
+    [SerializeField, Min(1f)] private float turnStepFullSpeed = 120f;
+    [Tooltip("Suavizacao do parametro TurnDirection, em segundos.")]
+    [SerializeField, Range(0f, 0.5f)] private float turnStepDampTime = 0.1f;
+
+    private static readonly int turnDirectionHash = Animator.StringToHash("TurnDirection");
+    private float lastYaw;
+    private bool hasLastYaw;
+
+    // Mede quanto o corpo girou de verdade neste frame e envia ao Animator.
+    // Roda em todos os clientes (nao precisa de rede): no remoto, a rotacao vem da sincronizacao.
+    // O clip so mexe as pernas: a rotacao dele e ignorada pelo OnAnimatorMove (estados sem tag Pivot).
+    private void Update()
+    {
+        if (aiCharacter == null || aiCharacter.animator == null)
+            return;
+
+        float yaw = aiCharacter.transform.eulerAngles.y;
+        float deltaTime = Time.deltaTime;
+        if (!hasLastYaw || deltaTime <= 0f)
+        {
+            lastYaw = yaw;
+            hasLastYaw = true;
+            return;
+        }
+
+        float angularSpeed = Mathf.DeltaAngle(lastYaw, yaw) / deltaTime;
+        lastYaw = yaw;
+
+        float turnDirection = 0f;
+        if (!aiCharacter.isPerformingAction && !aiCharacter.aiCharacterNetworkManager.isMoving.Value)
+            turnDirection = Mathf.Clamp(angularSpeed / turnStepFullSpeed, -1f, 1f);
+
+        aiCharacter.animator.SetFloat(turnDirectionHash, turnDirection, turnStepDampTime, deltaTime);
+    }
+    // ===== MÉTODO NOVO - FIM =====
 
     // ANTES - GIRO/COLISAO (2026-10-07): root motion sem limite e aplicado tambem nos clientes.
     /*
