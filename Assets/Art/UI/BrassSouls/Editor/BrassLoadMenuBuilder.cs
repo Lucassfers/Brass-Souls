@@ -242,7 +242,8 @@ namespace BrassSouls.UI.Editor
             hintRow.childControlWidth = hintRow.childControlHeight = true; hintRow.childForceExpandWidth = hintRow.childForceExpandHeight = false;
             var hintLoad = Hint(hints, "BS Hint Load", "Enter", 68, "Carregar");
             var hintDelete = Hint(hints, "BS Hint Delete", "Del", 48, "Excluir");
-            Hint(hints, "BS Hint Back", "Esc", 48, "Voltar");
+            // "Voltar" stays only as the VOLTAR button (mouse, focus without saves, last slot down); Esc still works.
+            var oldBackHint = hints.Find("BS Hint Back"); if (oldBackHint) oldBackHint.gameObject.SetActive(false);
 
             // Delete dialog: last sibling so it covers heading, list and footer.
             var popup = Find(load, "Delete Character Slot Pop Up");
