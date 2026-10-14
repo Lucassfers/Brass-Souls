@@ -5,6 +5,9 @@ public class CharacterNetworkManager : NetworkBehaviour
 {
     CharacterManager character;
 
+    [Header("Active")]
+    public NetworkVariable<bool> isActive = new NetworkVariable<bool>(true, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
+
     [Header("Position")]
     // VECTOR3 É USADO PARA GUARDAR A POSIÇÃO DO PERSONAGEM, QUATERNION É USADO PARA GUARDAR A ROTAÇÃO DO PERSONAGEM
     public NetworkVariable<Vector3> networkPostion = new NetworkVariable<Vector3>(Vector3.zero, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
@@ -87,6 +90,11 @@ public class CharacterNetworkManager : NetworkBehaviour
     public void OnIsMovingChanged(bool oldStatus, bool newStatus)
     {
         character.animator.SetBool("isMoving", isMoving.Value);
+    }
+
+    public virtual void OnIsActiveChanged(bool oldStatus, bool newStatus)
+    {
+        gameObject.SetActive(isActive.Value);
     }
 
     // UM SERVER RPC É UMA FUNÇÃO QUE PODE SER CHAMADA PELO CLIENTE PARA EXECUTAR NO SERVIDOR (NO NOSSO CASO O HOST)

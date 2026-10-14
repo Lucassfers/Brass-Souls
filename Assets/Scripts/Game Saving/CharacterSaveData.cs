@@ -13,6 +13,7 @@ public class CharacterSaveData
     [Header("Time Played")]
     public float secondsPlayed;
 
+
     // PERGUNTA: PORQUE NÃO USAR UM VECTOR3?
     // REPOSTA: PORQUE O VECTOR3 NÃO É SERIALIZABLE, ENTÃO NÃO PODE SER REFERENCIADO DENTRO DE UM SAVE FILE, ENTÃO TEMOS QUE USAR FLOATS SEPARADOS PARA CADA COORDENADA
     [Header("World Coordinates")]
@@ -27,4 +28,15 @@ public class CharacterSaveData
     [Header("Stats")]
     public int vitality;
     public int endurance;
+    
+    [Header("Bosses")]
+    public SerializableDictionary<int, bool> bossesAwakened;    // O INT É O ID DO BOSS, O BOOL É O STATUS DE DESPERTADO
+    public SerializableDictionary<int, bool> bossesDefeated;    // O INT É O ID DO BOSS, O BOOL É O STATUS DE DERROTADO
+
+    public CharacterSaveData()
+    {
+        bossesAwakened = new SerializableDictionary<int, bool>();
+        bossesDefeated = new SerializableDictionary<int, bool>();
+    }
+
 }
