@@ -9,7 +9,7 @@ namespace BrassSouls.UI
     public sealed class BrassGraphic : MaskableGraphic
     {
         // Keep serialized IDs so existing menu prefabs retain their original appearance.
-        public enum Shape { Rule = 2, Atmosphere = 5, Panel = 6 }
+        public enum Shape { Rule = 2, Atmosphere = 5, Panel = 6, Ornament = 7, Diamond = 8, Fade = 9, Glow = 10 }
         public Shape shape = Shape.Panel;
 
         protected override void OnPopulateMesh(VertexHelper vh)
@@ -40,6 +40,39 @@ namespace BrassSouls.UI
                 Diamond(vh, r.center, 3, brass);
                 return;
             }
+            if (shape == Shape.Ornament)
+            {
+                // Divider with a hollow lozenge: fading rails, two studs and a small core.
+                Vector2 c = r.center;
+                Quad(vh, r.xMin, c.y, c.x - 30, c.y + 1, Color.clear, brass);
+                Quad(vh, c.x + 30, c.y, r.xMax, c.y + 1, brass, Color.clear);
+                Diamond(vh, c + Vector2.left * 21, 2, brass);
+                Diamond(vh, c + Vector2.right * 21, 2, brass);
+                Vector2 left = c + Vector2.left * 9, top = c + Vector2.up * 9, right = c + Vector2.right * 9, bottom = c + Vector2.down * 9;
+                Line(vh, left, top, 1.2f, brass); Line(vh, top, right, 1.2f, brass);
+                Line(vh, right, bottom, 1.2f, brass); Line(vh, bottom, left, 1.2f, brass);
+                Diamond(vh, c, 3, brass);
+                return;
+            }
+            if (shape == Shape.Diamond)
+            {
+                Diamond(vh, r.center, Mathf.Min(r.width, r.height) * .5f, brass);
+                return;
+            }
+            Color fade = new Color(brass.r, brass.g, brass.b, 0);
+            if (shape == Shape.Fade)
+            {
+                Quad(vh, r.xMin, r.yMin, r.xMax, r.yMax, brass, fade);
+                return;
+            }
+            if (shape == Shape.Glow)
+            {
+                // Soft band strongest at the left edge, fading right and towards top/bottom.
+                float y = r.center.y;
+                Corners(vh, new Vector2(r.xMin, r.yMin), new Vector2(r.xMin, y), new Vector2(r.xMax, y), new Vector2(r.xMax, r.yMin), fade, brass, fade, fade);
+                Corners(vh, new Vector2(r.xMin, y), new Vector2(r.xMin, r.yMax), new Vector2(r.xMax, r.yMax), new Vector2(r.xMax, y), brass, fade, fade, fade);
+                return;
+            }
             float cut = 6;
             Vector2 a0 = new Vector2(r.xMin + cut, r.yMin), a1 = new Vector2(r.xMax - cut, r.yMin);
             Vector2 a2 = new Vector2(r.xMax, r.yMin + cut), a3 = new Vector2(r.xMax, r.yMax - cut);
@@ -61,6 +94,12 @@ namespace BrassSouls.UI
             int n=vh.currentVertCount;
             vh.AddVert(new Vector2(x0,y0),left,Vector2.zero); vh.AddVert(new Vector2(x0,y1),left,Vector2.zero);
             vh.AddVert(new Vector2(x1,y1),right,Vector2.zero); vh.AddVert(new Vector2(x1,y0),right,Vector2.zero);
+            vh.AddTriangle(n,n+1,n+2); vh.AddTriangle(n,n+2,n+3);
+        }
+        static void Corners(VertexHelper vh,Vector2 a,Vector2 b,Vector2 c,Vector2 d,Color ca,Color cb,Color cc,Color cd)
+        {
+            int n=vh.currentVertCount;
+            vh.AddVert(a,ca,Vector2.zero); vh.AddVert(b,cb,Vector2.zero); vh.AddVert(c,cc,Vector2.zero); vh.AddVert(d,cd,Vector2.zero);
             vh.AddTriangle(n,n+1,n+2); vh.AddTriangle(n,n+2,n+3);
         }
         static void Line(VertexHelper vh,Vector2 a,Vector2 b,float width,Color c)
