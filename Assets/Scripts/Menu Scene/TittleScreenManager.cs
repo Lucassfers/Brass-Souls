@@ -13,12 +13,13 @@ public class TittleScreenManager : MonoBehaviour
     [SerializeField] Button loadMenuReturnButton;
     [SerializeField] Button mainMenuLoadGameButton;
     [SerializeField] Button mainMenuNewGameButton;
-    [SerializeField] Button deleteCharacterPopUpConfirmButton;
 
     [Header("Pop Ups")]
     [SerializeField] GameObject noCharacterSlotsPopUp;
     [SerializeField] Button noCharacterSlotsOkayButton;
-    [SerializeField] GameObject deleteCharacterSlotPopUp;
+
+    [Header("Load Menu")]
+    [SerializeField] UI_Load_Game_Menu loadGameMenu;
 
     [Header("Character Slots")]
     public CharacterSlot currentSelectedSlot = CharacterSlot.NO_SLOT;
@@ -56,8 +57,8 @@ public class TittleScreenManager : MonoBehaviour
         // ABRE O MENU DE CARREGAMENTO
         tittleScreenLoadMenu.SetActive(true);
 
-        // SELECIONA O BOTÃO DE RETORNO PRIMEIRO
-        loadMenuReturnButton.Select();
+        // SELECIONA O PRIMEIRO PERSONAGEM SALVO, OU O BOTÃO DE RETORNO SE NÃO HOUVER NENHUM
+        loadGameMenu.SelectFirstEntry();
     }
 
     public void CloseLoadGameMenu()
@@ -98,29 +99,33 @@ public class TittleScreenManager : MonoBehaviour
 
     public void AttemptToDeleteCharacterSlot()
     {
+        // ABRE A CONFIRMAÇÃO COM O FOCO NO "NÃO"
         if (currentSelectedSlot != CharacterSlot.NO_SLOT)
         {
-            deleteCharacterSlotPopUp.SetActive(true);
-            deleteCharacterPopUpConfirmButton.Select();
+            loadGameMenu.OpenDeletePopUp(currentSelectedSlot);
         }
     }
 
     public void DeleteCharacterSlot()
     {
-        deleteCharacterSlotPopUp.SetActive(false);
-        WorldSaveGameManager.instance.DeleteGame(currentSelectedSlot);
+        CharacterSlot deletedSlot = currentSelectedSlot;
 
+        if (deletedSlot == CharacterSlot.NO_SLOT)
+        {
+            CloseDeleteCharacterPopUp();
+            return;
+        }
 
-        // DESATIVA E ATIVA O LOAD MENU PARA RECARREGAR APÓS DELETAR
-        tittleScreenLoadMenu.SetActive(false);
-        tittleScreenMainMenu.SetActive(true);
-        loadMenuReturnButton.Select();
+        WorldSaveGameManager.instance.DeleteGame(deletedSlot);
+
+        // ATUALIZA A LISTA SEM SAIR DO LOAD MENU E SELECIONA O PERSONAGEM MAIS PRÓXIMO
+        loadGameMenu.OnCharacterSlotDeleted(deletedSlot);
     }
 
     public void CloseDeleteCharacterPopUp()
     {
-        deleteCharacterSlotPopUp.SetActive(false);
-        loadMenuReturnButton.Select();
+        // DEVOLVE O FOCO AO PERSONAGEM QUE ESTAVA SELECIONADO
+        loadGameMenu.CloseDeletePopUp(currentSelectedSlot);
     }
 }
 

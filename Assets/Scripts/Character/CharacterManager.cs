@@ -19,13 +19,12 @@ public class CharacterManager : NetworkBehaviour
     [HideInInspector] public CharacterSoundFXManager characterSoundFXManager;
     [HideInInspector] public CharacterLocomotionManager characterLocomotionManager;
 
+    [Header("Character Group")]
+    public CharacterGroup characterGroup;
+
 
     [Header("FLAGS")]
     public bool isPerformingAction = false;
-    public bool isGrounded = true;
-    public bool applyRootMotion = false;
-    public bool canRotate = true;
-    public bool canMove = true;
 
     protected virtual void Awake()
     {
@@ -49,7 +48,7 @@ public class CharacterManager : NetworkBehaviour
 
     protected virtual void Update()
     {
-        animator.SetBool("isGrounded", isGrounded);
+        animator.SetBool("isGrounded", characterLocomotionManager.isGrounded);
         // SE O CHARACTER ESTA SENDO CONTROLADO POR NÓS, ENTÃO ATUALIZAMOS A POSIÇÃO DELE PARA OS OUTROS, 
         if (IsOwner)
         {
@@ -74,9 +73,33 @@ public class CharacterManager : NetworkBehaviour
         }
     }
 
+    protected virtual void FixedUpdate()
+    {
+           
+    }
+
     protected virtual void LateUpdate()
     {
         
+    }
+
+    public override void OnNetworkSpawn()
+    {
+        base.OnNetworkSpawn();
+
+        animator.SetBool("isMoving", characterNetworkManager.isMoving.Value);
+        characterNetworkManager.OnIsActiveChanged(false, characterNetworkManager.isActive.Value);
+
+        characterNetworkManager.isMoving.OnValueChanged += characterNetworkManager.OnIsMovingChanged;
+        characterNetworkManager.isActive.OnValueChanged += characterNetworkManager.OnIsActiveChanged;
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        base.OnNetworkDespawn();
+
+        characterNetworkManager.isMoving.OnValueChanged -= characterNetworkManager.OnIsMovingChanged;
+        characterNetworkManager.isActive.OnValueChanged -= characterNetworkManager.OnIsActiveChanged;
     }
 
     public virtual IEnumerator ProcessDeathEvent(bool manuallySelectDeathAnimation = false)

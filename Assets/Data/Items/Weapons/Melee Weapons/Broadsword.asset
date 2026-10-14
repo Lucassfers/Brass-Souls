@@ -22,9 +22,22 @@ MonoBehaviour:
   intREQ: 0
   faithREQ: 0
   physicalDamage: 115
-  magicalDamage: 0
+  magicDamage: 0
   fireDamage: 0
   lightningDamage: 0
   eterDamage: 0
   poiseDamage: 25
+  light_Attack_01_Modifier: 1
+  light_Attack_02_Modifier: 1.2
+  heavy_Attack_01_Modifier: 1.4
+  heavy_Attack_02_Modifier: 1.6
+  charge_Attack_01_Modifier: 2
+  charge_Attack_02_Modifier: 2.2
   baseStaminaCost: 20
+  lightAttackStaminaCostMultiplier: 1
+  oh_M1_Action: {fileID: 0}
+  oh_M1Heavy_Action: {fileID: 0}
+  swordSwingSounds:
+  - {fileID: 8300000, guid: 1337a290b9c1cce4297a693c783e4a7d, type: 3}
+  - {fileID: 8300000, guid: 2774fec9f82367f48894ed8101f32b13, type: 3}
+  - {fileID: 8300000, guid: b49701e88cc9d1244b5b165542d4b313, type: 3}

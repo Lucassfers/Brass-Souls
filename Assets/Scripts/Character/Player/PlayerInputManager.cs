@@ -381,7 +381,19 @@ public class PlayerInputManager : MonoBehaviour
         // PASSAMOS 0 NA HORIZONTAL, PORQUE APENAS QUEREMOS CONTROLAR A ANIMAÇÃO DE MOVIMENTO PARA FRENTE E PARA TRÁS, NÃO PARA OS LADOS, PORQUE AS ANIMAÇÕES DE MOVIMENTO PARA OS LADOS SÃO CONTROLADAS PELA ROTAÇÃO DO PERSONAGEM, ENTÃO O HORIZONTAL VAI FICAR SEMPRE 0, E O VERTICAL VAI CONTROLAR AS ANIMAÇÕES DE MOVIMENTO PARA FRENTE E PARA TRÁS
         // USAMOS O HORIZONTAL QUANDO O PERSONAGEM ESTA SE MOVENDO PARA OS LADOS OU LOCKADO
 
-        if (player == null) return;
+        if (player == null) 
+            return;
+
+        if (moveAmount != 0)
+        {
+            player.playerNetworkManager.isMoving.Value = true;
+        }
+        else
+        {
+            player.playerNetworkManager.isMoving.Value = false;
+        }
+
+        
         // SE NÃO ESTIVERMOS LOCKADO, EVAI USAR APENAS O MOVE AMOUNT
 
         if (!player.playerNetworkManager.isLockedOn.Value || player.playerNetworkManager.isSprinting.Value)

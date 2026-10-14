@@ -17,7 +17,7 @@ public class LightAttackWeaponItemAction : WeaponItemAction
         if (playerPerformingAction.playerNetworkManager.currentStamina.Value <= 0)
         return;
 
-        if (!playerPerformingAction.isGrounded)
+        if (!playerPerformingAction.playerLocomotionManager.isGrounded)
         return;
 
         PerformLightAttack(playerPerformingAction, weaponPerformingAction);

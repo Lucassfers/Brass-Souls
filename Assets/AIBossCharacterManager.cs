@@ -1,0 +1,148 @@
+using UnityEngine;
+using Unity.Netcode;
+using System.Collections;
+using System.Collections.Generic;
+
+
+public class AIBossCharacterManager : AICharacterManager
+{
+    public int bossID = 0;
+    [SerializeField] bool hasBeenDefeated = false;
+    [SerializeField] bool hasBeenAwakened = false;
+    [SerializeField] List<FogWallInteractable> fogWalls;
+
+
+    [Header("DEBUG")]
+    [SerializeField] bool wakeBossUp = false;
+
+    protected override void Update()
+    {
+        base.Update();
+
+        if (wakeBossUp)
+        {
+            wakeBossUp = false;
+            WakeBoss();
+        }
+    }
+
+    public override void OnNetworkSpawn()
+    {
+        base.OnNetworkSpawn();
+
+        if (IsServer)
+        {
+            if (!WorldSaveGameManager.instance.currentCharacterData.bossesAwakened.ContainsKey(bossID))
+            {
+                WorldSaveGameManager.instance.currentCharacterData.bossesAwakened.Add(bossID, false);
+                WorldSaveGameManager.instance.currentCharacterData.bossesDefeated.Add(bossID, false);
+            }
+            else
+            {
+                hasBeenDefeated = WorldSaveGameManager.instance.currentCharacterData.bossesDefeated[bossID];
+                hasBeenAwakened = WorldSaveGameManager.instance.currentCharacterData.bossesAwakened[bossID];
+            }
+
+            fogWalls = new List<FogWallInteractable>();
+
+            foreach(var fogWall in WorldObjectManager.instance.fogWalls)
+            {
+                if (fogWall.fogWallID == bossID)
+                    fogWalls.Add(fogWall);
+            }
+
+            StartCoroutine(GetFogWallsFromWorldObjectManager());
+
+            if (hasBeenAwakened)
+            {
+                for (int i = 0; i < fogWalls.Count; i++)
+                {
+                    fogWalls[i].isActive.Value = true;
+                }
+            }
+
+            if (hasBeenDefeated)
+            {
+                for (int i = 0; i < fogWalls.Count; i++)
+                {
+                    fogWalls[i].isActive.Value = false;
+                }
+
+                aiCharacterNetworkManager.isActive.Value = false;
+            }
+        }
+    }
+
+    private IEnumerator GetFogWallsFromWorldObjectManager()
+    {
+        while (WorldObjectManager.instance.fogWalls.Count == 0)
+            yield return null;
+
+        fogWalls = new List<FogWallInteractable>();
+
+        foreach (var fogWall in WorldObjectManager.instance.fogWalls)
+        {
+            if (fogWall.fogWallID == bossID)
+                fogWalls.Add(fogWall);
+        }
+    }
+
+    public override IEnumerator ProcessDeathEvent(bool manuallySelectDeathAnimation = false)
+    {
+        if (isDead.Value)
+            yield break;
+
+        if (IsOwner)
+        {
+            isDead.Value = true;
+            characterNetworkManager.currentHealth.Value = 0;
+
+            if (!manuallySelectDeathAnimation)
+            {
+                characterAnimatorManager.PlayTargetActionAnimation("Dead_01", true);
+            }
+
+            hasBeenDefeated = true;
+
+            if (!WorldSaveGameManager.instance.currentCharacterData.bossesAwakened.ContainsKey(bossID))
+                {
+                    WorldSaveGameManager.instance.currentCharacterData.bossesAwakened.Add(bossID, true);
+                    WorldSaveGameManager.instance.currentCharacterData.bossesDefeated.Add(bossID, true);
+                }
+                else
+                {
+                    WorldSaveGameManager.instance.currentCharacterData.bossesAwakened.Remove(bossID);
+                    WorldSaveGameManager.instance.currentCharacterData.bossesDefeated.Remove(bossID);
+                    WorldSaveGameManager.instance.currentCharacterData.bossesAwakened.Add(bossID, true);
+                    WorldSaveGameManager.instance.currentCharacterData.bossesDefeated.Add(bossID, true);
+                }
+
+                WorldSaveGameManager.instance.SaveGame();
+        }
+
+
+        yield return new WaitForSeconds(5);
+
+        // DESATIVA O CHARACTER
+    }
+
+    public void WakeBoss()
+    {
+        hasBeenAwakened = true;
+
+        if (!WorldSaveGameManager.instance.currentCharacterData.bossesAwakened.ContainsKey(bossID))
+        {
+            WorldSaveGameManager.instance.currentCharacterData.bossesAwakened.Add(bossID, true);
+        }
+        else
+        {
+            WorldSaveGameManager.instance.currentCharacterData.bossesAwakened.Remove(bossID);
+            WorldSaveGameManager.instance.currentCharacterData.bossesAwakened.Add(bossID, true);
+        }
+
+        for (int i = 0; i < fogWalls.Count; i++)
+        {
+            fogWalls[i].isActive.Value = true;
+        }
+    }
+}
