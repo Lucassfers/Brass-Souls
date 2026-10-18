@@ -36,6 +36,7 @@ public class MeleeWeaponDamageCollider : DamageCollider
 
             contactPoint = other.gameObject.GetComponent<Collider>().ClosestPointOnBounds(transform.position);
 
+
             DamageTarget(damageTarget);
         }
     }

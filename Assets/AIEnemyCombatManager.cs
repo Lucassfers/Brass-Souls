@@ -26,7 +26,7 @@ public class AIEnemyCombatManager : AICharacterCombatManager
         enemySwordDamageCollider.EnableDamageCollider();
     }
 
-    public void DisableSwordDamageCollider()
+    public void CloseSwordDamageCollider()
     {
         enemySwordDamageCollider.DisableDamageCollider();
     }
