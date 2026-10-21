@@ -34,14 +34,23 @@ public class WeaponItem : Item
     public float heavy_Attack_02_Modifier = 1.6f; // aumento do dano
     public float charge_Attack_01_Modifier = 2.0f; // aumento do dano
     public float charge_Attack_02_Modifier = 2.2f; // aumento do dano
+    public float running_Attack_01_Modifier = 1.1f;
+    public float rolling_Attack_01_Modifier = 1.1f;
+    public float backstep_Attack_01_Modifier = 1.1f;
 
     [Header("Stamina Costs")]
     public int baseStaminaCost = 20;
     public float lightAttackStaminaCostMultiplier = 1f;
+    public float heavyAttackStaminaCostMultiplier = 1.3f;
+    public float chargedAttackStaminaCostMultiplier = 1.5f;
+    public float runningAttackStaminaCostMultiplier = 1.1f;
+    public float rollingAttackStaminaCostMultiplier = 1f;
+    public float backstepAttackStaminaCostMultiplier = 1f;
 
     [Header("Actions")]
     public WeaponItemAction oh_M1_Action; // ONE HAND, MOUSE 1
-    public WeaponItemAction oh_M1Heavy_Action; 
+    public WeaponItemAction oh_M1Heavy_Action;
+
 
     [Header("Sword Swing Sounds")]
     public AudioClip[] swordSwingSounds;

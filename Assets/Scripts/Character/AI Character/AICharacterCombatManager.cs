@@ -11,12 +11,16 @@
 //    para nao ter duas fontes girando o inimigo ao mesmo tempo.
 
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class AICharacterCombatManager : CharacterCombatManager
 {
     protected AICharacterManager aiCharacter;
     [Header("Action Recovery")]
     public float actionRevoryTimer = 0f;
+
+    [Header("Pivot")]
+    public bool enablePivot = true;
 
     [Header("Target Information")]
     public float distanceFromTarget;
@@ -25,8 +29,8 @@ public class AICharacterCombatManager : CharacterCombatManager
 
     [Header("Detection")]
     [SerializeField] float detectionRadius = 15f;
-    [SerializeField] float minimumDetectionAngle = -35f;
-    [SerializeField] float maximumDetectionAngle = 35f;
+    [FormerlySerializedAs("minimumDetectionAngle")] public float minimumFOV = -35f;
+    [FormerlySerializedAs("maximumDetectionAngle")] public float maximumFOV = 35f;
 
     [Header("Attack Rotation Speed")]
     public float attackRotationSpeed = 25f;
@@ -64,7 +68,7 @@ public class AICharacterCombatManager : CharacterCombatManager
                 Vector3 targetDirection = targetCharacter.transform.position - aiCharacter.transform.position;
                 float angleOfPotentialTarget = Vector3.Angle(targetDirection, aiCharacter.transform.forward);
 
-                if (angleOfPotentialTarget > minimumDetectionAngle && angleOfPotentialTarget < maximumDetectionAngle)
+                if (angleOfPotentialTarget > minimumFOV && angleOfPotentialTarget < maximumFOV)
                 {
                     if (Physics.Linecast(
                         aiCharacter.characterCombatManager.lockOnTransform.position, 
@@ -78,7 +82,9 @@ public class AICharacterCombatManager : CharacterCombatManager
                         targetsDirection = targetCharacter.transform.position - transform.position;
                         viewableAngle = WorldUtilityManager.Instance.GetAngleOfTarget(transform, targetsDirection);
                         aiCharacter.characterCombatManager.SetTarget(targetCharacter);
-                        PivotTowardsTarget(aiCharacter);
+
+                        if (enablePivot)
+                            PivotTowardsTarget(aiCharacter);
                     }
                 }
             }

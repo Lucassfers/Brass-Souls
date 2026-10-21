@@ -69,7 +69,7 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
             }
             else
             {
-                player.playerAnimatorManager.UpdateAnimatorMovementParameters(horizontalMovement, verticalMovement, player.playerNetworkManager.isSprinting.Value); 
+                player.playerAnimatorManager.UpdateAnimatorMovementParameters(horizontalMovement, verticalMovement, player.playerNetworkManager.isSprinting.Value);
             }
         }
     }
@@ -225,7 +225,7 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
             {
                 if (player.playerCombatManager.currentTarget == null)
                     return;
-                
+
                 Vector3 targetDirection;
                 targetDirection = player.playerCombatManager.currentTarget.transform.position - transform.position;
                 targetDirection.y = 0;
