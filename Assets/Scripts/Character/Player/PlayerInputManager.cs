@@ -482,6 +482,13 @@ public class PlayerInputManager : MonoBehaviour
 
             player.playerNetworkManager.SetCharacterActionHand(true);
 
+            // SHIFT + CLIQUE DURANTE A CORRIDA VIRA ATAQUE CORRENDO (ACTION LEVE DECIDE A ANIMAÇÃO)
+            if (player.playerNetworkManager.isSprinting.Value && weapon.oh_M1_Action != null)
+            {
+                player.playerCombatManager.PerformWeaponBasedAction(weapon.oh_M1_Action, weapon);
+                return;
+            }
+
             player.playerCombatManager.PerformWeaponBasedAction(weapon.oh_M1Heavy_Action, weapon);
         }
     }
