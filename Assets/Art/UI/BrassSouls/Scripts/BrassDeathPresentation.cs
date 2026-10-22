@@ -14,8 +14,6 @@ namespace BrassSouls.UI
         public CanvasGroup lettering;
         public TMP_Text title;
         public TMP_Text echo;
-        public RectTransform composition;
-        public RectTransform mist;
         Coroutine sequence;
         public bool IsVisible => root && root.gameObject.activeSelf && root.alpha > 0;
         public float Duration => theme ? theme.deathFadeIn + theme.deathHold + theme.deathFadeOut : 0;
@@ -67,19 +65,16 @@ namespace BrassSouls.UI
             if (backdrop) backdrop.alpha = Smooth(enter);
             float textEnter = Mathf.Clamp01((enter - .17f) / .83f);
             if (lettering) lettering.alpha = Smooth(textEnter);
-            float drift = Duration > 0 ? Mathf.Clamp01(seconds / Duration) : 1;
-            if (composition) composition.localScale = Vector3.one * Mathf.Lerp(theme.deathScale.x, theme.deathScale.y, Smooth(drift));
-            if (title) title.characterSpacing = Mathf.Lerp(theme.deathTextSpacing.x, theme.deathTextSpacing.y, Smooth(drift));
+            // Front lettering stays still; the faint echo behind it keeps opening for the whole sequence.
+            if (title) title.characterSpacing = theme.deathTitleSpacing;
             if (echo)
             {
+                float drift = Duration > 0 ? Mathf.Clamp01(seconds / Duration) : 1;
+                float open = 1 - (1 - drift) * (1 - drift);
                 echo.text = title ? title.text : echo.text;
-                echo.characterSpacing = Mathf.Lerp(10, 23, Smooth(drift));
-                echo.alpha = (1 - Smooth(textEnter)) * .22f;
-            }
-            if (mist)
-            {
-                mist.anchoredPosition = new Vector2(Mathf.Lerp(-24, 24, drift), 0);
-                mist.localScale = new Vector3(Mathf.Lerp(.92f, 1.08f, drift), 1, 1);
+                echo.characterSpacing = Mathf.Lerp(theme.deathEchoSpacing.x, theme.deathEchoSpacing.y, open);
+                echo.rectTransform.localScale = Vector3.one * Mathf.Lerp(theme.deathEchoScale.x, theme.deathEchoScale.y, open);
+                echo.alpha = theme.deathEchoOpacity * Mathf.Lerp(1, .35f, open);
             }
         }
 

@@ -11,6 +11,8 @@ namespace BrassSouls.UI
         // Keep serialized IDs so existing menu prefabs retain their original appearance.
         public enum Shape { Rule = 2, Atmosphere = 5, Panel = 6, Ornament = 7, Diamond = 8, Fade = 9, Glow = 10 }
         public Shape shape = Shape.Panel;
+        [Tooltip("Atmosphere only: colour at the rim. The graphic colour is the halo centre.")]
+        public Color edge = new Color(.008f, .011f, .013f, 1);
 
         protected override void OnPopulateMesh(VertexHelper vh)
         {
@@ -22,8 +24,7 @@ namespace BrassSouls.UI
             {
                 // A restrained furnace halo, all vertex color; no textures or material instances.
                 Vector2 c = new Vector2(r.center.x, r.center.y + r.height * .1f);
-                Color center = new Color(.065f, .047f, .03f, 1);
-                Color edge = new Color(.008f, .011f, .013f, 1);
+                Color center = color;
                 for (int i = 0; i < 64; i++)
                 {
                     float a = i * Mathf.PI / 32, b = (i + 1) * Mathf.PI / 32;

@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a39da71e970bfa349a0a20f7b5eb14ea, type: 3}
+  m_Name: Latao e Brasa
+  m_EditorClassIdentifier: 
+  ink: {r: 0, g: 0, b: 0, a: 1}
+  surface: {r: 0.050980393, g: 0.050980393, b: 0.050980393, a: 1}
+  raised: {r: 0.08627451, g: 0.08627451, b: 0.08627451, a: 1}
+  scrim: {r: 0, g: 0, b: 0, a: 0.9411765}
+  metal: {r: 0.6901961, g: 0.5529412, b: 0.34117648, a: 1}
+  wornMetal: {r: 0.36078432, g: 0.2901961, b: 0.19215687, a: 1}
+  text: {r: 0.84705883, g: 0.8039216, b: 0.7058824, a: 1}
+  textIdle: {r: 0.6392157, g: 0.60784316, b: 0.5372549, a: 1}
+  textMuted: {r: 0.5411765, g: 0.50980395, b: 0.4509804, a: 1}
+  textDisabled: {r: 0.36862746, g: 0.3529412, b: 0.31764707, a: 1}
+  highlight: {r: 0.9098039, g: 0.7294118, b: 0.43137255, a: 1}
+  accent: {r: 0.8784314, g: 0.47058824, b: 0.18039216, a: 1}
+  death: {r: 0.7882353, g: 0.34117648, b: 0.23529412, a: 1}
+  mist: {r: 0.49019608, g: 0.4392157, b: 0.39215687, a: 1}
+  furnace: {r: 0.08627451, g: 0.050980393, b: 0.050980393, a: 1}

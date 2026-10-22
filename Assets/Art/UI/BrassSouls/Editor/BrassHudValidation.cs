@@ -89,7 +89,7 @@ namespace BrassSouls.UI.Editor
                     slider.value = 0; Require(slider.normalizedValue == 0, "Zero fill is not supported.");
                 }
                 var death = root.GetComponentInChildren<BrassDeathPresentation>(true);
-                Require(death && death.root && death.title && death.backdrop && death.lettering && death.theme, "Incomplete death presentation.");
+                Require(death && death.root && death.title && death.echo && death.backdrop && death.lettering && death.theme, "Incomplete death presentation.");
                 Require(death.title.text == "VOCÊ MORREU", "Existing death text was changed.");
                 // A dynamic atlas can be empty after reload; check that the source font can supply the glyph.
                 Require(death.title.font.HasCharacter('Ê', false, true), "Death font does not support the existing Portuguese text.");
@@ -97,6 +97,10 @@ namespace BrassSouls.UI.Editor
                 Require(death.lettering.alpha == 0 && death.backdrop.alpha == 0, "Death overlay flashes on its first frame.");
                 death.Sample(death.theme.deathFadeIn + .1f);
                 Require(Mathf.Approximately(death.lettering.alpha, 1) && Mathf.Approximately(death.root.alpha, 1), "Death hold is not fully visible.");
+                float titleSpacing = death.title.characterSpacing, echoSpacing = death.echo.characterSpacing, echoScale = death.echo.rectTransform.localScale.x;
+                death.Sample(death.theme.deathFadeIn + death.theme.deathHold);
+                Require(Mathf.Approximately(death.title.characterSpacing, titleSpacing) && death.title.rectTransform.localScale == Vector3.one, "Front death lettering moves.");
+                Require(death.echo.characterSpacing > echoSpacing && death.echo.rectTransform.localScale.x > echoScale, "Death echo does not open behind the lettering.");
                 death.Sample(death.Duration);
                 Require(Mathf.Approximately(death.root.alpha, 0), "Death overlay does not finish transparent.");
                 var scaler = root.GetComponent<CanvasScaler>();

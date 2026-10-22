@@ -10,6 +10,11 @@ public class CharacterSoundFXManager : MonoBehaviour
     [Header("Attack Grunts")]
     [SerializeField] protected AudioClip[] attackGrunts;
 
+    [Header("FootSteps")]
+    [SerializeField] protected AudioClip[] footSteps;
+    //public AudioClip[] footStepsDirt;
+    //public AudioClip[] footStepsStone;
+
     protected virtual void Awake()
     {
         audioSource = GetComponent<AudioSource>();
@@ -32,15 +37,22 @@ public class CharacterSoundFXManager : MonoBehaviour
         audioSource.PlayOneShot(WorldSoundFXManager.instance.rollSFX);   
     }
 
-    public void PlayDamageGrunt()
+    public void PlayDamageGruntSoundFX()
     {
         if (damageGrunts.Length > 0)
             PlaySoundFX(WorldSoundFXManager.instance.ChooseRandomSFXFromArray(damageGrunts));   
     }        
 
-    public virtual void PlayAttackGrunt()
+    public virtual void PlayAttackGruntSoundFX()
     {
         if (attackGrunts.Length > 0)
             PlaySoundFX(WorldSoundFXManager.instance.ChooseRandomSFXFromArray(attackGrunts));   
     }
+
+    public virtual void PlayFootStepSoundFX()
+    {
+        if (footSteps.Length > 0)
+            PlaySoundFX(WorldSoundFXManager.instance.ChooseRandomSFXFromArray(footSteps));
+    }
+    
 }

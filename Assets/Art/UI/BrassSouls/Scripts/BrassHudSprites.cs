@@ -15,7 +15,7 @@ namespace BrassSouls.UI
         // Fraction of artwork height: end-fitting width and rail clearance, measured on import.
         public Vector2 statFillInsets;
         public Sprite healthSeal, staminaSeal, sword, spell, item;
-        public Sprite deathCrest, deathMist, vignette, rule;
+        public Sprite deathCrest, deathMist, vignette, rule, deathBand;
 
         [Serializable]
         public struct IconBounds

@@ -75,7 +75,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.58, g: 0.55, b: 0.48, a: 1}
+  m_fontColor: {r: 0.5254902, g: 0.52156866, b: 0.46666667, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -230,6 +230,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   saveSlot: {fileID: 297099182501398214}
   label: {fileID: 5062253609092543449}
+  palette: {fileID: 11400000, guid: 968658fec67499343ba766b630d9ca0c, type: 2}
 --- !u!1 &413814127970080806
 GameObject:
   m_ObjectHideFlags: 0
@@ -289,7 +290,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.69, g: 0.553, b: 0.341, a: 0.85}
+  m_Color: {r: 0.6627451, g: 0.5176471, b: 0.30588236, a: 0.85}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -297,6 +298,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   shape: 6
+  edge: {r: 0.008, g: 0.011, b: 0.013, a: 1}
 --- !u!1 &773693441246558576
 GameObject:
   m_ObjectHideFlags: 0
@@ -355,7 +357,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.69, g: 0.553, b: 0.341, a: 0.14}
+  m_Color: {r: 0.6627451, g: 0.5176471, b: 0.30588236, a: 0.14}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -363,6 +365,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   shape: 6
+  edge: {r: 0.008, g: 0.011, b: 0.013, a: 1}
 --- !u!1 &874546188217837963
 GameObject:
   m_ObjectHideFlags: 0
@@ -472,14 +475,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.75}
+  m_Color: {r: 0.3019608, g: 0.5803922, b: 1, a: 0.75}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: ce2c2538699c72b408fbae0dc9b91f07, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 1d4c24e834fe62a4d8eae6bc065b1fb7, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -564,7 +567,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.847, g: 0.804, b: 0.706, a: 1}
+  m_fontColor: {r: 0.8392157, g: 0.8117647, b: 0.72156864, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -701,7 +704,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.69, g: 0.553, b: 0.341, a: 1}
+  m_fontColor: {r: 0.6627451, g: 0.5176471, b: 0.30588236, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -838,7 +841,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.58, g: 0.55, b: 0.48, a: 1}
+  m_fontColor: {r: 0.5254902, g: 0.52156866, b: 0.46666667, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -958,7 +961,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.02, g: 0.02, b: 0.02, a: 1}
+  m_Color: {r: 0, g: 0, b: 0, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -966,6 +969,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   shape: 8
+  edge: {r: 0.008, g: 0.011, b: 0.013, a: 1}
 --- !u!1 &5305588559743049140
 GameObject:
   m_ObjectHideFlags: 0
@@ -1024,7 +1028,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.69, g: 0.553, b: 0.341, a: 0.28}
+  m_Color: {r: 0.6627451, g: 0.5176471, b: 0.30588236, a: 0.28}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1032,6 +1036,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   shape: 9
+  edge: {r: 0.008, g: 0.011, b: 0.013, a: 1}
 --- !u!1 &6008500659795614664
 GameObject:
   m_ObjectHideFlags: 0
@@ -1090,7 +1095,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.69, g: 0.553, b: 0.341, a: 0.35}
+  m_Color: {r: 0.6627451, g: 0.5176471, b: 0.30588236, a: 0.35}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1173,7 +1178,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.035, g: 0.032, b: 0.027, a: 0.55}
+  m_Color: {r: 0.050980393, g: 0.050980393, b: 0.050980393, a: 0.55}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1207,6 +1212,7 @@ MonoBehaviour:
   timedPlayed: {fileID: 5929460445657067169}
   location: {fileID: 3416589725727347407}
   attributes: {fileID: 5558917848924412145}
+  palette: {fileID: 11400000, guid: 968658fec67499343ba766b630d9ca0c, type: 2}
   background: {fileID: 1140078315215343614}
   frame: {fileID: 4305703478418784742}
   selectionGroup: {fileID: 419825763655195982}
@@ -1403,7 +1409,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.847, g: 0.804, b: 0.706, a: 1}
+  m_fontColor: {r: 0.8392157, g: 0.8117647, b: 0.72156864, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1580,7 +1586,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.58, g: 0.55, b: 0.48, a: 1}
+  m_fontColor: {r: 0.5254902, g: 0.52156866, b: 0.46666667, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1702,7 +1708,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.69, g: 0.553, b: 0.341, a: 1}
+  m_Color: {r: 0.6627451, g: 0.5176471, b: 0.30588236, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1710,6 +1716,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   shape: 8
+  edge: {r: 0.008, g: 0.011, b: 0.013, a: 1}
 --- !u!1 &8790864101098025278
 GameObject:
   m_ObjectHideFlags: 0
@@ -1768,7 +1775,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.29, g: 0.639, b: 1, a: 1}
+  m_Color: {r: 0.3019608, g: 0.5803922, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1776,3 +1783,4 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   shape: 8
+  edge: {r: 0.008, g: 0.011, b: 0.013, a: 1}

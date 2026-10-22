@@ -5,6 +5,8 @@
 O prefab principal continua em `Assets/Prefabs/World Managers/Player UI Manager.prefab`.
 O slot reutilizável está em `Assets/Prefabs/UI/Quick Slot UI.prefab`.
 
+As cores do título, da tela de saves e da morte vêm da paleta ativa (`BrassHudTheme.palette`);
+veja `design.md` na raiz do projeto e **Tools > Brass Souls > UI > Apply palette to all screens**.
 Edite `BrassHudTheme.asset` para ajustar latão, vida, stamina, fonte, margens,
 larguras das barras, escala dos equipamentos e tempos da morte. `equipmentOffset`
 desloca apenas os slots; `equipmentSlotSize` define seu tamanho (84 × 112).
@@ -43,6 +45,14 @@ dos subassets ao refazer o recorte. Não sobrescreve gradientes já existentes.
 O `PlayerUIPopUpManager.SendYouDiedPopUp()` continua sendo o ponto de entrada da morte.
 O texto existente **VOCÊ MORREU** foi preservado. Para personalizá-lo, edite o TMP
 `You Died Pop Up Text`; o eco acompanha esse texto automaticamente.
+
+A morte segue o estilo de Elden Ring: o mundo continua visível e só uma faixa preta suave
+(`Sprites/Death/band.png`, gradiente gerado na importação) cruza a tela atrás do texto.
+O texto da frente fica parado; o eco (`You Died Background Text`) começa sobreposto a ele,
+com opacidade baixa, e vai abrindo (espaçamento + escala) durante toda a sequência.
+No tema: `deathDarkness` (opacidade da faixa), `deathBandHeight`, `deathTitleSpacing`,
+`deathEchoSpacing`, `deathEchoScale` e `deathEchoOpacity`. A cor vem de `death` na paleta ativa.
+Para reaplicar só a morte, use **Tools > Brass Souls > UI > Apply death screen**.
 
 ## Slots
 

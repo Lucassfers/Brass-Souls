@@ -14,15 +14,13 @@ namespace BrassSouls.UI
         public TMP_Text label;
         public CanvasGroup selection;
         public RectTransform lettering;
+        public BrassUIPalette palette;
         Button button;
         bool hovered, selected, pressed;
         float emphasis, submitUntil;
         Vector2 origin;
         static bool navigationInput;
         static int inputFrame = -1;
-        static readonly Color Normal = new Color(.66f,.63f,.55f);
-        static readonly Color Active = new Color(.91f,.73f,.43f);
-        static readonly Color Disabled = new Color(.40f,.39f,.35f);
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetInputMode() { navigationInput=false; inputFrame=-1; }
 
@@ -53,9 +51,12 @@ namespace BrassSouls.UI
             float next=usable && (navigationInput ? selected : hovered) ? 1 : 0;
             emphasis=Mathf.MoveTowards(emphasis,next,Time.unscaledDeltaTime/ .16f);
             bool down=usable && (pressed || Time.unscaledTime<submitUntil);
-            Color c=usable ? Color.Lerp(Normal,Active,emphasis) : Disabled;
-            if(down) c=new Color(.98f,.86f,.61f);
-            if(label && label.color!=c) label.color=c;
+            if(label && palette)
+            {
+                Color c=usable ? Color.Lerp(palette.textIdle,palette.highlight,emphasis) : palette.textDisabled;
+                if(down) c=Color.Lerp(palette.highlight,Color.white,.35f);
+                if(label.color!=c) label.color=c;
+            }
             if(selection) selection.alpha=emphasis*(down?.55f:1);
             if(lettering) lettering.anchoredPosition=origin+Vector2.right*(emphasis*4+(down?2:0));
         }

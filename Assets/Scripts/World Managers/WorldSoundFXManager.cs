@@ -32,4 +32,20 @@ public class WorldSoundFXManager : MonoBehaviour
         int index = Random.Range(0, array.Length);
         return array[index];
     }
+
+    //public AudioClip ChooseRandomFootStepSoundBasedOnGround(GameObject steppedOnObject, CharacterManager character)
+    //{
+    //    if (steppedOnObject.tag == "Untagged")
+    //    {
+    //        return ChooseRandomSFXFromArray(character.characterSoundFXManager.footSteps);
+    //    }
+    //    else if (steppedOnObject.tag == "Dirt")
+    //    {
+    //        return ChooseRandomSFXFromArray(character.characterSoundFXManager.footStepsDirt);
+    //    }
+    //    else
+    //    {
+    //        return ChooseRandomSFXFromArray(character.characterSoundFXManager.footSteps);
+    //    }
+    //}
 }

@@ -22,7 +22,7 @@ public class AIEnemyCombatManager : AICharacterCombatManager
 
     public void OpenSwordDamageCollider()
     {
-        aiCharacter.characterSoundFXManager.PlayAttackGrunt();
+        aiCharacter.characterSoundFXManager.PlayAttackGruntSoundFX();
         enemySwordDamageCollider.EnableDamageCollider();
     }
 

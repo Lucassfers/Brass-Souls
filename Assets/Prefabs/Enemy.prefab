@@ -72547,6 +72547,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ShowTopMostFoldoutHeaderGroup: 1
+  isActive:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 1
   networkPostion:
     UpdateTraits:
       MinSecondsBetweenUpdates: 0
@@ -72581,6 +72586,11 @@ MonoBehaviour:
       MaxSecondsBetweenUpdates: 0
     m_InternalValue: 0
   currentTargetNetworkObjectID:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 0
+  isInvulnerable:
     UpdateTraits:
       MinSecondsBetweenUpdates: 0
       MaxSecondsBetweenUpdates: 0
@@ -72660,6 +72670,9 @@ MonoBehaviour:
   canMove: 1
   isGrounded: 1
   pursuitRotationSpeed: 360
+  idleTurnSpeed: 120
+  turnDeadAngle: 5
+  attackTurnSpeed: 90
 --- !u!114 &4766584833197813891
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -72678,12 +72691,13 @@ MonoBehaviour:
   currentAttackType: 0
   lockOnTransform: {fileID: 0}
   actionRevoryTimer: 0
+  enablePivot: 1
   distanceFromTarget: 0
   viewableAngle: 0
   targetsDirection: {x: 0, y: 0, z: 0}
   detectionRadius: 15
-  minimumDetectionAngle: -35
-  maximumDetectionAngle: 35
+  minimumFOV: -35
+  maximumFOV: 35
   attackRotationSpeed: 25
   enemySwordDamageCollider: {fileID: 107603448892753601}
   baseDamage: 25
@@ -72836,6 +72850,8 @@ MonoBehaviour:
   left_Medium_Damage: []
   right_Medium_Damage: []
   pivotRotationScale: 1.25
+  turnStepFullSpeed: 120
+  turnStepDampTime: 0.1
 --- !u!143 &8930849825567011832
 CharacterController:
   m_ObjectHideFlags: 0

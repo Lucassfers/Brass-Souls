@@ -6,6 +6,9 @@ namespace BrassSouls.UI
     [CreateAssetMenu(menuName = "Brass Souls/UI/HUD Theme")]
     public sealed class BrassHudTheme : ScriptableObject
     {
+        [Header("Screens")]
+        [Tooltip("Active palette for title, load and death screens. Change it, then run Apply palette to all screens.")]
+        public BrassUIPalette palette;
         [Header("Sprite artwork")]
         public BrassHudSprites artwork;
         public Color slotFrameTint = new Color(.74f, .72f, .66f, 1);
@@ -52,11 +55,14 @@ namespace BrassSouls.UI
         [Min(0)] public float deathFadeIn = 1.6f;
         [Min(0)] public float deathHold = 3.4f;
         [Min(0)] public float deathFadeOut = 1.5f;
+        [Tooltip("Peak opacity of the black band behind the lettering.")]
         [Range(0, 1)] public float deathDarkness = .56f;
-        public Color deathLettering = new Color(.78f, .42f, .31f);
+        [Min(60)] public float deathBandHeight = 260;
         [Header("Death motion")]
-        public Vector2 deathTextSpacing = new Vector2(7, 12);
-        public Vector2 deathScale = new Vector2(.975f, 1.018f);
-        [Range(0, 1)] public float deathMistOpacity = .28f;
+        [Tooltip("The front lettering never moves; only its echo opens behind it.")]
+        public float deathTitleSpacing = 7;
+        public Vector2 deathEchoSpacing = new Vector2(7, 26);
+        public Vector2 deathEchoScale = new Vector2(1, 1.12f);
+        [Range(0, 1)] public float deathEchoOpacity = .3f;
     }
 }
