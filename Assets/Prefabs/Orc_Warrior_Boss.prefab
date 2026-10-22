@@ -63,6 +63,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5904891931356804664}
+  - component: {fileID: 6329226009885503026}
   m_Layer: 0
   m_Name: Axe_Impact_Point
   m_TagString: Untagged
@@ -85,6 +86,25 @@ Transform:
   m_Children: []
   m_Father: {fileID: 6742745601126763639}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6329226009885503026
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7599380087498555887}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8791f1ba5df2ce41abd87c6ae183413, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damageCollider: {fileID: 0}
+  physicalDamage: 0
+  magicDamage: 0
+  fireDamage: 0
+  lightningDamage: 0
+  eterDamage: 0
+  orcCharacterManager: {fileID: 0}
 --- !u!1001 &4634274695412424563
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -519,7 +539,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  GlobalObjectIdHash: 2490117884
+  GlobalObjectIdHash: 1732205058
   InScenePlacedSourceGlobalObjectIdHash: 2490117884
   DeferredDespawnTick: 0
   Ownership: 1
@@ -698,7 +718,7 @@ MonoBehaviour:
   maximumFOV: 35
   attackRotationSpeed: 25
   orcAxDamageCollider: {fileID: 4258887830899544650}
-  orcStrikeAx: {fileID: 5904891931356804664}
+  orcStrikeCollider: {fileID: 6329226009885503026}
   strikeAttackAOERadius: 1.5
   baseDamage: 25
   attack01DamageModifier: 1
@@ -749,6 +769,7 @@ MonoBehaviour:
   fogWalls: []
   wakeBossUp: 0
   orcSoundFXManager: {fileID: 0}
+  orcCombatManager: {fileID: 0}
 --- !u!114 &8579649015670799310
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1281,9 +1302,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2867712473571452188, guid: 093e48e6a3e8f2f40b87ce3b58fe0bb7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4258887830899544650}
-    - targetCorrespondingSourceObject: {fileID: 2867712473571452188, guid: 093e48e6a3e8f2f40b87ce3b58fe0bb7, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 6550839548416552548}
   m_SourcePrefab: {fileID: 100100000, guid: 093e48e6a3e8f2f40b87ce3b58fe0bb7, type: 3}
 --- !u!1 &6257993346473350861 stripped
 GameObject:
@@ -1309,18 +1327,6 @@ MonoBehaviour:
   lightningDamage: 0
   eterDamage: 0
   bossCharacter: {fileID: 0}
---- !u!114 &6550839548416552548
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6257993346473350861}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e8791f1ba5df2ce41abd87c6ae183413, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!65 &6487154853340443875 stripped
 BoxCollider:
   m_CorrespondingSourceObject: {fileID: 3104091131612055346, guid: 093e48e6a3e8f2f40b87ce3b58fe0bb7, type: 3}

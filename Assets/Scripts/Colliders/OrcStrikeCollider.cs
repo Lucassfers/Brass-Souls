@@ -12,9 +12,25 @@ public class OrcStrikeCollider : DamageCollider
         orcCharacterManager = GetComponentInParent<AIOrcCharacterManager>();
     }
 
+    // ESTE COLLIDER SÓ CAUSA DANO PELO StrikeAttack() (OverlapSphere NO MOMENTO DO GOLPE).
+    // SEM ISSO, SE ELE FICAR NUM OBJETO COM COLLIDER (EX.: O MACHADO), O OnTriggerEnter DO DamageCollider
+    // TAMBÉM DISPARARIA JUNTO COM O OrcAxDamageCollider E APLICARIA UM SEGUNDO DANO (ZERADO) NO PLAYER.
+    protected override void OnTriggerEnter(Collider other)
+    {
+
+    }
+
     public void StrikeAttack()
     {
-        GameObject strikeVFX = Instantiate(orcCharacterManager.orcCombatManager.orcImpactVFX, transform);
+        // CÓDIGO ANTIGO:
+        //     GameObject strikeVFX = Instantiate(orcCharacterManager.orcCombatManager.orcImpactVFX, transform);
+        // CRIAVA O FX COMO FILHO DESTE TRANSFORM: ELE HERDAVA A ROTAÇÃO E SEGUIA O MACHADO QUANDO ELE SUBIA.
+        //
+        // CÓDIGO NOVO: O FX NASCE SOLTO NO MUNDO, NA POSIÇÃO DESTE OBJETO (Axe_Impact_Point, NA LÂMINA),
+        // COM A ALTURA TRAVADA NO CHÃO (PÉS DO ORC) E SEM ROTAÇÃO, OU SEJA, DEITADO E PARADO NO LOCAL DO IMPACTO.
+        Vector3 impactPoint = transform.position;
+        impactPoint.y = orcCharacterManager.transform.position.y;
+        GameObject strikeVFX = Instantiate(orcCharacterManager.orcCombatManager.orcImpactVFX, impactPoint, Quaternion.identity);
 
         Collider[] colliders = Physics.OverlapSphere(transform.position, orcCharacterManager.orcCombatManager.strikeAttackAOERadius, WorldUtilityManager.Instance.GetCharacterLayers());
         List<CharacterManager> charactersDamaged = new List<CharacterManager>();
