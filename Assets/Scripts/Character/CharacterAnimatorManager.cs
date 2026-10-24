@@ -9,6 +9,9 @@ public class CharacterAnimatorManager : MonoBehaviour
     int vertical;
     int horizontal;
 
+    [Header("Flags")]
+    public bool applyRootMotion = false;
+
     [Header("Damage Animations")]
     public string lastDamageAnimationPlayed;
 
@@ -154,15 +157,15 @@ public class CharacterAnimatorManager : MonoBehaviour
         
     {
         Debug.Log("Rodando a animação: " + targetAnimation);
-        character.applyRootMotion = applyRootMotion;
+        this.applyRootMotion = applyRootMotion;
         character.animator.CrossFade(targetAnimation, 0.2f);
         // PODE SER USADO PARA PARAR O MOVIMENTO DO PERSONAGEM QUANDO ELE ESTIVER REALIZANDO UMA AÇÃO
         // EX: SE VOCE RECEBER DANO, E COMEÇAR A FAZER UMA ANIMAÇÃO DE DANO
         // ESSA FLAG VAI FICAR TRUE SE VOCÊ ESTIVER STUNADO 
         // NOS PODEMOS CHECAR ISSO ANTES DE PERMITIR QUE O PERSONAGEM SE MOVA
         character.isPerformingAction = isPerformingAction;
-        character.canRotate = canRotate;
-        character.canMove = canMove;
+        character.characterLocomotionManager.canRotate = canRotate;
+        character.characterLocomotionManager.canMove = canMove;
 
         character.characterNetworkManager.NotifyTheServerOFActionAnimationServerRpc(NetworkManager.Singleton.LocalClientId, targetAnimation, applyRootMotion);
 
@@ -177,14 +180,25 @@ public class CharacterAnimatorManager : MonoBehaviour
         bool canMove = false)
     {
         character.characterCombatManager.currentAttackType = attackType;
-        character.applyRootMotion = applyRootMotion;
+        character.characterCombatManager.lastAttackAnimationPerformed = targetAnimation;
+        this.applyRootMotion = applyRootMotion;
         character.animator.CrossFade(targetAnimation, 0.2f);
         character.isPerformingAction = isPerformingAction;
-        character.canRotate = canRotate;
-        character.canMove = canMove;
+        character.characterLocomotionManager.canRotate = canRotate;
+        character.characterLocomotionManager.canMove = canMove;
 
         character.characterNetworkManager.NotifyTheServerOFAttackActionAnimationServerRpc(NetworkManager.Singleton.LocalClientId, targetAnimation, applyRootMotion);
 
         
+    }
+
+     public virtual void EnableCanDoCombo()
+    {
+
+    }
+
+    public virtual void DisableCanDoCombo()
+    {
+
     }
 }

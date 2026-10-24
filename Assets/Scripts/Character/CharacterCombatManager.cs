@@ -3,7 +3,10 @@ using Unity.Netcode;
 
 public class CharacterCombatManager : NetworkBehaviour
 {
-    CharacterManager character;
+    protected CharacterManager character;
+
+    [Header("Last Attack Animation Performed")]
+    public string lastAttackAnimationPerformed;
 
     [Header("Attack Target")]
     public CharacterManager currentTarget;
@@ -13,6 +16,9 @@ public class CharacterCombatManager : NetworkBehaviour
 
     [Header("Lock On Transform")]
     public Transform lockOnTransform;
+    [Header("Attack Flags")]
+    public bool canPerformRollingAttack = false;
+    public bool canPerformBackstepAttack = false;
 
     protected virtual void Awake()
     {
@@ -34,5 +40,37 @@ public class CharacterCombatManager : NetworkBehaviour
 
             }
         }
+    }
+
+    public void EnableIsInvulnerable()
+    {
+        if (character.IsOwner)
+            character.characterNetworkManager.isInvulnerable.Value = true;
+    }
+
+    public void DisableIsInvulnerable()
+    {
+        if (character.IsOwner)
+            character.characterNetworkManager.isInvulnerable.Value = false;
+    }
+
+      public void EnableCanDoRollingAttack()
+    {
+            canPerformRollingAttack = true;
+    }
+
+      public void DisableCanDoRollingAttack()
+    {
+            canPerformRollingAttack = false;
+    }
+
+          public void EnableCanDoBackstepAttack()
+    {
+            canPerformBackstepAttack = true;
+    }
+
+      public void DisableCanDoBackstepAttack()
+    {
+            canPerformBackstepAttack = false;
     }
 }

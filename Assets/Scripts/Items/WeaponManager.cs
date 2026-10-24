@@ -21,7 +21,13 @@ public class WeaponManager : MonoBehaviour
         meleeDamageCollider.eterDamage = weapon.eterDamage;
 
         meleeDamageCollider.light_Attack_01_Modifier = weapon.light_Attack_01_Modifier;
+        meleeDamageCollider.light_Attack_02_Modifier = weapon.light_Attack_02_Modifier;
         meleeDamageCollider.heavy_Attack_01_Modifier = weapon.heavy_Attack_01_Modifier;
+        meleeDamageCollider.heavy_Attack_02_Modifier = weapon.heavy_Attack_02_Modifier;
         meleeDamageCollider.charge_Attack_01_Modifier = weapon.charge_Attack_01_Modifier;
+        meleeDamageCollider.charge_Attack_02_Modifier = weapon.charge_Attack_02_Modifier;
+        meleeDamageCollider.running_Attack_01_Modifier = weapon.running_Attack_01_Modifier;
+        meleeDamageCollider.rolling_Attack_01_Modifier = weapon.rolling_Attack_01_Modifier;
+        meleeDamageCollider.backstep_Attack_01_Modifier = weapon.backstep_Attack_01_Modifier;
     }
 }

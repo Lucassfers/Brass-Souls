@@ -21,7 +21,10 @@ public class TitleScreenLoadMenuInputManager : MonoBehaviour
         if (playerControls == null)
         {
             playerControls = new PlayerControls();
-            playerControls.UI.Delete.performed += i => deleteCharacterSlot = true;
+
+            // A ACTION DELETE USA A INTERACTION "TAP", QUE SÓ DISPARA "PERFORMED" SE A TECLA FOR SOLTA EM MENOS DE 0,2 S
+            // "STARTED" RESPONDE NO MOMENTO EM QUE A TECLA É PRESSIONADA, MESMO SE ELA FOR SEGURADA
+            playerControls.UI.Delete.started += i => deleteCharacterSlot = true;
         }
 
         playerControls.Enable();

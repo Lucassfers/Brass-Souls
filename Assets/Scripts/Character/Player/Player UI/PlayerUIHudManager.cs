@@ -8,10 +8,15 @@ public class PlayerUIHudManager : MonoBehaviour
     [Header("STAT BARS")]
     [SerializeField] UI_StatBar healthBar;
     [SerializeField] UI_StatBar staminaBar;
+    [SerializeField] Slider manaBar;
 
     [Header("QUICK SLOTS")]
     [SerializeField] Image rightWeaponQuickSlotIcon;
     [SerializeField] Image leftWeaponQuickSlotIcon;
+
+    [Header("Boss Health Bar")]
+    public Transform bossHealthBarParent;
+    public GameObject bossHealthBarObject;
 
     [Header("QUICK SLOT PRESENTATION")]
     [SerializeField] BrassQuickSlotView rightWeaponSlot;
@@ -46,6 +51,27 @@ public class PlayerUIHudManager : MonoBehaviour
     public void SetMaxStaminaValue(int maxStamina)
     {
         staminaBar.SetMaxStat(maxStamina);
+    }
+
+    // Optional presentation API for a future resource. No subscriptions or gameplay values are invented here.
+    public void SetMaxManaValue(int maxMana)
+    {
+        if (!manaBar) return;
+        // Bind while hidden, before Awake would initialize a legacy UI_StatBar component.
+        manaBar.maxValue = Mathf.Max(0, maxMana);
+        manaBar.value = manaBar.maxValue;
+        var layout = manaBar.GetComponent<BrassBarLayout>();
+        if (layout) layout.Refresh();
+    }
+
+    public void SetNewManaValue(float oldValue, float newValue)
+    {
+        if (manaBar) manaBar.value = Mathf.RoundToInt(newValue);
+    }
+
+    public void SetManaBarVisible(bool visible)
+    {
+        if (manaBar) manaBar.gameObject.SetActive(visible);
     }
 
     public void SetRightWeaponQuickSlotIcon(int weaponID)

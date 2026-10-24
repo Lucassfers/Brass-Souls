@@ -18,6 +18,11 @@ public class CharacterLocomotionManager : MonoBehaviour
 
     [Header("Flags")]
     public bool isRolling = false;
+    public bool canRotate = true;
+    public bool canMove = true;
+    public bool isGrounded = true;
+
+
 
     // Virtual functions são funções que podem ser sobrescritas por classes filhas, como o PlayerLocomotionManager
     protected virtual void Awake()
@@ -28,7 +33,12 @@ public class CharacterLocomotionManager : MonoBehaviour
     protected virtual void Update()
     {
         HandleGroundCheck();
-        if (character.isGrounded)
+        // NOVO - GIRO/COLISAO (2026-10-07): antes a gravidade movia tambem as copias
+        // remotas, disputando com a posicao recebida pela rede. Remover restaura o fluxo antigo.
+        if (!character.IsOwner)
+            return;
+
+        if (isGrounded)
         {
             if (yVelocity.y < 0)
             {
@@ -58,12 +68,22 @@ public class CharacterLocomotionManager : MonoBehaviour
 
     protected void HandleGroundCheck()
     {
-        character.isGrounded = Physics.CheckSphere(character.transform.position, groundCheckSphereRadius, groundLayer);
+        isGrounded = Physics.CheckSphere(character.transform.position, groundCheckSphereRadius, groundLayer);
     }
 
     protected void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(transform.position, groundCheckSphereRadius);
+    }
+
+    public void EnableCanRotate()
+    {
+        canRotate = true;
+    }
+
+    public void DisableCanRotate()
+    {
+        canRotate = false;
     }
 }

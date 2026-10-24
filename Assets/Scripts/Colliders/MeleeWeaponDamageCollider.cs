@@ -7,8 +7,14 @@ public class MeleeWeaponDamageCollider : DamageCollider
 
     [Header("Weapon Attack Modifiers")]
     public float light_Attack_01_Modifier;
+    public float light_Attack_02_Modifier;
     public float heavy_Attack_01_Modifier;
+    public float heavy_Attack_02_Modifier;
     public float charge_Attack_01_Modifier;
+    public float charge_Attack_02_Modifier;
+    public float running_Attack_01_Modifier;
+    public float rolling_Attack_01_Modifier;
+    public float backstep_Attack_01_Modifier;
 
     protected override void Awake()
     {
@@ -33,6 +39,7 @@ public class MeleeWeaponDamageCollider : DamageCollider
 
             contactPoint = other.gameObject.GetComponent<Collider>().ClosestPointOnBounds(transform.position);
 
+
             DamageTarget(damageTarget);
         }
     }
@@ -41,7 +48,7 @@ public class MeleeWeaponDamageCollider : DamageCollider
     {
         if (charactersDamaged.Contains(damageTarget))
             return;
-        
+
         charactersDamaged.Add(damageTarget);
 
         TakeDamageEffect damageEffect = Instantiate(WorldCharacterEffectsManager.instance.takeDamageEffect);
@@ -57,11 +64,20 @@ public class MeleeWeaponDamageCollider : DamageCollider
             case AttackType.LightAttack01:
                 ApplyAttackDamageModifiers(light_Attack_01_Modifier, damageEffect);
                 break;
+            case AttackType.LightAttack02:
+                ApplyAttackDamageModifiers(light_Attack_02_Modifier, damageEffect);
+                break;
             case AttackType.HeavyAttack01:
                 ApplyAttackDamageModifiers(heavy_Attack_01_Modifier, damageEffect);
                 break;
+            case AttackType.HeavyAttack02:
+                ApplyAttackDamageModifiers(heavy_Attack_02_Modifier, damageEffect);
+                break;
             case AttackType.ChargedAttack01:
                 ApplyAttackDamageModifiers(charge_Attack_01_Modifier, damageEffect);
+                break;
+            case AttackType.ChargedAttack02:
+                ApplyAttackDamageModifiers(charge_Attack_02_Modifier, damageEffect);
                 break;
             default:
                 break;
@@ -71,17 +87,50 @@ public class MeleeWeaponDamageCollider : DamageCollider
 
         if (characterCausingDamage.IsOwner)
         {
-            damageTarget.characterNetworkManager.NotifyTheServerOfCharacterDamageServerRpc(damageTarget.NetworkObjectId, 
-            characterCausingDamage.NetworkObjectId, 
-            damageEffect.physicalDamage, 
-            damageEffect.magicDamage, 
-            damageEffect.fireDamage, 
-            damageEffect.eterDamage, 
-            damageEffect.poiseDamage, 
-            damageEffect.angleHitFrom, 
-            damageEffect.contactPoint.x, 
-            damageEffect.contactPoint.y, 
+            damageTarget.characterNetworkManager.NotifyTheServerOfCharacterDamageServerRpc(damageTarget.NetworkObjectId,
+            characterCausingDamage.NetworkObjectId,
+            damageEffect.physicalDamage,
+            damageEffect.magicDamage,
+            damageEffect.fireDamage,
+            damageEffect.eterDamage,
+            damageEffect.poiseDamage,
+            damageEffect.angleHitFrom,
+            damageEffect.contactPoint.x,
+            damageEffect.contactPoint.y,
             damageEffect.contactPoint.z);
+        }
+
+        switch (characterCausingDamage.characterCombatManager.currentAttackType)
+        {
+            case AttackType.LightAttack01:
+                ApplyAttackDamageModifiers(light_Attack_01_Modifier, damageEffect);
+                break;
+            case AttackType.LightAttack02:
+                ApplyAttackDamageModifiers(light_Attack_02_Modifier, damageEffect);
+                break;
+            case AttackType.HeavyAttack01:
+                ApplyAttackDamageModifiers(heavy_Attack_01_Modifier, damageEffect);
+                break;
+            case AttackType.HeavyAttack02:
+                ApplyAttackDamageModifiers(heavy_Attack_02_Modifier, damageEffect);
+                break;
+            case AttackType.ChargedAttack01:
+                ApplyAttackDamageModifiers(charge_Attack_01_Modifier, damageEffect);
+                break;
+            case AttackType.ChargedAttack02:
+                ApplyAttackDamageModifiers(charge_Attack_02_Modifier, damageEffect);
+                break;
+            case AttackType.RunningAttack01:
+                ApplyAttackDamageModifiers(running_Attack_01_Modifier, damageEffect);
+                break;
+            case AttackType.RollingAttack01:
+                ApplyAttackDamageModifiers(rolling_Attack_01_Modifier, damageEffect);
+                break;
+            case AttackType.BackstepAttack01:
+                ApplyAttackDamageModifiers(backstep_Attack_01_Modifier, damageEffect);
+                break;
+            default:
+                break;
         }
     }
 
@@ -93,6 +142,6 @@ public class MeleeWeaponDamageCollider : DamageCollider
         damage.eterDamage *= modifier;
         damage.poiseDamage *= modifier;
 
-        
+
     }
 }

@@ -12,6 +12,15 @@ public class PlayerUIPopUpManager : MonoBehaviour
     [SerializeField] TextMeshProUGUI youDiedPopUpBackgroundText;
     [SerializeField] TextMeshProUGUI youDiedPopUpText;
     [SerializeField] CanvasGroup youDiedPopUpCanvasGroup;   // Permite definir o alfa para desvanecer ao longo do tempo
+    
+    [Header("Boss defeated presentation")]
+    [SerializeField] BrassDeathPresentation bossDefeatedPresentation;
+    [Header("BOSS DEFEATED Pop Up")]
+    [SerializeField] GameObject bossDefeatedPopUpGameObject;
+    [SerializeField] TextMeshProUGUI bossDefeatedPopUpBackgroundText;
+    [SerializeField] TextMeshProUGUI bossDefeatedPopUpText;
+    [SerializeField] CanvasGroup bossDefeatedPopUpCanvasGroup;   // Permite definir o alfa para desvanecer ao longo do tempo
+
 
     public void SendYouDiedPopUp()
     {
@@ -29,6 +38,27 @@ public class PlayerUIPopUpManager : MonoBehaviour
         StartCoroutine(StretchPopUpTextOverTime(youDiedPopUpBackgroundText, 8, 19f));
         StartCoroutine(FadeInPopUpOverTime(youDiedPopUpCanvasGroup, 5f));
         StartCoroutine(WaitThenFadeOutPopUpOverTime(youDiedPopUpCanvasGroup, 2f, 5f));
+    }
+
+    public void SendBossDefeatedPopUp(string bossDefeatedMessage)
+    {
+        bossDefeatedPopUpText.text = bossDefeatedMessage;
+        bossDefeatedPopUpBackgroundText.text = bossDefeatedMessage;
+
+        // The dedicated view owns the full sequence; serialized legacy fields remain for older prefabs.
+        if (bossDefeatedPresentation)
+        {
+            bossDefeatedPresentation.Show();
+            return;
+        }
+        StopAllCoroutines();
+        // ATIVA OS EFEITOS DE PÓS-PROCESSAMENTO
+
+        bossDefeatedPopUpGameObject.SetActive(true);
+        bossDefeatedPopUpBackgroundText.characterSpacing = 0;
+        StartCoroutine(StretchPopUpTextOverTime(bossDefeatedPopUpBackgroundText, 8, 19f));
+        StartCoroutine(FadeInPopUpOverTime(bossDefeatedPopUpCanvasGroup, 5f));
+        StartCoroutine(WaitThenFadeOutPopUpOverTime(bossDefeatedPopUpCanvasGroup, 2f, 5f));
     }
 
     private IEnumerator StretchPopUpTextOverTime(TextMeshProUGUI text, float duration, float stretchAmount)

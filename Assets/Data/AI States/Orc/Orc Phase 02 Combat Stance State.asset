@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d7b9c64098f47b4e97060b8b6262df2, type: 3}
+  m_Name: Orc Phase 02 Combat Stance State
+  m_EditorClassIdentifier: 
+  aiCharacterAttacks:
+  - {fileID: 11400000, guid: 954576afdde82ea4f92adc328298cae0, type: 2}
+  - {fileID: 11400000, guid: 889d7ed2f1699a349b651a5a5fe4c8cc, type: 2}
+  - {fileID: 11400000, guid: 408b3745cb850ca4e9ef40d0d01e19f3, type: 2}
+  potentialAttacks: []
+  choosenAttack: {fileID: 0}
+  previousAttack: {fileID: 0}
+  canPerformCombo: 0
+  chanceToPerformCombo: 24
+  maximumEngagementDistance: 5
