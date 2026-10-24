@@ -30,14 +30,22 @@ public class CombatStanceState : AIState
         if (aiCharacter.aiCharacterCombatManager.currentTarget == null)
             return SwitchState(aiCharacter, aiCharacter.idle);
 
+        if (aiCharacter.aiCharacterCombatManager.enablePivot)
+        {
+            if (!aiCharacter.aiCharacterNetworkManager.isMoving.Value)
+            {
+                if (aiCharacter.aiCharacterCombatManager.viewableAngle < -30 || aiCharacter.aiCharacterCombatManager.viewableAngle > 30)
+                    aiCharacter.aiCharacterCombatManager.PivotTowardsTarget(aiCharacter);
+            }
+        }
+
         if (!aiCharacter.navMeshAgent.enabled)
             aiCharacter.navMeshAgent.enabled = true;
 
         // ANTES - PERSEGUICAO CONTINUA (2026-10-07): estar parado bastava para iniciar
         // outro giro, mesmo quando o player ja tinha se afastado e era preciso andar.
         // if (!aiCharacter.aiCharacterNetworkManager.isMoving.Value)
-        Vector3 directionToTarget = aiCharacter.aiCharacterCombatManager.currentTarget.transform.position
-            - aiCharacter.transform.position;
+        Vector3 directionToTarget = aiCharacter.aiCharacterCombatManager.currentTarget.transform.position - aiCharacter.transform.position;
         directionToTarget.y = 0;
         bool isWithinStoppingDistance = directionToTarget.sqrMagnitude <=
             aiCharacter.navMeshAgent.stoppingDistance * aiCharacter.navMeshAgent.stoppingDistance;

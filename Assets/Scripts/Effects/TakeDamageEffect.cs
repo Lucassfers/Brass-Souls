@@ -39,17 +39,16 @@ public class TakeDamageEffect : InstantCharacterEffect
 
     public override void ProcessEffect(CharacterManager character)
     {
+        if (character.characterNetworkManager.isInvulnerable.Value)
+            return;
         base.ProcessEffect(character);
 
         // SE O CHARACTER ESTÁ MORTO, NÃO PRECISA DE EFEITOS ADICIONAS DE DANO
         if (character.isDead.Value)
-        {
             return;
-        }
 
         CalculateDamage(character);
         PlayDirectionalBasedDamageAnimation(character);
-        // TOCA A ANIMAÇÃO DE DANO
         // CHECA POR BUILD UPS (VENENO, SANGRAMENTO ETC)
         PlayDamageSFX(character);
         PlayDamageVFX(character);

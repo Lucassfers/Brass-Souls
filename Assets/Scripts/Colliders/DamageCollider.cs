@@ -37,7 +37,8 @@ public class DamageCollider : MonoBehaviour
 
             // CHECA SE O ALVO ESTÁ BLOQUEANDO
 
-            // CHECA SE O ALVO ESTÁ INVULNERÁVEL
+            if (damageTarget.characterNetworkManager.isInvulnerable.Value)
+                return;
 
             DamageTarget(damageTarget);
         }
