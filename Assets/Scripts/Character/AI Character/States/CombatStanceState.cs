@@ -7,9 +7,9 @@ public class CombatStanceState : AIState
 {
    [Header("Attacks")]
    public List<AICharacterAttackAction> aiCharacterAttacks;
-   protected List<AICharacterAttackAction> potentialAttacks;
-   private AICharacterAttackAction choosenAttack;
-   private AICharacterAttackAction previousAttack;
+   [SerializeField] protected List<AICharacterAttackAction> potentialAttacks;
+   [SerializeField] private AICharacterAttackAction choosenAttack;
+   [SerializeField] private AICharacterAttackAction previousAttack;
    protected bool hasAttack = false;
 
    [Header("Combo")]

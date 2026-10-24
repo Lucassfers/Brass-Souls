@@ -14,6 +14,10 @@ public class PlayerUIHudManager : MonoBehaviour
     [SerializeField] Image rightWeaponQuickSlotIcon;
     [SerializeField] Image leftWeaponQuickSlotIcon;
 
+    [Header("Boss Health Bar")]
+    public Transform bossHealthBarParent;
+    public GameObject bossHealthBarObject;
+
     [Header("QUICK SLOT PRESENTATION")]
     [SerializeField] BrassQuickSlotView rightWeaponSlot;
     [SerializeField] BrassQuickSlotView leftWeaponSlot;

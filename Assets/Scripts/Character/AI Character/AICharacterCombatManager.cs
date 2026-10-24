@@ -9,6 +9,13 @@
 //    (os blocos "MÉTODO NOVO" aqui so tem comentarios; podem ficar como estao).
 // 2. Em AICharacterLocomotionManager.cs, comente o bloco "MÉTODO NOVO" inteiro,
 //    para nao ter duas fontes girando o inimigo ao mesmo tempo.
+//
+// LOGICA ANTIGA RESTAURADA (2026-10-20): os blocos "LÓGICA ANTIGA" voltaram a valer, com o
+// giro de 135 graus somado aos de 45/90/180.
+//
+// GIRO SOULS-LIKE (2026-10-22): em RotateTowardsTargetWhilstAttacking o Slerp virou RotateTowards
+// (velocidade constante). attackRotationSpeed agora e em graus/s (prefabs: Orc 90, Enemy 150; antes 25).
+// Para voltar: descomente a linha do Slerp, comente a do RotateTowards e volte os prefabs para 25.
 
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -32,8 +39,9 @@ public class AICharacterCombatManager : CharacterCombatManager
     [FormerlySerializedAs("minimumDetectionAngle")] public float minimumFOV = -35f;
     [FormerlySerializedAs("maximumDetectionAngle")] public float maximumFOV = 35f;
 
+    // GIRO SOULS-LIKE (2026-10-22): graus por segundo na janela canRotate do ataque (antes era fator do Slerp, 25).
     [Header("Attack Rotation Speed")]
-    public float attackRotationSpeed = 25f;
+    public float attackRotationSpeed = 90f;
 
     protected override void Awake()
     {
@@ -91,46 +99,43 @@ public class AICharacterCombatManager : CharacterCombatManager
         }
     }
 
-    public void PivotTowardsTarget(AICharacterManager aiCharacter)
+    public virtual void PivotTowardsTarget(AICharacterManager aiCharacter)
     {
         if (!aiCharacter.IsOwner || aiCharacter.isPerformingAction || currentTarget == null)
             return;
 
-        // Atualizar aqui também atende alvos definidos manualmente no Inspector.
-        targetsDirection = currentTarget.transform.position - aiCharacter.transform.position;
-        viewableAngle = WorldUtilityManager.Instance.GetAngleOfTarget(aiCharacter.transform, targetsDirection);
-
-        // ===== LÓGICA ANTIGA - INÍCIO =====
-        // if (viewableAngle >= 20 && viewableAngle <= 60)
-        // {
-        //     aiCharacter.characterAnimatorManager.PlayTargetActionAnimation("Turn_Right_45", true);
-        // }
-        // else if (viewableAngle <= -20 && viewableAngle >= -60)
-        // {
-        //     aiCharacter.characterAnimatorManager.PlayTargetActionAnimation("Turn_Left_45", true);
-        // }
-        // else if (viewableAngle > 60 && viewableAngle <= 110)
-        // {
-        //     aiCharacter.characterAnimatorManager.PlayTargetActionAnimation("Turn_Right_90", true);
-        // }
-        // else if (viewableAngle < -60 && viewableAngle >= -110)
-        // {
-        //     aiCharacter.characterAnimatorManager.PlayTargetActionAnimation("Turn_Left_90", true);
-        // }
-        // else if (viewableAngle > 110)
-        // {
-        //     aiCharacter.characterAnimatorManager.PlayTargetActionAnimation("Turn_Right_180", true);
-        // }
-        // else if (viewableAngle < -110)
-        // {
-        //     aiCharacter.characterAnimatorManager.PlayTargetActionAnimation("Turn_Left_180", true);
-        // }
-        // ===== LÓGICA ANTIGA - FIM =====
-
-        // ===== MÉTODO NOVO - INÍCIO =====
-        // Nenhuma animacao de giro e disparada aqui. O reajuste para o alvo e feito todo frame,
-        // de forma suave, por AICharacterLocomotionManager.HandleIdleTurn (idleTurnSpeed).
-        // ===== MÉTODO NOVO - FIM =====
+        if (viewableAngle >= 20 && viewableAngle <= 60)
+        {
+            aiCharacter.characterAnimatorManager.PlayTargetActionAnimation("Turn_Right_45", true);
+        }
+        else if (viewableAngle <= -20 && viewableAngle >= -60)
+        {
+            aiCharacter.characterAnimatorManager.PlayTargetActionAnimation("Turn_Left_45", true);
+        }
+        else if (viewableAngle >= 61 && viewableAngle <= 110)
+        {
+            aiCharacter.characterAnimatorManager.PlayTargetActionAnimation("Turn_Right_90", true);
+        }
+        else if (viewableAngle <= -61 && viewableAngle >= -110)
+        {
+            aiCharacter.characterAnimatorManager.PlayTargetActionAnimation("Turn_Left_90", true);
+        }
+        else if (viewableAngle >= 110 && viewableAngle <= 145)
+        {
+            aiCharacter.characterAnimatorManager.PlayTargetActionAnimation("Turn_Right_135", true);
+        }
+        else if (viewableAngle <= -110 && viewableAngle >= -145)
+        {
+            aiCharacter.characterAnimatorManager.PlayTargetActionAnimation("Turn_Left_135", true);
+        }
+        else if (viewableAngle >= 146 && viewableAngle <= 180)
+        {
+            aiCharacter.characterAnimatorManager.PlayTargetActionAnimation("Turn_Right_180", true);
+        }
+        else if (viewableAngle <= -146 && viewableAngle >= -180)
+        {
+            aiCharacter.characterAnimatorManager.PlayTargetActionAnimation("Turn_Left_180", true);
+        }
     }
 
     public void RotateTowardsAgent(AICharacterManager aiCharacter)
@@ -144,27 +149,29 @@ public class AICharacterCombatManager : CharacterCombatManager
     public void RotateTowardsTargetWhilstAttacking(AICharacterManager aiCharacter)
     {
         // ===== LÓGICA ANTIGA - INÍCIO =====
-        // if (currentTarget == null)
-        //     return;
-        //
-        // if (!aiCharacter.aiCharacterLocomotionManager.canRotate)
-        //     return;
-        //
-        // if (!aiCharacter.isPerformingAction)
-        //     return;
-        //
-        // Vector3 targetDirection = currentTarget.transform.position - aiCharacter.transform.position;
-        // targetDirection.y = 0;
-        // targetDirection.Normalize();
-        // if (targetDirection == Vector3.zero)
-        //     targetDirection = aiCharacter.transform.forward;
-        //
-        // Quaternion targetRotation = Quaternion.LookRotation(targetDirection);
-        //
+        if (currentTarget == null)
+            return;
+
+        if (!aiCharacter.aiCharacterLocomotionManager.canRotate)
+            return;
+
+        if (!aiCharacter.isPerformingAction)
+            return;
+
+        Vector3 targetDirection = currentTarget.transform.position - aiCharacter.transform.position;
+        targetDirection.y = 0;
+        targetDirection.Normalize();
+        if (targetDirection == Vector3.zero)
+            targetDirection = aiCharacter.transform.forward;
+
+        Quaternion targetRotation = Quaternion.LookRotation(targetDirection);
+
+        // ANTES - GIRO SOULS-LIKE (2026-10-22): Slerp fechava metade do angulo restante a cada FixedUpdate (snap).
         // aiCharacter.transform.rotation = Quaternion.Slerp(aiCharacter.transform.rotation, targetRotation, attackRotationSpeed * Time.deltaTime);
+        aiCharacter.transform.rotation = Quaternion.RotateTowards(aiCharacter.transform.rotation, targetRotation, attackRotationSpeed * Time.deltaTime);
         // ===== LÓGICA ANTIGA - FIM =====
 
-        // ===== MÉTODO NOVO - INÍCIO =====
+        // ===== MÉTODO NOVO - INÍCIO (desativado em 2026-10-20) =====
         // O AttackState continua chamando este metodo, mas o giro na janela canRotate agora e feito
         // todo frame por AICharacterLocomotionManager.HandleAttackWindowTurn (attackTurnSpeed, em graus/s).
         // ===== MÉTODO NOVO - FIM =====

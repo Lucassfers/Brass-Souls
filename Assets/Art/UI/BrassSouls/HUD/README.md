@@ -5,6 +5,8 @@
 O prefab principal continua em `Assets/Prefabs/World Managers/Player UI Manager.prefab`.
 O slot reutilizável está em `Assets/Prefabs/UI/Quick Slot UI.prefab`.
 
+As cores do título, da tela de saves e da morte vêm da paleta ativa (`BrassHudTheme.palette`);
+veja `design.md` na raiz do projeto e **Tools > Brass Souls > UI > Apply palette to all screens**.
 Edite `BrassHudTheme.asset` para ajustar latão, vida, stamina, fonte, margens,
 larguras das barras, escala dos equipamentos e tempos da morte. `equipmentOffset`
 desloca apenas os slots; `equipmentSlotSize` define seu tamanho (84 × 112).
@@ -43,6 +45,14 @@ dos subassets ao refazer o recorte. Não sobrescreve gradientes já existentes.
 O `PlayerUIPopUpManager.SendYouDiedPopUp()` continua sendo o ponto de entrada da morte.
 O texto existente **VOCÊ MORREU** foi preservado. Para personalizá-lo, edite o TMP
 `You Died Pop Up Text`; o eco acompanha esse texto automaticamente.
+
+A morte segue o estilo de Elden Ring: o mundo continua visível e só uma faixa preta suave
+(`Sprites/Death/band.png`, gradiente gerado na importação) cruza a tela atrás do texto.
+O texto da frente fica parado; o eco (`You Died Background Text`) começa sobreposto a ele,
+com opacidade baixa, e vai abrindo (espaçamento + escala) durante toda a sequência.
+No tema: `deathDarkness` (opacidade da faixa), `deathBandHeight`, `deathTitleSpacing`,
+`deathEchoSpacing`, `deathEchoScale` e `deathEchoOpacity`. A cor vem de `death` na paleta ativa.
+Para reaplicar só a morte, use **Tools > Brass Souls > UI > Apply death screen**.
 
 ## Slots
 
@@ -154,6 +164,33 @@ Para adicionar magias, duplique o slot e vincule os componentes no array `spellS
 do HUD Manager. Ajuste o layout correspondente no builder antes de reaplicar a skin.
 O foco é exposto por `SetFocused(bool)` e eventos de ponteiro/seleção para reutilização
 em menus. Na HUD de gameplay, todos os gráficos são passivos e não capturam cliques.
+
+## Barra do boss
+
+É o prefab `Assets/Prefabs/UI/Boss Health Bar.prefab`, instanciado em
+`HUD Manager/Boss Health Bars Parent`, e segue a mesma linguagem das barras
+do jogador: moldura `status-frame-minimal` espelhada e fatiada, preenchimento `status-fill`
+e rastro de dano (`BS Recent Damage`) animado por `BrassStatPresentation`. Diferenças:
+
+- Vermelho mais profundo (`0.60, 0.10, 0.09`), para não confundir com a Vida do jogador.
+- Remates em losango (`BS Finials`, sprite `Sprites/HUD/boss-finial.png`), desenhado por código
+  com a mesma luz de cima à esquerda da logo. As barras do jogador continuam com pontas planas.
+- Nome em Cinzel 24, marfim, alinhado à esquerda sobre a barra, com o material `Cinzel HUD Boss Name`.
+  É uma cópia de `Cinzel HUD Labels` com contorno e sombra multiplicados por 16/24: no TMP essas
+  larguras crescem com o tamanho da fonte, e assim o nome fica com o mesmo traço das legendas (16).
+  Se mudar o material das legendas, refaça essa proporção.
+  `UI_Boss_HP_Bar` escreve o nome no primeiro `TextMeshProUGUI` filho de `Health Bar`,
+  então `Boss Name` deve continuar sendo o único texto ali.
+- `scaleBarLengthWithStats` fica desligado: a largura não depende da vida do boss.
+- `Boss Health Bars Parent` ocupa a altura da área segura com 430 unidades de margem lateral, para nunca
+  encostar nos slots. A `LayoutElement` da barra limita a largura entre 560 e 1048 unidades:
+  1000 de barra em 16:9 e 21:9, cerca de 755 em 4:3. Várias barras empilham com intervalo de 10.
+
+O material `Cinzel HUD Labels` ganhou uma sombra suave (underlay) além do contorno. Ela vale para
+o nome do boss e para as legendas dos slots, que antes sumiam sobre cenários claros.
+
+O builder (**Apply refined HUD**) não recria nem altera essa barra; ajuste-a direto no prefab.
+Capturas: `UIReview/boss-bar-20261024/` (ignorado pelo Git).
 
 ## Verificar na Unity
 

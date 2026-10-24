@@ -19,15 +19,18 @@ namespace BrassSouls.UI.Editor
     {
         const string SlotPath = "Assets/Prefabs/Save Slot (0).prefab";
         const string FontPath = "Assets/Art/UI/BrassSouls/Fonts/Cinzel HUD SDF.asset";
-        const string GlowPath = "Assets/Art/Feixe Mágico de Energia Azul.png";
+        // Neutral (greyscale) copy of "Assets/Art/Feixe Mágico de Energia Azul.png", tinted by the palette accent.
+        const string GlowPath = "Assets/Art/UI/BrassSouls/Sprites/Load/slot-beam.png";
         const string ArtworkPath = "Assets/Art/UI/BrassSouls/HUD/BrassHudSprites.asset";
         const float LayoutWidth = 1640;
 
-        static readonly Color Ink = new Color(.020f, .020f, .020f, 1);         // #050505
-        static readonly Color Parchment = new Color(.847f, .804f, .706f, 1);   // #D8CDB4
-        static readonly Color Brass = new Color(.690f, .553f, .341f, 1);       // #B08D57
-        static readonly Color Ether = new Color(.290f, .639f, 1f, 1);          // #4AA3FF
-        static readonly Color Muted = new Color(.58f, .55f, .48f, 1);
+        // Aliases for the active palette tokens (design.md); resolved when Apply runs.
+        static BrassUIPalette palette;
+        static Color Ink => palette.ink;
+        static Color Parchment => palette.text;
+        static Color Brass => palette.metal;
+        static Color Ether => palette.accent;
+        static Color Muted => palette.textMuted;
         static readonly Vector2 Center = new Vector2(.5f, .5f);
         static TMP_FontAsset font;
 
@@ -37,9 +40,11 @@ namespace BrassSouls.UI.Editor
             if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Exit Play Mode before styling.");
             var manager = Object.FindFirstObjectByType<TittleScreenManager>();
             if (!manager) throw new InvalidOperationException("Open Scene_Main_Menu_01 first.");
+            palette = BrassPaletteBuilder.Active();
             font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FontPath);
             var artwork = AssetDatabase.LoadAssetAtPath<BrassHudSprites>(ArtworkPath);
             if (!font || !artwork) throw new InvalidOperationException("Missing Cinzel font asset or Brass HUD sprite catalog.");
+            if (!AssetDatabase.LoadAssetAtPath<Sprite>(GlowPath)) throw new InvalidOperationException("Missing slot beam sprite at " + GlowPath + ".");
 
             BuildSlotPrefab();
             var menu = BuildLoadMenu(Find(manager.transform, "Title Screen Load Menu"), manager, artwork);
@@ -68,7 +73,7 @@ namespace BrassSouls.UI.Editor
                 button.transition = Selectable.Transition.None;
                 button.navigation = new Navigation { mode = Navigation.Mode.Explicit }; // set at runtime by the menu
                 var background = root.GetComponent<Image>(); background.sprite = null; background.raycastTarget = true;
-                background.color = new Color(.035f, .032f, .027f, .55f);
+                background.color = WithAlpha(palette.surface, .55f);
                 var element = Add<LayoutElement>(root); element.minHeight = element.preferredHeight = 96;
                 Add<UI_Select_On_Hover>(root);
 
@@ -80,7 +85,7 @@ namespace BrassSouls.UI.Editor
                 // The glow is artwork (Assets/Art), not generated geometry; drop the old procedural component if present.
                 var glowRect = Child(selection, "BS Slot Glow");
                 var oldGlow = glowRect.GetComponent<BrassGraphic>(); if (oldGlow) Object.DestroyImmediate(oldGlow);
-                var glow = Picture(glowRect, WithAlpha(Color.white, .75f), AssetDatabase.LoadAssetAtPath<Sprite>(GlowPath));
+                var glow = Picture(glowRect, WithAlpha(Ether, .75f), AssetDatabase.LoadAssetAtPath<Sprite>(GlowPath));
                 glow.rectTransform.anchorMin = Vector2.zero; glow.rectTransform.anchorMax = new Vector2(0, 1); glow.rectTransform.pivot = new Vector2(0, .5f);
                 glow.rectTransform.sizeDelta = new Vector2(460, -8); glow.rectTransform.anchoredPosition = new Vector2(2, 0);
                 var marker = Metal(Child(selection, "BS Slot Marker"), BrassGraphic.Shape.Diamond, Brass);
@@ -130,10 +135,12 @@ namespace BrassSouls.UI.Editor
                 slotObject.FindProperty("background").objectReferenceValue = background;
                 slotObject.FindProperty("frame").objectReferenceValue = frame;
                 slotObject.FindProperty("selectionGroup").objectReferenceValue = selectionGroup;
+                slotObject.FindProperty("palette").objectReferenceValue = palette;
                 slotObject.ApplyModifiedPropertiesWithoutUndo();
                 var deleteObject = new SerializedObject(deleteButton);
                 deleteObject.FindProperty("saveSlot").objectReferenceValue = saveSlot;
                 deleteObject.FindProperty("label").objectReferenceValue = deleteLabel;
+                deleteObject.FindProperty("palette").objectReferenceValue = palette;
                 deleteObject.ApplyModifiedPropertiesWithoutUndo();
 
                 PrefabUtility.SaveAsPrefabAsset(root, SlotPath);
@@ -152,7 +159,7 @@ namespace BrassSouls.UI.Editor
             var menu = Add<UI_Load_Game_Menu>(load.gameObject);
 
             var backdrop = Child(load, "BS Load Backdrop"); Stretch(backdrop); backdrop.SetSiblingIndex(0);
-            var mist = Picture(Child(backdrop, "BS Load Mist"), new Color(.58f, .62f, .68f, .07f), artwork.deathMist);
+            var mist = Picture(Child(backdrop, "BS Load Mist"), WithAlpha(palette.mist, .07f), artwork.deathMist);
             Place(mist.rectTransform, Center, new Vector2(0, -170), new Vector2(2600, 860), Center);
             var vignette = Picture(Child(backdrop, "BS Load Vignette"), Color.white, artwork.vignette); Stretch(vignette.rectTransform);
 
@@ -187,7 +194,7 @@ namespace BrassSouls.UI.Editor
             {
                 var rail = scroll.verticalScrollbar;
                 Place((RectTransform)rail.transform, new Vector2(1, .5f), new Vector2(22, 0), new Vector2(3, 600), Center);
-                rail.GetComponent<Image>().color = new Color(.16f, .14f, .11f, 1);
+                rail.GetComponent<Image>().color = palette.wornMetal;
                 var handle = rail.handleRect.GetComponent<Image>(); handle.sprite = null; handle.color = WithAlpha(Brass, .7f);
                 rail.navigation = new Navigation { mode = Navigation.Mode.None };
             }
@@ -204,7 +211,7 @@ namespace BrassSouls.UI.Editor
             var details = Child(layout, "BS Details Panel");
             Place(details, Center, new Vector2(530, 18), new Vector2(520, 624), Center);
             var detailsGroup = Add<CanvasGroup>(details.gameObject); detailsGroup.alpha = 0; detailsGroup.interactable = false; detailsGroup.blocksRaycasts = false;
-            Stretch(Picture(Child(details, "BS Details Surface"), new Color(.043f, .038f, .031f, .80f)).rectTransform);
+            Stretch(Picture(Child(details, "BS Details Surface"), WithAlpha(palette.surface, .80f)).rectTransform);
             Stretch(Metal(Child(details, "BS Details Frame"), BrassGraphic.Shape.Panel, WithAlpha(Brass, .6f)).rectTransform);
             var top = new Vector2(.5f, 1);
             var slotNumber = Label(Child(details, "Details Slot Number"), "SLOT 01", 16, 8, Brass, TextAlignmentOptions.Center);
@@ -233,6 +240,7 @@ namespace BrassSouls.UI.Editor
             returnLabel.gameObject.name = "Return Label"; returnLabel.text = "VOLTAR";
             Style(returnLabel, 22, 5, Parchment, TextAlignmentOptions.Center); Stretch(returnLabel.rectTransform, 18, 0, 18, 0);
             Add<UI_Select_On_Hover>(returnButton.gameObject);
+            Visual(returnButton, returnLabel);
             RouteReturnThroughMenu(returnButton, menu);
             var prompt = Label(Child(footer, "BS Footer Prompt"), "Selecione um personagem para carregar.", 19, 2, Muted, TextAlignmentOptions.Center);
             Place(prompt.rectTransform, Center, new Vector2(0, 32), new Vector2(900, 30), Center);
@@ -249,9 +257,9 @@ namespace BrassSouls.UI.Editor
             var popup = Find(load, "Delete Character Slot Pop Up");
             if (popup.parent != load) popup.SetParent(load, false);
             Stretch(popup); popup.SetAsLastSibling();
-            var overlay = popup.GetComponent<Image>(); overlay.sprite = null; overlay.color = new Color(0, 0, 0, .86f); overlay.raycastTarget = true;
+            var overlay = popup.GetComponent<Image>(); overlay.sprite = null; overlay.color = palette.scrim; overlay.raycastTarget = true;
             var popupGroup = Add<CanvasGroup>(popup.gameObject);
-            var surface = Picture(Child(popup, "BS Dialog Surface"), new Color(.035f, .032f, .027f, 1));
+            var surface = Picture(Child(popup, "BS Dialog Surface"), palette.surface);
             Place(surface.rectTransform, Center, Vector2.zero, new Vector2(820, 340), Center); surface.transform.SetSiblingIndex(0);
             var dialogFrame = Metal(Child(popup, "BS Dialog Frame"), BrassGraphic.Shape.Panel, Brass);
             Place(dialogFrame.rectTransform, Center, Vector2.zero, new Vector2(812, 332), Center); dialogFrame.transform.SetSiblingIndex(1);
@@ -333,6 +341,20 @@ namespace BrassSouls.UI.Editor
             var label = button.GetComponentInChildren<TextMeshProUGUI>(true);
             label.text = text; Style(label, 24, 4, Parchment, TextAlignmentOptions.Center); Stretch(label.rectTransform, 18, 0, 18, 0);
             Add<UI_Select_On_Hover>(button.gameObject);
+            Visual(button, label);
+        }
+
+        // Shared menu-button states (idle, highlight, pressed, disabled) come from the palette at runtime.
+        static void Visual(Button button, TMP_Text label)
+        {
+            var visual = Add<BrassButtonVisual>(button.gameObject);
+            if (!visual.label) { visual.label = label; visual.lettering = label.rectTransform; }
+            visual.palette = palette;
+            EditorUtility.SetDirty(visual);
+            // Focus rule from the earlier menu skin, if present: the accent marks focus on every screen.
+            var rule = button.transform.Find("BS Selection Rule");
+            var ruleGraphic = rule ? rule.GetComponent<BrassGraphic>() : null;
+            if (ruleGraphic) { ruleGraphic.color = Ether; ruleGraphic.SetAllDirty(); EditorUtility.SetDirty(ruleGraphic); }
         }
 
         static void RouteReturnThroughMenu(Button button, UI_Load_Game_Menu menu)

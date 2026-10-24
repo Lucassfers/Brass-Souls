@@ -1,4 +1,5 @@
 using System;
+using BrassSouls.UI;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -22,20 +23,11 @@ public class UI_Character_Save_Slot : MonoBehaviour, ISelectHandler
     public TextMeshProUGUI attributes;
 
     [Header("Selection")]
+    [SerializeField] BrassUIPalette palette;        // CORES DO SLOT VÊM DA PALETA ATIVA (design.md)
     [SerializeField] Graphic background;
     [SerializeField] Graphic frame;
     [SerializeField] CanvasGroup selectionGroup;    // MARCADOR, BRILHO E "EXCLUIR"
     [SerializeField] float transitionDuration = 0.15f;
-
-    // CORES DO SLOT: NÃO SELECIONADO -> SELECIONADO
-    static readonly Color IdleName = new Color(.64f, .61f, .54f);
-    static readonly Color SelectedName = new Color(.94f, .90f, .80f);
-    static readonly Color IdleDetail = new Color(.50f, .48f, .42f);
-    static readonly Color SelectedDetail = new Color(.85f, .80f, .71f);
-    static readonly Color IdleBackground = new Color(.035f, .032f, .027f, .55f);
-    static readonly Color SelectedBackground = new Color(.078f, .066f, .048f, .92f);
-    static readonly Color IdleFrame = new Color(.69f, .55f, .34f, .14f);
-    static readonly Color SelectedFrame = new Color(.69f, .55f, .34f, 1f);
 
     public bool HasSave { get; private set; }
     public CharacterSaveData SaveData { get; private set; }
@@ -97,19 +89,20 @@ public class UI_Character_Save_Slot : MonoBehaviour, ISelectHandler
 
     private void ApplyEmphasis()
     {
-        if (Mathf.Approximately(appliedEmphasis, emphasis))
+        if (palette == null || Mathf.Approximately(appliedEmphasis, emphasis))
             return;
 
         appliedEmphasis = emphasis;
         float t = Mathf.SmoothStep(0, 1, emphasis);
-        Color detail = Color.Lerp(IdleDetail, SelectedDetail, t);
+        Color detail = Color.Lerp(palette.textMuted, palette.text, t);
 
-        if (characterName != null) characterName.color = Color.Lerp(IdleName, SelectedName, t);
+        // NÃO SELECIONADO -> SELECIONADO: NOME EM DESTAQUE, LINHA ELEVADA E MOLDURA DE METAL ACESA
+        if (characterName != null) characterName.color = Color.Lerp(palette.textIdle, palette.highlight, t);
         if (timedPlayed != null) timedPlayed.color = detail;
         if (location != null) location.color = detail;
         if (attributes != null) attributes.color = detail;
-        if (background != null) background.color = Color.Lerp(IdleBackground, SelectedBackground, t);
-        if (frame != null) frame.color = Color.Lerp(IdleFrame, SelectedFrame, t);
+        if (background != null) background.color = Color.Lerp(BrassUIPalette.WithAlpha(palette.surface, .55f), BrassUIPalette.WithAlpha(palette.raised, .92f), t);
+        if (frame != null) frame.color = Color.Lerp(BrassUIPalette.WithAlpha(palette.metal, .14f), palette.metal, t);
         if (selectionGroup != null) selectionGroup.alpha = t;
     }
 

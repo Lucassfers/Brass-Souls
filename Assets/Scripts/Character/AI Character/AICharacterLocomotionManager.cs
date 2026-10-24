@@ -45,7 +45,9 @@ public class AICharacterLocomotionManager : CharacterLocomotionManager
     {
         base.Update();
 
-        HandleProceduralRotation();
+        // LOGICA ANTIGA RESTAURADA (2026-10-20): giro procedural desligado; o giro volta a ser pelas
+        // animacoes Turn_* e pelo Slerp do ataque (AICharacterCombatManager).
+        // HandleProceduralRotation();
     }
 
     private void HandleProceduralRotation()

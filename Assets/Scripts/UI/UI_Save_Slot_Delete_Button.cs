@@ -1,3 +1,4 @@
+using BrassSouls.UI;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -8,26 +9,21 @@ public class UI_Save_Slot_Delete_Button : MonoBehaviour, IPointerClickHandler, I
 {
     [SerializeField] UI_Character_Save_Slot saveSlot;
     [SerializeField] TextMeshProUGUI label;
-
-    static readonly Color Normal = new Color(.69f, .55f, .34f);
-    static readonly Color Hover = new Color(.95f, .83f, .60f);
+    [SerializeField] BrassUIPalette palette;    // METAL EM REPOUSO, DESTAQUE NO HOVER
 
     private void OnDisable()
     {
-        if (label != null)
-            label.color = Normal;
+        SetHighlighted(false);
     }
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        if (label != null)
-            label.color = Hover;
+        SetHighlighted(true);
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
-        if (label != null)
-            label.color = Normal;
+        SetHighlighted(false);
     }
 
     public void OnPointerClick(PointerEventData eventData)
@@ -36,5 +32,11 @@ public class UI_Save_Slot_Delete_Button : MonoBehaviour, IPointerClickHandler, I
             return;
 
         saveSlot.RequestDelete();
+    }
+
+    private void SetHighlighted(bool highlighted)
+    {
+        if (label != null && palette != null)
+            label.color = highlighted ? palette.highlight : palette.metal;
     }
 }

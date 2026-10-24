@@ -17,6 +17,7 @@ namespace BrassSouls.UI.Editor
         const string StatFrame = "HUD/status-frame-minimal.png";
         const string StatMedallion = "HUD/status-medallion.png";
         const string StatFill = "HUD/status-fill.png";
+        const string DeathBand = "Death/band.png";
 
         [MenuItem("Tools/Brass Souls/UI/Import HUD sprite artwork")]
         public static void Import() => Build();
@@ -46,6 +47,7 @@ namespace BrassSouls.UI.Editor
             art.deathMist = ImportOne("Death/ash-mist.png");
             art.vignette = ImportOne("Death/vignette.png");
             art.rule = ImportOne("Death/rule.png");
+            art.deathBand = ImportOne(DeathBand);
             RecordIconBounds(art);
             EditorUtility.SetDirty(art);
             AssetDatabase.SaveAssets();
@@ -74,6 +76,16 @@ namespace BrassSouls.UI.Editor
             art.statFill = ImportOne(StatFill);
             var frame = art.statFrameHalf;
             art.statFillInsets = new Vector2(frame.border.x, Mathf.Max(frame.border.y, frame.border.w)) / frame.rect.height;
+            EditorUtility.SetDirty(art);
+            AssetDatabase.SaveAssetIfDirty(art);
+        }
+
+        // Focused death import: only the band gradient is baked/imported; other artwork is untouched.
+        public static void ImportDeathBand(BrassHudSprites art)
+        {
+            BakeDeathBand();
+            AssetDatabase.ImportAsset(Root + DeathBand);
+            art.deathBand = ImportOne(DeathBand);
             EditorUtility.SetDirty(art);
             AssetDatabase.SaveAssetIfDirty(art);
         }
@@ -245,7 +257,15 @@ namespace BrassSouls.UI.Editor
             });
             Bake("Death/rule.png", 512, 8, (x, y) => new Color(.78f, .61f, .39f,
                 Mathf.Pow(Mathf.Sin(x * Mathf.PI), 1.7f) * Mathf.Sin(y * Mathf.PI)));
+            BakeDeathBand();
         }
+
+        // White so the UI tint decides the colour; solid core with soft top/bottom and slightly lighter screen edges.
+        static void BakeDeathBand() => Bake(DeathBand, 512, 128, (x, y) => {
+            float core = 1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.22f, 1, Mathf.Abs(y * 2 - 1)));
+            float sides = Mathf.Lerp(.72f, 1, Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0, .22f, Mathf.Min(x, 1 - x))));
+            return new Color(1, 1, 1, core * sides);
+        });
 
         static void Bake(string path, int width, int height, Func<float, float, Color> sample)
         {

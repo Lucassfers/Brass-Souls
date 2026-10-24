@@ -27,6 +27,8 @@ public class AICharacterAnimatorManager : CharacterAnimatorManager
         aiCharacter = GetComponent<AICharacterManager>();
     }
 
+    // LOGICA ANTIGA RESTAURADA (2026-10-20): bloco desligado; sem giro procedural, TurnDirection fica em 0.
+    /*
     // ===== MÉTODO NOVO - INÍCIO =====
     [Header("Turn In Place (passos, so visual)")]
     [Tooltip("Velocidade de giro (graus/s) que equivale a TurnDirection = 1. Use o mesmo valor do Idle Turn Speed.")]
@@ -65,6 +67,7 @@ public class AICharacterAnimatorManager : CharacterAnimatorManager
         aiCharacter.animator.SetFloat(turnDirectionHash, turnDirection, turnStepDampTime, deltaTime);
     }
     // ===== MÉTODO NOVO - FIM =====
+    */
 
     // ANTES - GIRO/COLISAO (2026-10-07): root motion sem limite e aplicado tambem nos clientes.
     /*

@@ -16,6 +16,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 6dd5c83ab779aa0418f97ba06b0bfce6, type: 2}
   - {fileID: 11400000, guid: f2ea2c8fb142c11499dbd2550e4d0845, type: 2}
   - {fileID: 11400000, guid: 7087fd0bcd29f6e4ca8d3adb576d7e80, type: 2}
+  potentialAttacks:
+  - {fileID: 11400000, guid: 6dd5c83ab779aa0418f97ba06b0bfce6, type: 2}
+  - {fileID: 11400000, guid: f2ea2c8fb142c11499dbd2550e4d0845, type: 2}
+  - {fileID: 11400000, guid: 7087fd0bcd29f6e4ca8d3adb576d7e80, type: 2}
+  choosenAttack: {fileID: 0}
+  previousAttack: {fileID: 0}
   canPerformCombo: 0
   chanceToPerformCombo: 24
   maximumEngagementDistance: 5

@@ -31,6 +31,7 @@ MonoBehaviour:
   deathMist: {fileID: 295016679, guid: 94e3ebdab6d8e3e4282c455d40cac168, type: 3}
   vignette: {fileID: -739265287, guid: bc13d25f2b226444db2aea9787bc52d5, type: 3}
   rule: {fileID: -1306226462, guid: cc35bdd8c45830243b4545f14c675293, type: 3}
+  deathBand: {fileID: -2093561600, guid: 5995a25f29daac448ab41c41bbb20972, type: 3}
   iconBounds:
   - sprite: {fileID: -1742905261, guid: 1f42b5179cd72f047bbf34fc29db4fc4, type: 3}
     visiblePixels:

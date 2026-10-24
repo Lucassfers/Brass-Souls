@@ -89,6 +89,16 @@ namespace BrassSouls.UI.Editor
             emblem.SetAsLastSibling();
         }
 
+        [MenuItem("Tools/Brass Souls/UI/Apply death screen")]
+        public static void ApplyDeath()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Exit Play Mode before styling the HUD.");
+            var theme = GetTheme();
+            var root = PrefabUtility.LoadPrefabContents(HudPath);
+            try { StyleDeath(root.transform, theme); PrefabUtility.SaveAsPrefabAsset(root, HudPath); }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+        }
+
         [MenuItem("Tools/Brass Souls/UI/Apply refined HUD")]
         public static void Apply()
         {
@@ -341,39 +351,56 @@ namespace BrassSouls.UI.Editor
 
         static BrassDeathPresentation StyleDeath(Transform root, BrassHudTheme theme)
         {
+            var view = StyleEpitaph(root, theme, "You Died", BrassPaletteBuilder.Active().death, "deathPresentation");
+            StyleBossDefeated(root, theme);
+            return view;
+        }
+
+        // Same band, lettering and timeline as the death screen; only the token and the text differ.
+        static void StyleBossDefeated(Transform root, BrassHudTheme theme)
+        {
+            if (!root.GetComponentsInChildren<RectTransform>(true).Any(t => t.name == "Boss Defeated Pop Up")) return;
+            var view = StyleEpitaph(root, theme, "Boss Defeated", BrassPaletteBuilder.Active().victory, "bossDefeatedPresentation");
+            view.title.text = view.echo.text = "GRANDE INIMIGO DERROTADO";
+            view.victory = true;
+        }
+
+        static BrassDeathPresentation StyleEpitaph(Transform root, BrassHudTheme theme, string prefix, Color lettering, string managerField)
+        {
             var art = theme.artwork;
+            var palette = BrassPaletteBuilder.Active();
             Stretch(Find(root, "Pop Up Manager"));
-            RectTransform popup = Find(root, "You Died Pop Up"); Stretch(popup);
+            RectTransform popup = Find(root, prefix + " Pop Up"); Stretch(popup);
             var group = Add<CanvasGroup>(popup.gameObject); group.alpha = 0; group.blocksRaycasts = false; group.interactable = false;
             var legacyBackground = popup.Find("Background"); if (legacyBackground) legacyBackground.gameObject.SetActive(false);
             var backdrop = Child(popup, "BS Veil"); Stretch(backdrop); backdrop.SetAsFirstSibling();
-            var veil = Picture(backdrop, "Dimmer", new Color(.008f, .011f, .016f, theme.deathDarkness)); Stretch(veil.rectTransform);
-            var vignette = SpritePicture(backdrop, "Vignette", art.vignette, Color.white); Stretch(vignette.rectTransform);
-            var mist = SpritePicture(backdrop, "Ash Haze", art.deathMist, new Color(.66f, .61f, .61f, theme.deathMistOpacity));
-            Place(mist.rectTransform, Center, Vector2.zero, new Vector2(1700, 570), Center);
+            // Elden Ring style: the world stays visible; only a soft black band crosses the screen behind the text.
+            Retire(backdrop, "Dimmer"); Retire(backdrop, "Vignette"); Retire(backdrop, "Ash Haze");
+            if (!art.deathBand) BrassHudSpriteAssets.ImportDeathBand(art);
+            var band = SpritePicture(backdrop, "Band", art.deathBand, BrassUIPalette.WithAlpha(palette.ink, theme.deathDarkness));
+            Place(band.rectTransform, Center, Vector2.zero, new Vector2(0, theme.deathBandHeight), Center);
+            band.rectTransform.anchorMin = new Vector2(0, .5f); band.rectTransform.anchorMax = new Vector2(1, .5f);
             var composition = Child(popup, "BS Epitaph");
-            Place(composition, Center, new Vector2(0, -30), new Vector2(1000, 380), Center);
-            var title = Find(popup, "You Died Pop Up Text").GetComponent<TextMeshProUGUI>();
-            var echo = Find(popup, "You Died Background Text").GetComponent<TextMeshProUGUI>();
+            Place(composition, Center, Vector2.zero, new Vector2(1000, theme.deathBandHeight), Center);
+            Retire(composition, "Severed Ember"); Retire(composition, "Epitaph Rule");
+            var title = Find(popup, prefix + " Pop Up Text").GetComponent<TextMeshProUGUI>();
+            var echo = Find(popup, prefix + " Background Text").GetComponent<TextMeshProUGUI>();
             echo.transform.SetParent(composition, false); title.transform.SetParent(composition, false);
-            StyleText(title, theme, 72, theme.deathTextSpacing.x, theme.deathLettering); StyleText(echo, theme, 72, 18, theme.deathLettering);
-            title.enableAutoSizing = true; title.fontSizeMin = 38; title.fontSizeMax = 72;
-            echo.enableAutoSizing = true; echo.fontSizeMin = 38; echo.fontSizeMax = 72;
-            Place(title.rectTransform, Center, new Vector2(0, -13), new Vector2(960, 120), Center);
-            Place(echo.rectTransform, Center, new Vector2(0, -13), new Vector2(980, 120), Center);
+            StyleText(title, theme, 80, theme.deathTitleSpacing, lettering); StyleText(echo, theme, 80, theme.deathEchoSpacing.x, lettering);
+            title.enableAutoSizing = true; title.fontSizeMin = 38; title.fontSizeMax = 80;
+            // The echo grows past the title on purpose: fixed size, free to overflow its rect.
+            echo.overflowMode = TextOverflowModes.Overflow;
+            Place(title.rectTransform, Center, Vector2.zero, new Vector2(960, 120), Center);
+            Place(echo.rectTransform, Center, Vector2.zero, new Vector2(1800, 120), Center);
             echo.alpha = 0;
-            var crest = SpritePicture(composition, "Severed Ember", art.deathCrest, new Color(.80f, .75f, .68f, 1));
-            crest.preserveAspect = true;
-            Place(crest.rectTransform, Center, new Vector2(0, 140), new Vector2(164, 164), Center);
-            var line = SpritePicture(composition, "Epitaph Rule", art.rule, Color.white);
-            Place(line.rectTransform, Center, new Vector2(0, -92), new Vector2(640, 3), Center);
             var manager = Find(root, "Pop Up Manager").GetComponent<PlayerUIPopUpManager>();
-            var view = Add<BrassDeathPresentation>(manager.gameObject);
+            // One presentation per pop-up on the always-active manager: the pop-up itself starts inactive.
+            var view = manager.GetComponents<BrassDeathPresentation>().FirstOrDefault(v => v.root == group);
+            if (!view) view = manager.gameObject.AddComponent<BrassDeathPresentation>();
             view.theme = theme; view.root = group; view.title = title; view.echo = echo;
             view.backdrop = Add<CanvasGroup>(backdrop.gameObject); view.lettering = Add<CanvasGroup>(composition.gameObject);
-            view.composition = composition; view.mist = mist.rectTransform;
             var serialized = new SerializedObject(manager);
-            serialized.FindProperty("deathPresentation").objectReferenceValue = view;
+            serialized.FindProperty(managerField).objectReferenceValue = view;
             serialized.ApplyModifiedPropertiesWithoutUndo();
             popup.gameObject.SetActive(false);
             return view;
@@ -401,6 +428,13 @@ namespace BrassSouls.UI.Editor
         }
 
         static T Add<T>(GameObject go) where T : Component { var c = go.GetComponent<T>(); return c ? c : go.AddComponent<T>(); }
+        // Removes builder-made decoration; children owned by a prefab instance are only hidden.
+        static void Retire(Transform parent, string name)
+        {
+            var child = parent.Find(name); if (!child) return;
+            if (PrefabUtility.IsPartOfPrefabInstance(child)) child.gameObject.SetActive(false);
+            else UnityEngine.Object.DestroyImmediate(child.gameObject);
+        }
         static RectTransform Find(Transform root, string name) => root.GetComponentsInChildren<RectTransform>(true).First(t => t.name == name);
         static RectTransform Child(Transform parent, string name)
         {

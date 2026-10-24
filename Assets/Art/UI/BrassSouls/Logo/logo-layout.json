@@ -1,0 +1,22 @@
+{
+  "width": 900,
+  "height": 520,
+  "centerX": 450,
+  "centerY": 262,
+  "band": 46.67,
+  "lowerShade": 0.8,
+  "gearSize": 398,
+  "hourSize": 210,
+  "minuteSize": 268,
+  "secondSize": 280,
+  "ether": {
+    "left": -72,
+    "right": 72,
+    "bottom": -243,
+    "top": 305,
+    "lineX": 0,
+    "lineTop": 136,
+    "lineBottom": -226,
+    "fadeFrom": -183
+  }
+}
