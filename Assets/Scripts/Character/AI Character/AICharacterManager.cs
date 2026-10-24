@@ -41,8 +41,22 @@ public class AICharacterManager : CharacterManager
         {            
             idle = Instantiate(idle);
             pursueTarget = Instantiate(pursueTarget);
+            combatStance = Instantiate(combatStance);
+            attack = Instantiate(attack);
             currentState = idle;
+
+            // O prefab serializa currentHealth = 0; sem isso a IA nasce sem vida.
+            aiCharacterNetworkManager.currentHealth.Value = aiCharacterNetworkManager.maxHealth.Value;
         }
+
+        aiCharacterNetworkManager.currentHealth.OnValueChanged += aiCharacterNetworkManager.CheckHP;
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        base.OnNetworkDespawn();
+
+        aiCharacterNetworkManager.currentHealth.OnValueChanged -= aiCharacterNetworkManager.CheckHP;
     }
 
     protected override void Update()

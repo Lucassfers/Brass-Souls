@@ -1,6 +1,6 @@
 # Design de interface — Brass Souls
 
-Guia visual das telas fora do combate: título, menu principal, carregar jogo, diálogos e morte.
+Guia visual das telas fora do combate: título, menu principal, carregar jogo, diálogos, morte e boss derrotado.
 A HUD de combate tem detalhes próprios em `Assets/Art/UI/BrassSouls/HUD/README.md`.
 
 ## Identidade
@@ -37,6 +37,7 @@ Os presets ficam em `Assets/Art/UI/BrassSouls/Palettes/`. Padrão atual: **Bronz
 | `highlight` | `#E2C489` | Texto em hover ou selecionado |
 | `accent` | `#4D94FF` | **Somente foco:** filete sob o botão selecionado, núcleo do marcador e feixe do slot (75%). É o mesmo azul da fumaça de éter da espada. |
 | `death` | `#B9573F` | Letreiro "VOCÊ MORREU" |
+| `victory` | `#E2C489` | Letreiro "GRANDE INIMIGO DERROTADO" |
 | `mist` | `#6A7A8C` | Névoa da tela de saves (7%) e da morte (28%), em cinza-azulado de éter |
 | `furnace` | `#0D0D0D` | Centro do halo atrás do logo |
 
@@ -45,14 +46,14 @@ Pressionado = `highlight` misturado 35% com branco. A paleta não cobre as cores
 
 ### Presets disponíveis
 
-Todos compartilham os escuros neutros acima; mudam metal, textos, acento, morte, névoa e halo.
+Todos compartilham os escuros neutros acima; mudam metal, textos, acento, morte, vitória, névoa e halo.
 
-| Preset | Metal | Texto | Destaque | Acento | Morte | Névoa | Halo |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| **Bronze e Éter** (ativo) | `#A9844E` | `#D6CFB8` | `#E2C489` | `#4D94FF` | `#B9573F` | `#6A7A8C` | `#0D0D0D` |
-| Latão e Brasa | `#B08D57` | `#D8CDB4` | `#E8BA6E` | `#E0782E` | `#C9573C` | `#7D7064` | `#160D0D` |
-| Latão e Éter | `#B08D57` | `#D8CDB4` | `#E8C88A` | `#4AA3FF` | `#8FB8E8` | `#6A7A8C` | `#0D0D16` |
-| Ferro e Sangue | `#8E867A` | `#D1CABD` | `#E6DED0` | `#A8262E` | `#A3202A` | `#6B6461` | `#160D0D` |
+| Preset | Metal | Texto | Destaque | Acento | Morte | Vitória | Névoa | Halo |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Bronze e Éter** (ativo) | `#A9844E` | `#D6CFB8` | `#E2C489` | `#4D94FF` | `#B9573F` | `#E2C489` | `#6A7A8C` | `#0D0D0D` |
+| Latão e Brasa | `#B08D57` | `#D8CDB4` | `#E8BA6E` | `#E0782E` | `#C9573C` | `#E8BA6E` | `#7D7064` | `#160D0D` |
+| Latão e Éter | `#B08D57` | `#D8CDB4` | `#E8C88A` | `#4AA3FF` | `#8FB8E8` | `#E8C88A` | `#6A7A8C` | `#0D0D16` |
+| Ferro e Sangue | `#8E867A` | `#D1CABD` | `#E6DED0` | `#A8262E` | `#A3202A` | `#E6DED0` | `#6B6461` | `#160D0D` |
 
 Os valores completos, incluindo `wornMetal`, `textIdle`, `textMuted` e `textDisabled`, estão em cada asset.
 
@@ -75,7 +76,7 @@ arredondado **por canal**. Um preto levemente esverdeado como `#060807` aparece 
 2. Em `Assets/Art/UI/BrassSouls/HUD/BrassHudTheme.asset`, escolha o preset em **Screens > Palette**.
    Para criar uma paleta, duplique um preset ou use **Create > Brass Souls > UI > Palette**.
 3. Rode **Tools > Brass Souls > UI > Apply palette to all screens**. O comando salva a cena e os prefabs.
-4. Entre em Play Mode e confira título, menu, carregar jogo, diálogos e morte.
+4. Entre em Play Mode e confira título, menu, carregar jogo, diálogos, morte e boss derrotado.
 
 Botões, slots e "EXCLUIR" leem a paleta em tempo de execução. Fundos, molduras e textos fixos são
 gravados pelo comando, então ele precisa ser executado depois de cada troca.
@@ -183,7 +184,7 @@ Use caixa alta só em títulos e rótulos com espaçamento largo ("CARREGAR JOGO
 
 | Papel | Tamanho / espaçamento | Exemplo |
 | --- | --- | --- |
-| Epitáfio | 72 (auto 38–72) / 7 → 12 animado | VOCÊ MORREU |
+| Epitáfio | 80 (auto 38–80) / 7, eco animado | VOCÊ MORREU, GRANDE INIMIGO DERROTADO |
 | Título de tela | 46 / 14 | CARREGAR JOGO |
 | Nome em destaque | 34 / 3 | Nome no painel de detalhes |
 | Título de diálogo | 30 / 2 | Excluir este personagem? |
@@ -255,6 +256,7 @@ losango vazado), `Panel` (moldura chanfrada, iluminada no topo), `Diamond`, `Fad
 | Menu principal | igual ao título | Itens 26 / 5 com filete de foco `accent` |
 | Carregar jogo | `ink` + névoa `mist` 7% + vinheta | Lista, painel de detalhes, rodapé com dicas, diálogo de exclusão |
 | Morte | véu `ink` 80% + névoa `mist` 28% + vinheta | Epitáfio `death`, brasão `text`, filete `metal` |
+| Boss derrotado | igual à morte | Epitáfio `victory`; mesma faixa, eco e tempos da morte |
 
 ## Movimento
 
@@ -268,7 +270,8 @@ Toda animação de interface usa tempo não escalado e funciona com o jogo pausa
 | Menu principal | entra em 0,25 s |
 | Tela de saves e diálogos | fade de 0,2 s; o painel de detalhes cai para 35% ao trocar de personagem |
 | Botões / slots | 0,16 s / 0,15 s |
-| Morte | entra em 1,6 s, segura 3,4 s e sai em 1,5 s; espaçamento 7 → 12 e escala 0,975 → 1,018 |
+| Morte | entra em 1,6 s, segura 3,4 s e sai em 1,5 s; letreiro parado (espaçamento 7) e eco atrás abrindo: espaçamento 7 → 26 e escala 1 → 1,12 |
+| Boss derrotado | mesmos tempos da morte; eco abre bem pouco, como no Elden Ring: espaçamento 7 → 10 e escala 1 → 1,04. O eco parte do tamanho real do letreiro (auto-size) |
 
 ## Como alterar a interface
 
@@ -279,7 +282,7 @@ Toda animação de interface usa tempo não escalado e funciona com o jogo pausa
 | Logo (montagem e animação) | `Editor/BrassLogoBuilder.cs`, `BrassLogoClock`, `BrassSoulSmoke` | Apply title logo |
 | Título, menu e diálogo sem slots | `Editor/BrassUIStyler.cs` | Apply title and menu skin |
 | Carregar jogo, slot e diálogo de exclusão | `Editor/BrassLoadMenuBuilder.cs` | Apply load menu |
-| Morte | `Editor/BrassHudSkinBuilder.cs` (`StyleDeath`) | Apply death screen |
+| Morte e boss derrotado | `Editor/BrassHudSkinBuilder.cs` (`StyleDeath`, `StyleBossDefeated`) | Apply death screen |
 | HUD de combate | `Editor/BrassHudSkinBuilder.cs` | Apply refined HUD |
 
 Todos os comandos ficam em **Tools > Brass Souls > UI** e podem ser repetidos sem duplicar objetos.

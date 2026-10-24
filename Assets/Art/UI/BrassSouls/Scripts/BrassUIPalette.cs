@@ -44,6 +44,8 @@ namespace BrassSouls.UI
         public Color accent = new Color32(0x4D, 0x94, 0xFF, 0xFF);
         [Tooltip("Death epitaph lettering.")]
         public Color death = new Color32(0xB9, 0x57, 0x3F, 0xFF);
+        [Tooltip("Boss defeated epitaph lettering.")]
+        public Color victory = new Color32(0xE2, 0xC4, 0x89, 0xFF);
         [Tooltip("Mist sprites on the load and death screens.")]
         public Color mist = new Color32(0x6A, 0x7A, 0x8C, 0xFF);
         [Tooltip("Halo behind the title logo. It spans the whole screen: keep it one dark step at most.")]

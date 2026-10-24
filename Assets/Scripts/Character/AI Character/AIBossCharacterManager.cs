@@ -8,6 +8,10 @@ public class AIBossCharacterManager : AICharacterManager
 {
     public int bossID = 0;
 
+    [Header("Music")]
+    [SerializeField] AudioClip bossIntroClip;
+    [SerializeField] AudioClip bossBattleLoopClip;
+
     [Header("Status")]
     public NetworkVariable<bool> bossFightIsActive = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
     public NetworkVariable<bool> hasBeenAwakened = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
@@ -15,6 +19,12 @@ public class AIBossCharacterManager : AICharacterManager
     [SerializeField] List<FogWallInteractable> fogWalls;
     [SerializeField] string sleepAnimation;
     [SerializeField] string awakenAnimation;
+
+    [Header("Phase Shift")]
+    public float minimumHealthPercentageToShift = 50;
+    [SerializeField] string phaseShiftAnimation = "Phase_Change_01";
+    [SerializeField] CombatStanceState phase02CombatStanceState;
+    [SerializeField] bool hasPhaseShifted = false;
 
     [Header("States")]
     [SerializeField] BossSleepState sleepState;
@@ -111,12 +121,18 @@ public class AIBossCharacterManager : AICharacterManager
         if (isDead.Value)
             yield break;
 
+        PlayerUIManager.instance.playerUIPopUpManager.SendBossDefeatedPopUp("GRANDE INIMIGO DERROTADO");
+
         if (IsOwner)
         {
             characterNetworkManager.currentHealth.Value = 0;
             isDead.Value = true;
-
             bossFightIsActive.Value = false;
+
+            foreach (var fogWall in fogWalls)
+            {
+                fogWall.isActive.Value = false;
+            }
 
             if (!manuallySelectDeathAnimation)
             {
@@ -181,10 +197,40 @@ public class AIBossCharacterManager : AICharacterManager
     {
         if (bossFightIsActive.Value)
         {
+            WorldSoundFXManager.instance.PlayBossTrack(bossIntroClip, bossBattleLoopClip);
+
             GameObject bossHealthBar = Instantiate(PlayerUIManager.instance.playerUIHudManager.bossHealthBarObject, PlayerUIManager.instance.playerUIHudManager.bossHealthBarParent);
 
             UI_Boss_HP_Bar bossHPBar = bossHealthBar.GetComponentInChildren<UI_Boss_HP_Bar>();
             bossHPBar.EnableBossHPBar(this);
         }
+        else
+        {
+            WorldSoundFXManager.instance.StopBossMusic();
+        }
+    }
+
+    public void PhaseShift()
+    {
+        // A troca de fase acontece uma vez; sem isso, todo golpe abaixo do limite reiniciava a fase 2.
+        if (hasPhaseShifted)
+            return;
+
+        hasPhaseShifted = true;
+        combatStance = Instantiate(phase02CombatStanceState);
+        currentState = combatStance;
+        StartCoroutine(PlayPhaseShiftAnimationAfterHit());
+    }
+
+    private IEnumerator PlayPhaseShiftAnimationAfterHit()
+    {
+        // O CheckHP roda dentro do TakeDamageEffect, que toca a animação de dano logo depois no mesmo frame.
+        // Esperar um frame garante que a animação de troca de fase substitua a de dano, e não o contrário.
+        yield return null;
+
+        if (isDead.Value)
+            yield break;
+
+        characterAnimatorManager.PlayTargetActionAnimation(phaseShiftAnimation, true);
     }
 }

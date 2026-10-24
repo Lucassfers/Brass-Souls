@@ -64,5 +64,9 @@ namespace BrassSouls.UI
         public Vector2 deathEchoSpacing = new Vector2(7, 26);
         public Vector2 deathEchoScale = new Vector2(1, 1.12f);
         [Range(0, 1)] public float deathEchoOpacity = .3f;
+        [Header("Boss defeated motion")]
+        [Tooltip("Elden Ring style: the echo behind a long title barely opens. Timing and opacity come from death.")]
+        public Vector2 victoryEchoSpacing = new Vector2(7, 10);
+        public Vector2 victoryEchoScale = new Vector2(1, 1.04f);
     }
 }

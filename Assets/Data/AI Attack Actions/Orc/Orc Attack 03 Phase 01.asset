@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 17bc1ce5f8c92524da7ae03f095f81af, type: 3}
-  m_Name: Orc Attack 01
+  m_Name: Orc Attack 03 Phase 01
   m_EditorClassIdentifier: 
-  attackAnimation: Attack_01
+  attackAnimation: Attack_03
   comboAction: {fileID: 0}
   attackType: 0
   attackWeight: 50
@@ -20,4 +20,4 @@ MonoBehaviour:
   minimumAttackAngle: -35
   maximumAttackAngle: 35
   minimumAttackDistance: 0
-  maximumAttackDistance: 5
+  maximumAttackDistance: 6

@@ -297,7 +297,7 @@ PrefabInstance:
       addedObject: {fileID: 5678668894814367100}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: a1d3f390c220a1f46a7e8c69182429cb, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5478517183086719068}
+      addedObject: {fileID: -357685223786255626}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: a1d3f390c220a1f46a7e8c69182429cb, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4237539419717782030}
@@ -552,7 +552,7 @@ MonoBehaviour:
   AutoObjectParentSync: 1
   SyncOwnerTransformWhenParented: 1
   AllowOwnerToParent: 0
---- !u!114 &5478517183086719068
+--- !u!114 &-357685223786255626
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -561,7 +561,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5517236759230849570}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e89c12b9abcce2543b677aaa4038b545, type: 3}
+  m_Script: {fileID: 11500000, guid: e1008ab58ddbccf45ae69319741310ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   ShowTopMostFoldoutHeaderGroup: 1
@@ -765,6 +765,8 @@ MonoBehaviour:
   combatStance: {fileID: 11400000, guid: 28bdb89d9224cbc41a44367c876b672b, type: 2}
   attack: {fileID: 11400000, guid: 471f3eb7bfc33ca45b0a571268df06ea, type: 2}
   bossID: 0
+  bossIntroClip: {fileID: 8300000, guid: 3dbce35c1b1fe724da7f2b465c726f59, type: 3}
+  bossBattleLoopClip: {fileID: 8300000, guid: f772403c2e2e76045bc202717a088cbb, type: 3}
   bossFightIsActive:
     UpdateTraits:
       MinSecondsBetweenUpdates: 0
@@ -783,6 +785,9 @@ MonoBehaviour:
   fogWalls: []
   sleepAnimation: Sleep_01
   awakenAnimation: Awaken_01
+  minimumHealthPercentageToShift: 50
+  phaseShiftAnimation: Phase_Change_01
+  phase02CombatStanceState: {fileID: 11400000, guid: 458c1b0922f3b634ba2f3ee93ee78e68, type: 2}
   sleepState: {fileID: 11400000, guid: 85c16b1380fc24f43940b6eac73cde60, type: 2}
   orcSoundFXManager: {fileID: 0}
   orcCombatManager: {fileID: 0}

@@ -351,10 +351,26 @@ namespace BrassSouls.UI.Editor
 
         static BrassDeathPresentation StyleDeath(Transform root, BrassHudTheme theme)
         {
+            var view = StyleEpitaph(root, theme, "You Died", BrassPaletteBuilder.Active().death, "deathPresentation");
+            StyleBossDefeated(root, theme);
+            return view;
+        }
+
+        // Same band, lettering and timeline as the death screen; only the token and the text differ.
+        static void StyleBossDefeated(Transform root, BrassHudTheme theme)
+        {
+            if (!root.GetComponentsInChildren<RectTransform>(true).Any(t => t.name == "Boss Defeated Pop Up")) return;
+            var view = StyleEpitaph(root, theme, "Boss Defeated", BrassPaletteBuilder.Active().victory, "bossDefeatedPresentation");
+            view.title.text = view.echo.text = "GRANDE INIMIGO DERROTADO";
+            view.victory = true;
+        }
+
+        static BrassDeathPresentation StyleEpitaph(Transform root, BrassHudTheme theme, string prefix, Color lettering, string managerField)
+        {
             var art = theme.artwork;
             var palette = BrassPaletteBuilder.Active();
             Stretch(Find(root, "Pop Up Manager"));
-            RectTransform popup = Find(root, "You Died Pop Up"); Stretch(popup);
+            RectTransform popup = Find(root, prefix + " Pop Up"); Stretch(popup);
             var group = Add<CanvasGroup>(popup.gameObject); group.alpha = 0; group.blocksRaycasts = false; group.interactable = false;
             var legacyBackground = popup.Find("Background"); if (legacyBackground) legacyBackground.gameObject.SetActive(false);
             var backdrop = Child(popup, "BS Veil"); Stretch(backdrop); backdrop.SetAsFirstSibling();
@@ -367,10 +383,10 @@ namespace BrassSouls.UI.Editor
             var composition = Child(popup, "BS Epitaph");
             Place(composition, Center, Vector2.zero, new Vector2(1000, theme.deathBandHeight), Center);
             Retire(composition, "Severed Ember"); Retire(composition, "Epitaph Rule");
-            var title = Find(popup, "You Died Pop Up Text").GetComponent<TextMeshProUGUI>();
-            var echo = Find(popup, "You Died Background Text").GetComponent<TextMeshProUGUI>();
+            var title = Find(popup, prefix + " Pop Up Text").GetComponent<TextMeshProUGUI>();
+            var echo = Find(popup, prefix + " Background Text").GetComponent<TextMeshProUGUI>();
             echo.transform.SetParent(composition, false); title.transform.SetParent(composition, false);
-            StyleText(title, theme, 80, theme.deathTitleSpacing, palette.death); StyleText(echo, theme, 80, theme.deathEchoSpacing.x, palette.death);
+            StyleText(title, theme, 80, theme.deathTitleSpacing, lettering); StyleText(echo, theme, 80, theme.deathEchoSpacing.x, lettering);
             title.enableAutoSizing = true; title.fontSizeMin = 38; title.fontSizeMax = 80;
             // The echo grows past the title on purpose: fixed size, free to overflow its rect.
             echo.overflowMode = TextOverflowModes.Overflow;
@@ -378,11 +394,13 @@ namespace BrassSouls.UI.Editor
             Place(echo.rectTransform, Center, Vector2.zero, new Vector2(1800, 120), Center);
             echo.alpha = 0;
             var manager = Find(root, "Pop Up Manager").GetComponent<PlayerUIPopUpManager>();
-            var view = Add<BrassDeathPresentation>(manager.gameObject);
+            // One presentation per pop-up on the always-active manager: the pop-up itself starts inactive.
+            var view = manager.GetComponents<BrassDeathPresentation>().FirstOrDefault(v => v.root == group);
+            if (!view) view = manager.gameObject.AddComponent<BrassDeathPresentation>();
             view.theme = theme; view.root = group; view.title = title; view.echo = echo;
             view.backdrop = Add<CanvasGroup>(backdrop.gameObject); view.lettering = Add<CanvasGroup>(composition.gameObject);
             var serialized = new SerializedObject(manager);
-            serialized.FindProperty("deathPresentation").objectReferenceValue = view;
+            serialized.FindProperty(managerField).objectReferenceValue = view;
             serialized.ApplyModifiedPropertiesWithoutUndo();
             popup.gameObject.SetActive(false);
             return view;
