@@ -65,7 +65,7 @@ ModelImporter:
         floatParameter: 0
         intParameter: 0
         messageOptions: 0
-      - time: 0.23105863
+      - time: 0.06976744
         functionName: EnableCanRotate
         data: 
         objectReferenceParameter: {instanceID: 0}

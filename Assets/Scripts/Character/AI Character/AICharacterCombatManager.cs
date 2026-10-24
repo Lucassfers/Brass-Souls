@@ -12,6 +12,10 @@
 //
 // LOGICA ANTIGA RESTAURADA (2026-10-20): os blocos "LÓGICA ANTIGA" voltaram a valer, com o
 // giro de 135 graus somado aos de 45/90/180.
+//
+// GIRO SOULS-LIKE (2026-10-22): em RotateTowardsTargetWhilstAttacking o Slerp virou RotateTowards
+// (velocidade constante). attackRotationSpeed agora e em graus/s (prefabs: Orc 90, Enemy 150; antes 25).
+// Para voltar: descomente a linha do Slerp, comente a do RotateTowards e volte os prefabs para 25.
 
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -35,8 +39,9 @@ public class AICharacterCombatManager : CharacterCombatManager
     [FormerlySerializedAs("minimumDetectionAngle")] public float minimumFOV = -35f;
     [FormerlySerializedAs("maximumDetectionAngle")] public float maximumFOV = 35f;
 
+    // GIRO SOULS-LIKE (2026-10-22): graus por segundo na janela canRotate do ataque (antes era fator do Slerp, 25).
     [Header("Attack Rotation Speed")]
-    public float attackRotationSpeed = 25f;
+    public float attackRotationSpeed = 90f;
 
     protected override void Awake()
     {
@@ -161,7 +166,9 @@ public class AICharacterCombatManager : CharacterCombatManager
 
         Quaternion targetRotation = Quaternion.LookRotation(targetDirection);
 
-        aiCharacter.transform.rotation = Quaternion.Slerp(aiCharacter.transform.rotation, targetRotation, attackRotationSpeed * Time.deltaTime);
+        // ANTES - GIRO SOULS-LIKE (2026-10-22): Slerp fechava metade do angulo restante a cada FixedUpdate (snap).
+        // aiCharacter.transform.rotation = Quaternion.Slerp(aiCharacter.transform.rotation, targetRotation, attackRotationSpeed * Time.deltaTime);
+        aiCharacter.transform.rotation = Quaternion.RotateTowards(aiCharacter.transform.rotation, targetRotation, attackRotationSpeed * Time.deltaTime);
         // ===== LÓGICA ANTIGA - FIM =====
 
         // ===== MÉTODO NOVO - INÍCIO (desativado em 2026-10-20) =====

@@ -3,18 +3,16 @@ using Unity.Netcode;
 using UnityEngine.SceneManagement;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 
 public class WorldAIManager : MonoBehaviour
 {
     public static WorldAIManager instance;
 
-    [Header("DEBUG")]
-    [SerializeField] bool despawnCharacters = false;
-    [SerializeField] bool spawnCharacters = false;
-
     [Header("Characters")]
     [SerializeField] List<AICharacterSpawner> aiCharacterSpawners;
-    [SerializeField] List<GameObject> spawnedInCharacters;
+    [SerializeField] List<AICharacterManager> spawnedInCharacters;
+    [SerializeField] List<AIBossCharacterManager> spawnedInBosses;
 
     private void Awake()
     {
@@ -28,6 +26,28 @@ public class WorldAIManager : MonoBehaviour
         }
     }
 
+    public void AddCharacterToSpawnedCharactersList(AICharacterManager character)
+    {
+        if (spawnedInCharacters.Contains(character))
+            return;
+
+        spawnedInCharacters.Add(character);
+
+        AIBossCharacterManager bossCharacter = character as AIBossCharacterManager;
+
+        if (bossCharacter != null)
+        {
+            if (spawnedInBosses.Contains(bossCharacter))
+                return;
+            
+            spawnedInBosses.Add(bossCharacter);
+        }
+    }
+
+    public AIBossCharacterManager GetBossCharacterByID(int ID)
+    {
+        return spawnedInBosses.FirstOrDefault(boss => boss.bossID == ID);
+    }
 
     public void SpawnCharacter(AICharacterSpawner aiCharacterSpawner)
     {

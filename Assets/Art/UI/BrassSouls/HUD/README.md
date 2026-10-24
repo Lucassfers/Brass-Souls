@@ -165,6 +165,33 @@ do HUD Manager. Ajuste o layout correspondente no builder antes de reaplicar a s
 O foco é exposto por `SetFocused(bool)` e eventos de ponteiro/seleção para reutilização
 em menus. Na HUD de gameplay, todos os gráficos são passivos e não capturam cliques.
 
+## Barra do boss
+
+É o prefab `Assets/Prefabs/UI/Boss Health Bar.prefab`, instanciado em
+`HUD Manager/Boss Health Bars Parent`, e segue a mesma linguagem das barras
+do jogador: moldura `status-frame-minimal` espelhada e fatiada, preenchimento `status-fill`
+e rastro de dano (`BS Recent Damage`) animado por `BrassStatPresentation`. Diferenças:
+
+- Vermelho mais profundo (`0.60, 0.10, 0.09`), para não confundir com a Vida do jogador.
+- Remates em losango (`BS Finials`, sprite `Sprites/HUD/boss-finial.png`), desenhado por código
+  com a mesma luz de cima à esquerda da logo. As barras do jogador continuam com pontas planas.
+- Nome em Cinzel 24, marfim, alinhado à esquerda sobre a barra, com o material `Cinzel HUD Boss Name`.
+  É uma cópia de `Cinzel HUD Labels` com contorno e sombra multiplicados por 16/24: no TMP essas
+  larguras crescem com o tamanho da fonte, e assim o nome fica com o mesmo traço das legendas (16).
+  Se mudar o material das legendas, refaça essa proporção.
+  `UI_Boss_HP_Bar` escreve o nome no primeiro `TextMeshProUGUI` filho de `Health Bar`,
+  então `Boss Name` deve continuar sendo o único texto ali.
+- `scaleBarLengthWithStats` fica desligado: a largura não depende da vida do boss.
+- `Boss Health Bars Parent` ocupa a altura da área segura com 430 unidades de margem lateral, para nunca
+  encostar nos slots. A `LayoutElement` da barra limita a largura entre 560 e 1048 unidades:
+  1000 de barra em 16:9 e 21:9, cerca de 755 em 4:3. Várias barras empilham com intervalo de 10.
+
+O material `Cinzel HUD Labels` ganhou uma sombra suave (underlay) além do contorno. Ela vale para
+o nome do boss e para as legendas dos slots, que antes sumiam sobre cenários claros.
+
+O builder (**Apply refined HUD**) não recria nem altera essa barra; ajuste-a direto no prefab.
+Capturas: `UIReview/boss-bar-20261024/` (ignorado pelo Git).
+
 ## Verificar na Unity
 
 1. Execute **Tools > Brass Souls > UI > Validate refined HUD** para checar referências,

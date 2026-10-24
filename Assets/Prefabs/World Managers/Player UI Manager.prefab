@@ -1043,6 +1043,68 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 4.357143
+--- !u!1 &3613372093723808659
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2328338410705913447}
+  - component: {fileID: 4297498963052043515}
+  m_Layer: 0
+  m_Name: Boss Health Bars Parent
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2328338410705913447
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3613372093723808659}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2709140442305335654}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: -860, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &4297498963052043515
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3613372093723808659}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59f8146938fff824cb5fd77236b75775, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Padding:
+    m_Left: 0
+    m_Right: 0
+    m_Top: 50
+    m_Bottom: 84
+  m_ChildAlignment: 7
+  m_Spacing: 10
+  m_ChildForceExpandWidth: 0
+  m_ChildForceExpandHeight: 0
+  m_ChildControlWidth: 1
+  m_ChildControlHeight: 0
+  m_ChildScaleWidth: 0
+  m_ChildScaleHeight: 0
+  m_ReverseArrangement: 0
 --- !u!1 &4009067864990371295
 GameObject:
   m_ObjectHideFlags: 0
@@ -2122,6 +2184,7 @@ RectTransform:
   m_Children:
   - {fileID: 6428210104483927766}
   - {fileID: 3801935968090267316}
+  - {fileID: 2328338410705913447}
   m_Father: {fileID: 3116467824467124630}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -2146,6 +2209,8 @@ MonoBehaviour:
   manaBar: {fileID: 3911898327293514281}
   rightWeaponQuickSlotIcon: {fileID: 8180298496900596057}
   leftWeaponQuickSlotIcon: {fileID: 447016259771465555}
+  bossHealthBarParent: {fileID: 2328338410705913447}
+  bossHealthBarObject: {fileID: 1248625035553983679, guid: f3f614ee13063674c8b115a9949c03e5, type: 3}
   rightWeaponSlot: {fileID: 5878468853482440695}
   leftWeaponSlot: {fileID: 2749122709637609981}
   spellSlots:
@@ -3413,6 +3478,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.x
       value: -0.0000014856405
       objectReference: {fileID: 0}
+    - target: {fileID: 1625168957245194512, guid: 598029cadcf0d884cb37c5a8c735274c, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: -7.691
+      objectReference: {fileID: 0}
+    - target: {fileID: 1625168957245194512, guid: 598029cadcf0d884cb37c5a8c735274c, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -0.16030121
+      objectReference: {fileID: 0}
     - target: {fileID: 2923196049333070957, guid: 598029cadcf0d884cb37c5a8c735274c, type: 3}
       propertyPath: m_text
       value: ESQUERDA
@@ -3573,10 +3646,22 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.x
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1625168957245194512, guid: 598029cadcf0d884cb37c5a8c735274c, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: -6.4253
+      objectReference: {fileID: 0}
+    - target: {fileID: 1625168957245194512, guid: 598029cadcf0d884cb37c5a8c735274c, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -0.05709839
+      objectReference: {fileID: 0}
     - target: {fileID: 1689159535266744158, guid: 598029cadcf0d884cb37c5a8c735274c, type: 3}
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 701199403, guid: 857b41c8e18d749479b25b4f336c78a6, type: 3}
+    - target: {fileID: 2653244072972352071, guid: 598029cadcf0d884cb37c5a8c735274c, type: 3}
+      propertyPath: m_CullTransparentMesh
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2923196049333070957, guid: 598029cadcf0d884cb37c5a8c735274c, type: 3}
       propertyPath: m_text
       value: MAGIA
@@ -3725,6 +3810,14 @@ PrefabInstance:
     - target: {fileID: 1119328981357364332, guid: 598029cadcf0d884cb37c5a8c735274c, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -0.0000013289424
+      objectReference: {fileID: 0}
+    - target: {fileID: 1625168957245194512, guid: 598029cadcf0d884cb37c5a8c735274c, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: -7.3923
+      objectReference: {fileID: 0}
+    - target: {fileID: 1625168957245194512, guid: 598029cadcf0d884cb37c5a8c735274c, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -0.18090057
       objectReference: {fileID: 0}
     - target: {fileID: 1689159535266744158, guid: 598029cadcf0d884cb37c5a8c735274c, type: 3}
       propertyPath: m_Sprite
@@ -3878,6 +3971,14 @@ PrefabInstance:
     - target: {fileID: 1119328981357364332, guid: 598029cadcf0d884cb37c5a8c735274c, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: -0.0000014856405
+      objectReference: {fileID: 0}
+    - target: {fileID: 1625168957245194512, guid: 598029cadcf0d884cb37c5a8c735274c, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: -6.8254
+      objectReference: {fileID: 0}
+    - target: {fileID: 1625168957245194512, guid: 598029cadcf0d884cb37c5a8c735274c, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -0.006801605
       objectReference: {fileID: 0}
     - target: {fileID: 2923196049333070957, guid: 598029cadcf0d884cb37c5a8c735274c, type: 3}
       propertyPath: m_text

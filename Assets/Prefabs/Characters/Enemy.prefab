@@ -72698,7 +72698,7 @@ MonoBehaviour:
   detectionRadius: 15
   minimumFOV: -35
   maximumFOV: 35
-  attackRotationSpeed: 25
+  attackRotationSpeed: 150
   enemySwordDamageCollider: {fileID: 107603448892753601}
   baseDamage: 25
   attack01DamageModifier: 1

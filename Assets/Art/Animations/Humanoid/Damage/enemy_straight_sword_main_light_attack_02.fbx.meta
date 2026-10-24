@@ -65,7 +65,7 @@ ModelImporter:
         floatParameter: 0
         intParameter: 0
         messageOptions: 0
-      - time: 0.20734909
+      - time: 0.06521739
         functionName: EnableCanRotate
         data: 
         objectReferenceParameter: {instanceID: 0}
@@ -79,7 +79,7 @@ ModelImporter:
         floatParameter: 0
         intParameter: 0
         messageOptions: 0
-      - time: 0.33432487
+      - time: 0.24782608
         functionName: DisableCanRotate
         data: 
         objectReferenceParameter: {instanceID: 0}
