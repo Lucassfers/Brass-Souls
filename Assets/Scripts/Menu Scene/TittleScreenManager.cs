@@ -1,6 +1,7 @@
 using UnityEngine;
 using Unity.Netcode;
 using UnityEngine.UI;
+using TMPro;
 
 public class TittleScreenManager : MonoBehaviour
 {
@@ -21,6 +22,9 @@ public class TittleScreenManager : MonoBehaviour
     [Header("Load Menu")]
     [SerializeField] UI_Load_Game_Menu loadGameMenu;
 
+    [Header("Alternar Mapa")]
+    [SerializeField] TMP_Text worldSceneToggleText;
+
     [Header("Character Slots")]
     public CharacterSlot currentSelectedSlot = CharacterSlot.NO_SLOT;
 
@@ -37,6 +41,26 @@ public class TittleScreenManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
+    }
+
+    private void Start()
+    {
+        UpdateWorldSceneToggleText();
+    }
+
+    // BOTÃO DO MENU QUE ALTERNA ENTRE O MAPA DE TESTES E O MAPA NOVO
+    public void ToggleWorldScene()
+    {
+        WorldSaveGameManager.instance.ToggleWorldScene();
+        UpdateWorldSceneToggleText();
+    }
+
+    private void UpdateWorldSceneToggleText()
+    {
+        if (worldSceneToggleText == null || WorldSaveGameManager.instance == null)
+            return;
+
+        worldSceneToggleText.text = WorldSaveGameManager.instance.IsUsingNewWorldScene() ? "Mapa: Novo" : "Mapa: Testes";
     }
 
     public void StartNetworkAsHost()

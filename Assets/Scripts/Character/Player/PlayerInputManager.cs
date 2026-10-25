@@ -81,7 +81,7 @@ public class PlayerInputManager : MonoBehaviour
     private void OnSceneChange(Scene oldScene, Scene newScene)
     {
         // SE A NOVA CENA FOR A CENA DO MUNDO, O SCRIPT DO CONTROLE DO PLAYER É HABILITADO
-        if (newScene.buildIndex == WorldSaveGameManager.instance.GetWorldSceneIndex())
+        if (WorldSaveGameManager.instance.IsWorldScene(newScene.buildIndex))
         {
             instance.enabled = true;
 
