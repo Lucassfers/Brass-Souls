@@ -20,6 +20,11 @@ public class PlayerInputManager : MonoBehaviour
     public float verticalInput;
     public float moveAmount;
 
+    // TOLERÂNCIA PARA PARAR: TEMPO QUE O INPUT PRECISA FICAR ZERADO ANTES DE DESLIGAR O isMoving
+    // EVITA QUE O PLAYER "TRAVE" NA ANIMAÇÃO AO TROCAR RÁPIDO DE DIREÇÃO (EX: SOLTAR A E APERTAR D)
+    [SerializeField] float stopMovingDelay = 0.1f;
+    private float stopMovingTimer = 0f;
+
     [Header("PLAYER ACTION INPUT")]
     [SerializeField] bool dodgeInput = false;
     [SerializeField] bool sprintInput = false;
@@ -223,6 +228,7 @@ public class PlayerInputManager : MonoBehaviour
         // Nao execute comandos acumulados no menu/carregamento no proximo spawn.
         movementInput = cameraInput = mouseLockOnDelta = Vector2.zero;
         horizontalInput = verticalInput = moveAmount = 0f;
+        stopMovingTimer = 0f;
         cameraHorizontalInput = cameraVerticalInput = 0f;
         dodgeInput = sprintInput = jumpInput = M1_Input = false;
         M1Heavy_Input = Hold_M1Heavy_Input = false;
@@ -396,14 +402,7 @@ public class PlayerInputManager : MonoBehaviour
         if (player == null) 
             return;
 
-        if (moveAmount != 0)
-        {
-            player.playerNetworkManager.isMoving.Value = true;
-        }
-        else
-        {
-            player.playerNetworkManager.isMoving.Value = false;
-        }
+        UpdateIsMoving();
 
         
         // SE NÃO ESTIVERMOS LOCKADO, EVAI USAR APENAS O MOVE AMOUNT
@@ -418,6 +417,37 @@ public class PlayerInputManager : MonoBehaviour
         }
 
         // SE ESTIVERMOS LOCKADOS, EVAI USAR O HORIZONTAL E O VERTICAL PARA CONTROLAR AS ANIMAÇÕES DE MOVIMENTO PARA OS LADOS E PARA FRENTE E PARA TRÁS
+    }
+
+    // ATUALIZA O isMoving (QUE O ANIMATOR USA PARA TROCAR ENTRE "Idle" E "Locomotion") COM UMA TOLERÂNCIA PARA PARAR
+    //
+    // O PROBLEMA: AO TROCAR RÁPIDO DE DIREÇÃO (SOLTAR A E APERTAR D), O INPUT FICA (0, 0) POR 1 OU 2 FRAMES,
+    // SEJA PELO INTERVALO ENTRE SOLTAR UMA TECLA E APERTAR A OUTRA, SEJA PORQUE A + D JUNTOS SE ANULAM.
+    // SE O isMoving DESLIGASSE NESSE FRAME, O ANIMATOR COMEÇARIA A TRANSIÇÃO PARA O IDLE (0.25s, SEM PODER SER INTERROMPIDA)
+    // E O PLAYER "PARARIA" A ANIMAÇÃO DE CORRER POR UM INSTANTE, MESMO JÁ ESTANDO COM A NOVA TECLA APERTADA.
+    //
+    // A SOLUÇÃO:
+    // - SE TEM INPUT: LIGA O isMoving NA HORA E ZERA O CONTADOR
+    // - SE NÃO TEM INPUT: SÓ DESLIGA O isMoving DEPOIS QUE O INPUT FICAR ZERADO POR "stopMovingDelay" SEGUNDOS SEGUIDOS
+    // ASSIM UM "PISCO" DE POUCOS FRAMES É IGNORADO, MAS SOLTAR O DIRECIONAL DE VERDADE CONTINUA PARANDO O PLAYER
+    private void UpdateIsMoving()
+    {
+        if (moveAmount != 0)
+        {
+            // TEM INPUT: COMEÇAR A ANDAR CONTINUA INSTANTÂNEO
+            stopMovingTimer = 0f;
+            player.playerNetworkManager.isMoving.Value = true;
+            return;
+        }
+
+        // SEM INPUT: CONTA QUANTO TEMPO O INPUT ESTÁ ZERADO
+        stopMovingTimer += Time.deltaTime;
+
+        // SÓ CONSIDERA QUE O PLAYER PAROU QUANDO PASSAR DA TOLERÂNCIA
+        if (stopMovingTimer >= stopMovingDelay)
+        {
+            player.playerNetworkManager.isMoving.Value = false;
+        }
     }
 
     private void HandleCameraMovementInput()
