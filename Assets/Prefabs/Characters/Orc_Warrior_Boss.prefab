@@ -764,6 +764,7 @@ MonoBehaviour:
   characterGroup: 1
   isPerformingAction: 0
   characterName: "Rog\xE9rio, o Orc"
+  baseMaxHealth: 2500
   aiCharacterNetworkManager: {fileID: 0}
   aiCharacterCombatManager: {fileID: 0}
   aiCharacterLocomotionManager: {fileID: 0}

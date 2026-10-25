@@ -5,7 +5,11 @@ public class AICharacterManager : CharacterManager
 {
     [Header("Character Name")]
     public string characterName = "";
-    
+
+    [Header("Stats")]
+    // O INSPECTOR DO NETCODE NÃO SALVA O VALOR DE UMA NetworkVariable NO PREFAB, ENTÃO A VIDA DA IA É DEFINIDA AQUI
+    [SerializeField] int baseMaxHealth = 100;
+
     [HideInInspector] public AICharacterNetworkManager aiCharacterNetworkManager;
     [HideInInspector] public AICharacterCombatManager aiCharacterCombatManager;
     [HideInInspector] public AICharacterLocomotionManager aiCharacterLocomotionManager;
@@ -46,6 +50,7 @@ public class AICharacterManager : CharacterManager
             currentState = idle;
 
             // O prefab serializa currentHealth = 0; sem isso a IA nasce sem vida.
+            aiCharacterNetworkManager.maxHealth.Value = baseMaxHealth;
             aiCharacterNetworkManager.currentHealth.Value = aiCharacterNetworkManager.maxHealth.Value;
         }
 
