@@ -48,6 +48,13 @@ public class PlayerInputManager : MonoBehaviour
     [SerializeField] bool M1Heavy_Input = false;
     [SerializeField] bool Hold_M1Heavy_Input = false;
 
+    [Header("QUED INPUTS")]
+    private bool input_Que_Is_Active = false;
+    [SerializeField] float default_Que_Input_Timer = 0.35f;
+    [SerializeField] float que_Input_Timer = 0;
+    [SerializeField] bool que_M1_Input = false;
+    [SerializeField] bool que_M1Heavy_Input = false;
+
 
     private void Awake()
     {
@@ -137,6 +144,10 @@ public class PlayerInputManager : MonoBehaviour
             // SEGURAR O BOTÃO DE SPRINT VAI DEIXAR O SPRINT INPUT COMO TRUE, E SOLTAR O BOTÃO VAI DEIXAR O SPRINT INPUT COMO FALSE
             playerControls.PlayerActions.Sprint.performed += i => sprintInput = true;
             playerControls.PlayerActions.Sprint.canceled += i => sprintInput = false;
+
+            // QUEUED INPUTS
+            playerControls.PlayerActions.QueM1.performed += i => QueInput(ref que_M1_Input);
+            playerControls.PlayerActions.QueM1Heavy.performed += i => QueInput(ref que_M1Heavy_Input);
         }
 
         playerControls.Enable();
@@ -204,6 +215,7 @@ public class PlayerInputManager : MonoBehaviour
         HandleChargeHeavyAttackInput();
         HandleSwitchRightWeaponInput();
         HandleSwitchLeftWeaponInput();
+        HandleQuedInputs();
     }
 
     private void ResetInputs()
@@ -519,6 +531,51 @@ public class PlayerInputManager : MonoBehaviour
         {
             switch_Left_Weapon_Input = false;
             player.playerEquipmentManager.SwitchLeftWeapon();
+        }
+    }
+
+    private void QueInput(ref bool quedInput) // PASSAR UMA REFERÊNCIA SIGNIFICA QUE PASSAMOS UM BOOL ESPECÍFICO, E NÃO O VALOR DESSE BOOL
+    {
+        que_M1_Input = false;
+        que_M1Heavy_Input = false;
+
+        if (player.isPerformingAction || player.playerNetworkManager.isJumping.Value)
+        {
+            quedInput = true;
+            que_Input_Timer = default_Que_Input_Timer;
+            input_Que_Is_Active = true;
+        }
+    }
+
+    private void ProcessQuedInput()
+    {
+        if (player.isDead.Value)
+            return;
+
+        if (que_M1_Input)
+            M1_Input = true;
+       
+        if (que_M1Heavy_Input)
+            M1Heavy_Input = true;
+    }
+
+    private void HandleQuedInputs()
+    {
+        if (input_Que_Is_Active)
+        {
+            if (que_Input_Timer > 0)
+            {
+                que_Input_Timer -= Time.deltaTime;
+                ProcessQuedInput();
+            }
+            else
+            {
+                que_M1_Input = false;
+                que_M1Heavy_Input = false;
+
+                input_Que_Is_Active = false;
+                que_Input_Timer = 0;
+            }
         }
     }
 }

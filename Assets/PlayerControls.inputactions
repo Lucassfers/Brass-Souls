@@ -145,6 +145,15 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "Que M1",
+                    "type": "Button",
+                    "id": "beabb66b-2ad7-4cb8-b495-c5272be6b4a3",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "Tap",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "Sprint",
                     "type": "PassThrough",
                     "id": "29593bf0-00e1-450e-855b-a110196bbb5e",
@@ -184,6 +193,15 @@
                     "name": "M1 Heavy",
                     "type": "Button",
                     "id": "98bd408f-3788-4e52-b721-a1ca2dac11de",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Que M1 Heavy",
+                    "type": "Button",
+                    "id": "ca6b409e-48d1-4151-a873-69781062769f",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -248,6 +266,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "M1",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "9bc8c08e-1f79-430f-840f-fc741166581c",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Que M1",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -325,6 +354,39 @@
                     "processors": "",
                     "groups": "",
                     "action": "M1 Heavy",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "One Modifier",
+                    "id": "2cca34f7-c2e7-4f38-9337-0a80e14055fb",
+                    "path": "OneModifier",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Que M1 Heavy",
+                    "isComposite": true,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "modifier",
+                    "id": "a1e482aa-48bf-429e-9633-9e3d00099041",
+                    "path": "<Keyboard>/leftShift",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Que M1 Heavy",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "binding",
+                    "id": "4eb763ae-42ba-4caa-8180-3311e2997d2f",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Que M1 Heavy",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },

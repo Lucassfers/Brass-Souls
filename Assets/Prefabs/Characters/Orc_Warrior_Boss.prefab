@@ -901,6 +901,7 @@ MonoBehaviour:
   axImpactsOnGround:
   - {fileID: 8300000, guid: f0bba60dd1813bd40af826dbaa99b983, type: 3}
   - {fileID: 8300000, guid: fd706038486fee041947a774223dc22e, type: 3}
+  shoutSFX: {fileID: 8300000, guid: f10b93327556b3849a077d537135bf60, type: 3}
 --- !u!143 &1422153589541687712
 CharacterController:
   m_ObjectHideFlags: 0
