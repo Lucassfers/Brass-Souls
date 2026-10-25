@@ -6,6 +6,10 @@ using System.Collections.Generic;
 
 public class WeaponItem : Item
 {
+
+    [Header("Animations")]
+    public AnimatorOverrideController weaponAnimator;
+
     [Header("Weapon Model")]
     public GameObject weaponModel;
 
@@ -38,6 +42,13 @@ public class WeaponItem : Item
     public float rolling_Attack_01_Modifier = 1.1f;
     public float backstep_Attack_01_Modifier = 1.1f;
 
+    [Header("Blocking Absorption")]
+    public float physicalBaseDamageAbsorption = 100;
+    public float magicBaseDamageAbsorption = 0;
+    public float fireBaseDamageAbsorption = 0;
+    public float lightningBaseDamageAbsorption = 0;
+    public float holyBaseDamageAbsorption = 0;
+
     [Header("Stamina Costs")]
     public int baseStaminaCost = 20;
     public float lightAttackStaminaCostMultiplier = 1f;
@@ -50,7 +61,7 @@ public class WeaponItem : Item
     [Header("Actions")]
     public WeaponItemAction oh_M1_Action; // ONE HAND, MOUSE 1
     public WeaponItemAction oh_M1Heavy_Action;
-
+    public BrassSoulsItem BrassSoulsAction; // ONE HAND, MOUSE 2
 
     [Header("Sword Swing Sounds")]
     public AudioClip[] swordSwingSounds;

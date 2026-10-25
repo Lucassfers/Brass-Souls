@@ -18,17 +18,22 @@ public class DamageCollider : MonoBehaviour
     protected Vector3 contactPoint;
 
     [Header("Characters Damaged")]
-    protected List<CharacterManager> charactersDamaged = new List<CharacterManager>(); 
+    protected List<CharacterManager> charactersDamaged = new List<CharacterManager>();
+
+    [Header("Block")]
+    protected Vector3 directionFromAttackToDamageTarget;
+    protected float dotValueFromAttackToDamageTarget;
+
 
     protected virtual void Awake()
     {
-        
+
     }
 
     protected virtual void OnTriggerEnter(Collider other)
     {
         CharacterManager damageTarget = other.GetComponentInParent<CharacterManager>();
- 
+
         if (damageTarget != null)
         {
             contactPoint = other.gameObject.GetComponent<Collider>().ClosestPointOnBounds(transform.position);
@@ -40,8 +45,45 @@ public class DamageCollider : MonoBehaviour
             if (damageTarget.characterNetworkManager.isInvulnerable.Value)
                 return;
 
+            CheckForBlock(damageTarget);
             DamageTarget(damageTarget);
         }
+    }
+
+    protected virtual void CheckForBlock(CharacterManager damageTarget)
+    {
+        if (charactersDamaged.Contains(damageTarget))
+            return;
+
+        GetBlockingDotValue(damageTarget);
+
+        // DEBUG TEMPORÁRIO: REMOVER DEPOIS DE DIAGNOSTICAR O BLOQUEIO
+        Debug.Log("[CheckForBlock] " + GetType().Name + " -> " + damageTarget.name +
+            " | isBlocking: " + damageTarget.characterNetworkManager.isBlocking.Value +
+            " | dot: " + dotValueFromAttackToDamageTarget +
+            " | IsOwner: " + damageTarget.IsOwner);
+
+        // O ALVO ESTÁ BLOQUEANDO, REDUZIR DANO OU CANCELAR DANO
+        // IMPLEMENTAR LÓGICA DE BLOQUEIO AQUI
+        if (damageTarget.characterNetworkManager.isBlocking.Value && dotValueFromAttackToDamageTarget > 0.3f)
+        {
+            charactersDamaged.Add(damageTarget);
+            TakeBlockedDamageEffect damageEffect = Instantiate(WorldCharacterEffectsManager.instance.takeBlockedDamageEffect);
+
+            damageEffect.physicalDamage = physicalDamage;
+            damageEffect.magicDamage = magicDamage;
+            damageEffect.fireDamage = fireDamage;
+            damageEffect.eterDamage = eterDamage;
+            damageEffect.contactPoint = contactPoint;
+            
+            damageTarget.characterEffectsManager.ProcessInstantEffect(damageEffect);
+        }
+    }
+
+    protected virtual void GetBlockingDotValue(CharacterManager damageTarget)
+    {
+        directionFromAttackToDamageTarget = transform.position - damageTarget.transform.position;
+        dotValueFromAttackToDamageTarget = Vector3.Dot(directionFromAttackToDamageTarget, damageTarget.transform.forward);
     }
 
     protected virtual void DamageTarget(CharacterManager damageTarget)
@@ -49,7 +91,7 @@ public class DamageCollider : MonoBehaviour
 
         if (charactersDamaged.Contains(damageTarget))
             return;
-        
+
         charactersDamaged.Add(damageTarget);
 
         TakeDamageEffect damageEffect = Instantiate(WorldCharacterEffectsManager.instance.takeDamageEffect);

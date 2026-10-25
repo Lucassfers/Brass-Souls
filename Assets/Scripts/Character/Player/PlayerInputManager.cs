@@ -25,6 +25,7 @@ public class PlayerInputManager : MonoBehaviour
     [SerializeField] bool sprintInput = false;
     [SerializeField] bool jumpInput = false;
     [SerializeField] bool M1_Input  = false;
+    [SerializeField] bool M2_Input  = false;
     [SerializeField] bool switch_Right_Weapon_Input  = false;
     [SerializeField] bool switch_Left_Weapon_Input  = false;
 
@@ -47,6 +48,8 @@ public class PlayerInputManager : MonoBehaviour
     [Header("HEAVY ATTACK INPUT")]
     [SerializeField] bool M1Heavy_Input = false;
     [SerializeField] bool Hold_M1Heavy_Input = false;
+
+    
 
 
     private void Awake()
@@ -123,6 +126,12 @@ public class PlayerInputManager : MonoBehaviour
             playerControls.PlayerActions.M1Heavy.performed += i => M1Heavy_Input = true;
             playerControls.PlayerActions.HoldM1Heavy.performed += i => Hold_M1Heavy_Input = true;
             playerControls.PlayerActions.HoldM1Heavy.canceled += i => Hold_M1Heavy_Input = false;
+            playerControls.PlayerActions.M2.performed += i => M2_Input = true;
+            playerControls.PlayerActions.M2.canceled += i =>
+            {
+                if (player != null && player.IsOwner)
+                    player.playerNetworkManager.isBlocking.Value = false;
+            };
 
             // LOCK ON INPUT
             playerControls.PlayerActions.LockOn.performed += i => lockOn_Input = true;
@@ -204,6 +213,7 @@ public class PlayerInputManager : MonoBehaviour
         HandleChargeHeavyAttackInput();
         HandleSwitchRightWeaponInput();
         HandleSwitchLeftWeaponInput();
+        HandleM2Input();
     }
 
     private void ResetInputs()
@@ -467,6 +477,20 @@ public class PlayerInputManager : MonoBehaviour
             player.playerNetworkManager.SetCharacterActionHand(true);
 
             player.playerCombatManager.PerformWeaponBasedAction(weapon.oh_M1_Action, weapon);
+        }
+    }
+
+     private void HandleM2Input()
+    {
+        if (M2_Input)
+        {
+            M2_Input = false;
+
+            WeaponItem weaponPerformingBrassSouls = player.playerCombatManager.SelectWeaponForBrassSouls();
+            if (weaponPerformingBrassSouls == null || weaponPerformingBrassSouls.BrassSoulsAction == null)
+                return;
+
+            weaponPerformingBrassSouls.BrassSoulsAction.AttemptToPerformAction(player);
         }
     }
 
