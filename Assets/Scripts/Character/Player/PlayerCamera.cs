@@ -14,7 +14,7 @@ public class PlayerCamera : MonoBehaviour
 
     // MUDAR AQUI MUDA O JEITINHO DA CAMERA 
     [Header("Configurações da camera")]
-    private float cameraSmoothSpeed = 1;    // QUANTO MAIOR ESSE NUMERO, MAIOR O TEMPO PARA A CAMERA CHEGAR A POSIÇÃO DURANTE O MOVIMENTO
+    [SerializeField] float cameraSmoothSpeed = 1;    // QUANTO MAIOR ESSE NUMERO, MAIOR O TEMPO PARA A CAMERA CHEGAR A POSIÇÃO DURANTE O MOVIMENTO
     [SerializeField] float leftAndRightRotationSpeed = 220;
     [SerializeField] float upAndDownRotationSpeed = 220;
     [SerializeField] float mouseSensitivityMultiplier = 0.0005f;
@@ -76,7 +76,8 @@ public class PlayerCamera : MonoBehaviour
 
     private void HandleFollowTarget()
     {
-        Vector3 targetCameraPosition = Vector3.SmoothDamp(transform.position, player.transform.position, ref cameraVelocity, cameraSmoothSpeed * Time.deltaTime);
+        //Vector3 targetCameraPosition = Vector3.SmoothDamp(transform.position, player.transform.position, ref cameraVelocity, cameraSmoothSpeed * Time.deltaTime);
+        Vector3 targetCameraPosition = Vector3.SmoothDamp(transform.position, player.transform.position, ref cameraVelocity, cameraSmoothSpeed);
         transform.position = targetCameraPosition;
     }
 
