@@ -1,6 +1,6 @@
 # Design de interface — Brass Souls
 
-Guia visual das telas fora do combate: título, menu principal, carregar jogo, diálogos, morte e boss derrotado.
+Guia visual do jogo. A primeira parte cobre as telas fora do combate (título, menu principal, carregar jogo, diálogos, morte e boss derrotado); a seção "Direção de arte — mundo e personagens" cobre os gráficos do mundo.
 A HUD de combate tem detalhes próprios em `Assets/Art/UI/BrassSouls/HUD/README.md`.
 
 ## Identidade
@@ -293,3 +293,118 @@ Não faça:
 - Usar o acento para decorar. Ele só aparece onde está o foco.
 - Ajustar à mão objetos `BS ...` na cena: o próximo builder sobrescreve a mudança.
 - Criar fundos escuros fora dos degraus da regra dos escuros.
+
+## Direção de arte — mundo e personagens
+
+Esta seção define como o jogo em si deve parecer: ambientes, personagens, iluminação e pós-processamento.
+A interface acima continua escura e sóbria; o mundo é colorido e luminoso. O contraste é intencional.
+
+### Conceito
+
+**Fantasia mágica e steampunk, pintada e low poly, vista por uma lente PSX moderada.**
+
+- **Base estética:** mundo estilizado, vivo e ensolarado, na linha de *Zelda: Breath of the Wild* e *Genshin Impact*:
+  céu azul saturado, nuvens volumosas e brancas, vegetação em massas pintadas, ruínas antigas tomadas pelo musgo.
+- **Geometria:** low poly. Silhuetas simples e legíveis, poucos detalhes modelados, detalhe vindo da textura e da cor.
+- **Acabamento:** filtro retrô de época, puxado para PSX e para o visual pixelado do *Valheim*, **sem exagero**.
+  A cena precisa continuar bonita e legível; o filtro dá textura e nostalgia, não é o protagonista.
+- **Tema:** magia (éter azul, runas, cristais, ruínas místicas) convivendo com steampunk (latão, bronze,
+  engrenagens, canos, caldeiras, rebites, vapor). O steampunk aparece como camada construída sobre um mundo
+  natural e antigo, não como cidade industrial cinzenta.
+
+### Pilares
+
+1. **Natureza viva primeiro.** Grama, árvores e céu ocupam a maior parte do quadro e carregam a cor.
+2. **Metal e éter como assinatura.** Latão/bronze nas construções e equipamentos; azul de éter (`#4D94FF`)
+   como única "luz mágica" recorrente, igual à da espada e da logo.
+3. **Retrô moderado.** Baixa resolução, texturas sem filtragem e pontilhado sutil; nada de distorção que
+   atrapalhe o combate.
+4. **Legibilidade de soulslike.** Inimigos, ataques e telegrafias sempre se destacam do cenário.
+
+### Modelagem
+
+- Personagens e inimigos: **low poly** (ordem de 1,5k–5k triângulos por personagem; bosses podem passar disso),
+  proporções levemente estilizadas, formas grandes e bem definidas.
+- Props e arquitetura: chanfros grossos em vez de detalhes finos; pedras e ruínas com cantos quebrados e facetados.
+- Vegetação: copas em blocos/cartões grandes, não folha a folha. Grama em tufos densos, curta e com flores pontuais.
+- Steampunk: engrenagens, canos e placas com poucos lados (8–12 segmentos em cilindros), leitura pela silhueta.
+- Evite: subdivisão alta, sculpt detalhado, normal maps carregando o detalhe principal.
+
+### Texturas
+
+- **Resolução baixa e intencional:** em geral 128–512 px; texel density consistente entre assets próximos.
+- **Filtragem `Point` (sem filtro)** nas texturas do mundo para o aspecto pixelado; mipmaps ligados para evitar cintilação.
+- Pintadas à mão ou com cor chapada + gradientes simples. Pouco ruído fotográfico.
+- Detalhe pintado (musgo, desgaste, rebites, ornamentos gravados) em vez de modelado.
+- Metal: latão/bronze com faixas de reflexo pintadas, ferrugem e pátina verde discretas. Éter sempre emissivo.
+
+### Cor
+
+- Paleta saturada e quente de dia, como na referência de BotW/Genshin: verdes vivos, céu azul profundo,
+  caminhos de terra dourada, pedra clara e acinzentada, flores roxas, brancas e amarelas como pontuação.
+- Sombras **coloridas** (azuladas/esverdeadas), nunca pretas puras.
+- Metais em ocre, latão e cobre; éter em azul `#4D94FF` a ciano claro `#D1F0FF`.
+- À noite e em áreas internas, a paleta esfria (azul e violeta) e o fogo/éter viram as principais fontes de cor,
+  como na referência da fogueira.
+- Inimigos e áreas hostis podem usar tons de ameaça (vermelho ferrugem, verde doentio), sem quebrar a harmonia geral.
+
+### Iluminação e atmosfera
+
+- Uma luz direcional forte (sol) com sombras bem definidas; luz ambiente generosa e colorida pelo céu.
+- **Sombreamento estilizado:** toon/cel suave (2–3 faixas com transição curta) ou lambert simples com rampa de cor.
+  Evite PBR realista "plástico".
+- Neblina de distância azulada para profundidade e para esconder o LOD, como no horizonte da referência.
+- Luzes locais (fogueiras, lanternas, cristais de éter, fornalhas) com brilho quente ou azul e bloom moderado.
+- Partículas leves no ar: pólen e folhas de dia; faíscas e brasas perto de fogo e máquinas; névoa de éter em áreas mágicas.
+
+### Pós-processamento — filtro retrô
+
+Aplicado como passe de tela, ajustável e desligável nas opções de vídeo.
+
+| Efeito | Alvo | Observação |
+| --- | --- | --- |
+| Pixelização | render interno ~1/3 da tela (ex.: 640 × 360 em 1080p), upscale `Point` | Moderado: personagens devem continuar legíveis a média distância. A UI **não** é pixelada. |
+| Redução de cor | ~5–6 bits por canal | Posteriza levemente os gradientes do céu e da luz. |
+| Dithering | ordenado (Bayer 4×4), baixa intensidade | Visível nas transições de sombra, neblina e céu, como na referência do Valheim. |
+| Vertex snapping (wobble PSX) | **leve ou desligado** | Só uma sugestão; nunca deve tremer a câmera em combate. |
+| Affine texture warping | desligado | Distorce demais a leitura do cenário. |
+| Bloom | moderado | Fogo, éter e sol nas bordas das nuvens. |
+| Grão e vinheta | sutis | Reforçam o ar de época. |
+| Color grading | levemente quente de dia, frio à noite | Saturação alta, contraste médio. |
+
+Regras:
+
+- O filtro retrô é **o mesmo para todo o jogo**; não mude a intensidade por área sem motivo de design.
+- HUD, menus, legendas e texto ficam fora da pixelização (renderizados por cima, na resolução nativa).
+- Precisa ser determinístico e local: nada do pós-processamento afeta o gameplay ou passa pela rede.
+
+### Personagens, inimigos e equipamentos
+
+- Protagonista e NPCs: proporções heroicas levemente estilizadas, roupas de tecido e couro com peças de latão.
+- Armas e armaduras: fantasia medieval com toques steampunk (engrenagens, caldeirinhas, tubos), e armas de éter
+  com filete azul emissivo, seguindo a espada da logo.
+- Inimigos (goblins, orcs etc.): silhuetas exageradas e fáceis de ler; cores próprias que contrastem com o verde do cenário.
+- Bosses: maiores, com um elemento visual marcante (brilho, peça mecânica, cor única) que guie o olhar.
+- Referências conceituais em `Docs/` (protagonista, armaduras, armas de éter, goblins, mercador, ferreira, vila hub).
+
+### Ambientes
+
+- **Mundo aberto natural:** campos, florestas, colinas e rochedos, com ruínas mágicas antigas (arcos, rotundas, obeliscos rúnicos).
+- **Camada steampunk:** torres de relógio, pontes de ferro, caldeiras, dutos de vapor e máquinas abandonadas sobre as ruínas.
+- **Vila hub:** acolhedora, iluminada, com forja, mercador e fogueira como centro.
+- **Masmorras e áreas de boss:** mais escuras e frias, com éter e fogo como luz principal.
+- Composição: caminhos claros que guiam o jogador, marcos visíveis à distância (torres, domos), vegetação emoldurando a cena.
+
+### Desempenho
+
+- O estilo low poly + baixa resolução existe também para garantir FPS estável no multiplayer.
+- Use LOD e culling na vegetação; a neblina de distância deve cobrir a troca de LOD.
+- Prefira shaders simples (unlit/toon) e poucas luzes dinâmicas com sombra.
+
+### Não faça
+
+- Realismo fotográfico, PBR com texturas escaneadas ou alta densidade de polígonos.
+- Pixelização ou wobble tão fortes que atrapalhem ler um ataque inimigo.
+- Sombras pretas puras ou cenas acinzentadas e dessaturadas como padrão.
+- Steampunk genérico "marrom e cinza": o metal é acento sobre um mundo colorido.
+- Pixelizar a interface.
