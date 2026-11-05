@@ -10,6 +10,9 @@ public class PlayerUIManager : MonoBehaviour
     [HideInInspector] public PlayerUIHudManager playerUIHudManager;
     [HideInInspector] public PlayerUIPopUpManager playerUIPopUpManager;
 
+    [Header("UI Flags")]
+    public bool menuWindowsIsOpen = false;
+    public bool popUpWindowsIsOpen = false;
 
     private void Awake()
     {
@@ -40,7 +43,7 @@ public class PlayerUIManager : MonoBehaviour
             // ENTÃO RESTARTAR, COMO CLIENT
             NetworkManager.Singleton.StartClient();
         }
-    } 
+    }
 }
 
 // using UnityEngine;

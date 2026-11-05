@@ -145,6 +145,15 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "Interact",
+                    "type": "Button",
+                    "id": "683de1b9-581e-436e-aff6-dd7d10ad6890",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "Tap",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "Que M1",
                     "type": "Button",
                     "id": "beabb66b-2ad7-4cb8-b495-c5272be6b4a3",
@@ -266,6 +275,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "M1",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "4481fc30-9fb3-4260-baa5-d836b41e1ec3",
+                    "path": "<Keyboard>/e",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Interact",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
