@@ -17,6 +17,10 @@ public class WorldSaveGameManager : MonoBehaviour
     [Header("World Scene Index")]
     [SerializeField] int worldSceneIndex = 1;
 
+    [Header("Alternar Mapa (Apresentação)")]
+    [SerializeField] int testWorldSceneIndex = 1;
+    [SerializeField] int newWorldSceneIndex = 2;
+
     [Header("Save Data Writer")]
     private SaveFileDataWriter saveFileDataWriter;
 
@@ -347,6 +351,23 @@ public class WorldSaveGameManager : MonoBehaviour
     public int GetWorldSceneIndex()
     {
         return worldSceneIndex;
+    }
+
+    // ALTERNA ENTRE O MAPA DE TESTES E O MAPA NOVO
+    public void ToggleWorldScene()
+    {
+        worldSceneIndex = IsUsingNewWorldScene() ? testWorldSceneIndex : newWorldSceneIndex;
+    }
+
+    public bool IsUsingNewWorldScene()
+    {
+        return worldSceneIndex == newWorldSceneIndex;
+    }
+
+    // OS DOIS MAPAS CONTAM COMO CENA DO MUNDO, ASSIM O CLIENTE FUNCIONA EM QUALQUER MAPA QUE O HOST ESCOLHER
+    public bool IsWorldScene(int buildIndex)
+    {
+        return buildIndex == worldSceneIndex || buildIndex == testWorldSceneIndex || buildIndex == newWorldSceneIndex;
     }
 
 }

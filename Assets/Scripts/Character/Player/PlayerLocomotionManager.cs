@@ -49,7 +49,7 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
     {
         if (player.IsOwner)
         {
-            if (SceneManager.GetActiveScene().name != "Scene_World_01")
+            if (!WorldSaveGameManager.instance.IsWorldScene(SceneManager.GetActiveScene().buildIndex))
                 return;
             base.Update();
 
