@@ -1,6 +1,7 @@
+using Unity.Netcode;
 using UnityEngine;
 
-public class Interactable : MonoBehaviour
+public class Interactable : NetworkBehaviour
 {
     public string interactableText; // TEXTO DE INTERAÇÃO AO ENTRAR NO COLIDOR DE INTERAÇÃO (PEGAR ITEM, PUXAR ALAVANCA, ABRIR PORTA, ETC.)
     [SerializeField] protected Collider interactableCollider; // COLLIDER QUE CHECA SE O PLAYER ESTÁ DENTRO DA ÁREA DE INTERAÇÃO

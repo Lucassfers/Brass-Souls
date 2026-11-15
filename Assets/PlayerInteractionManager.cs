@@ -52,18 +52,18 @@ public class PlayerInteractionManager : MonoBehaviour
         }
     }
 
-    public void AddInteractionToList(Interactable interactable)
+    public void AddInteractionToList(Interactable interactableObject)
     {
         RefreshInteractionList();
 
-        if (!currentInteractableActions.Contains(interactable))
-            currentInteractableActions.Add(interactable);
+        if (!currentInteractableActions.Contains(interactableObject))
+            currentInteractableActions.Add(interactableObject);
     }
 
-    public void RemoveInteractionFromList(Interactable interactable)
+    public void RemoveInteractionFromList(Interactable interactableObject)
     {
-        if (currentInteractableActions.Contains(interactable))
-            currentInteractableActions.Remove(interactable);
+        if (currentInteractableActions.Contains(interactableObject))
+            currentInteractableActions.Remove(interactableObject);
 
         RefreshInteractionList();
     }

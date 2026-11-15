@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections;
+using Unity.Netcode;
 
 public class WorldSaveGameManager : MonoBehaviour
 {
@@ -125,7 +126,7 @@ public class WorldSaveGameManager : MonoBehaviour
             // SE ESSE SLOT DE PERFIL NÃO ESTIVER OCUPADO, CRIE UM NOVO USANDO ESSE SLOT
             currentCharacterSlotBeingUsed = CharacterSlot.CharacterSlot_01;
             currentCharacterData = new CharacterSaveData();
-            StartCoroutine(LoadWorldScene());
+            LoadWorldScene(worldSceneIndex);
             return;
         }
 
@@ -137,7 +138,7 @@ public class WorldSaveGameManager : MonoBehaviour
             // SE ESSE SLOT DE PERFIL NÃO ESTIVER OCUPADO, CRIE UM NOVO USANDO ESSE SLOT
             currentCharacterSlotBeingUsed = CharacterSlot.CharacterSlot_02;
             currentCharacterData = new CharacterSaveData();
-            StartCoroutine(LoadWorldScene());
+            LoadWorldScene(worldSceneIndex);
             return;
         }
 
@@ -149,7 +150,7 @@ public class WorldSaveGameManager : MonoBehaviour
             // SE ESSE SLOT DE PERFIL NÃO ESTIVER OCUPADO, CRIE UM NOVO USANDO ESSE SLOT
             currentCharacterSlotBeingUsed = CharacterSlot.CharacterSlot_03;
             currentCharacterData = new CharacterSaveData();
-            StartCoroutine(LoadWorldScene());
+            LoadWorldScene(worldSceneIndex);
             return;
         }
 
@@ -161,7 +162,7 @@ public class WorldSaveGameManager : MonoBehaviour
             // SE ESSE SLOT DE PERFIL NÃO ESTIVER OCUPADO, CRIE UM NOVO USANDO ESSE SLOT
             currentCharacterSlotBeingUsed = CharacterSlot.CharacterSlot_04;
             currentCharacterData = new CharacterSaveData();
-            StartCoroutine(LoadWorldScene());
+            LoadWorldScene(worldSceneIndex);
             return;
         }
 
@@ -173,7 +174,7 @@ public class WorldSaveGameManager : MonoBehaviour
             // SE ESSE SLOT DE PERFIL NÃO ESTIVER OCUPADO, CRIE UM NOVO USANDO ESSE SLOT
             currentCharacterSlotBeingUsed = CharacterSlot.CharacterSlot_05;
             currentCharacterData = new CharacterSaveData();
-            StartCoroutine(LoadWorldScene());
+            LoadWorldScene(worldSceneIndex);
             return;
         }
 
@@ -185,7 +186,7 @@ public class WorldSaveGameManager : MonoBehaviour
             // SE ESSE SLOT DE PERFIL NÃO ESTIVER OCUPADO, CRIE UM NOVO USANDO ESSE SLOT
             currentCharacterSlotBeingUsed = CharacterSlot.CharacterSlot_06;
             currentCharacterData = new CharacterSaveData();
-            StartCoroutine(LoadWorldScene());
+            LoadWorldScene(worldSceneIndex);
             return;
         }
 
@@ -197,7 +198,7 @@ public class WorldSaveGameManager : MonoBehaviour
             // SE ESSE SLOT DE PERFIL NÃO ESTIVER OCUPADO, CRIE UM NOVO USANDO ESSE SLOT
             currentCharacterSlotBeingUsed = CharacterSlot.CharacterSlot_07;
             currentCharacterData = new CharacterSaveData();
-            StartCoroutine(LoadWorldScene());
+            LoadWorldScene(worldSceneIndex);
             return;
         }
 
@@ -209,7 +210,7 @@ public class WorldSaveGameManager : MonoBehaviour
             // SE ESSE SLOT DE PERFIL NÃO ESTIVER OCUPADO, CRIE UM NOVO USANDO ESSE SLOT
             currentCharacterSlotBeingUsed = CharacterSlot.CharacterSlot_08;
             currentCharacterData = new CharacterSaveData();
-            StartCoroutine(LoadWorldScene());
+            LoadWorldScene(worldSceneIndex);
             return;
         }
 
@@ -221,7 +222,7 @@ public class WorldSaveGameManager : MonoBehaviour
             // SE ESSE SLOT DE PERFIL NÃO ESTIVER OCUPADO, CRIE UM NOVO USANDO ESSE SLOT
             currentCharacterSlotBeingUsed = CharacterSlot.CharacterSlot_09;
             currentCharacterData = new CharacterSaveData();
-            StartCoroutine(LoadWorldScene());
+            LoadWorldScene(worldSceneIndex);
             return;
         }
 
@@ -236,7 +237,7 @@ public class WorldSaveGameManager : MonoBehaviour
         player.playerNetworkManager.endurance.Value = 10;
 
         SaveGame();
-        StartCoroutine(LoadWorldScene());
+        LoadWorldScene(worldSceneIndex);
     }
 
     public void LoadGame()
@@ -250,7 +251,7 @@ public class WorldSaveGameManager : MonoBehaviour
         saveFileDataWriter.saveFileName = saveFileName;
         currentCharacterData = saveFileDataWriter.LoadSaveFile();
 
-        StartCoroutine(LoadWorldScene());
+        LoadWorldScene(worldSceneIndex);
     }
 
     public void SaveGame()
@@ -319,7 +320,7 @@ public class WorldSaveGameManager : MonoBehaviour
         
     }
 
-    public IEnumerator LoadWorldScene()
+    public void LoadWorldScene(int buildIndex)
     {
         // StartHost pode falhar (por exemplo, se a porta ja estiver ocupada).
         // Mantenha o menu aberto em vez de carregar um mundo sem jogador.
@@ -327,19 +328,18 @@ public class WorldSaveGameManager : MonoBehaviour
         {
             Debug.LogError("Nao foi possivel entrar no mundo: o jogador local ainda nao foi criado. " +
                 "Verifique se a sessao de rede iniciou e se a porta do host esta livre.", this);
-            yield break;
+            return;
         }
 
         // ESSE PRA UMA CENA APENAS
-        AsyncOperation loadOperation = SceneManager.LoadSceneAsync(worldSceneIndex);
+        string worldScene = SceneUtility.GetScenePathByBuildIndex(buildIndex);
+        NetworkManager.Singleton.SceneManager.LoadScene(worldScene, LoadSceneMode.Single);
 
         // SE FORMOS USAR DIFERENTES CENAS NO PROJETO DEVEMOS USAR ESSE CÓDIGO
         // AsyncOperation loadOperation = SceneManager.LoadSceneAsync(currentCharacterData.sceneIndex);
         // player.LoadGameDataFromCurrentCharacterData(ref currentCharacterData);
         //AsyncOperation loadOperation = SceneManager.LoadSceneAsync(currentCharacterData.sceneIndex);
         player.LoadGameDataFromCurrentCharacterData(ref currentCharacterData);
-        
-        yield return null;
     }
 
     
