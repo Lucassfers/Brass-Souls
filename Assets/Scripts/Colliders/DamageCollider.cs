@@ -63,6 +63,9 @@ public class DamageCollider : MonoBehaviour
     }
     public virtual void EnableDamageCollider()
     {
+        // SE O ATAQUE ANTERIOR FOI INTERROMPIDO ANTES DE FECHAR O COLISOR, A LISTA AINDA TERIA OS ALVOS DELE
+        // E ESTE ATAQUE NÃO CONSEGUIRIA ACERTAR NINGUÉM QUE JÁ TIVESSE SIDO ATINGIDO
+        charactersDamaged.Clear();
         damageCollider.enabled = true;
     }
 

@@ -231,6 +231,24 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
+                    ""name"": ""Interact"",
+                    ""type"": ""Button"",
+                    ""id"": ""683de1b9-581e-436e-aff6-dd7d10ad6890"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": ""Tap"",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Que M1"",
+                    ""type"": ""Button"",
+                    ""id"": ""beabb66b-2ad7-4cb8-b495-c5272be6b4a3"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": ""Tap"",
+                    ""initialStateCheck"": false
+                },
+                {
                     ""name"": ""Sprint"",
                     ""type"": ""PassThrough"",
                     ""id"": ""29593bf0-00e1-450e-855b-a110196bbb5e"",
@@ -270,6 +288,15 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""name"": ""M1 Heavy"",
                     ""type"": ""Button"",
                     ""id"": ""98bd408f-3788-4e52-b721-a1ca2dac11de"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Que M1 Heavy"",
+                    ""type"": ""Button"",
+                    ""id"": ""ca6b409e-48d1-4151-a873-69781062769f"",
                     ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
@@ -334,6 +361,28 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""M1"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""4481fc30-9fb3-4260-baa5-d836b41e1ec3"",
+                    ""path"": ""<Keyboard>/e"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Interact"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""9bc8c08e-1f79-430f-840f-fc741166581c"",
+                    ""path"": ""<Mouse>/leftButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Que M1"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -411,6 +460,39 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""M1 Heavy"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""One Modifier"",
+                    ""id"": ""2cca34f7-c2e7-4f38-9337-0a80e14055fb"",
+                    ""path"": ""OneModifier"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Que M1 Heavy"",
+                    ""isComposite"": true,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""modifier"",
+                    ""id"": ""a1e482aa-48bf-429e-9633-9e3d00099041"",
+                    ""path"": ""<Keyboard>/leftShift"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Que M1 Heavy"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""binding"",
+                    ""id"": ""4eb763ae-42ba-4caa-8180-3311e2997d2f"",
+                    ""path"": ""<Mouse>/leftButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Que M1 Heavy"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
                 },
@@ -557,11 +639,14 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         m_PlayerActions_Dodge = m_PlayerActions.FindAction("Dodge", throwIfNotFound: true);
         m_PlayerActions_Jump = m_PlayerActions.FindAction("Jump", throwIfNotFound: true);
         m_PlayerActions_M1 = m_PlayerActions.FindAction("M1", throwIfNotFound: true);
+        m_PlayerActions_Interact = m_PlayerActions.FindAction("Interact", throwIfNotFound: true);
+        m_PlayerActions_QueM1 = m_PlayerActions.FindAction("Que M1", throwIfNotFound: true);
         m_PlayerActions_Sprint = m_PlayerActions.FindAction("Sprint", throwIfNotFound: true);
         m_PlayerActions_LockOn = m_PlayerActions.FindAction("Lock On", throwIfNotFound: true);
         m_PlayerActions_SeekLeftLockOnTarget = m_PlayerActions.FindAction("Seek Left Lock On Target", throwIfNotFound: true);
         m_PlayerActions_SeekRightLockOnTarget = m_PlayerActions.FindAction("Seek Right Lock On Target", throwIfNotFound: true);
         m_PlayerActions_M1Heavy = m_PlayerActions.FindAction("M1 Heavy", throwIfNotFound: true);
+        m_PlayerActions_QueM1Heavy = m_PlayerActions.FindAction("Que M1 Heavy", throwIfNotFound: true);
         m_PlayerActions_HoldM1Heavy = m_PlayerActions.FindAction("Hold M1 Heavy", throwIfNotFound: true);
         m_PlayerActions_SwitchRightWeapon = m_PlayerActions.FindAction("Switch Right Weapon", throwIfNotFound: true);
         m_PlayerActions_SwitchLeftWeapon = m_PlayerActions.FindAction("Switch Left Weapon", throwIfNotFound: true);
@@ -846,11 +931,14 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
     private readonly InputAction m_PlayerActions_Dodge;
     private readonly InputAction m_PlayerActions_Jump;
     private readonly InputAction m_PlayerActions_M1;
+    private readonly InputAction m_PlayerActions_Interact;
+    private readonly InputAction m_PlayerActions_QueM1;
     private readonly InputAction m_PlayerActions_Sprint;
     private readonly InputAction m_PlayerActions_LockOn;
     private readonly InputAction m_PlayerActions_SeekLeftLockOnTarget;
     private readonly InputAction m_PlayerActions_SeekRightLockOnTarget;
     private readonly InputAction m_PlayerActions_M1Heavy;
+    private readonly InputAction m_PlayerActions_QueM1Heavy;
     private readonly InputAction m_PlayerActions_HoldM1Heavy;
     private readonly InputAction m_PlayerActions_SwitchRightWeapon;
     private readonly InputAction m_PlayerActions_SwitchLeftWeapon;
@@ -878,6 +966,14 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @M1 => m_Wrapper.m_PlayerActions_M1;
         /// <summary>
+        /// Provides access to the underlying input action "PlayerActions/Interact".
+        /// </summary>
+        public InputAction @Interact => m_Wrapper.m_PlayerActions_Interact;
+        /// <summary>
+        /// Provides access to the underlying input action "PlayerActions/QueM1".
+        /// </summary>
+        public InputAction @QueM1 => m_Wrapper.m_PlayerActions_QueM1;
+        /// <summary>
         /// Provides access to the underlying input action "PlayerActions/Sprint".
         /// </summary>
         public InputAction @Sprint => m_Wrapper.m_PlayerActions_Sprint;
@@ -897,6 +993,10 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "PlayerActions/M1Heavy".
         /// </summary>
         public InputAction @M1Heavy => m_Wrapper.m_PlayerActions_M1Heavy;
+        /// <summary>
+        /// Provides access to the underlying input action "PlayerActions/QueM1Heavy".
+        /// </summary>
+        public InputAction @QueM1Heavy => m_Wrapper.m_PlayerActions_QueM1Heavy;
         /// <summary>
         /// Provides access to the underlying input action "PlayerActions/HoldM1Heavy".
         /// </summary>
@@ -944,6 +1044,12 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @M1.started += instance.OnM1;
             @M1.performed += instance.OnM1;
             @M1.canceled += instance.OnM1;
+            @Interact.started += instance.OnInteract;
+            @Interact.performed += instance.OnInteract;
+            @Interact.canceled += instance.OnInteract;
+            @QueM1.started += instance.OnQueM1;
+            @QueM1.performed += instance.OnQueM1;
+            @QueM1.canceled += instance.OnQueM1;
             @Sprint.started += instance.OnSprint;
             @Sprint.performed += instance.OnSprint;
             @Sprint.canceled += instance.OnSprint;
@@ -959,6 +1065,9 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @M1Heavy.started += instance.OnM1Heavy;
             @M1Heavy.performed += instance.OnM1Heavy;
             @M1Heavy.canceled += instance.OnM1Heavy;
+            @QueM1Heavy.started += instance.OnQueM1Heavy;
+            @QueM1Heavy.performed += instance.OnQueM1Heavy;
+            @QueM1Heavy.canceled += instance.OnQueM1Heavy;
             @HoldM1Heavy.started += instance.OnHoldM1Heavy;
             @HoldM1Heavy.performed += instance.OnHoldM1Heavy;
             @HoldM1Heavy.canceled += instance.OnHoldM1Heavy;
@@ -988,6 +1097,12 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @M1.started -= instance.OnM1;
             @M1.performed -= instance.OnM1;
             @M1.canceled -= instance.OnM1;
+            @Interact.started -= instance.OnInteract;
+            @Interact.performed -= instance.OnInteract;
+            @Interact.canceled -= instance.OnInteract;
+            @QueM1.started -= instance.OnQueM1;
+            @QueM1.performed -= instance.OnQueM1;
+            @QueM1.canceled -= instance.OnQueM1;
             @Sprint.started -= instance.OnSprint;
             @Sprint.performed -= instance.OnSprint;
             @Sprint.canceled -= instance.OnSprint;
@@ -1003,6 +1118,9 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @M1Heavy.started -= instance.OnM1Heavy;
             @M1Heavy.performed -= instance.OnM1Heavy;
             @M1Heavy.canceled -= instance.OnM1Heavy;
+            @QueM1Heavy.started -= instance.OnQueM1Heavy;
+            @QueM1Heavy.performed -= instance.OnQueM1Heavy;
+            @QueM1Heavy.canceled -= instance.OnQueM1Heavy;
             @HoldM1Heavy.started -= instance.OnHoldM1Heavy;
             @HoldM1Heavy.performed -= instance.OnHoldM1Heavy;
             @HoldM1Heavy.canceled -= instance.OnHoldM1Heavy;
@@ -1200,6 +1318,20 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnM1(InputAction.CallbackContext context);
         /// <summary>
+        /// Method invoked when associated input action "Interact" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnInteract(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Que M1" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnQueM1(InputAction.CallbackContext context);
+        /// <summary>
         /// Method invoked when associated input action "Sprint" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
@@ -1234,6 +1366,13 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnM1Heavy(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Que M1 Heavy" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnQueM1Heavy(InputAction.CallbackContext context);
         /// <summary>
         /// Method invoked when associated input action "Hold M1 Heavy" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>

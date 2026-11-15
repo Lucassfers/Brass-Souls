@@ -14,6 +14,7 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
     [HideInInspector] public PlayerInventoryManager playerInventoryManager;
     [HideInInspector] public PlayerEquipmentManager playerEquipmentManager;
     [HideInInspector] public PlayerCombatManager playerCombatManager;
+    [HideInInspector] public PlayerInteractionManager playerInteractionManager;
 
     protected override void Awake()
     {
@@ -28,7 +29,7 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
         playerInventoryManager = GetComponent<PlayerInventoryManager>();
         playerEquipmentManager = GetComponent<PlayerEquipmentManager>();
         playerCombatManager = GetComponent<PlayerCombatManager>();
-
+        playerInteractionManager = GetComponent<PlayerInteractionManager>();
     }
 
     protected override void Update()
@@ -54,6 +55,16 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
         PlayerCamera.instance.HandleAllCameraActions();
     }
 
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+    }
+
+    protected override void OnDisable()
+    {
+        base.OnDisable();
+    }
+
     public override void OnNetworkSpawn()
     {
         base.OnNetworkSpawn();
@@ -75,6 +86,9 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
             playerNetworkManager.currentStamina.OnValueChanged += PlayerUIManager.instance.playerUIHudManager.SetNewStaminaValue;
             playerNetworkManager.currentStamina.OnValueChanged += playerStatsManager.ResetStaminaRegenTimer;
         }
+
+        if (!IsOwner)
+            characterNetworkManager.currentHealth.OnValueChanged += characterUIManager.OnHPChanged;
 
         // STATUS
         playerNetworkManager.currentHealth.OnValueChanged += playerNetworkManager.CheckHP;
@@ -115,6 +129,9 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
             playerNetworkManager.currentStamina.OnValueChanged -= PlayerUIManager.instance.playerUIHudManager.SetNewStaminaValue;
             playerNetworkManager.currentStamina.OnValueChanged -= playerStatsManager.ResetStaminaRegenTimer;
         }
+
+        if (!IsOwner)
+            characterNetworkManager.currentHealth.OnValueChanged -= characterUIManager.OnHPChanged;
 
         // STATUS
         playerNetworkManager.currentHealth.OnValueChanged -= playerNetworkManager.CheckHP;

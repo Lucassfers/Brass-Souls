@@ -1,0 +1,410 @@
+// Material de mundo mapeado pela posição (sem UV): a textura tem sempre o mesmo tamanho
+// em metros, qualquer que seja a escala do objeto. Feito para blocos de greybox:
+// faces voltadas para cima ou para baixo usam o mapa de topo (piso) e as laterais usam
+// o mapa de parede. As juntas atravessam os blocos vizinhos sem emenda.
+Shader "BrassSouls/Environment/World Triplanar Lit"
+{
+    Properties
+    {
+        [Header(Topo)]
+        [NoScaleOffset] _TopMap ("Albedo", 2D) = "white" {}
+        [NoScaleOffset] [Normal] _TopNormal ("Normal", 2D) = "bump" {}
+        _TopTiling ("Metros por repetição", Float) = 4
+
+        [Header(Laterais)]
+        [NoScaleOffset] _SideMap ("Albedo", 2D) = "white" {}
+        [NoScaleOffset] [Normal] _SideNormal ("Normal", 2D) = "bump" {}
+        _SideTiling ("Metros por repetição", Float) = 2
+
+        [Header(Superficie)]
+        _BaseColor ("Tinta", Color) = (1, 1, 1, 1)
+        _NormalStrength ("Força do relevo", Range(0, 2)) = 1
+        _Smoothness ("Lisura", Range(0, 1)) = 0.15
+        _Metallic ("Metálico", Range(0, 1)) = 0
+        _MacroVariation ("Variação larga", Range(0, 0.5)) = 0.12
+        _MacroScale ("Escala da variação (m)", Float) = 9
+    }
+
+    SubShader
+    {
+        Tags
+        {
+            "RenderPipeline" = "UniversalPipeline"
+            "RenderType" = "Opaque"
+            "Queue" = "Geometry"
+        }
+
+        HLSLINCLUDE
+        #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+
+        TEXTURE2D(_TopMap);     SAMPLER(sampler_TopMap);
+        TEXTURE2D(_TopNormal);  SAMPLER(sampler_TopNormal);
+        TEXTURE2D(_SideMap);    SAMPLER(sampler_SideMap);
+        TEXTURE2D(_SideNormal); SAMPLER(sampler_SideNormal);
+
+        CBUFFER_START(UnityPerMaterial)
+            half4 _BaseColor;
+            float _TopTiling;
+            float _SideTiling;
+            half _NormalStrength;
+            half _Smoothness;
+            half _Metallic;
+            half _MacroVariation;
+            float _MacroScale;
+        CBUFFER_END
+
+        struct WorldSurface
+        {
+            half3 albedo;
+            half3 normalWS;
+        };
+
+        float Hash21(float2 p)
+        {
+            float3 p3 = frac(float3(p.xyx) * 0.1031);
+            p3 += dot(p3, p3.yzx + 33.33);
+            return frac((p3.x + p3.y) * p3.z);
+        }
+
+        float ValueNoise(float2 p)
+        {
+            float2 i = floor(p);
+            float2 f = frac(p);
+            float2 u = f * f * (3.0 - 2.0 * f);
+            float a = Hash21(i);
+            float b = Hash21(i + float2(1.0, 0.0));
+            float c = Hash21(i + float2(0.0, 1.0));
+            float d = Hash21(i + float2(1.0, 1.0));
+            return lerp(lerp(a, b, u.x), lerp(c, d, u.x), u.y);
+        }
+
+        // Escolhe a projeção pela direção da face e devolve albedo e normal em espaço de mundo.
+        WorldSurface SampleWorldSurface(float3 positionWS, float3 geometricNormalWS)
+        {
+            float3 n = normalize(geometricNormalWS);
+            float3 a = abs(n);
+            bool isTop = a.y >= 0.6;
+            bool alongX = a.x >= a.z;
+
+            // Eixos de mundo que correspondem a +U e +V de cada projeção.
+            float3 tangent = (isTop || !alongX) ? float3(1.0, 0.0, 0.0) : float3(0.0, 0.0, 1.0);
+            float3 bitangent = isTop ? float3(0.0, 0.0, 1.0) : float3(0.0, 1.0, 0.0);
+
+            float2 uv = isTop ? positionWS.xz / _TopTiling
+                              : (alongX ? positionWS.zy : positionWS.xy) / _SideTiling;
+
+            // Derivadas explícitas: a amostragem fica dentro do desvio sem perder os mipmaps.
+            float2 uvDx = ddx(uv);
+            float2 uvDy = ddy(uv);
+
+            half4 albedoSample;
+            half3 normalTS;
+            if (isTop)
+            {
+                albedoSample = SAMPLE_TEXTURE2D_GRAD(_TopMap, sampler_TopMap, uv, uvDx, uvDy);
+                normalTS = UnpackNormalScale(SAMPLE_TEXTURE2D_GRAD(_TopNormal, sampler_TopNormal, uv, uvDx, uvDy), _NormalStrength);
+            }
+            else
+            {
+                albedoSample = SAMPLE_TEXTURE2D_GRAD(_SideMap, sampler_SideMap, uv, uvDx, uvDy);
+                normalTS = UnpackNormalScale(SAMPLE_TEXTURE2D_GRAD(_SideNormal, sampler_SideNormal, uv, uvDx, uvDy), _NormalStrength);
+            }
+
+            float3 t = normalize(tangent - n * dot(n, tangent));
+            float3 b = normalize(bitangent - n * dot(n, bitangent));
+
+            // Variação larga de brilho, para a repetição da textura não aparecer de longe.
+            float2 macroUV = (positionWS.xz + positionWS.y * float2(0.37, 0.53)) / _MacroScale;
+            float macro = ValueNoise(macroUV) * 0.65 + ValueNoise(macroUV * 3.1 + 37.1) * 0.35;
+
+            WorldSurface surface;
+            surface.albedo = albedoSample.rgb * _BaseColor.rgb * (1.0 + (macro - 0.5) * 2.0 * _MacroVariation);
+            surface.normalWS = normalize(normalTS.x * t + normalTS.y * b + normalTS.z * n);
+            return surface;
+        }
+        ENDHLSL
+
+        Pass
+        {
+            Name "ForwardLit"
+            Tags { "LightMode" = "UniversalForward" }
+
+            HLSLPROGRAM
+            #pragma target 3.5
+            #pragma vertex Vert
+            #pragma fragment Frag
+
+            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
+            #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
+            #pragma multi_compile_fragment _ _ADDITIONAL_LIGHT_SHADOWS
+            #pragma multi_compile_fragment _ _REFLECTION_PROBE_BLENDING
+            #pragma multi_compile_fragment _ _REFLECTION_PROBE_BOX_PROJECTION
+            #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
+            #pragma multi_compile_fragment _ _SCREEN_SPACE_OCCLUSION
+            #pragma multi_compile_fragment _ _LIGHT_COOKIES
+            #pragma multi_compile _ _LIGHT_LAYERS
+            #pragma multi_compile _ _FORWARD_PLUS
+            #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/RenderingLayers.hlsl"
+            #pragma multi_compile_fog
+            #pragma multi_compile_instancing
+
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+
+            struct Attributes
+            {
+                float4 positionOS : POSITION;
+                float3 normalOS : NORMAL;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
+            };
+
+            struct Varyings
+            {
+                float4 positionCS : SV_POSITION;
+                float3 positionWS : TEXCOORD0;
+                float3 normalWS : TEXCOORD1;
+                half fogFactor : TEXCOORD2;
+                #if defined(REQUIRES_VERTEX_SHADOW_COORD_INTERPOLATOR)
+                    float4 shadowCoord : TEXCOORD3;
+                #endif
+                UNITY_VERTEX_INPUT_INSTANCE_ID
+                UNITY_VERTEX_OUTPUT_STEREO
+            };
+
+            Varyings Vert(Attributes input)
+            {
+                Varyings output = (Varyings)0;
+                UNITY_SETUP_INSTANCE_ID(input);
+                UNITY_TRANSFER_INSTANCE_ID(input, output);
+                UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(output);
+
+                VertexPositionInputs vertexInput = GetVertexPositionInputs(input.positionOS.xyz);
+                output.positionCS = vertexInput.positionCS;
+                output.positionWS = vertexInput.positionWS;
+                output.normalWS = TransformObjectToWorldNormal(input.normalOS);
+                output.fogFactor = ComputeFogFactor(vertexInput.positionCS.z);
+                #if defined(REQUIRES_VERTEX_SHADOW_COORD_INTERPOLATOR)
+                    output.shadowCoord = GetShadowCoord(vertexInput);
+                #endif
+                return output;
+            }
+
+            void Frag(
+                Varyings input,
+                out half4 outColor : SV_Target0
+            #ifdef _WRITE_RENDERING_LAYERS
+                , out float4 outRenderingLayers : SV_Target1
+            #endif
+            )
+            {
+                UNITY_SETUP_INSTANCE_ID(input);
+                UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input);
+
+                WorldSurface surface = SampleWorldSurface(input.positionWS, input.normalWS);
+
+                InputData inputData = (InputData)0;
+                inputData.positionWS = input.positionWS;
+                inputData.positionCS = input.positionCS;
+                inputData.normalWS = surface.normalWS;
+                inputData.viewDirectionWS = GetWorldSpaceNormalizeViewDir(input.positionWS);
+                #if defined(REQUIRES_VERTEX_SHADOW_COORD_INTERPOLATOR)
+                    inputData.shadowCoord = input.shadowCoord;
+                #elif defined(MAIN_LIGHT_CALCULATE_SHADOWS)
+                    inputData.shadowCoord = TransformWorldToShadowCoord(input.positionWS);
+                #else
+                    inputData.shadowCoord = float4(0.0, 0.0, 0.0, 0.0);
+                #endif
+                inputData.fogCoord = InitializeInputDataFog(float4(input.positionWS, 1.0), input.fogFactor);
+                inputData.bakedGI = SampleSH(surface.normalWS);
+                inputData.normalizedScreenSpaceUV = GetNormalizedScreenSpaceUV(input.positionCS);
+                inputData.shadowMask = half4(1.0, 1.0, 1.0, 1.0);
+
+                SurfaceData surfaceData = (SurfaceData)0;
+                surfaceData.albedo = surface.albedo;
+                surfaceData.metallic = _Metallic;
+                surfaceData.smoothness = _Smoothness;
+                surfaceData.occlusion = 1.0;
+                surfaceData.alpha = 1.0;
+                surfaceData.normalTS = half3(0.0, 0.0, 1.0);
+
+                half4 color = UniversalFragmentPBR(inputData, surfaceData);
+                color.rgb = MixFog(color.rgb, inputData.fogCoord);
+                outColor = half4(color.rgb, 1.0);
+
+            #ifdef _WRITE_RENDERING_LAYERS
+                uint renderingLayers = GetMeshRenderingLayer();
+                outRenderingLayers = float4(EncodeMeshRenderingLayer(renderingLayers), 0.0, 0.0, 0.0);
+            #endif
+            }
+            ENDHLSL
+        }
+
+        Pass
+        {
+            Name "ShadowCaster"
+            Tags { "LightMode" = "ShadowCaster" }
+
+            ZWrite On
+            ZTest LEqual
+            ColorMask 0
+
+            HLSLPROGRAM
+            #pragma target 3.5
+            #pragma vertex Vert
+            #pragma fragment Frag
+            #pragma multi_compile_instancing
+            #pragma multi_compile_vertex _ _CASTING_PUNCTUAL_LIGHT_SHADOW
+
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Shadows.hlsl"
+
+            // Preenchidos pelo URP ao desenhar o mapa de sombras.
+            float3 _LightDirection;
+            float3 _LightPosition;
+
+            struct Attributes
+            {
+                float4 positionOS : POSITION;
+                float3 normalOS : NORMAL;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
+            };
+
+            struct Varyings
+            {
+                float4 positionCS : SV_POSITION;
+            };
+
+            Varyings Vert(Attributes input)
+            {
+                Varyings output;
+                UNITY_SETUP_INSTANCE_ID(input);
+
+                float3 positionWS = TransformObjectToWorld(input.positionOS.xyz);
+                float3 normalWS = TransformObjectToWorldNormal(input.normalOS);
+
+            #if _CASTING_PUNCTUAL_LIGHT_SHADOW
+                float3 lightDirectionWS = normalize(_LightPosition - positionWS);
+            #else
+                float3 lightDirectionWS = _LightDirection;
+            #endif
+
+                float4 positionCS = TransformWorldToHClip(ApplyShadowBias(positionWS, normalWS, lightDirectionWS));
+                output.positionCS = ApplyShadowClamping(positionCS);
+                return output;
+            }
+
+            half4 Frag(Varyings input) : SV_Target
+            {
+                return 0;
+            }
+            ENDHLSL
+        }
+
+        Pass
+        {
+            Name "DepthOnly"
+            Tags { "LightMode" = "DepthOnly" }
+
+            ZWrite On
+            ColorMask R
+
+            HLSLPROGRAM
+            #pragma target 3.5
+            #pragma vertex Vert
+            #pragma fragment Frag
+            #pragma multi_compile_instancing
+
+            struct Attributes
+            {
+                float4 positionOS : POSITION;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
+            };
+
+            struct Varyings
+            {
+                float4 positionCS : SV_POSITION;
+                UNITY_VERTEX_OUTPUT_STEREO
+            };
+
+            Varyings Vert(Attributes input)
+            {
+                Varyings output = (Varyings)0;
+                UNITY_SETUP_INSTANCE_ID(input);
+                UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(output);
+                output.positionCS = TransformObjectToHClip(input.positionOS.xyz);
+                return output;
+            }
+
+            half Frag(Varyings input) : SV_Target
+            {
+                return input.positionCS.z;
+            }
+            ENDHLSL
+        }
+
+        // Normais para o SSAO, já com o relevo da textura.
+        Pass
+        {
+            Name "DepthNormals"
+            Tags { "LightMode" = "DepthNormals" }
+
+            ZWrite On
+
+            HLSLPROGRAM
+            #pragma target 3.5
+            #pragma vertex Vert
+            #pragma fragment Frag
+            #pragma multi_compile_instancing
+            #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/RenderingLayers.hlsl"
+
+            struct Attributes
+            {
+                float4 positionOS : POSITION;
+                float3 normalOS : NORMAL;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
+            };
+
+            struct Varyings
+            {
+                float4 positionCS : SV_POSITION;
+                float3 positionWS : TEXCOORD0;
+                float3 normalWS : TEXCOORD1;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
+                UNITY_VERTEX_OUTPUT_STEREO
+            };
+
+            Varyings Vert(Attributes input)
+            {
+                Varyings output = (Varyings)0;
+                UNITY_SETUP_INSTANCE_ID(input);
+                UNITY_TRANSFER_INSTANCE_ID(input, output);
+                UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(output);
+                output.positionWS = TransformObjectToWorld(input.positionOS.xyz);
+                output.positionCS = TransformWorldToHClip(output.positionWS);
+                output.normalWS = TransformObjectToWorldNormal(input.normalOS);
+                return output;
+            }
+
+            void Frag(
+                Varyings input,
+                out half4 outNormalWS : SV_Target0
+            #ifdef _WRITE_RENDERING_LAYERS
+                , out float4 outRenderingLayers : SV_Target1
+            #endif
+            )
+            {
+                UNITY_SETUP_INSTANCE_ID(input);
+                UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input);
+
+                WorldSurface surface = SampleWorldSurface(input.positionWS, input.normalWS);
+                outNormalWS = half4(NormalizeNormalPerPixel(surface.normalWS), 0.0);
+
+            #ifdef _WRITE_RENDERING_LAYERS
+                uint renderingLayers = GetMeshRenderingLayer();
+                outRenderingLayers = float4(EncodeMeshRenderingLayer(renderingLayers), 0.0, 0.0, 0.0);
+            #endif
+            }
+            ENDHLSL
+        }
+    }
+
+    Fallback Off
+}

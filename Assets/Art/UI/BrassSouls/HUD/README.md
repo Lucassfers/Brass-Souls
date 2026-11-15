@@ -192,6 +192,23 @@ o nome do boss e para as legendas dos slots, que antes sumiam sobre cenários cl
 O builder (**Apply refined HUD**) não recria nem altera essa barra; ajuste-a direto no prefab.
 Capturas: `UIReview/boss-bar-20261024/` (ignorado pelo Git).
 
+## Barra flutuante dos personagens
+
+É o prefab `Assets/Prefabs/UI/Character/Character HP Bar.prefab`, dentro de `Character UI` (Canvas em
+World Space) nos prefabs `Enemy`, `Player` e `Orc_Warrior_Boss`. Usa a mesma linguagem da barra do boss:
+
+- Moldura `status-frame-minimal` espelhada e fatiada, tinta `statFrameTint`; fundo, preenchimento e
+  rastro de dano com `status-fill`, nas cores da barra do boss (vermelho `0.60, 0.10, 0.09`).
+- Tamanho 100 × 6 em unidades da barra (1 unidade = 1 cm no mundo: escala 0,1 no Canvas e 0,1 na barra).
+  O multiplicador do 9-slice é `61 / 6` e o recuo interno vem de `statFillInsets`.
+- Nome e dano em Cinzel com o material `Cinzel HUD Labels`, cor `ivory`, alinhados à esquerda: o dano
+  (11 / 1) fica logo acima da barra e o nome (8 / 2, largura da barra, com reticências) uma linha acima
+  do dano. O nome fica desligado e só aparece quando `displayCharacterNameOnDamage` está ativo.
+- `BrassStatPresentation` anima o rastro de dano. Quando a barra está escondida, `UI_Character_HP_Bar`
+  a reativa na vida anterior antes de aplicar a nova, para o rastro aparecer já no primeiro golpe.
+
+O builder também não altera essa barra; ajuste-a direto no prefab.
+
 ## Verificar na Unity
 
 1. Execute **Tools > Brass Souls > UI > Validate refined HUD** para checar referências,

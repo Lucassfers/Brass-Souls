@@ -5,6 +5,10 @@ using BrassSouls.UI;
 
 public class PlayerUIPopUpManager : MonoBehaviour
 {
+    [Header("Pop Up Message")]
+    [SerializeField] TextMeshProUGUI popUpMessageText;
+    [SerializeField] GameObject popUpMessageGameObject;
+
     [Header("Death presentation")]
     [SerializeField] BrassDeathPresentation deathPresentation;
     [Header("YOU DIED Pop Up")]
@@ -21,6 +25,19 @@ public class PlayerUIPopUpManager : MonoBehaviour
     [SerializeField] TextMeshProUGUI bossDefeatedPopUpText;
     [SerializeField] CanvasGroup bossDefeatedPopUpCanvasGroup;   // Permite definir o alfa para desvanecer ao longo do tempo
 
+    public void CloseAllPopUpWindows()
+    {
+        popUpMessageGameObject.SetActive(false);
+        
+        PlayerUIManager.instance.popUpWindowsIsOpen = false;
+    }
+
+    public void SendPlayerMessagePopUp(string messageText)
+    {
+        PlayerUIManager.instance.popUpWindowsIsOpen = true;
+        popUpMessageText.text = messageText;
+        popUpMessageGameObject.SetActive(true);
+    }
 
     public void SendYouDiedPopUp()
     {
