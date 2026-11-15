@@ -8,12 +8,21 @@ public class WorldGameSessionManager : MonoBehaviour
     [Header("Player Ativos Na Sessão")]
     public List<PlayerManager> players = new List<PlayerManager>();
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    private static void InitializeSession()
+    {
+        if (instance == null)
+        {
+            new GameObject(nameof(WorldGameSessionManager)).AddComponent<WorldGameSessionManager>();
+        }
+    }
 
     private void Awake()
     {
         if (instance == null)
         {
             instance = this;
+            DontDestroyOnLoad(gameObject);
         }
         else
         {
