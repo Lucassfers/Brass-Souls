@@ -1,35 +1,39 @@
-// Céu do crepúsculo: degradê, sol velado e nuvens procedurais (sem texturas).
-// A cor do horizonte deve ser a mesma da névoa da cena, para o cenário distante
-// sumir no céu sem emenda. A direção do sol vem da luz direcional principal.
-Shader "BrassSouls/Environment/Dusk Sky"
+// Céu estilizado: degradê, sol e nuvens procedurais (sem texturas).
+// Serve a todos os climas do jogo; cada clima é um material (dia ensolarado, crepúsculo...).
+// A cor do horizonte deve ser a mesma da névoa da cena, para o cenário distante sumir
+// no céu sem emenda. A direção do sol vem da luz direcional principal.
+Shader "BrassSouls/Environment/Stylized Sky"
 {
     Properties
     {
         [Header(Degrade)]
-        _ZenithColor ("Zênite", Color) = (0.10, 0.12, 0.16, 1)
-        _HorizonColor ("Horizonte (igual à névoa)", Color) = (0.34, 0.36, 0.40, 1)
-        _GroundColor ("Abaixo do horizonte", Color) = (0.16, 0.16, 0.17, 1)
+        _ZenithColor ("Zênite", Color) = (0.16, 0.42, 0.86, 1)
+        _HorizonColor ("Horizonte (igual à névoa)", Color) = (0.66, 0.80, 0.94, 1)
+        _GroundColor ("Abaixo do horizonte", Color) = (0.50, 0.62, 0.74, 1)
         _HorizonFalloff ("Queda do horizonte", Range(0.5, 12)) = 3.5
 
         [Header(Sol)]
-        _SunColor ("Cor do sol", Color) = (1.0, 0.62, 0.30, 1)
-        _SunHaloIntensity ("Halo largo: intensidade", Range(0, 4)) = 0.9
-        _SunHaloPower ("Halo largo: abertura", Range(1, 64)) = 6
-        _SunCoreIntensity ("Núcleo: intensidade", Range(0, 32)) = 9
-        _SunCorePower ("Núcleo: tamanho", Range(64, 8192)) = 1400
-        _HorizonGlowIntensity ("Faixa quente no horizonte", Range(0, 4)) = 0.75
-        _HorizonGlowHeight ("Faixa quente: altura", Range(0.01, 0.6)) = 0.14
-        _HorizonGlowSpread ("Faixa quente: abertura lateral", Range(0.5, 16)) = 2.4
+        _SunColor ("Cor do sol", Color) = (1.0, 0.95, 0.82, 1)
+        _SunHaloIntensity ("Halo largo: intensidade", Range(0, 4)) = 0.35
+        _SunHaloPower ("Halo largo: abertura", Range(1, 64)) = 10
+        _SunCoreIntensity ("Núcleo: intensidade", Range(0, 32)) = 8
+        _SunCorePower ("Núcleo: tamanho", Range(64, 8192)) = 2400
+        _HorizonGlowIntensity ("Faixa quente no horizonte", Range(0, 4)) = 0
+        _HorizonGlowHeight ("Faixa quente: altura", Range(0.01, 0.6)) = 0.1
+        _HorizonGlowSpread ("Faixa quente: abertura lateral", Range(0.5, 16)) = 3
 
         [Header(Nuvens)]
-        _CloudColorDark ("Nuvem na sombra", Color) = (0.11, 0.12, 0.15, 1)
-        _CloudColorLit ("Nuvem acesa pelo sol", Color) = (1.0, 0.56, 0.28, 1)
-        _CloudLitIntensity ("Nuvem acesa: intensidade", Range(0, 4)) = 1.3
-        _CloudLitPower ("Nuvem acesa: abertura", Range(1, 32)) = 7
-        _CloudScale ("Escala", Float) = 0.55
-        _CloudCoverage ("Cobertura", Range(0, 1)) = 0.6
-        _CloudSoftness ("Suavidade", Range(0.01, 1)) = 0.32
-        _CloudOpacity ("Opacidade", Range(0, 1)) = 0.92
+        _CloudColorDark ("Cor da nuvem", Color) = (1, 1, 1, 1)
+        _CloudShadowColor ("Cor do lado sombreado", Color) = (0.70, 0.78, 0.90, 1)
+        _CloudShading ("Volume (sombra própria)", Range(0, 1)) = 0.8
+        _CloudShadowReach ("Alcance da sombra própria", Range(0, 0.5)) = 0.12
+        _CloudColorLit ("Cor da nuvem acesa pelo sol", Color) = (1, 0.98, 0.92, 1)
+        _CloudLitIntensity ("Nuvem acesa: intensidade", Range(0, 4)) = 1.2
+        _CloudLitPower ("Nuvem acesa: abertura", Range(1, 32)) = 6
+        _CloudScale ("Escala", Float) = 0.6
+        _CloudCoverage ("Cobertura", Range(0, 1)) = 0.42
+        _CloudSoftness ("Suavidade", Range(0.01, 1)) = 0.1
+        _CloudOpacity ("Opacidade", Range(0, 1)) = 1
         _CloudSpeed ("Vento (x, z)", Vector) = (0.006, 0.003, 0, 0)
     }
 
@@ -48,7 +52,7 @@ Shader "BrassSouls/Environment/Dusk Sky"
 
         Pass
         {
-            Name "DuskSky"
+            Name "StylizedSky"
 
             HLSLPROGRAM
             #pragma target 3.0
@@ -56,6 +60,7 @@ Shader "BrassSouls/Environment/Dusk Sky"
             #pragma fragment Frag
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Random.hlsl"
 
             CBUFFER_START(UnityPerMaterial)
                 half4 _ZenithColor;
@@ -71,6 +76,9 @@ Shader "BrassSouls/Environment/Dusk Sky"
                 half _HorizonGlowHeight;
                 half _HorizonGlowSpread;
                 half4 _CloudColorDark;
+                half4 _CloudShadowColor;
+                half _CloudShading;
+                half _CloudShadowReach;
                 half4 _CloudColorLit;
                 half _CloudLitIntensity;
                 half _CloudLitPower;
@@ -153,7 +161,7 @@ Shader "BrassSouls/Environment/Dusk Sky"
                 float height = saturate(1.0 - exp(-max(up, 0.0) * _HorizonFalloff));
                 half3 sky = lerp(_HorizonColor.rgb, _ZenithColor.rgb, height);
 
-                // Faixa quente rente ao horizonte, só do lado do sol.
+                // Faixa quente rente ao horizonte, só do lado do sol (fim de tarde).
                 float2 dirXZ = normalize(dir.xz + 1e-5);
                 float2 sunXZ = normalize(sunDir.xz + 1e-5);
                 float towardSun = saturate(dot(dirXZ, sunXZ) * 0.5 + 0.5);
@@ -166,14 +174,20 @@ Shader "BrassSouls/Environment/Dusk Sky"
                 // Nuvens: ruído projetado num teto plano, que some junto ao horizonte.
                 float cloudFade = saturate(up * 5.0);
                 float2 cloudUV = dir.xz / (max(up, 0.0) + 0.18) * _CloudScale + _CloudSpeed.xy * _Time.y;
-                float noise = Fbm(cloudUV);
                 float threshold = 0.5 + (0.5 - _CloudCoverage) * 0.6;
-                float density = smoothstep(threshold - _CloudSoftness * 0.5, threshold + _CloudSoftness * 0.5, noise);
-                density *= cloudFade * _CloudOpacity;
+                float low = threshold - _CloudSoftness * 0.5;
+                float high = threshold + _CloudSoftness * 0.5;
+                float body = smoothstep(low, high, Fbm(cloudUV));
+                float density = body * cloudFade * _CloudOpacity;
 
-                // Perto do sol, a parte fina da nuvem acende em âmbar; o miolo fica escuro.
+                // Volume falso: se há mais nuvem na direção do sol, este trecho está na sombra.
+                float sunward = smoothstep(low, high, Fbm(cloudUV + sunXZ * _CloudShadowReach));
+                float shade = smoothstep(0.35, 1.0, sunward) * smoothstep(0.2, 0.9, body) * _CloudShading;
+                half3 cloud = lerp(_CloudColorDark.rgb, _CloudShadowColor.rgb, shade);
+
+                // Perto do sol, a parte fina da nuvem acende; o miolo continua na cor de base.
                 float lit = pow(sunDot, _CloudLitPower) * (1.0 - density * 0.85);
-                half3 cloud = lerp(_CloudColorDark.rgb, _CloudColorLit.rgb * _CloudLitIntensity, saturate(lit));
+                cloud = lerp(cloud, _CloudColorLit.rgb * _CloudLitIntensity, saturate(lit));
                 sky = lerp(sky, cloud, density);
 
                 // Núcleo do sol, velado pelas nuvens.
@@ -181,6 +195,11 @@ Shader "BrassSouls/Environment/Dusk Sky"
 
                 // Abaixo do horizonte.
                 sky = lerp(sky, _GroundColor.rgb, saturate(-up * 8.0));
+
+                // Pontilhado: o buffer HDR tem poucos degraus nos tons escuros e, sem isto,
+                // o degradê aparece em faixas.
+                float dither = InterleavedGradientNoise(input.positionCS.xy, 0) - 0.5;
+                sky *= 1.0 + dither * 0.04;
 
                 return half4(sky, 1.0);
             }

@@ -12,7 +12,7 @@ arm.animation_data_create()
 arm.animation_data.action = None
 idle, _ = ns["make_action"]("start_idle_01", ns["pose_idle"], ns["key_frames_idle"](), cyclic=True)
 start, _ = ns["make_action"]("start_01", ns["pose_start"], ns["key_frames_start"](), cyclic=False)
-keep = {f for f, _ in ns["K"]} | {f for s in ns["STRIKES"] for f in range(s - 1, s + 9)} | {1, ns["END"]}
+keep = {f for f, _ in ns["K"]} | {f for s in ns["STRIKES"] for f in range(s - 5, 101)} | set(range(110, 153)) | {1, ns["END"]}
 print(ns["reduce_action"](start, keep))
 print(ns["reduce_action"](idle, {1, 76, 151}))
 # os clipes do projeto começam no frame 0

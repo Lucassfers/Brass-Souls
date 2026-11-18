@@ -19,13 +19,13 @@ public class WorldAtmosphere : MonoBehaviour
     [Header("Névoa")]
     [SerializeField] bool fog = true;
     [Tooltip("Use a mesma cor do horizonte no material do céu, para o cenário distante sumir sem emenda.")]
-    [SerializeField] Color fogColor = new Color(0.34f, 0.36f, 0.40f);
-    [SerializeField, Min(0f)] float fogDensity = 0.018f;
+    [SerializeField] Color fogColor = new Color(0.70f, 0.82f, 0.94f);
+    [SerializeField, Min(0f)] float fogDensity = 0.0068f;
 
     [Header("Luz ambiente (três tons)")]
-    [SerializeField] Color ambientSky = new Color(0.30f, 0.35f, 0.44f);
-    [SerializeField] Color ambientEquator = new Color(0.36f, 0.32f, 0.29f);
-    [SerializeField] Color ambientGround = new Color(0.16f, 0.14f, 0.12f);
+    [SerializeField] Color ambientSky = new Color(0.50f, 0.62f, 0.86f);
+    [SerializeField] Color ambientEquator = new Color(0.52f, 0.58f, 0.64f);
+    [SerializeField] Color ambientGround = new Color(0.34f, 0.36f, 0.30f);
 
     private void OnEnable()
     {
@@ -47,6 +47,7 @@ public class WorldAtmosphere : MonoBehaviour
 #if UNITY_EDITOR
         // O asset do prefab e o modo de edição de prefab não devem alterar a cena aberta.
         if (UnityEditor.EditorUtility.IsPersistent(this) ||
+            UnityEditor.SceneManagement.EditorSceneManager.IsPreviewScene(gameObject.scene) ||
             UnityEditor.SceneManagement.PrefabStageUtility.GetPrefabStage(gameObject) != null)
         {
             return;

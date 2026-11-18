@@ -37,6 +37,12 @@ public class TakeDamageEffect : InstantCharacterEffect
     public float angleHitFrom;              // Usado para determinar qual animação de dano tocar (Mover para trás, para a esquerda, para a direita, etc.)
     public Vector3 contactPoint;            //Usado para determinar onde o efeito de sangue será instanciado
 
+    // NOVO - GAME FEEL (2026-11-16): antes o golpe so tinha som e sangue.
+    [Header("Game Feel")]
+    [SerializeField] float hitStopDuration = 0.07f;
+    [SerializeField] float damagedShakeIntensity = 0.25f;  // camera de quem apanha
+    [SerializeField] float attackerShakeIntensity = 0.06f; // camera de quem acerta
+
     public override void ProcessEffect(CharacterManager character)
     {
         if (character.characterNetworkManager.isInvulnerable.Value)
@@ -46,6 +52,9 @@ public class TakeDamageEffect : InstantCharacterEffect
         // SE O CHARACTER ESTÁ MORTO, NÃO PRECISA DE EFEITOS ADICIONAS DE DANO
         if (character.isDead.Value)
             return;
+
+        // NOVO - GAME FEEL (2026-11-16): hit-stop + tremor antes do dano, para o golpe que mata tambem travar.
+        PlayHitFeedback(character);
 
         CalculateDamage(character);
         PlayDirectionalBasedDamageAnimation(character);
@@ -85,6 +94,25 @@ public class TakeDamageEffect : InstantCharacterEffect
         // CALCULA O DANO DE POISE PARA DETERMINAR SE O PERSONAGEM SERÁ ATORDOADO
     }
 
+    // NOVO - GAME FEEL (2026-11-16): roda em todos os clientes, porque o dano chega a todos por ClientRpc.
+    private void PlayHitFeedback(CharacterManager character)
+    {
+        // HIT-STOP: congela por um instante quem apanhou e quem bateu
+        character.characterAnimatorManager.HitStop(hitStopDuration);
+
+        if (characterCausingDamage != null)
+            characterCausingDamage.characterAnimatorManager.HitStop(hitStopDuration);
+
+        if (PlayerCamera.instance == null)
+            return;
+
+        // TREMOR: forte na camera do jogador local que apanha, leve na do que acerta
+        if (character == PlayerCamera.instance.player)
+            PlayerCamera.instance.Shake(character.transform.position, damagedShakeIntensity, 0.3f);
+        else if (characterCausingDamage != null && characterCausingDamage == PlayerCamera.instance.player)
+            PlayerCamera.instance.Shake(contactPoint, attackerShakeIntensity, 0.12f);
+    }
+
     private void PlayDamageVFX(CharacterManager character)
     {
         character.characterEffectsManager.PlayBloodSplatterVFX(contactPoint);
@@ -106,7 +134,10 @@ public class TakeDamageEffect : InstantCharacterEffect
         if (character.isDead.Value)
             return;
 
-        poiseIsBroken = true;
+        // ANTES - POISE (2026-11-16): todo golpe quebrava a poise; o boss era interrompido a cada acerto.
+        // poiseIsBroken = true;
+        // NOVO - POISE (2026-11-16): so atordoa a cada hitsToStagger golpes (padrao 1 = igual a antes).
+        poiseIsBroken = character.characterCombatManager.TryBreakPoise();
 
         if (angleHitFrom >= 145 && angleHitFrom <= 180)
         {

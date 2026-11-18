@@ -32,6 +32,11 @@ public class PlayerCamera : MonoBehaviour
     private float cameraZPosition;
     private float targetCameraZPosition;
 
+    // NOVO - TREMOR DE IMPACTO (2026-11-16): antes nao existia tremor de camera.
+    private float shakeIntensity;
+    private float shakeDuration;
+    private float shakeTimeLeft;
+
     [Header("Lock On Target")]
     [SerializeField] private float lockOnRadius = 26f;
     [SerializeField] private float minimumViewableAngle = -60f;
@@ -134,6 +139,22 @@ public class PlayerCamera : MonoBehaviour
         }
     }
 
+    // NOVO - TREMOR DE IMPACTO (2026-11-16): a intensidade cai com a distancia ate a origem do impacto (zera em 20 m).
+    public void Shake(Vector3 source, float intensity, float duration)
+    {
+        // ANTES - GAME FEEL (2026-11-16): todo tremor substituia o que estava em andamento, mesmo sendo mais fraco.
+        // shakeIntensity = intensity * Mathf.Clamp01(1f - Vector3.Distance(transform.position, source) / 20f);
+        // shakeDuration = shakeTimeLeft = duration;
+        // NOVO - GAME FEEL (2026-11-16): com golpes e passos tambem tremendo, um tremor fraco nao apaga um mais forte em andamento.
+        float newIntensity = intensity * Mathf.Clamp01(1f - Vector3.Distance(transform.position, source) / 20f);
+
+        if (shakeTimeLeft > 0 && newIntensity < shakeIntensity * (shakeTimeLeft / shakeDuration))
+            return;
+
+        shakeIntensity = newIntensity;
+        shakeDuration = shakeTimeLeft = duration;
+    }
+
     private void HandleCollisions()
     {
         targetCameraZPosition = cameraZPosition;
@@ -160,7 +181,16 @@ public class PlayerCamera : MonoBehaviour
         // ENTÃO APLICA A POSIÇÃO FIANL USANDO LERP POR UM TEMPO DE 0.2 SEGUNDOS
         // LERP SERVE PARA FAZER A CAMERA SE MOVER SUAVEMENTE PARA A POSIÇÃO DE COLISÃO, AO INVÉS DE SE MOVER INSTANTANEAMENTE
         cameraObjectPosition.z = Mathf.Lerp(cameraObject.transform.localPosition.z, targetCameraZPosition, 0.2f);
-        cameraObject.transform.localPosition = cameraObjectPosition;
+        // ANTES - TREMOR DE IMPACTO (2026-11-16):
+        // cameraObject.transform.localPosition = cameraObjectPosition;
+        // NOVO - TREMOR DE IMPACTO (2026-11-16): soma um deslocamento X/Y que diminui ate zerar (Z segue a colisao).
+        Vector3 shakeOffset = Vector3.zero;
+        if (shakeTimeLeft > 0)
+        {
+            shakeTimeLeft -= Time.deltaTime;
+            shakeOffset = (Vector3)UnityEngine.Random.insideUnitCircle * shakeIntensity * Mathf.Max(0, shakeTimeLeft / shakeDuration);
+        }
+        cameraObject.transform.localPosition = cameraObjectPosition + shakeOffset;
     }
 
     public void HandleLocatingLockOnTargets()

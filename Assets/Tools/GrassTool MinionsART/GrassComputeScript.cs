@@ -291,7 +291,9 @@ public class GrassComputeScript : MonoBehaviour
     void GetFrustumData()
     {
         // ALTERAÇÃO BRASS SOULS: recupera a câmera criada após o OnEnable para a grama renderizar no Play.
-        if (m_MainCamera == null || !m_MainCamera.isActiveAndEnabled)
+        // Só no Play: a câmera da Scene View é desabilitada por natureza e, se fosse descartada,
+        // a grama não apareceria no Editor.
+        if (m_MainCamera == null || (Application.isPlaying && !m_MainCamera.isActiveAndEnabled))
         {
             m_MainCamera = Camera.main;
 
@@ -472,6 +474,14 @@ public class GrassComputeScript : MonoBehaviour
 
             for (int i = 0; i < interactors.Length; i++)
             {
+                // ALTERAÇÃO BRASS SOULS: um interator destruído (jogador que saiu da sessão) fica
+                // longe e sem alcance, em vez de lançar exceção a cada quadro.
+                if (interactors[i] == null)
+                {
+                    positions[i] = new Vector4(0f, -10000f, 0f, 0.001f);
+                    continue;
+                }
+
                 positions[i] = new Vector4(interactors[i].transform.position.x, interactors[i].transform.position.y, interactors[i].transform.position.z,
                 interactors[i].radius);
 

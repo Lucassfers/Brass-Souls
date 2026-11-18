@@ -17,6 +17,10 @@ public class CombatStanceState : AIState
    [SerializeField] protected int chanceToPerformCombo = 25;
    protected bool hasRolledForComboChance = false;
 
+   // NOVO - PRESSAO NA RECUPERACAO (2026-11-16): desligado = comportamento antigo.
+   [Header("Recovery")]
+   [SerializeField] bool chooseAttackAfterRecovery = false;
+
    [Header("Engagement Distance")]
    [SerializeField] public float maximumEngagementDistance = 5f;
 
@@ -67,15 +71,34 @@ public class CombatStanceState : AIState
         // if (aiCharacter.aiCharacterCombatManager.currentTarget == null)
         //     return SwitchState(aiCharacter, aiCharacter.idle);
 
-        if (!hasAttack)
-        {
-            GetNewAttack(aiCharacter);
-        }
-        else
-        {
-            aiCharacter.attack.currentAttack = choosenAttack;
+        // ANTES - PRESSAO NA RECUPERACAO (2026-11-16): escolhia o ataque na hora; o AttackState esperava o
+        // actionRevoryTimer parado e atacava depois com distancia/angulo antigos (golpe no vazio).
+        // if (!hasAttack)
+        // {
+        //     GetNewAttack(aiCharacter);
+        // }
+        // else
+        // {
+        //     aiCharacter.attack.currentAttack = choosenAttack;
+        //
+        //     return SwitchState(aiCharacter, aiCharacter.attack);
+        // }
+        // NOVO - PRESSAO NA RECUPERACAO (2026-11-16): com a flag ligada, so escolhe o ataque quando a
+        // recuperacao acaba; ate la segue andando/girando para o alvo pelo resto deste Tick.
+        bool isRecovering = chooseAttackAfterRecovery && aiCharacter.aiCharacterCombatManager.actionRevoryTimer > 0;
 
-            return SwitchState(aiCharacter, aiCharacter.attack);
+        if (!isRecovering)
+        {
+            if (!hasAttack)
+            {
+                GetNewAttack(aiCharacter);
+            }
+            else
+            {
+                aiCharacter.attack.currentAttack = choosenAttack;
+
+                return SwitchState(aiCharacter, aiCharacter.attack);
+            }
         }
 
         if (aiCharacter.aiCharacterCombatManager.distanceFromTarget > maximumEngagementDistance)
