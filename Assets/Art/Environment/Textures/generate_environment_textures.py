@@ -1,7 +1,13 @@
-"""Gera as texturas de pedra e terra do mundo do Brass Souls.
+"""Gera as texturas de pedra, grama e terra do mundo do Brass Souls.
 
-Todas são tileáveis e saem em pares albedo + normal, no tom do "Crepúsculo de bronze":
-pedra cinza quente e fria, pouca cor, com manchas de líquen e de ocre.
+Seguem o briefing de arte: linguagem anime e low poly, cores chapadas em facetas bem
+desenhadas (sem degradês esfumados), mundo colorido e acabamento pixelado. São tileáveis
+e saem a 64 px por metro, para usar com filtragem Point na Unity.
+Cada textura tem um par albedo + normal; o relevo é só um reforço discreto.
+
+Contra a repetição visível: cada textura cobre uma área grande (8 a 16 m) e não tem
+manchas mais largas que ~1,5 m. Assim nenhum trecho "marca" o ponto em que ela repete.
+A variação larga do terreno vem de ruído em escala de mundo, no shader e nas camadas.
 
 Uso:  python Assets/Art/Environment/Textures/generate_environment_textures.py
 Requer Python 3 com numpy e Pillow. Edite este script, nunca os PNGs.
@@ -11,37 +17,77 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-SIZE = 1024
 OUT = Path(__file__).parent
+WORK_PPM = 128  # pixels por metro durante a geração; a saída tem metade disso
+SIZE = 1024     # lado da textura em trabalho; definido por set_tile()
 
 
-def tile_noise(beta, seed, sx=1.0, sy=1.0):
-    """Ruído 1/f^beta tileável em 0..1, com média 0,5. sx/sy > 1 alisam o ruído naquele eixo."""
+def set_tile(meters):
+    """Define o tamanho, em metros, da textura que será gerada a seguir."""
+    global SIZE
+    SIZE = int(meters * WORK_PPM)
+
+
+def tile_noise(beta, seed):
+    """Ruído 1/f^beta tileável em 0..1, com média 0,5."""
+    return _spectral_noise(lambda radius: radius ** -beta, seed)
+
+
+def band_noise(feature_m, seed):
+    """Ruído tileável só com manchas de tamanho próximo a feature_m (sem variação mais larga)."""
+    cycles = SIZE / WORK_PPM / (2.0 * feature_m)
+    return _spectral_noise(lambda radius: np.exp(-(((radius * SIZE) - cycles) / (cycles * 0.35)) ** 2), seed)
+
+
+def _spectral_noise(shape, seed):
     rng = np.random.default_rng(seed)
     spectrum = np.fft.fft2(rng.standard_normal((SIZE, SIZE)))
-    fy = np.fft.fftfreq(SIZE)[:, None] * sy
-    fx = np.fft.fftfreq(SIZE)[None, :] * sx
+    fy = np.fft.fftfreq(SIZE)[:, None]
+    fx = np.fft.fftfreq(SIZE)[None, :]
     radius = np.sqrt(fx * fx + fy * fy)
     radius[0, 0] = 1.0
-    spectrum /= radius ** beta
+    spectrum *= shape(radius)
     spectrum[0, 0] = 0.0
     noise = np.real(np.fft.ifft2(spectrum))
     noise = 0.5 + 0.2 * (noise - noise.mean()) / noise.std()
     return np.clip(noise, 0.0, 1.0).astype(np.float32)
 
 
-def smoothstep(a, b, x):
-    t = np.clip((x - a) / (b - a), 0.0, 1.0)
-    return t * t * (3.0 - 2.0 * t)
-
-
 def rgb(r, g, b):
     return np.array([r, g, b], np.float32) / 255.0
 
 
-def blend(base, color, amount):
-    """Mistura uma cor sobre a imagem; amount é um mapa 0..1."""
-    return base + (color[None, None, :] - base) * amount[..., None]
+def facets(cell_m, seed, noise):
+    """Mosaico tileável de facetas de cerca de cell_m metros (Voronoi em grade com sorteio).
+
+    Devolve, por pixel, dois valores constantes dentro de cada faceta:
+    um sorteio próprio e o ruído amostrado no centro dela.
+    """
+    grid = max(4, int(round(SIZE / WORK_PPM / cell_m)))
+    rng = np.random.default_rng(seed)
+    point_x = rng.uniform(0.15, 0.85, (grid, grid)).astype(np.float32)
+    point_y = rng.uniform(0.15, 0.85, (grid, grid)).astype(np.float32)
+    y, x = np.mgrid[0:SIZE, 0:SIZE].astype(np.float32) * (grid / SIZE)
+    cell_y, cell_x = np.floor(y).astype(np.int32), np.floor(x).astype(np.int32)
+
+    best = np.full((SIZE, SIZE), 1e9, np.float32)
+    best_id = np.zeros((SIZE, SIZE), np.int32)
+    for dy in (-1, 0, 1):
+        for dx in (-1, 0, 1):
+            ny, nx = (cell_y + dy) % grid, (cell_x + dx) % grid
+            dist = (y - (cell_y + dy + point_y[ny, nx])) ** 2 + (x - (cell_x + dx + point_x[ny, nx])) ** 2
+            closer = dist < best
+            best = np.where(closer, dist, best)
+            best_id = np.where(closer, ny * grid + nx, best_id)
+
+    rows = ((np.arange(grid)[:, None] + point_y) * (SIZE / grid)).astype(np.int32) % SIZE
+    cols = ((np.arange(grid)[None, :] + point_x) * (SIZE / grid)).astype(np.int32) % SIZE
+    return rng.random(grid * grid).astype(np.float32)[best_id], noise[rows, cols].reshape(-1)[best_id]
+
+
+def paint(levels, palette):
+    """Pinta cada pixel com a cor chapada da sua faixa (levels: índices inteiros)."""
+    return np.stack(palette)[levels]
 
 
 def normal_from_height(height, strength):
@@ -55,9 +101,25 @@ def normal_from_height(height, strength):
 
 
 def save(name, albedo, height, normal_strength):
-    Image.fromarray(np.round(np.clip(albedo, 0.0, 1.0) * 255.0).astype(np.uint8)).save(OUT / f"{name}_Albedo.png")
-    Image.fromarray(normal_from_height(height, normal_strength)).save(OUT / f"{name}_Normal.png")
-    print(f"  {name}_Albedo.png, {name}_Normal.png")
+    """Reduz à metade (64 px por metro) e grava o par albedo + normal."""
+    size = SIZE // 2
+    image = Image.fromarray(np.round(np.clip(albedo, 0.0, 1.0) * 255.0).astype(np.uint8))
+    image.resize((size, size), Image.BOX).save(OUT / f"{name}_Albedo.png")
+    small = np.asarray(Image.fromarray(height.astype(np.float32), mode="F").resize((size, size), Image.BOX))
+    Image.fromarray(normal_from_height(small, normal_strength)).save(OUT / f"{name}_Normal.png")
+    print(f"  {name}_Albedo.png, {name}_Normal.png ({size} px, {SIZE // WORK_PPM} m)")
+
+
+def build_ground(name, meters, palette, seed, speck=None):
+    """Chão em facetas de poucos tons chapados. speck: cor de pontos soltos (seixos, flores)."""
+    set_tile(meters)
+    own, clumps = facets(0.135, seed, band_noise(1.2, seed + 1))
+    levels = np.digitize(clumps * 0.45 + own * 0.55, [0.34, 0.50, 0.66])
+    albedo = paint(levels, palette)
+    if speck is not None:
+        dots, _ = facets(0.0625, seed + 2, band_noise(1.2, seed + 3))
+        albedo = np.where((dots > 0.975)[..., None], speck[None, None, :], albedo)
+    save(name, albedo, levels.astype(np.float32) / len(palette), 1.5)
 
 
 def slab_layout(row_heights, min_width, max_width, seed):
@@ -81,12 +143,10 @@ def slab_layout(row_heights, min_width, max_width, seed):
 
 
 def raster_slabs(rects, gap, radius, seed):
-    """Para cada pixel: distância até a borda da pedra e três sorteios por pedra."""
+    """Para cada pixel: distância até a borda da pedra e um sorteio por pedra."""
     rng = np.random.default_rng(seed)
     dist = np.full((SIZE, SIZE), -1000.0, np.float32)
     tone = np.zeros((SIZE, SIZE), np.float32)
-    value = np.ones((SIZE, SIZE), np.float32)
-    lift = np.zeros((SIZE, SIZE), np.float32)
     for x0, y0, x1, y1 in rects:
         width, height = x1 - x0, y1 - y0
         lx = np.arange(width, dtype=np.float32)[None, :] - (width - 1) / 2.0
@@ -99,118 +159,82 @@ def raster_slabs(rects, gap, radius, seed):
         cols = (np.arange(x0, x1) % SIZE)[None, :]
         dist[rows, cols] = -outside
         tone[rows, cols] = rng.random()
-        value[rows, cols] = rng.uniform(0.86, 1.12)
-        tilt_x, tilt_y = rng.uniform(-0.12, 0.12, 2)
-        lift[rows, cols] = rng.uniform(0.0, 0.35) + (lx / half_w) * tilt_x + (ly / half_h) * tilt_y
-    return dist, tone, value, lift
+    return dist, tone
 
 
-def build_stone(name, rects, gap, radius, bevel, warm, cool, grout, seed, wall):
-    dist, tone, value, lift = raster_slabs(rects, gap, radius, seed)
-    fine = tile_noise(1.0, seed + 1)
-    mid = tile_noise(1.8, seed + 2)
-    low = tile_noise(2.6, seed + 3)
-    low2 = tile_noise(2.6, seed + 4)
+def build_stone(name, meters, row_heights, min_width, max_width, gap, radius, seed, wall):
+    """Pedra clara em blocos, com aresta pintada e musgo vivo subindo das juntas."""
+    set_tile(meters)
+    stone_tones = [rgb(150, 156, 162), rgb(172, 174, 170), rgb(190, 184, 166), rgb(204, 198, 180)]
+    moss_tones = [rgb(84, 136, 60), rgb(112, 160, 70)]
+    joint, joint_moss = rgb(88, 92, 86), rgb(70, 116, 54)
 
-    # Borda lascada: o ruído empurra o contorno para dentro e para fora.
-    edge = dist + (mid - 0.5) * bevel * 1.6 + (fine - 0.5) * bevel * 0.5
-    mask = smoothstep(0.0, bevel, edge)
+    dist, slab_tone = raster_slabs(slab_layout(row_heights, min_width, max_width, seed), gap, radius, seed)
+    wobble = tile_noise(1.8, seed + 2)
+    own, moss_field = facets(0.15, seed + 3, band_noise(1.6, seed + 4))
 
-    # Rachaduras: curvas de nível de um ruído largo, só em parte das pedras.
-    ridge = np.abs(low2 - 0.5 + (mid - 0.5) * 0.05)
-    cracks = smoothstep(0.006, 0.0015, ridge) * (tone < 0.22) * smoothstep(bevel, bevel * 2.5, edge)
+    # Contorno levemente irregular e de borda dura.
+    edge = dist + (wobble - 0.5) * 7.0
+    mask = (edge > 0.0).astype(np.float32)
 
-    # Desgaste: pequenas cavidades na face da pedra.
-    pits = smoothstep(0.66, 0.80, tile_noise(1.5, seed + 6)) * mask
+    # Cada pedra tem um tom; algumas facetas dentro dela ficam um degrau mais escuras.
+    levels = np.clip(np.digitize(slab_tone, [0.25, 0.55, 0.82]) - (own > 0.80), 0, 3)
+    stone = paint(levels, stone_tones)
 
-    height = mask * (0.55 + lift * 0.45 + (mid - 0.5) * 0.30 + (fine - 0.5) * 0.10)
-    height += (1.0 - mask) * fine * 0.05
-    height -= cracks * 0.3 + pits * 0.10
-
-    stone = warm[None, None, :] * (1.0 - tone[..., None]) + cool[None, None, :] * tone[..., None]
-    stone *= (value * (0.84 + 0.32 * low) * (0.90 + 0.20 * mid) * (0.94 + 0.12 * fine))[..., None]
-    stone *= (1.0 - 0.22 * pits)[..., None]
-    # Aresta gasta um pouco mais clara, logo depois da junta.
-    stone *= (1.0 + 0.09 * smoothstep(bevel * 2.2, bevel, edge) * mask)[..., None]
-
-    lichen = smoothstep(0.58, 0.72, low2) * (0.35 + 0.65 * smoothstep(bevel * 6.0, 0.0, edge))
-    stone = blend(stone, rgb(96, 100, 82), lichen * 0.34)
-    ochre = smoothstep(0.62, 0.78, 1.0 - low)
-    stone = blend(stone, rgb(132, 106, 70), ochre * 0.22)
-
+    # Musgo em facetas, espalhado por igual junto às juntas. Manchas grandes de musgo seriam
+    # marcas fáceis de reconhecer a cada repetição; a variação larga fica para o ruído do shader.
+    near_joint = np.clip(1.0 - edge / 45.0, 0.0, 1.0)
+    chance = near_joint * 0.50 + own * 0.42 + moss_field * 0.08
     if wall:
-        # Escorridos verticais e a base mais escura e úmida, junto ao chão.
-        streaks = tile_noise(2.0, seed + 5, sx=1.0, sy=8.0)
-        stone *= (0.90 + 0.20 * streaks)[..., None]
-        v = 1.0 - (np.arange(SIZE, dtype=np.float32)[:, None] + 0.5) / SIZE
-        base = 1.0 - smoothstep(0.0, 0.24, v)
-        stone *= (1.0 - 0.20 * base)[..., None]
-        stone = blend(stone, rgb(74, 80, 60), np.broadcast_to(base, (SIZE, SIZE)) * (0.10 + 0.25 * low2))
+        # Na parede, o primeiro meio metro junto ao chão é mais úmido.
+        height_m = (SIZE - (np.arange(SIZE, dtype=np.float32)[:, None] + 0.5)) / WORK_PPM
+        chance = chance + np.clip(1.0 - height_m / 0.6, 0.0, 1.0) * 0.22
+    moss = chance > (0.75 if wall else 0.77)
+    stone = np.where(moss[..., None], paint((own > 0.5).astype(np.int32), moss_tones), stone)
 
-    joint = grout[None, None, :] * (0.75 + 0.5 * fine)[..., None]
-    joint = blend(joint, rgb(62, 66, 46), smoothstep(0.5, 0.7, low2) * 0.6)
+    # Aresta pintada: luz vinda de cima e da esquerda.
+    shifted_lit = np.roll(np.roll(mask, 5, 0), 5, 1)
+    shifted_dark = np.roll(np.roll(mask, -5, 0), -5, 1)
+    stone = stone * (1.0 + 0.12 * np.clip(mask - shifted_lit, 0.0, 1.0))[..., None]
+    stone = stone * (1.0 - 0.16 * np.clip(mask - shifted_dark, 0.0, 1.0))[..., None]
 
-    albedo = joint + (stone - joint) * mask[..., None]
-    albedo *= (1.0 - 0.55 * cracks)[..., None]
-    save(name, albedo, height, 9.0)
+    joints = np.where((band_noise(1.6, seed + 5) > 0.58)[..., None], joint_moss[None, None, :], joint[None, None, :])
+    albedo = np.where(mask[..., None] > 0.5, stone, joints)
+    save(name, albedo, mask * (0.6 + 0.4 * slab_tone), 2.5)
 
 
-def build_soil(name, seed):
+def floor_rows(meters, seed):
+    """Fiadas de 0,75 a 1,25 m que somam o tamanho da textura."""
     rng = np.random.default_rng(seed)
-    fine = tile_noise(1.0, seed + 1)
-    mid = tile_noise(1.8, seed + 2)
-    low = tile_noise(2.6, seed + 3)
-
-    height = low * 0.5 + mid * 0.35 + fine * 0.15
-    albedo = rgb(78, 69, 58)[None, None, :] * (0.74 + 0.5 * (low * 0.5 + mid * 0.5))[..., None]
-    albedo = blend(albedo, rgb(70, 74, 54), smoothstep(0.55, 0.75, low) * 0.45)
-    albedo *= (0.93 + 0.14 * fine)[..., None]
-
-    # Seixos espalhados.
-    pebble_mask = np.zeros((SIZE, SIZE), np.float32)
-    pebble_height = np.zeros((SIZE, SIZE), np.float32)
-    pebble_value = np.ones((SIZE, SIZE), np.float32)
-    for _ in range(320):
-        cx, cy = rng.integers(0, SIZE, 2)
-        rx = rng.uniform(4.0, 15.0)
-        ry = rx * rng.uniform(0.6, 1.0)
-        angle = rng.uniform(0.0, np.pi)
-        reach = int(np.ceil(rx)) + 1
-        offs = np.arange(-reach, reach + 1, dtype=np.float32)
-        ox, oy = offs[None, :], offs[:, None]
-        px = (ox * np.cos(angle) + oy * np.sin(angle)) / rx
-        py = (-ox * np.sin(angle) + oy * np.cos(angle)) / ry
-        d = np.sqrt(px * px + py * py)
-        rows = ((cy + np.arange(-reach, reach + 1)) % SIZE)[:, None]
-        cols = ((cx + np.arange(-reach, reach + 1)) % SIZE)[None, :]
-        shape = smoothstep(1.0, 0.75, d)
-        bump = np.sqrt(np.clip(1.0 - d * d, 0.0, 1.0))
-        inside = shape > pebble_mask[rows, cols]
-        pebble_mask[rows, cols] = np.where(inside, shape, pebble_mask[rows, cols])
-        pebble_height[rows, cols] = np.where(inside, bump, pebble_height[rows, cols])
-        pebble_value[rows, cols] = np.where(inside, rng.uniform(0.8, 1.15), pebble_value[rows, cols])
-
-    pebbles = rgb(112, 106, 98)[None, None, :] * (pebble_value * (0.9 + 0.2 * fine))[..., None]
-    albedo = albedo + (pebbles - albedo) * pebble_mask[..., None]
-    height = height * (1.0 - pebble_mask * 0.5) + pebble_height * pebble_mask * 0.6
-    save(name, albedo, height, 7.0)
+    pairs = [(96, 160), (160, 96), (128, 128)]
+    rows = []
+    for _ in range(meters // 2):
+        rows.extend(pairs[int(rng.integers(0, len(pairs)))])
+    return rows
 
 
 def main():
     print("Gerando texturas em", OUT)
 
-    # Piso: lajes de tamanhos variados. A textura cobre 4 m, então as fiadas têm de 0,75 a 1,25 m.
-    floor_rows = [256, 192, 320, 256]
-    build_stone("Stone_Floor", slab_layout(floor_rows, 200, 460, seed=11), gap=9, radius=14, bevel=11,
-                warm=rgb(122, 113, 100), cool=rgb(103, 107, 111), grout=rgb(46, 42, 37), seed=20, wall=False)
+    # Piso: lajes de tamanhos variados, 16 m sem repetir.
+    build_stone("Stone_Floor", 16, floor_rows(16, seed=11), 100, 230, gap=8, radius=5, seed=20, wall=False)
 
-    # Parede: silhares em quatro fiadas de 0,5 m. A textura cobre 2 m, a altura da parede.
-    wall_rows = [256, 256, 256, 256]
-    build_stone("Stone_Wall", slab_layout(wall_rows, 250, 520, seed=31), gap=8, radius=8, bevel=10,
-                warm=rgb(112, 105, 95), cool=rgb(94, 98, 103), grout=rgb(40, 37, 34), seed=40, wall=True)
+    # Parede: silhares em fiadas de 0,5 m, 8 m sem repetir. O musgo da base fica só junto ao chão.
+    build_stone("Stone_Wall", 8, [64] * 16, 125, 260, gap=9, radius=3, seed=40, wall=True)
 
-    # Terra seca do entorno. A textura cobre 6 m.
-    build_soil("Soil", seed=60)
+    # Grama e terra, 8 m cada, em duas variantes que o ruído de mundo alterna.
+    build_ground("Grass_Ground", 8,
+                 [rgb(66, 132, 62), rgb(88, 154, 66), rgb(112, 172, 70), rgb(146, 190, 82)],
+                 seed=80, speck=rgb(236, 226, 140))
+    build_ground("Grass_Ground_B", 8,
+                 [rgb(96, 148, 58), rgb(122, 168, 62), rgb(150, 186, 70), rgb(180, 202, 92)],
+                 seed=90, speck=rgb(240, 240, 226))
+    build_ground("Soil", 8,
+                 [rgb(150, 118, 84), rgb(178, 142, 98), rgb(200, 166, 116), rgb(220, 192, 142)],
+                 seed=60, speck=rgb(206, 200, 186))
+    build_ground("Soil_B", 8,
+                 [rgb(126, 96, 72), rgb(150, 116, 84), rgb(174, 138, 98), rgb(196, 162, 118)],
+                 seed=70, speck=rgb(190, 184, 172))
 
 
 if __name__ == "__main__":

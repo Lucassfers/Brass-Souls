@@ -32,6 +32,10 @@ public class CharacterAnimatorManager : MonoBehaviour
     public List<string> left_Medium_Damage = new List<string>();
     public List<string> right_Medium_Damage = new List<string>();
 
+    // NOVO - HIT-STOP (2026-11-16): antes nao existia; o golpe atravessava o alvo sem peso.
+    // Congela a animacao por um instante. Roda local em cada cliente (o dano chega a todos por ClientRpc).
+    private float hitStopEndTime;
+
     protected virtual void Awake()
     {
         character = GetComponent<CharacterManager>();
@@ -53,6 +57,21 @@ public class CharacterAnimatorManager : MonoBehaviour
 
         right_Medium_Damage.Add(hit_Right_Medium_01);
         right_Medium_Damage.Add(hit_Right_Medium_02);
+    }
+
+    // NOVO - HIT-STOP (2026-11-16): chamado pelo TakeDamageEffect em quem bateu e em quem apanhou.
+    public void HitStop(float duration)
+    {
+        hitStopEndTime = Time.time + duration;
+        character.animator.speed = 0f;
+    }
+
+    // NOVO - HIT-STOP (2026-11-16): devolve a velocidade quando o tempo acaba. Timer no Update em vez de corrotina:
+    // se o personagem for desativado no meio do hit-stop, a velocidade volta sozinha ao reativar.
+    protected virtual void Update()
+    {
+        if (character.animator.speed == 0f && Time.time >= hitStopEndTime)
+            character.animator.speed = 1f;
     }
 
     public string GetRandomAnimationFromList(List<string> animationList)

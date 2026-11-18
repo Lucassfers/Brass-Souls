@@ -545,7 +545,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  GlobalObjectIdHash: 2490117884
+  GlobalObjectIdHash: 1732205058
   InScenePlacedSourceGlobalObjectIdHash: 2490117884
   DeferredDespawnTick: 0
   Ownership: 1
@@ -716,6 +716,8 @@ MonoBehaviour:
   lockOnTransform: {fileID: 0}
   canPerformRollingAttack: 0
   canPerformBackstepAttack: 0
+  hitsToStagger: 6
+  staggerResetTime: 5
   actionRevoryTimer: 0
   enablePivot: 1
   distanceFromTarget: 0
@@ -728,11 +730,11 @@ MonoBehaviour:
   orcAxDamageCollider: {fileID: 4258887830899544650}
   orcStrikeCollider: {fileID: 6329226009885503026}
   strikeAttackAOERadius: 1.5
-  baseDamage: 25
+  baseDamage: 35
   attack01DamageModifier: 1
   attack02DamageModifier: 1.4
   attack03DamageModifier: 1.8
-  strongAttackDamageModifier: 5
+  strongAttackDamageModifier: 3.6
   orcImpactVFX: {fileID: 4611021283570650523, guid: eb39a06d00ab8584b894ce28fde4268a, type: 3}
 --- !u!114 &4753332465739779366
 MonoBehaviour:
@@ -763,7 +765,7 @@ MonoBehaviour:
   characterUIManager: {fileID: 0}
   characterGroup: 1
   isPerformingAction: 0
-  characterName: "Rog\xE9rio, o Orc"
+  characterName: "Gorvak, o Guardi\xE3o Acorrentado"
   baseMaxHealth: 2500
   aiCharacterNetworkManager: {fileID: 0}
   aiCharacterCombatManager: {fileID: 0}
@@ -902,7 +904,10 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 6cc89e406c9279b459bb66a993c2f2a2, type: 3}
   - {fileID: 8300000, guid: 1b67afdbce672104584e8eab75eee720, type: 3}
   - {fileID: 8300000, guid: 7f89755636b0c4741b41848fe094dc0a, type: 3}
-  footSteps: []
+  footSteps:
+  - {fileID: 8300000, guid: 7131d701ae015a54aa3d856feccd513f, type: 3}
+  - {fileID: 8300000, guid: 942019cf9ecd5854ebeb343b12b7f779, type: 3}
+  - {fileID: 8300000, guid: 1a88f429c4a7b734f9c4254f0c654cea, type: 3}
   axWhooshes:
   - {fileID: 8300000, guid: 3d138035ce73de548aac7e0c67d6c0b5, type: 3}
   - {fileID: 8300000, guid: 941dea6c93e00d74ba7b98871a3782ef, type: 3}

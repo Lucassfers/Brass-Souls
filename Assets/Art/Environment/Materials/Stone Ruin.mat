@@ -35,20 +35,31 @@ Material:
         m_Texture: {fileID: 2800000, guid: 7b9d5b38bbeb3b44090371ad08d6080f, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _TopMapB:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _TopNormal:
         m_Texture: {fileID: 2800000, guid: 954efb7fdbb40894ab40c03d980787fc, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _AntiTileBlend: 0.15
+    - _AntiTileCell: 5
     - _MacroScale: 9
-    - _MacroVariation: 0.14
+    - _MacroVariation: 0.08
     - _Metallic: 0
-    - _NormalStrength: 1.1
-    - _SideTiling: 2
-    - _Smoothness: 0.18
-    - _TopTiling: 4
+    - _NormalStrength: 0.6
+    - _PatchContrast: 4
+    - _PatchScale: 9
+    - _SideTiling: 8
+    - _Smoothness: 0.08
+    - _TopTiling: 16
+    - _UseAntiTile: 0
+    - _UseTopVariant: 0
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _PatchTint: {r: 0.84, g: 0.94, b: 0.82, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

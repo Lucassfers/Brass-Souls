@@ -34,6 +34,11 @@ public class PlayerInputManager : MonoBehaviour
     [SerializeField] bool switch_Left_Weapon_Input = false;
     [SerializeField] bool interaction_Input = false;
 
+    // NOVO - BUFFER DE ESQUIVA (2026-11-16): antes nao existia; apertar esquiva no meio de uma acao perdia o comando.
+    [Header("DODGE BUFFER")]
+    [SerializeField] float dodgeBufferTime = 0.3f; // tempo que o aperto fica guardado se o player estiver ocupado
+    private float dodgeBufferTimer = 0f;
+
     [Header("LOCK ON INPUT")]
     [SerializeField] bool lockOn_Input = false;
     [SerializeField] bool lockOn_Left_Input = false;
@@ -234,6 +239,8 @@ public class PlayerInputManager : MonoBehaviour
         stopMovingTimer = 0f;
         cameraHorizontalInput = cameraVerticalInput = 0f;
         dodgeInput = sprintInput = jumpInput = M1_Input = false;
+        // NOVO - BUFFER DE ESQUIVA (2026-11-16)
+        dodgeBufferTimer = 0f;
         M1Heavy_Input = Hold_M1Heavy_Input = false;
         switch_Right_Weapon_Input = switch_Left_Weapon_Input = false;
         lockOn_Input = lockOn_Left_Input = lockOn_Right_Input = false;
@@ -468,11 +475,28 @@ public class PlayerInputManager : MonoBehaviour
     // ACTION
     private void HandleDodgeInput()
     {
+        // ANTES - BUFFER DE ESQUIVA (2026-11-16): apertar no meio de uma acao perdia o comando.
+        // if (dodgeInput)
+        // {
+        //     dodgeInput = false;
+        //
+        //     player.playerLocomotionManager.AttemptToPerformDodge();
+        // }
+        // NOVO - BUFFER DE ESQUIVA (2026-11-16): guarda o aperto e esquiva assim que a acao atual terminar.
         if (dodgeInput)
         {
             dodgeInput = false;
-            
+            dodgeBufferTimer = dodgeBufferTime;
+        }
 
+        if (dodgeBufferTimer <= 0)
+            return;
+
+        dodgeBufferTimer -= Time.deltaTime;
+
+        if (!player.isPerformingAction)
+        {
+            dodgeBufferTimer = 0;
             player.playerLocomotionManager.AttemptToPerformDodge();
         }
     }

@@ -72532,7 +72532,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  GlobalObjectIdHash: 2400434369
+  GlobalObjectIdHash: 1929501248
   InScenePlacedSourceGlobalObjectIdHash: 3745592000
   DeferredDespawnTick: 0
   Ownership: 1
@@ -72703,6 +72703,8 @@ MonoBehaviour:
   lockOnTransform: {fileID: 0}
   canPerformRollingAttack: 0
   canPerformBackstepAttack: 0
+  hitsToStagger: 2
+  staggerResetTime: 5
   actionRevoryTimer: 0
   enablePivot: 1
   distanceFromTarget: 0
@@ -72745,7 +72747,7 @@ MonoBehaviour:
   characterUIManager: {fileID: 0}
   characterGroup: 1
   isPerformingAction: 0
-  characterName: 
+  characterName: "Alde\xE3o Desalmado"
   baseMaxHealth: 450
   aiCharacterNetworkManager: {fileID: 0}
   aiCharacterCombatManager: {fileID: 0}

@@ -32,6 +32,10 @@ public class OrcStrikeCollider : DamageCollider
         impactPoint.y = orcCharacterManager.transform.position.y;
         GameObject strikeVFX = Instantiate(orcCharacterManager.orcCombatManager.orcImpactVFX, impactPoint, Quaternion.identity);
 
+        // NOVO - TREMOR DE IMPACTO (2026-11-16): antes a explosao so tinha VFX e dano.
+        if (PlayerCamera.instance != null)
+            PlayerCamera.instance.Shake(impactPoint, 0.3f, 0.4f);
+
         Collider[] colliders = Physics.OverlapSphere(transform.position, orcCharacterManager.orcCombatManager.strikeAttackAOERadius, WorldUtilityManager.Instance.GetCharacterLayers());
         List<CharacterManager> charactersDamaged = new List<CharacterManager>();
         float strikeDamage = orcCharacterManager.orcCombatManager.baseDamage * orcCharacterManager.orcCombatManager.strongAttackDamageModifier;

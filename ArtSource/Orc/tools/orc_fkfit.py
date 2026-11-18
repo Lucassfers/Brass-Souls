@@ -39,7 +39,9 @@ def fk_eval(fr, x, state):
     _set_state(state)
     P = sample(TRACKS, fr)
     apply_breath(P, fr, P["breath_amp"]); apply_tremble(P, fr, P["tremble"])
-    P.update(rh_fk=1.0, rh_pos=tuple(x[:3]), rh_anat=tuple(x[3:6]), rh_swivel=x[6], rh_pivot=0.0)
+    # Opt-in da nova levantada: ajusta o punho mantendo a ponta do cabo apoiada.
+    pivot = P.get("rh_pivot", 0.0) if P.get("fit_pivot", 0.0) > 0.0 else 0.0
+    P.update(rh_fk=1.0, rh_pos=tuple(x[:3]), rh_anat=tuple(x[3:6]), rh_swivel=x[6], rh_pivot=pivot)
     q, loc, info = evaluate(P)
     return info, P
 
