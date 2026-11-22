@@ -45,3 +45,20 @@ public enum AttackType
     RollingAttack01,
     BackstepAttack01
 }
+
+public enum WeaponClass
+{
+    StraightSword,
+    Spear,
+    MediumShield,
+    Fist,
+}
+
+public enum DamageIntensity
+{
+    Ping,
+    Light,
+    Medium,
+    Heavy,
+    Colossal
+}

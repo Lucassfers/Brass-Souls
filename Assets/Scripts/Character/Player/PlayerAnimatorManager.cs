@@ -89,10 +89,10 @@ public class PlayerAnimatorManager : CharacterAnimatorManager
         base.PlayTargetActionAnimation(targetAnimation, isPerformingAction, applyRootMotion, canRotate, canMove);
     }
 
-    public override void PlayTargetAttackActionAnimation(AttackType attackType, string targetAnimation, bool isPerformingAction, bool applyRootMotion = true, bool canRotate = false, bool canMove = false)
+    public override void PlayTargetAttackActionAnimation(WeaponItem weapon, AttackType attackType, string targetAnimation, bool isPerformingAction, bool applyRootMotion = true, bool canRotate = false, bool canMove = false)
     {
         isPerformingAttackAction = true;
-        base.PlayTargetAttackActionAnimation(attackType, targetAnimation, isPerformingAction, applyRootMotion, canRotate, canMove);
+        base.PlayTargetAttackActionAnimation(weapon, attackType, targetAnimation, isPerformingAction, applyRootMotion, canRotate, canMove);
     }
 
     

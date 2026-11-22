@@ -23,7 +23,7 @@ public class PlayerCombatManager : CharacterCombatManager
         if (player.IsOwner)
         {
             weaponAction.AttemptToPerformAction(player, weaponPerformingAction);
-            
+
             player.playerNetworkManager.NotifyTheServerOfWeaponActionServerRpc(NetworkManager.Singleton.LocalClientId, weaponAction.actionID, weaponPerformingAction.itemID);
         }
 
@@ -85,5 +85,12 @@ public class PlayerCombatManager : CharacterCombatManager
         {
             PlayerCamera.instance.SetLockCameraHeight();
         }
+    }
+
+    public WeaponItem SelectWeaponForBrassSouls()
+    {
+        WeaponItem selectedWeapon = player.playerInventoryManager.currentLeftHandWeapon;
+        player.playerNetworkManager.SetCharacterActionHand(false);
+        return selectedWeapon;
     }
 }

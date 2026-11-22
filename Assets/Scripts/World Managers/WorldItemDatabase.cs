@@ -12,6 +12,9 @@ public class WorldItemDatabase : MonoBehaviour
     [Header("Weapons")]
     [SerializeField] List<WeaponItem> weapons = new List<WeaponItem>();
 
+    [Header("Brass Souls")]
+    [SerializeField] List<BrassSoulsItem> brassSouls = new List<BrassSoulsItem>();
+
     // Lista todos itens do jogo
     [Header("Items")]
     private List<Item> items = new List<Item>();
@@ -32,6 +35,11 @@ public class WorldItemDatabase : MonoBehaviour
             items.Add(weapon);
         }
 
+        foreach (var item in brassSouls)
+        {
+            items.Add(item);
+        }
+
         // Assina todos itens adquiridos com um ID único
         for (int i = 0; i < items.Count; i++)
         {
@@ -42,5 +50,10 @@ public class WorldItemDatabase : MonoBehaviour
     public WeaponItem GetWeaponByID(int ID)
     {
         return weapons.FirstOrDefault(weapon => weapon.itemID == ID);
+    }
+
+    public BrassSoulsItem GetBrassSoulsByID(int ID)
+    {
+        return brassSouls.FirstOrDefault(item => item.itemID == ID);
     }
 }

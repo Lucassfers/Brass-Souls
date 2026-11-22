@@ -46,3 +46,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weaponItemActions:
   - {fileID: 11400000, guid: be5a4cd41fb96e5418a8179690f37231, type: 2}
+  - {fileID: 11400000, guid: df50ad9b96675ba4987084fde133a087, type: 2}
+  - {fileID: 11400000, guid: f0ccf71fed5da0442be944c223597410, type: 2}
+  - {fileID: 11400000, guid: 84974dfd916094c4e9f573a65176da42, type: 2}

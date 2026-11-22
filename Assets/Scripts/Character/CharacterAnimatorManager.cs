@@ -191,7 +191,9 @@ public class CharacterAnimatorManager : MonoBehaviour
         
     }
 
-      public virtual void PlayTargetAttackActionAnimation(AttackType attackType,
+      public virtual void PlayTargetAttackActionAnimation(
+        WeaponItem weapon,
+        AttackType attackType,
         string targetAnimation, 
         bool isPerformingAction, 
         bool applyRootMotion = true, 
@@ -200,6 +202,10 @@ public class CharacterAnimatorManager : MonoBehaviour
     {
         character.characterCombatManager.currentAttackType = attackType;
         character.characterCombatManager.lastAttackAnimationPerformed = targetAnimation;
+
+        if (weapon != null)
+            UpdateAnimatorController(weapon.weaponAnimator);
+
         this.applyRootMotion = applyRootMotion;
         character.animator.CrossFade(targetAnimation, 0.2f);
         character.isPerformingAction = isPerformingAction;
@@ -209,6 +215,14 @@ public class CharacterAnimatorManager : MonoBehaviour
         character.characterNetworkManager.NotifyTheServerOFAttackActionAnimationServerRpc(NetworkManager.Singleton.LocalClientId, targetAnimation, applyRootMotion);
 
         
+    }
+
+    public void UpdateAnimatorController(AnimatorOverrideController weaponController)
+    {
+        if (weaponController == null)
+            return;
+
+        character.animator.runtimeAnimatorController = weaponController;
     }
 
      public virtual void EnableCanDoCombo()

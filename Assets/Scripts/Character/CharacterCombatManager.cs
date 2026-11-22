@@ -19,6 +19,7 @@ public class CharacterCombatManager : NetworkBehaviour
     [Header("Attack Flags")]
     public bool canPerformRollingAttack = false;
     public bool canPerformBackstepAttack = false;
+    public bool canBlock = true;
 
     // NOVO - POISE (2026-11-16): antes nao existia; todo golpe atordoava (ver TakeDamageEffect).
     // shortcut: conta golpes, nao dano de poise (WeaponItem.poiseDamage nao chega ao TakeDamageEffect);

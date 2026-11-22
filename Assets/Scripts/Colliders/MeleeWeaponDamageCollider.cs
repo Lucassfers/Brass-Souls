@@ -125,6 +125,14 @@ public class MeleeWeaponDamageCollider : DamageCollider
         }
     }
 
+    protected override void GetBlockingDotValue(CharacterManager damageTarget)
+    {
+        directionFromAttackToDamageTarget = characterCausingDamage.transform.position - damageTarget.transform.position;
+        dotValueFromAttackToDamageTarget = Vector3.Dot(directionFromAttackToDamageTarget, damageTarget.transform.forward);
+    }
+
+   
+
     protected override void DamageTarget(CharacterManager damageTarget)
     {
         if (charactersDamaged.Contains(damageTarget))

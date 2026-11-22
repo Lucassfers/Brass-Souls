@@ -15,7 +15,8 @@ MonoBehaviour:
   itemName: Straightsword
   itemIcon: {fileID: -1742905261, guid: 1f42b5179cd72f047bbf34fc29db4fc4, type: 3}
   itemDescription: A Simple Sword
-  itemID: 1
+  itemID: 2
+  weaponAnimator: {fileID: 22100000, guid: c0a9be3a5e74baa40a13de8278a3f02f, type: 2}
   weaponModel: {fileID: 1197936925196268135, guid: 8d43d3737bbaf824cb4aa227dfdc7529, type: 3}
   strengthREQ: 10
   dexREQ: 10
@@ -33,10 +34,16 @@ MonoBehaviour:
   heavy_Attack_02_Modifier: 1.6
   charge_Attack_01_Modifier: 2
   charge_Attack_02_Modifier: 2.2
+  physicalBaseDamageAbsorption: 100
+  magicBaseDamageAbsorption: 0
+  fireBaseDamageAbsorption: 0
+  lightningBaseDamageAbsorption: 0
+  holyBaseDamageAbsorption: 0
   baseStaminaCost: 20
   lightAttackStaminaCostMultiplier: 1
   oh_M1_Action: {fileID: 11400000, guid: df50ad9b96675ba4987084fde133a087, type: 2}
   oh_M1Heavy_Action: {fileID: 11400000, guid: f0ccf71fed5da0442be944c223597410, type: 2}
+  BrassSoulsAction: {fileID: 0}
   swordSwingSounds:
   - {fileID: 8300000, guid: 1337a290b9c1cce4297a693c783e4a7d, type: 3}
   - {fileID: 8300000, guid: 2774fec9f82367f48894ed8101f32b13, type: 3}

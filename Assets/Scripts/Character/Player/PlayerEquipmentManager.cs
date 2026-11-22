@@ -64,6 +64,7 @@ public class PlayerEquipmentManager : CharacterEquipmentManager
         rightHandSlot.LoadWeapon(rightHandWeaponModel);
         rightWeaponManager = rightHandWeaponModel.GetComponent<WeaponManager>();
         rightWeaponManager.SetWeaponDamage(player, weapon);
+        player.playerAnimatorManager.UpdateAnimatorController(player.playerInventoryManager.currentRightHandWeapon.weaponAnimator);
     }
 
     public void SwitchRightWeapon()
