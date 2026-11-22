@@ -83,11 +83,26 @@ public class CaldeiraDaOrdemInteractable : Interactable
         player.characterController.enabled = true;
 
         player.playerAnimatorManager.PlayTargetActionAnimation("Activate_Caldeira_Da_Ordem_01", true);
+        PlayerUIManager.instance.playerUIPopUpManager.SendCaldeiraRestoredPopUp("CALDEIRA DA ORDEM RESTAURADA");
+
+        StartCoroutine(WaitForAnimationAndPopUpThenRestoreCollider());
     }
 
-    private void DescansarAtCaldeiraDaOrdem()
+    private void DescansarAtCaldeiraDaOrdem(PlayerManager player)
     {
-        
+        Debug.Log("Descansando na Caldeira da Ordem");
+
+        interactableCollider.enabled = true; //TEMPORARIO
+        player.playerNetworkManager.currentHealth.Value = player.playerNetworkManager.maxHealth.Value;
+        player.playerNetworkManager.currentStamina.Value = player.playerNetworkManager.maxStamina.Value;
+
+        WorldAIManager.instance.ResetAllCharacters();
+    }
+
+    private IEnumerator WaitForAnimationAndPopUpThenRestoreCollider()
+    {
+        yield return new WaitForSeconds(2f);
+        interactableCollider.enabled = true;
     }
 
     private void OnIsActivatedChanged(bool oldStatus, bool newStatus)
@@ -95,6 +110,14 @@ public class CaldeiraDaOrdemInteractable : Interactable
         if (caldeiraVisual != null) caldeiraVisual.SetLit(newStatus);
         if (activatedParticles != null) activatedParticles.SetActive(newStatus);
 
+        if (isActivated.Value)
+        {
+            interactableText = activatedInteractionText;
+        }
+        else
+        {
+            interactableText = unactivatedInteractionText;
+        }
     }
 
     public override void Interact(PlayerManager player)
@@ -107,7 +130,7 @@ public class CaldeiraDaOrdemInteractable : Interactable
         }
         else
         {
-            DescansarAtCaldeiraDaOrdem();
+            DescansarAtCaldeiraDaOrdem(player);
         }
     }
 
