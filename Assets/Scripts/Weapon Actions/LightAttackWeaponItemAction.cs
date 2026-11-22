@@ -30,6 +30,10 @@ public class LightAttackWeaponItemAction : WeaponItemAction
         if (!playerPerformingAction.playerLocomotionManager.isGrounded)
         return;
 
+        if (playerPerformingAction.IsOwner)
+            playerPerformingAction.playerNetworkManager.isAttacking.Value = true;
+        
+
         if (playerPerformingAction.characterCombatManager.canPerformRollingAttack)
         {
             PerformRollingAttack(playerPerformingAction, weaponPerformingAction);

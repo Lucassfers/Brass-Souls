@@ -19,6 +19,7 @@ public class CharacterCombatManager : NetworkBehaviour
     [Header("Attack Flags")]
     public bool canPerformRollingAttack = false;
     public bool canPerformBackstepAttack = false;
+    public bool canBlock = true;
 
     protected virtual void Awake()
     {
