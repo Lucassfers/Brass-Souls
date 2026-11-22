@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Arvore Anime Redonda A Tronco
+  m_Name: Arvore Genshin Tronco
   m_Shader: {fileID: 4800000, guid: 69cb346ac615599459c38712a43e8b46, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -22,20 +22,32 @@ Material:
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
-    m_TexEnvs: []
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _BandSoftness: 0.065
+    - _BandSoftness: 0.09
     - _CrownBase: 0
-    - _CrownHeight: 7
-    - _RimStrength: 0.025
-    - _ShadowStrength: 0.65
+    - _CrownHeight: 6
+    - _Cull: 2
+    - _Cutoff: 0.5
+    - _LeafCards: 0
+    - _ReceivedShadowStrength: 0.6
+    - _RimStrength: 0.04
+    - _ShadowStrength: 0.75
+    - _SubsurfacePower: 4
+    - _SubsurfaceStrength: 0
+    - _VertexOcclusion: 0.6
     - _WindSpeed: 0.85
-    - _WindStrength: 0.012
+    - _WindStrength: 0.003
     m_Colors:
-    - _BaseColor: {r: 0.32, g: 0.17, b: 0.09, a: 1}
-    - _RimColor: {r: 0.78, g: 0.92, b: 0.5, a: 1}
-    - _ShadowColor: {r: 0.48, g: 0.52, b: 0.49, a: 1}
-    - _TopColor: {r: 0.58, g: 0.36, b: 0.18, a: 1}
+    - _BaseColor: {r: 0.42, g: 0.28, b: 0.18, a: 1}
+    - _RimColor: {r: 0.67, g: 0.85, b: 1, a: 1}
+    - _ShadowColor: {r: 0.28, g: 0.29, b: 0.24, a: 1}
+    - _SubsurfaceColor: {r: 0.78, g: 0.94, b: 0.31999996, a: 1}
+    - _TopColor: {r: 0.52, g: 0.36, b: 0.22, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
