@@ -167,7 +167,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05dce366c63a96b42ab4626f7ff85fbe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  skybox: {fileID: 2100000, guid: e677e7c5a0ead0c498f7aa0548220f8f, type: 2}
+  skybox: {fileID: 2100000, guid: 9d10932da1becc848b635d24ff12a011, type: 2}
   sun: {fileID: 6807152568376190566}
   fog: 1
   fogColor: {r: 0.7, g: 0.82, b: 0.94, a: 1}
