@@ -63,7 +63,8 @@ RWStructuredBuffer<IndirectArgs> _IndirectArgsBuffer;
 // Variables set by the renderer
 int _NumSourceVertices;
 // Time
-float _Time;
+// BRASS SOULS: recebe segundos em x e y para preservar as senoides e animar as rajadas.
+float4 _Time;
 
 // Grass
 half _GrassHeight;
@@ -73,6 +74,13 @@ float _GrassRandomHeightMin, _GrassRandomHeightMax;
 // Wind
 half _WindSpeed;
 float _WindStrength;
+// BRASS SOULS: configura a textura repetida e o deslocamento das rajadas no mundo.
+Texture2D<float4> _WindTex;
+SamplerState sampler_linear_repeat_WindTex;
+float _WindTexScale;
+float2 _WindDirection;
+float _WindGustStrength;
+float _WindGustSpeed;
 
 // Interactor
 half _InteractorStrength;
@@ -192,6 +200,11 @@ void Main(uint id : SV_DispatchThreadID)
     cos(_Time.x * _WindSpeed + sv.positionWS.x * 2) + cos(
     _Time.x * _WindSpeed + sv.positionWS.z));
     wind1 *= _WindStrength;
+
+    // BRASS SOULS: soma rajadas por ponto ao vento existente, mantendo o segmento zero fixo.
+    float2 windUV = sv.positionWS.xz * _WindTexScale + _Time.y * _WindGustSpeed * _WindDirection;
+    float gust = _WindTex.SampleLevel(sampler_linear_repeat_WindTex, windUV, 0).r;
+    wind1 += float3(_WindDirection.x, 0, _WindDirection.y) * (gust * 2 - 0.3) * _WindGustStrength;
     
     // Set grass height and width
     _GrassHeight = sv.uv.y;

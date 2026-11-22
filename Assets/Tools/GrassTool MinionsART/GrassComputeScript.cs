@@ -402,11 +402,21 @@ public class GrassComputeScript : MonoBehaviour
     private void SetGrassDataBase(bool full)
     {
         // Send things to compute shader that dont need to be set every frame
-        m_InstantiatedComputeShader.SetFloat("_Time", Time.time);
+        // BRASS SOULS: mantém os segundos das senoides em x e disponibiliza y para as rajadas.
+        m_InstantiatedComputeShader.SetVector("_Time", new Vector4(Time.time, Time.time, 0f, 0f));
         m_InstantiatedComputeShader.SetFloat("_GrassRandomHeightMin", currentPresets.grassRandomHeightMin);
         m_InstantiatedComputeShader.SetFloat("_GrassRandomHeightMax", currentPresets.grassRandomHeightMax);
         m_InstantiatedComputeShader.SetFloat("_WindSpeed", currentPresets.windSpeed);
         m_InstantiatedComputeShader.SetFloat("_WindStrength", currentPresets.windStrength);
+
+        // BRASS SOULS: envia rajadas ao kernel da grama com direção normalizada e fallback sem rajadas.
+        Vector2 windDirection = currentPresets.windDirection.normalized;
+        bool hasWindTexture = currentPresets.windTexture != null;
+        m_InstantiatedComputeShader.SetTexture(m_IdGrassKernel, "_WindTex", hasWindTexture ? currentPresets.windTexture : Texture2D.grayTexture);
+        m_InstantiatedComputeShader.SetFloat("_WindTexScale", currentPresets.windTextureScale);
+        m_InstantiatedComputeShader.SetVector("_WindDirection", new Vector4(windDirection.x, windDirection.y, 0f, 0f));
+        m_InstantiatedComputeShader.SetFloat("_WindGustStrength", hasWindTexture ? currentPresets.windGustStrength : 0f);
+        m_InstantiatedComputeShader.SetFloat("_WindGustSpeed", currentPresets.windGustSpeed);
 
 
         if (full)
@@ -466,7 +476,8 @@ public class GrassComputeScript : MonoBehaviour
     private void SetGrassDataUpdate()
     {
         // variables sent to the shader every frame
-        m_InstantiatedComputeShader.SetFloat("_Time", Time.time);
+        // BRASS SOULS: atualiza os segundos das senoides e das rajadas em cada quadro.
+        m_InstantiatedComputeShader.SetVector("_Time", new Vector4(Time.time, Time.time, 0f, 0f));
         m_InstantiatedComputeShader.SetMatrix("_LocalToWorld", transform.localToWorldMatrix);
         if (interactors.Length > 0)
         {

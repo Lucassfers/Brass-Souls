@@ -14,23 +14,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   shaderToUse: {fileID: 7200000, guid: f7a7d1466764bb04d8181af3a3cd160b, type: 3}
   materialToUse: {fileID: 2100000, guid: aa23ac9ffa3c124499b9bf4d435e9204, type: 2}
-  grassRandomHeightMin: 0
-  grassRandomHeightMax: 0.12
-  bladeRadius: 0.28
-  bladeForwardAmount: 0.3
+  grassRandomHeightMin: -0.08
+  grassRandomHeightMax: 0.14
+  bladeRadius: 0.45
+  bladeForwardAmount: 0.38
   bladeCurveAmount: 2
-  bottomWidth: 0.7
-  MinWidth: 0.03
-  MinHeight: 0.12
-  MaxWidth: 0.1
-  MaxHeight: 0.6
+  bottomWidth: 0.3
+  MinWidth: 0.02
+  MinHeight: 0.15
+  MaxWidth: 0.06
+  MaxHeight: 0.5
   windSpeed: 2
-  windStrength: 0.06
-  allowedBladesPerVertex: 5
-  allowedSegmentsPerBlade: 3
+  windStrength: 0.15
+  windTexture: {fileID: 2800000, guid: 06405c140788c0a4aad2b5d1bde98845, type: 3}
+  windTextureScale: 0.03
+  windDirection: {x: 1, y: 0.4}
+  windGustStrength: 0.25
+  windGustSpeed: 0.08
+  allowedBladesPerVertex: 8
+  allowedSegmentsPerBlade: 4
   affectStrength: 1
-  topTint: {r: 0.6, g: 0.79, b: 0.35, a: 1}
-  bottomTint: {r: 0.33, g: 0.58, b: 0.26, a: 1}
+  topTint: {r: 0.8, g: 0.93, b: 0.36, a: 1}
+  bottomTint: {r: 0.4, g: 0.72, b: 0.22, a: 1}
   drawBounds: 0
   minFadeDistance: 30
   maxDrawDistance: 60

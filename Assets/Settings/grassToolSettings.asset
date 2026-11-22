@@ -14,18 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   layerBlocking:
   - 1
+  - 0.5
+  - 1
+  - 0.5
   - 1
   - 1
   - 1
   - 1
-  - 1
-  - 1
-  - 1
-  layerFading: 0100000000000000
+  layerFading: 0100010000000000
   VertexColorSettings: 0
   VertexFade: 0
-  sizeWidth: 1
-  sizeLength: 1
   adjustWidth: 0
   adjustLength: 0
   adjustWidthMax: 2
@@ -48,6 +46,8 @@ MonoBehaviour:
   brushFalloffSize: 0.8
   Flow: 0
   density: 1
-  normalLimit: 1
-  grassAmountToGenerate: 100000
+  normalLimit: 0.35
+  grassAmountToGenerate: 700000
+  sizeWidth: 0.05
+  sizeLength: 0.32
   generationDensity: 1

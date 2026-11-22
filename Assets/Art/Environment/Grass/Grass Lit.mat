@@ -26,7 +26,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _AmbientStrength: 1
-    - _BaseOcclusion: 0.35
+    - _BaseOcclusion: 0.1
     - _DirectStrength: 0.8
     - _Translucency: 0.5
     - _TranslucencyPower: 5

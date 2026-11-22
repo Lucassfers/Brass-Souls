@@ -7,8 +7,8 @@ TerrainLayer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Dirt B
-  m_DiffuseTexture: {fileID: 2800000, guid: 277364727d6b67b4886bb119ea54a03d, type: 3}
-  m_NormalMapTexture: {fileID: 2800000, guid: 9d0aa99618538284e96775dc20085495, type: 3}
+  m_DiffuseTexture: {fileID: 2800000, guid: b25e1c57b2314689a5e1f42a7cac3804, type: 3}
+  m_NormalMapTexture: {fileID: 2800000, guid: 644ee3ba22e44d9e87f1673e080d568e, type: 3}
   m_MaskMapTexture: {fileID: 0}
   m_TileSize: {x: 8, y: 8}
   m_TileOffset: {x: 5.3, y: 2.9}
