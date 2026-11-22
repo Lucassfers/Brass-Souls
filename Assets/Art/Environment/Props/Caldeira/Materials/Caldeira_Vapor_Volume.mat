@@ -54,8 +54,8 @@ Material:
     - _HeightErodeStart: 0.15
     - _MinSteps: 10
     - _MouthRadius: 0.06
-    - _NearFadeEnd: 1.8
-    - _NearFadeStart: 0.6
+    - _NearFadeEnd: 2.8
+    - _NearFadeStart: 1.45
     - _NoiseAmount: 1.15
     - _PuffScale: 3.2
     - _RadiusBottom: 0.035
