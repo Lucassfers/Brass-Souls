@@ -56,6 +56,9 @@ Shader "BrassSouls/Environment/Vapor Volumetrico"
         [Header(Luz)]
         _ShadowDistance ("Distancia da sombra (metros)", Float) = 0.08
         _ShadowStrength ("Forca da sombra", Float) = 6
+        _ShadowLodStart ("Sombra: inicio do corte (metros)", Float) = 2.5
+        _ShadowLodEnd ("Sombra: qualidade total (metros)", Float) = 4
+        _ShadowFallbackLit ("Sombra: luz quando cortada", Range(0,1)) = 0.75
         _ToonThreshold ("Limiar do tom intermediario", Range(0,1)) = 0.28
         _ToonThreshold2 ("Limiar do tom iluminado", Range(0,1)) = 0.62
         _ToonSoftness ("Transicao dos tons", Range(0,0.5)) = 0.04
@@ -149,6 +152,9 @@ Shader "BrassSouls/Environment/Vapor Volumetrico"
                 float _GlowFalloff;
                 float _ShadowDistance;
                 float _ShadowStrength;
+                float _ShadowLodStart;
+                float _ShadowLodEnd;
+                float _ShadowFallbackLit;
                 float _ToonThreshold;
                 float _ToonThreshold2;
                 float _ToonSoftness;
@@ -327,6 +333,8 @@ Shader "BrassSouls/Environment/Vapor Volumetrico"
                 if (exitDistance <= entryDistance) return float4(0.0, 0.0, 0.0, 0.0);
 
                 float camDist = distance(cameraWS, TransformObjectToWorld(float3(0.0, 0.0, 0.0)));
+                // Corta as sondas de sombra de perto, onde o vapor cobre a tela.
+                float shadowWeight = saturate((camDist - _ShadowLodStart) / max(_ShadowLodEnd - _ShadowLodStart, 1e-4));
                 int stepCount = (int)clamp(round(_StepCount * saturate(camDist / max(_FullQualityDistance, 1e-4))),
                     min(_MinSteps, _StepCount), _StepCount);
                 float stepSize = (exitDistance - entryDistance) / stepCount;
@@ -352,10 +360,14 @@ Shader "BrassSouls/Environment/Vapor Volumetrico"
                         sliceDistance * metersPerRayUnit);
                     if (density * stepSize < 0.002) continue;
 
-                    float lightBillow;
-                    float d1 = VaporDensity(p + ldOS * _ShadowDistance, boxSize, false, lightBillow);
-                    float d2 = VaporDensity(p + ldOS * _ShadowDistance * 2.5, boxSize, false, lightBillow);
-                    float lit = exp(-(d1 + d2) * _ShadowStrength);
+                    float lit = _ShadowFallbackLit;
+                    if (shadowWeight > 0.0)
+                    {
+                        float lightBillow;
+                        float d1 = VaporDensity(p + ldOS * _ShadowDistance, boxSize, false, lightBillow);
+                        float d2 = VaporDensity(p + ldOS * _ShadowDistance * 2.5, boxSize, false, lightBillow);
+                        lit = lerp(_ShadowFallbackLit, exp(-(d1 + d2) * _ShadowStrength), shadowWeight);
+                    }
                     float crevice = 1.0 - smoothstep(_CreviceLow, _CreviceHigh, billow);
                     float lightTerm = lit * (1.0 - crevice * _CreviceStrength);
                     float toonSoftness = max(_ToonSoftness, 1e-4);
