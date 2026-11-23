@@ -1,0 +1,5 @@
+renders/**/frames/
+renders/preview/
+renders/test_builder/
+blender/__pycache__/
+*.blend1

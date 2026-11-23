@@ -1,0 +1,20 @@
+[Script Info]
+Title: Brass Souls — Narração da abertura
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Narration,Cinzel,50,&H00362B1F,&H00362B1F,&H00D3EAF3,&H00D3EAF3,0,0,0,0,100,100,0,0,1,7,0,2,70,70,64,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:01.00,0:00:08.00,Narration,,0,0,0,,{\fad(400,400)\blur7\3a&H30&}Dizem que o Éter mudou para sempre\No destino deste mundo.
+Dialogue: 0,0:00:10.00,0:00:17.20,Narration,,0,0,0,,{\fad(400,400)\blur7\3a&H30&}Com ele, cidades floresceram, máquinas ganharam vida,\Ne o impossível deixou de ser sonho.
+Dialogue: 0,0:00:19.20,0:00:27.20,Narration,,0,0,0,,{\fad(400,400)\blur7\3a&H30&}Mas o Éter Negro cobrava um preço que ninguém\Nousava dizer em voz alta: ele devorava almas.
+Dialogue: 0,0:00:29.00,0:00:36.20,Narration,,0,0,0,,{\fad(400,400)\blur7\3a&H30&}E alguém aprendeu a dominá-lo...\Ne a colher almas com mãos de goblins.
+Dialogue: 0,0:00:38.20,0:00:46.20,Narration,,0,0,0,,{\fad(400,400)\blur7\3a&H30&}Longe das grandes cidades, a pequena Pedraluz\Ndormia sem saber o que descia das montanhas.
+Dialogue: 0,0:00:48.00,0:00:54.40,Narration,,0,0,0,,{\fad(400,400)\blur7\3a&H30&}Quando o dia nasceu, restava alguém\Npara ir atrás do que foi levado.
