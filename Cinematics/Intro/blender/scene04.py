@@ -1,4 +1,4 @@
-"""scene04: ink and watercolor, shared screen-fixed paper, 30 fps.
+﻿"""scene04: ink and watercolor, shared screen-fixed paper, 30 fps.
 Blender: -b --python scene04.py -- [--preview] [--frames N-N].
 """
 from pathlib import Path
@@ -10,8 +10,8 @@ CONFIG = dict(resolution=(1920, 1080), fps=30, frame_width=16.0,
 CONFIG.update(dict(name="scene04", duration=9.0, push_in=0.08, pan=0.0, out_start=8.0, out_end=9.0,
     layers=[
         dict(name="L1_bg", fit="cover", overscan=1.10, ink_start=1.0, ink_end=3.2, color_start=2.4, color_end=4.8, direction="radial", center=(0.5, 0.5), ether=dict(ETHER, amplitude=0.12)),
-        # 80% height * frame aspect correction * actual PNG aspect.
-        dict(name="L2_master", pos=(0.5, 0.50), width=0.80*1080/1920*1317/1194, ink_start=0.2, ink_end=2.2, color_start=1.6, color_end=3.8, direction="radial", center=(0.5, 0.5), ether=dict(ETHER, hue=(0.50, 0.67), amplitude=0.40), bob=(0.004, 4.0)),
+        # 108% frame height, centered with the lower smoke extending beyond the frame.
+        dict(name="L2_silhouette", pos=(0.5, 0.41), alpha=(0.10, 0.65), width=1.08*1080/1920*1536/1024, ink_start=0.2, ink_end=2.2, color_start=1.6, color_end=3.8, direction="radial", center=(0.5, 0.84), ether=dict(ETHER, hue=(0.54, 0.62), saturation=0.65, value=0.65, amplitude=0.60), bob=(0.004, 5.0)),
     ]))
 
 
