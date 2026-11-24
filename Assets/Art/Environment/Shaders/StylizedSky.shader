@@ -35,6 +35,15 @@ Shader "BrassSouls/Environment/Stylized Sky"
         _CloudSoftness ("Suavidade", Range(0.01, 1)) = 0.1
         _CloudOpacity ("Opacidade", Range(0, 1)) = 1
         _CloudSpeed ("Vento (x, z)", Vector) = (0.006, 0.003, 0, 0)
+
+        [Header(Estrelas)]
+        _StarColor ("Cor das estrelas", Color) = (0.85, 0.9, 1, 1)
+        _StarIntensity ("Intensidade (0 desliga, para os céus de dia)", Range(0, 8)) = 0
+        _StarDensity ("Densidade (celulas por raio)", Range(20, 400)) = 140
+        _StarAmount ("Quantidade", Range(0, 1)) = 0.35
+        _StarSize ("Tamanho", Range(0.02, 0.45)) = 0.14
+        _StarTwinkle ("Cintilar", Range(0, 1)) = 0.5
+        _StarHorizonFade ("Somem perto do horizonte", Range(0.5, 20)) = 4
     }
 
     SubShader
@@ -87,6 +96,13 @@ Shader "BrassSouls/Environment/Stylized Sky"
                 half _CloudSoftness;
                 half _CloudOpacity;
                 float4 _CloudSpeed;
+                half4 _StarColor;
+                half _StarIntensity;
+                float _StarDensity;
+                half _StarAmount;
+                half _StarSize;
+                half _StarTwinkle;
+                half _StarHorizonFade;
             CBUFFER_END
 
             struct Attributes
@@ -148,6 +164,28 @@ Shader "BrassSouls/Environment/Stylized Sky"
                 return sum / 0.96875;
             }
 
+            float3 Hash33(float3 p)
+            {
+                p = frac(p * float3(0.1031, 0.1030, 0.0973));
+                p += dot(p, p.yxz + 33.33);
+                return frac((p.xxy + p.yxx) * p.zyx);
+            }
+
+            // Uma camada de estrelas: a direção de visão cai numa grade 3D; cada célula sorteada
+            // ganha uma estrela num ponto aleatório perto do centro (longe da borda, para não cortar).
+            float StarLayer(float3 dir, float density, float amount, float size, float seed)
+            {
+                float3 p = dir * density + seed;
+                float3 cell = floor(p);
+                float3 h = Hash33(cell);
+                if (h.x > amount) return 0.0;
+                float3 starPos = cell + 0.5 + (Hash33(cell + 17.0) - 0.5) * 0.5;
+                float d = length(p - starPos);
+                float brightness = lerp(0.35, 1.0, h.y * h.y);
+                float twinkle = 1.0 - _StarTwinkle * (0.5 + 0.5 * sin(_Time.y * (1.5 + h.z * 3.0) + h.y * 40.0));
+                return smoothstep(size, size * 0.15, d) * brightness * twinkle;
+            }
+
             half4 Frag(Varyings input) : SV_Target
             {
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input);
@@ -189,6 +227,15 @@ Shader "BrassSouls/Environment/Stylized Sky"
                 float lit = pow(sunDot, _CloudLitPower) * (1.0 - density * 0.85);
                 cloud = lerp(cloud, _CloudColorLit.rgb * _CloudLitIntensity, saturate(lit));
                 sky = lerp(sky, cloud, density);
+
+                // Estrelas (só quando _StarIntensity > 0): atrás das nuvens e somem no horizonte.
+                if (_StarIntensity > 0.0)
+                {
+                    float stars = StarLayer(dir, _StarDensity, _StarAmount, _StarSize, 0.0);
+                    stars += StarLayer(dir, _StarDensity * 0.45, _StarAmount * 0.25, _StarSize * 1.25, 51.7) * 1.6;
+                    stars *= saturate(up * _StarHorizonFade) * (1.0 - density);
+                    sky += _StarColor.rgb * (stars * _StarIntensity);
+                }
 
                 // Núcleo do sol, velado pelas nuvens.
                 sky += _SunColor.rgb * (pow(sunDot, _SunCorePower) * _SunCoreIntensity * (1.0 - density * 0.85));
