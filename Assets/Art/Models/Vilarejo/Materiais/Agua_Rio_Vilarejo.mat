@@ -180,7 +180,7 @@ Material:
     - _IntersectionDistortion: 0.2
     - _IntersectionFalloff: 0.355
     - _IntersectionFoamOn: 1
-    - _IntersectionLength: 1.48
+    - _IntersectionLength: 0.3
     - _IntersectionRippleDist: 64
     - _IntersectionRippleSpeed: 0.8
     - _IntersectionRippleStrength: 0
