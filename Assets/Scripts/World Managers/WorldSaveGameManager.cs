@@ -119,6 +119,8 @@ public class WorldSaveGameManager : MonoBehaviour
 
     public void AttemptToCreateNewGame()
     {
+        if (IntroCinematicPlayer.IsPlaying) return;
+
         saveFileDataWriter = new SaveFileDataWriter();
         saveFileDataWriter.saveDataDirectoryPath = Application.persistentDataPath;
 
@@ -130,7 +132,7 @@ public class WorldSaveGameManager : MonoBehaviour
             // SE ESSE SLOT DE PERFIL NÃO ESTIVER OCUPADO, CRIE UM NOVO USANDO ESSE SLOT
             currentCharacterSlotBeingUsed = CharacterSlot.CharacterSlot_01;
             currentCharacterData = new CharacterSaveData();
-            LoadWorldScene(worldSceneIndex);
+            IntroCinematicPlayer.Play(() => LoadWorldScene(worldSceneIndex));
             return;
         }
 
@@ -142,7 +144,7 @@ public class WorldSaveGameManager : MonoBehaviour
             // SE ESSE SLOT DE PERFIL NÃO ESTIVER OCUPADO, CRIE UM NOVO USANDO ESSE SLOT
             currentCharacterSlotBeingUsed = CharacterSlot.CharacterSlot_02;
             currentCharacterData = new CharacterSaveData();
-            LoadWorldScene(worldSceneIndex);
+            IntroCinematicPlayer.Play(() => LoadWorldScene(worldSceneIndex));
             return;
         }
 
@@ -154,7 +156,7 @@ public class WorldSaveGameManager : MonoBehaviour
             // SE ESSE SLOT DE PERFIL NÃO ESTIVER OCUPADO, CRIE UM NOVO USANDO ESSE SLOT
             currentCharacterSlotBeingUsed = CharacterSlot.CharacterSlot_03;
             currentCharacterData = new CharacterSaveData();
-            LoadWorldScene(worldSceneIndex);
+            IntroCinematicPlayer.Play(() => LoadWorldScene(worldSceneIndex));
             return;
         }
 
@@ -166,7 +168,7 @@ public class WorldSaveGameManager : MonoBehaviour
             // SE ESSE SLOT DE PERFIL NÃO ESTIVER OCUPADO, CRIE UM NOVO USANDO ESSE SLOT
             currentCharacterSlotBeingUsed = CharacterSlot.CharacterSlot_04;
             currentCharacterData = new CharacterSaveData();
-            LoadWorldScene(worldSceneIndex);
+            IntroCinematicPlayer.Play(() => LoadWorldScene(worldSceneIndex));
             return;
         }
 
@@ -178,7 +180,7 @@ public class WorldSaveGameManager : MonoBehaviour
             // SE ESSE SLOT DE PERFIL NÃO ESTIVER OCUPADO, CRIE UM NOVO USANDO ESSE SLOT
             currentCharacterSlotBeingUsed = CharacterSlot.CharacterSlot_05;
             currentCharacterData = new CharacterSaveData();
-            LoadWorldScene(worldSceneIndex);
+            IntroCinematicPlayer.Play(() => LoadWorldScene(worldSceneIndex));
             return;
         }
 
@@ -190,7 +192,7 @@ public class WorldSaveGameManager : MonoBehaviour
             // SE ESSE SLOT DE PERFIL NÃO ESTIVER OCUPADO, CRIE UM NOVO USANDO ESSE SLOT
             currentCharacterSlotBeingUsed = CharacterSlot.CharacterSlot_06;
             currentCharacterData = new CharacterSaveData();
-            LoadWorldScene(worldSceneIndex);
+            IntroCinematicPlayer.Play(() => LoadWorldScene(worldSceneIndex));
             return;
         }
 
@@ -202,7 +204,7 @@ public class WorldSaveGameManager : MonoBehaviour
             // SE ESSE SLOT DE PERFIL NÃO ESTIVER OCUPADO, CRIE UM NOVO USANDO ESSE SLOT
             currentCharacterSlotBeingUsed = CharacterSlot.CharacterSlot_07;
             currentCharacterData = new CharacterSaveData();
-            LoadWorldScene(worldSceneIndex);
+            IntroCinematicPlayer.Play(() => LoadWorldScene(worldSceneIndex));
             return;
         }
 
@@ -214,7 +216,7 @@ public class WorldSaveGameManager : MonoBehaviour
             // SE ESSE SLOT DE PERFIL NÃO ESTIVER OCUPADO, CRIE UM NOVO USANDO ESSE SLOT
             currentCharacterSlotBeingUsed = CharacterSlot.CharacterSlot_08;
             currentCharacterData = new CharacterSaveData();
-            LoadWorldScene(worldSceneIndex);
+            IntroCinematicPlayer.Play(() => LoadWorldScene(worldSceneIndex));
             return;
         }
 
@@ -226,7 +228,7 @@ public class WorldSaveGameManager : MonoBehaviour
             // SE ESSE SLOT DE PERFIL NÃO ESTIVER OCUPADO, CRIE UM NOVO USANDO ESSE SLOT
             currentCharacterSlotBeingUsed = CharacterSlot.CharacterSlot_09;
             currentCharacterData = new CharacterSaveData();
-            LoadWorldScene(worldSceneIndex);
+            IntroCinematicPlayer.Play(() => LoadWorldScene(worldSceneIndex));
             return;
         }
 

@@ -163,6 +163,15 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "M2",
+                    "type": "Button",
+                    "id": "abe56331-8680-4b82-bfa3-c1cc70a7c582",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "Sprint",
                     "type": "PassThrough",
                     "id": "29593bf0-00e1-450e-855b-a110196bbb5e",
@@ -297,6 +306,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "Que M1",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "a30f4f2a-67a7-42e6-a102-b331d3bfb6f5",
+                    "path": "<Mouse>/rightButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "M2",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

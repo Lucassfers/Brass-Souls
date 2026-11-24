@@ -8,6 +8,14 @@ public class CharacterStatsManager : MonoBehaviour
     private float staminaRegenerationTimer = 0f;
     private float staminaTickTimer = 0f;
     [SerializeField] float staminaRegenerationDelay = 2f;
+    [Header("Blocing Absorptions")]
+
+    public float blockingPhysicalAbsorption;
+    public float blockingMagicAbsorption;
+    public float blockingFireAbsorption;
+    public float blockingLightningAbsorption;
+    public float blockingEterAbsorption;
+
 
     protected virtual void Awake()
     {

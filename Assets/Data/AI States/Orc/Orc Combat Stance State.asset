@@ -24,4 +24,5 @@ MonoBehaviour:
   previousAttack: {fileID: 0}
   canPerformCombo: 0
   chanceToPerformCombo: 24
+  chooseAttackAfterRecovery: 1
   maximumEngagementDistance: 5

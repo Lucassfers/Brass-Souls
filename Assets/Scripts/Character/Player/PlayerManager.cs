@@ -36,6 +36,11 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
     {
         base.Update();
 
+        // TROCAR O runtimeAnimatorController (ARMA/ATAQUE) ZERA OS PARÂMETROS: REAPLICA TODO FRAME, EM TODOS OS CLIENTES
+        WeaponItem leftWeapon = playerInventoryManager.currentLeftHandWeapon;
+        animator.SetBool("hasShield", leftWeapon != null && leftWeapon.weaponClass == WeaponClass.MediumShield);
+        animator.SetBool("isBlocking", playerNetworkManager.isBlocking.Value);
+
         if (!IsOwner) return;
 
         // PEGA TODO O MOVIMENTO DO PLAYER AQUI
@@ -101,6 +106,7 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
         playerNetworkManager.currentRightHandWeaponID.OnValueChanged += playerNetworkManager.OnCurrentRightHandWeaponIDChange;
         playerNetworkManager.currentLeftHandWeaponID.OnValueChanged += playerNetworkManager.OnCurrentLeftHandWeaponIDChange;
         playerNetworkManager.currentWeaponBeingUsed.OnValueChanged += playerNetworkManager.OnCurrentWeaponBeingUsedIDChange;
+        playerNetworkManager.isBlocking.OnValueChanged += playerNetworkManager.OnIsBlockingChanged;
 
         // FLAGS
         playerNetworkManager.isChargingAttack.OnValueChanged += playerNetworkManager.OnIsChargingAttackChaged;
@@ -231,6 +237,8 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
     {
         playerNetworkManager.OnCurrentRightHandWeaponIDChange(0, playerNetworkManager.currentRightHandWeaponID.Value);
         playerNetworkManager.OnCurrentLeftHandWeaponIDChange(0, playerNetworkManager.currentLeftHandWeaponID.Value);
+        
+        playerNetworkManager.OnIsBlockingChanged(false, playerNetworkManager.isBlocking.Value);
 
         if (playerNetworkManager.isLockedOn.Value)
         {

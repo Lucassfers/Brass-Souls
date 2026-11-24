@@ -78,6 +78,27 @@ public class PlayerNetworkManager : CharacterNetworkManager
     {
         WeaponItem newWeapon = Instantiate(WorldItemDatabase.Instance.GetWeaponByID(newID));
         player.playerCombatManager.currentWeaponBeingUsed = newWeapon;
+
+        if (player.IsOwner)
+            return;
+
+        if (player.playerCombatManager.currentWeaponBeingUsed != null)
+            player.playerAnimatorManager.UpdateAnimatorController(player.playerCombatManager.currentWeaponBeingUsed.weaponAnimator);
+        
+    }
+
+    public override void OnIsBlockingChanged(bool oldStatus, bool newStatus)
+    {
+        base.OnIsBlockingChanged(oldStatus, newStatus);
+
+        if (IsOwner)
+        {
+            player.playerStatsManager.blockingPhysicalAbsorption = player.playerCombatManager.currentWeaponBeingUsed.physicalBaseDamageAbsorption;
+            player.playerStatsManager.blockingMagicAbsorption = player.playerCombatManager.currentWeaponBeingUsed.magicBaseDamageAbsorption;
+            player.playerStatsManager.blockingFireAbsorption = player.playerCombatManager.currentWeaponBeingUsed.fireBaseDamageAbsorption;
+            player.playerStatsManager.blockingLightningAbsorption = player.playerCombatManager.currentWeaponBeingUsed.lightningBaseDamageAbsorption;
+            player.playerStatsManager.blockingEterAbsorption = player.playerCombatManager.currentWeaponBeingUsed.eterBaseDamageAbsorption;
+        }
     }
 
     // ITEM ACTIONS

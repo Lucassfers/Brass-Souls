@@ -26,6 +26,8 @@ public class CharacterNetworkManager : NetworkBehaviour
     public NetworkVariable<ulong> currentTargetNetworkObjectID = new NetworkVariable<ulong>(0, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
 
     [Header("Flags")]
+    public NetworkVariable<bool> isBlocking = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
+    public NetworkVariable<bool> isAttacking = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
     public NetworkVariable<bool> isInvulnerable = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
     public NetworkVariable<bool> isLockedOn = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
     public NetworkVariable<bool> isSprinting = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
@@ -96,6 +98,11 @@ public class CharacterNetworkManager : NetworkBehaviour
     public virtual void OnIsActiveChanged(bool oldStatus, bool newStatus)
     {
         gameObject.SetActive(isActive.Value);
+    }
+
+    public virtual void OnIsBlockingChanged(bool oldStatus, bool newStatus)
+    {
+        character.animator.SetBool("isBlocking", isBlocking.Value);
     }
 
     // UM SERVER RPC É UMA FUNÇÃO QUE PODE SER CHAMADA PELO CLIENTE PARA EXECUTAR NO SERVIDOR (NO NOSSO CASO O HOST)

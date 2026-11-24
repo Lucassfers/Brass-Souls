@@ -490,14 +490,15 @@ def evaluate(P):
             ax = (w - sh_r).normalized()
             return Matrix.Rotation(math.radians(P["rh_swivel"]), 3, ax) @ (Gc @ ELBOW_REF_C)
         def fk_solve(w, pivot):
-            for _ in range(16):
+            # Mais iterações amortecidas são opcionais para o apoio ajoelhado do despertar.
+            for _ in range(int(P.get("rh_pivot_steps", 16))):
                 _, Gl_, _ = solve_limb("arm_r", sh_r, w, pole_for(w))
                 Ga = Gl_ @ rel
                 gp = w - Ga @ WRIST_R_OFF
                 d = (piv - (gp + Ga @ POMMEL)) if pivot else Vector((0, 0, 0))
                 d.y += max(0.0, floor - axe_lowest(Ga, gp + d))      # só impede atravessar o chão (sem puxar)
                 if d.length < 0.01: break
-                w = w + d
+                w = w + d * P.get("rh_pivot_damp", 1.0)
             return w
         if 0.0 < pw < 1.0:
             wr = fk_solve(wr.lerp(fk_solve(wr, True), pw), False)
@@ -549,7 +550,8 @@ def evaluate(P):
             Gl_, wl_ = left_on_shaft(t)
             Gu_, Gf_, _ = solve_limb("arm_l", Hp["arm_stretch.l"], wl_, pole_l)
             tw_, fl_, dv_ = hand_anat(Gf_.transposed() @ Gl_, "l")
-            c = muscle_cost("l", tw_, fl_, dv_, arm_twist(G["shoulder.l"].transposed() @ Gu_, "l")) + anat_cost(Gf_.transposed() @ Gl_, "l")
+            c = P.get("lh_muscle_weight", 1.0) * muscle_cost("l", tw_, fl_, dv_, arm_twist(G["shoulder.l"].transposed() @ Gu_, "l"),
+                    lim=P.get("lh_muscle_limit", 0.95)) + anat_cost(Gf_.transposed() @ Gl_, "l")
             if prev_t is not None:
                 dt = (t - prev_t + 180.0) % 360.0 - 180.0
                 c += (dt / 25.0) ** 2

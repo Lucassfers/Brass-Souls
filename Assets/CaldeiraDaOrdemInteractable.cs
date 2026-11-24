@@ -1,0 +1,148 @@
+using UnityEngine;
+using System.Collections;
+using System.Collections.Generic;
+using Unity.Netcode;
+
+public class CaldeiraDaOrdemInteractable : Interactable
+{
+    [Header("Caldeira Da Ordem Info")]
+    [SerializeField] int caldeiraDaOrdemID;
+    public NetworkVariable<bool> isActivated = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
+
+    [Header("VFX")]
+    [SerializeField] GameObject activatedParticles;
+    [SerializeField] CaldeiraVisual caldeiraVisual;
+
+    [SerializeField] Vector3 pontoDeAtivacaoLocal = new Vector3(0.213056f, 0f, 1.009177f);
+    [SerializeField] float yawDeAtivacaoLocal = 181f;
+
+    [Header("Interaction Text")]
+    [SerializeField] string unactivatedInteractionText = "Restaurar a Ordem";
+    [SerializeField] string activatedInteractionText = "Descansar";
+
+    protected override void Awake()
+    {
+        base.Awake();
+
+        if (caldeiraVisual == null)
+            caldeiraVisual = GetComponentInChildren<CaldeiraVisual>();
+    }
+
+    protected override void Start()
+    {
+        base.Start();
+
+        if (IsOwner)
+        {
+            if (WorldSaveGameManager.instance.currentCharacterData.caldeirasDaOrdemActivated.ContainsKey(caldeiraDaOrdemID))
+            {
+                isActivated.Value = WorldSaveGameManager.instance.currentCharacterData.caldeirasDaOrdemActivated[caldeiraDaOrdemID];
+            }
+            else
+            {
+                isActivated.Value = false;
+            }
+
+            if (caldeiraVisual != null) caldeiraVisual.SetLit(isActivated.Value, true);
+            if (activatedParticles != null) activatedParticles.SetActive(isActivated.Value);
+        }
+    }
+
+    public override void OnNetworkSpawn()
+    {
+        base.OnNetworkSpawn();
+
+        if (!IsOwner)
+        {
+            if (caldeiraVisual != null) caldeiraVisual.SetLit(isActivated.Value, true);
+            if (activatedParticles != null) activatedParticles.SetActive(isActivated.Value);
+        }
+        
+        isActivated.OnValueChanged += OnIsActivatedChanged;
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        base.OnNetworkDespawn();
+        
+        isActivated.OnValueChanged -= OnIsActivatedChanged;
+    }
+
+    private void RestaurarCaldeiraDaOrdem(PlayerManager player)
+    {
+        isActivated.Value = true;
+
+        if (WorldSaveGameManager.instance.currentCharacterData.caldeirasDaOrdemActivated.ContainsKey(caldeiraDaOrdemID))
+            WorldSaveGameManager.instance.currentCharacterData.caldeirasDaOrdemActivated.Remove(caldeiraDaOrdemID);
+
+        WorldSaveGameManager.instance.currentCharacterData.caldeirasDaOrdemActivated.Add(caldeiraDaOrdemID, true);
+
+        player.characterController.enabled = false;
+        player.transform.SetPositionAndRotation(transform.TransformPoint(pontoDeAtivacaoLocal),
+            transform.rotation * Quaternion.Euler(0f, yawDeAtivacaoLocal, 0f));
+        player.characterController.enabled = true;
+
+        player.playerAnimatorManager.PlayTargetActionAnimation("Activate_Caldeira_Da_Ordem_01", true);
+        PlayerUIManager.instance.playerUIPopUpManager.SendCaldeiraRestoredPopUp("CALDEIRA DA ORDEM RESTAURADA");
+
+        StartCoroutine(WaitForAnimationAndPopUpThenRestoreCollider());
+    }
+
+    private void DescansarAtCaldeiraDaOrdem(PlayerManager player)
+    {
+        Debug.Log("Descansando na Caldeira da Ordem");
+
+        interactableCollider.enabled = true; //TEMPORARIO
+        player.playerNetworkManager.currentHealth.Value = player.playerNetworkManager.maxHealth.Value;
+        player.playerNetworkManager.currentStamina.Value = player.playerNetworkManager.maxStamina.Value;
+
+        WorldAIManager.instance.ResetAllCharacters();
+    }
+
+    private IEnumerator WaitForAnimationAndPopUpThenRestoreCollider()
+    {
+        yield return new WaitForSeconds(2f);
+        interactableCollider.enabled = true;
+    }
+
+    private void OnIsActivatedChanged(bool oldStatus, bool newStatus)
+    {
+        if (caldeiraVisual != null) caldeiraVisual.SetLit(newStatus);
+        if (activatedParticles != null) activatedParticles.SetActive(newStatus);
+
+        if (isActivated.Value)
+        {
+            interactableText = activatedInteractionText;
+        }
+        else
+        {
+            interactableText = unactivatedInteractionText;
+        }
+    }
+
+    public override void Interact(PlayerManager player)
+    {
+        base.Interact(player);
+
+        if (!isActivated.Value)
+        {
+            RestaurarCaldeiraDaOrdem(player);
+        }
+        else
+        {
+            DescansarAtCaldeiraDaOrdem(player);
+        }
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        Vector3 ponto = transform.TransformPoint(pontoDeAtivacaoLocal);
+        Quaternion rotacao = transform.rotation * Quaternion.Euler(0f, yawDeAtivacaoLocal, 0f);
+        Vector3 direcao = rotacao * Vector3.forward;
+        Gizmos.color = Color.cyan;
+        Gizmos.DrawWireSphere(ponto, 0.15f);
+        Gizmos.DrawLine(ponto, ponto + direcao * 0.75f);
+        Gizmos.DrawLine(ponto + direcao * 0.75f, ponto + rotacao * new Vector3(-0.12f, 0f, 0.55f));
+        Gizmos.DrawLine(ponto + direcao * 0.75f, ponto + rotacao * new Vector3(0.12f, 0f, 0.55f));
+    }
+}

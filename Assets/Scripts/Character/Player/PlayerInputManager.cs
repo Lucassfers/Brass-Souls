@@ -30,9 +30,15 @@ public class PlayerInputManager : MonoBehaviour
     [SerializeField] bool sprintInput = false;
     [SerializeField] bool jumpInput = false;
     [SerializeField] bool M1_Input = false;
+    [SerializeField] bool M2_Input = false;
     [SerializeField] bool switch_Right_Weapon_Input = false;
     [SerializeField] bool switch_Left_Weapon_Input = false;
     [SerializeField] bool interaction_Input = false;
+
+    // NOVO - BUFFER DE ESQUIVA (2026-11-16): antes nao existia; apertar esquiva no meio de uma acao perdia o comando.
+    [Header("DODGE BUFFER")]
+    [SerializeField] float dodgeBufferTime = 0.3f; // tempo que o aperto fica guardado se o player estiver ocupado
+    private float dodgeBufferTimer = 0f;
 
     [Header("LOCK ON INPUT")]
     [SerializeField] bool lockOn_Input = false;
@@ -137,6 +143,15 @@ public class PlayerInputManager : MonoBehaviour
             playerControls.PlayerActions.M1Heavy.performed += i => M1Heavy_Input = true;
             playerControls.PlayerActions.HoldM1Heavy.performed += i => Hold_M1Heavy_Input = true;
             playerControls.PlayerActions.HoldM1Heavy.canceled += i => Hold_M1Heavy_Input = false;
+            playerControls.PlayerActions.M2.performed += i => M2_Input = true;
+            playerControls.PlayerActions.M2.canceled += i =>
+            {
+                // CLIQUE RÁPIDO: SOLTOU ANTES DO UPDATE PROCESSAR O APERTO, ENTÃO DESCARTA PARA O BLOQUEIO NÃO FICAR PRESO
+                M2_Input = false;
+
+                if (player != null && player.IsOwner)
+                    player.playerNetworkManager.isBlocking.Value = false;
+            };
 
             // LOCK ON INPUT
             playerControls.PlayerActions.LockOn.performed += i => lockOn_Input = true;
@@ -224,6 +239,7 @@ public class PlayerInputManager : MonoBehaviour
         HandleSwitchLeftWeaponInput();
         HandleQuedInputs();
         HandleInteractionInput();
+        HandleM2Input();
     }
 
     private void ResetInputs()
@@ -234,6 +250,8 @@ public class PlayerInputManager : MonoBehaviour
         stopMovingTimer = 0f;
         cameraHorizontalInput = cameraVerticalInput = 0f;
         dodgeInput = sprintInput = jumpInput = M1_Input = false;
+        // NOVO - BUFFER DE ESQUIVA (2026-11-16)
+        dodgeBufferTimer = 0f;
         M1Heavy_Input = Hold_M1Heavy_Input = false;
         switch_Right_Weapon_Input = switch_Left_Weapon_Input = false;
         lockOn_Input = lockOn_Left_Input = lockOn_Right_Input = false;
@@ -468,11 +486,28 @@ public class PlayerInputManager : MonoBehaviour
     // ACTION
     private void HandleDodgeInput()
     {
+        // ANTES - BUFFER DE ESQUIVA (2026-11-16): apertar no meio de uma acao perdia o comando.
+        // if (dodgeInput)
+        // {
+        //     dodgeInput = false;
+        //
+        //     player.playerLocomotionManager.AttemptToPerformDodge();
+        // }
+        // NOVO - BUFFER DE ESQUIVA (2026-11-16): guarda o aperto e esquiva assim que a acao atual terminar.
         if (dodgeInput)
         {
             dodgeInput = false;
-            
+            dodgeBufferTimer = dodgeBufferTime;
+        }
 
+        if (dodgeBufferTimer <= 0)
+            return;
+
+        dodgeBufferTimer -= Time.deltaTime;
+
+        if (!player.isPerformingAction)
+        {
+            dodgeBufferTimer = 0;
             player.playerLocomotionManager.AttemptToPerformDodge();
         }
     }
@@ -512,6 +547,29 @@ public class PlayerInputManager : MonoBehaviour
             player.playerNetworkManager.SetCharacterActionHand(true);
 
             player.playerCombatManager.PerformWeaponBasedAction(weapon.oh_M1_Action, weapon);
+        }
+    }
+
+     private void HandleM2Input()
+    {
+        if (M2_Input)
+        {
+            M2_Input = false;
+
+            // METODO ANTIGO: o Mouse 2 executava o BrassSoulsAction (Parry) da arma da mão esquerda.
+            // WeaponItem weaponPerformingBrassSouls = player.playerCombatManager.SelectWeaponForBrassSouls();
+            // if (weaponPerformingBrassSouls == null || weaponPerformingBrassSouls.BrassSoulsAction == null)
+            //     return;
+            //
+            // weaponPerformingBrassSouls.BrassSoulsAction.AttemptToPerformAction(player);
+
+            // MOUSE 2 (LB) EXECUTA A ACTION DA MÃO ESQUERDA (EX: OFF HAND MELEE ACTION = BLOQUEIO)
+            WeaponItem weapon = player.playerInventoryManager.currentLeftHandWeapon;
+            if (weapon == null || weapon.oh_M2_Action == null)
+                return;
+
+            player.playerNetworkManager.SetCharacterActionHand(false);
+            player.playerCombatManager.PerformWeaponBasedAction(weapon.oh_M2_Action, weapon);
         }
     }
 

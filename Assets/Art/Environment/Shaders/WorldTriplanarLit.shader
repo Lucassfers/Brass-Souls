@@ -16,6 +16,11 @@ Shader "BrassSouls/Environment/World Triplanar Lit"
         [NoScaleOffset] [Normal] _SideNormal ("Normal", 2D) = "bump" {}
         _SideTiling ("Metros por repetição", Float) = 2
 
+        [Header(Antirepeticao)]
+        [Toggle(_ANTI_TILE)] _UseAntiTile ("Quebrar a repetição da textura", Float) = 0
+        _AntiTileCell ("Tamanho das regiões (m)", Float) = 5
+        _AntiTileBlend ("Borda de mistura (m)", Range(0, 1)) = 0.15
+
         [Header(Superficie)]
         _BaseColor ("Tinta", Color) = (1, 1, 1, 1)
         _NormalStrength ("Força do relevo", Range(0, 2)) = 1
@@ -23,6 +28,14 @@ Shader "BrassSouls/Environment/World Triplanar Lit"
         _Metallic ("Metálico", Range(0, 1)) = 0
         _MacroVariation ("Variação larga", Range(0, 0.5)) = 0.12
         _MacroScale ("Escala da variação (m)", Float) = 9
+
+        // Manchas em escala de mundo: o ruído nunca se repete e esconde a repetição da textura.
+        [Header(Manchas)]
+        _PatchTint ("Tinta das manchas", Color) = (1, 1, 1, 1)
+        _PatchScale ("Tamanho das manchas (m)", Float) = 14
+        _PatchContrast ("Nitidez da borda", Range(1, 16)) = 8
+        [Toggle(_TOP_VARIANT)] _UseTopVariant ("Trocar a textura do topo nas manchas", Float) = 0
+        [NoScaleOffset] _TopMapB ("Topo: albedo da variante", 2D) = "white" {}
     }
 
     SubShader
@@ -36,21 +49,29 @@ Shader "BrassSouls/Environment/World Triplanar Lit"
 
         HLSLINCLUDE
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+        #include "Assets/Art/Environment/Shaders/AntiTile.hlsl"
 
         TEXTURE2D(_TopMap);     SAMPLER(sampler_TopMap);
         TEXTURE2D(_TopNormal);  SAMPLER(sampler_TopNormal);
         TEXTURE2D(_SideMap);    SAMPLER(sampler_SideMap);
         TEXTURE2D(_SideNormal); SAMPLER(sampler_SideNormal);
+        TEXTURE2D(_TopMapB);
 
         CBUFFER_START(UnityPerMaterial)
             half4 _BaseColor;
             float _TopTiling;
             float _SideTiling;
+            float _UseAntiTile;
+            float _AntiTileCell;
+            float _AntiTileBlend;
             half _NormalStrength;
             half _Smoothness;
             half _Metallic;
             half _MacroVariation;
             float _MacroScale;
+            half4 _PatchTint;
+            float _PatchScale;
+            half _PatchContrast;
         CBUFFER_END
 
         struct WorldSurface
@@ -78,6 +99,34 @@ Shader "BrassSouls/Environment/World Triplanar Lit"
             return lerp(lerp(a, b, u.x), lerp(c, d, u.x), u.y);
         }
 
+        float2 Hash22(float2 p)
+        {
+            float3 p3 = frac(float3(p.xyx) * float3(0.1031, 0.1030, 0.0973));
+            p3 += dot(p3, p3.yzx + 33.33);
+            return frac((p3.xx + p3.yz) * p3.zy) * 2.0 - 1.0;
+        }
+
+        // Ruído de gradiente (0..1, média 0,5): contornos orgânicos, sem a grade do ruído de valor.
+        float GradientNoise(float2 p)
+        {
+            float2 i = floor(p);
+            float2 f = frac(p);
+            float2 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+            float a = dot(Hash22(i), f);
+            float b = dot(Hash22(i + float2(1.0, 0.0)), f - float2(1.0, 0.0));
+            float c = dot(Hash22(i + float2(0.0, 1.0)), f - float2(0.0, 1.0));
+            float d = dot(Hash22(i + float2(1.0, 1.0)), f - float2(1.0, 1.0));
+            return lerp(lerp(a, b, u.x), lerp(c, d, u.x), u.y) * 0.7 + 0.5;
+        }
+
+        // Máscara de manchas (0 ou 1, com borda curta) a partir da posição no mundo.
+        float PatchMask(float3 positionWS)
+        {
+            float2 p = (positionWS.xz + positionWS.y * float2(0.37, 0.53)) / _PatchScale;
+            float n = GradientNoise(p) * 0.6 + GradientNoise(p * 2.3 + 11.3) * 0.28 + GradientNoise(p * 5.1 + 4.7) * 0.12;
+            return saturate((n - 0.5) * _PatchContrast + 0.5);
+        }
+
         // Escolhe a projeção pela direção da face e devolve albedo e normal em espaço de mundo.
         WorldSurface SampleWorldSurface(float3 positionWS, float3 geometricNormalWS)
         {
@@ -97,17 +146,47 @@ Shader "BrassSouls/Environment/World Triplanar Lit"
             float2 uvDx = ddx(uv);
             float2 uvDy = ddy(uv);
 
+        #if defined(_ANTI_TILE)
+            // A região em metros mantém albedo e normal alinhados, sem depender do tiling.
+            float2 positionMeters = isTop ? positionWS.xz : (alongX ? positionWS.zy : positionWS.xy);
+            AntiTileRegion region = ComputeAntiTileRegion(positionMeters, _AntiTileCell, _AntiTileBlend);
+        #endif
+
+            float patch = PatchMask(positionWS);
+
             half4 albedoSample;
             half3 normalTS;
             if (isTop)
             {
+            #if defined(_ANTI_TILE)
+                albedoSample = SampleAntiTile(TEXTURE2D_ARGS(_TopMap, sampler_TopMap), uv, uvDx, uvDy, region);
+            #else
                 albedoSample = SAMPLE_TEXTURE2D_GRAD(_TopMap, sampler_TopMap, uv, uvDx, uvDy);
+            #endif
+            #if defined(_TOP_VARIANT)
+                // A variante entra deslocada, para os dois desenhos não coincidirem.
+                #if defined(_ANTI_TILE)
+                half4 variant = SampleAntiTile(TEXTURE2D_ARGS(_TopMapB, sampler_TopMap), uv + float2(0.37, 0.61), uvDx, uvDy, region);
+                #else
+                half4 variant = SAMPLE_TEXTURE2D_GRAD(_TopMapB, sampler_TopMap, uv + float2(0.37, 0.61), uvDx, uvDy);
+                #endif
+                albedoSample = lerp(albedoSample, variant, patch);
+            #endif
+            #if defined(_ANTI_TILE)
+                normalTS = UnpackNormalScale(SampleAntiTile(TEXTURE2D_ARGS(_TopNormal, sampler_TopNormal), uv, uvDx, uvDy, region), _NormalStrength);
+            #else
                 normalTS = UnpackNormalScale(SAMPLE_TEXTURE2D_GRAD(_TopNormal, sampler_TopNormal, uv, uvDx, uvDy), _NormalStrength);
+            #endif
             }
             else
             {
+            #if defined(_ANTI_TILE)
+                albedoSample = SampleAntiTile(TEXTURE2D_ARGS(_SideMap, sampler_SideMap), uv, uvDx, uvDy, region);
+                normalTS = UnpackNormalScale(SampleAntiTile(TEXTURE2D_ARGS(_SideNormal, sampler_SideNormal), uv, uvDx, uvDy, region), _NormalStrength);
+            #else
                 albedoSample = SAMPLE_TEXTURE2D_GRAD(_SideMap, sampler_SideMap, uv, uvDx, uvDy);
                 normalTS = UnpackNormalScale(SAMPLE_TEXTURE2D_GRAD(_SideNormal, sampler_SideNormal, uv, uvDx, uvDy), _NormalStrength);
+            #endif
             }
 
             float3 t = normalize(tangent - n * dot(n, tangent));
@@ -119,6 +198,7 @@ Shader "BrassSouls/Environment/World Triplanar Lit"
 
             WorldSurface surface;
             surface.albedo = albedoSample.rgb * _BaseColor.rgb * (1.0 + (macro - 0.5) * 2.0 * _MacroVariation);
+            surface.albedo *= lerp(half3(1.0, 1.0, 1.0), _PatchTint.rgb, patch);
             surface.normalWS = normalize(normalTS.x * t + normalTS.y * b + normalTS.z * n);
             return surface;
         }
@@ -134,6 +214,8 @@ Shader "BrassSouls/Environment/World Triplanar Lit"
             #pragma vertex Vert
             #pragma fragment Frag
 
+            #pragma shader_feature_local_fragment _TOP_VARIANT
+            #pragma shader_feature_local_fragment _ANTI_TILE
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
             #pragma multi_compile_fragment _ _ADDITIONAL_LIGHT_SHADOWS
@@ -352,6 +434,7 @@ Shader "BrassSouls/Environment/World Triplanar Lit"
             #pragma target 3.5
             #pragma vertex Vert
             #pragma fragment Frag
+            #pragma shader_feature_local_fragment _ANTI_TILE
             #pragma multi_compile_instancing
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/RenderingLayers.hlsl"
 

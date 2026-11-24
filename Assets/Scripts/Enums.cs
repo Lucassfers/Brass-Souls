@@ -29,8 +29,15 @@ public enum CharacterGroup
 public enum WeaponModelSlot
 {
     RightHand,
-    LeftHand,
+    LeftHandWeaponSlot,
+    LeftHandShieldSlot,
     
+}
+
+public enum WeaponModelType
+{
+    Weapon,
+    Shield,
 }
 
 public enum AttackType 
@@ -44,4 +51,21 @@ public enum AttackType
     RunningAttack01,
     RollingAttack01,
     BackstepAttack01
+}
+
+public enum WeaponClass
+{
+    StraightSword,
+    Spear,
+    MediumShield,
+    Fist,
+}
+
+public enum DamageIntensity
+{
+    Ping,
+    Light,
+    Medium,
+    Heavy,
+    Colossal
 }

@@ -9,6 +9,8 @@ public class PlayerUIPopUpManager : MonoBehaviour
     [SerializeField] TextMeshProUGUI popUpMessageText;
     [SerializeField] GameObject popUpMessageGameObject;
 
+
+
     [Header("Death presentation")]
     [SerializeField] BrassDeathPresentation deathPresentation;
     [Header("YOU DIED Pop Up")]
@@ -24,6 +26,12 @@ public class PlayerUIPopUpManager : MonoBehaviour
     [SerializeField] TextMeshProUGUI bossDefeatedPopUpBackgroundText;
     [SerializeField] TextMeshProUGUI bossDefeatedPopUpText;
     [SerializeField] CanvasGroup bossDefeatedPopUpCanvasGroup;   // Permite definir o alfa para desvanecer ao longo do tempo
+    
+    [Header("CALDEIRA DA ORDEM Pop Up")]
+    [SerializeField] GameObject CaldeiraRestoredPopUpGameObject;
+    [SerializeField] TextMeshProUGUI CaldeiraRestoredPopUpBackgroundText;
+    [SerializeField] TextMeshProUGUI CaldeiraRestoredPopUpText;
+    [SerializeField] CanvasGroup CaldeiraRestoredPopUpCanvasGroup;   // Permite definir o alfa para desvanecer ao longo do tempo
 
     public void CloseAllPopUpWindows()
     {
@@ -76,6 +84,18 @@ public class PlayerUIPopUpManager : MonoBehaviour
         StartCoroutine(StretchPopUpTextOverTime(bossDefeatedPopUpBackgroundText, 8, 19f));
         StartCoroutine(FadeInPopUpOverTime(bossDefeatedPopUpCanvasGroup, 5f));
         StartCoroutine(WaitThenFadeOutPopUpOverTime(bossDefeatedPopUpCanvasGroup, 2f, 5f));
+    }
+
+    public void SendCaldeiraRestoredPopUp(string caldeiraRestoredMessage)
+    {
+        CaldeiraRestoredPopUpText.text = caldeiraRestoredMessage;
+        CaldeiraRestoredPopUpBackgroundText.text = caldeiraRestoredMessage;
+
+        CaldeiraRestoredPopUpGameObject.SetActive(true);
+        CaldeiraRestoredPopUpBackgroundText.characterSpacing = 0;
+        StartCoroutine(StretchPopUpTextOverTime(CaldeiraRestoredPopUpBackgroundText, 8, 19f));
+        StartCoroutine(FadeInPopUpOverTime(CaldeiraRestoredPopUpCanvasGroup, 5f));
+        StartCoroutine(WaitThenFadeOutPopUpOverTime(CaldeiraRestoredPopUpCanvasGroup, 2f, 5f));
     }
 
     private IEnumerator StretchPopUpTextOverTime(TextMeshProUGUI text, float duration, float stretchAmount)

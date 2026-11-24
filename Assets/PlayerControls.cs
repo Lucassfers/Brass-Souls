@@ -249,6 +249,15 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
+                    ""name"": ""M2"",
+                    ""type"": ""Button"",
+                    ""id"": ""abe56331-8680-4b82-bfa3-c1cc70a7c582"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
                     ""name"": ""Sprint"",
                     ""type"": ""PassThrough"",
                     ""id"": ""29593bf0-00e1-450e-855b-a110196bbb5e"",
@@ -383,6 +392,17 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""Que M1"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""a30f4f2a-67a7-42e6-a102-b331d3bfb6f5"",
+                    ""path"": ""<Mouse>/rightButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""M2"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -641,6 +661,7 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         m_PlayerActions_M1 = m_PlayerActions.FindAction("M1", throwIfNotFound: true);
         m_PlayerActions_Interact = m_PlayerActions.FindAction("Interact", throwIfNotFound: true);
         m_PlayerActions_QueM1 = m_PlayerActions.FindAction("Que M1", throwIfNotFound: true);
+        m_PlayerActions_M2 = m_PlayerActions.FindAction("M2", throwIfNotFound: true);
         m_PlayerActions_Sprint = m_PlayerActions.FindAction("Sprint", throwIfNotFound: true);
         m_PlayerActions_LockOn = m_PlayerActions.FindAction("Lock On", throwIfNotFound: true);
         m_PlayerActions_SeekLeftLockOnTarget = m_PlayerActions.FindAction("Seek Left Lock On Target", throwIfNotFound: true);
@@ -933,6 +954,7 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
     private readonly InputAction m_PlayerActions_M1;
     private readonly InputAction m_PlayerActions_Interact;
     private readonly InputAction m_PlayerActions_QueM1;
+    private readonly InputAction m_PlayerActions_M2;
     private readonly InputAction m_PlayerActions_Sprint;
     private readonly InputAction m_PlayerActions_LockOn;
     private readonly InputAction m_PlayerActions_SeekLeftLockOnTarget;
@@ -973,6 +995,10 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "PlayerActions/QueM1".
         /// </summary>
         public InputAction @QueM1 => m_Wrapper.m_PlayerActions_QueM1;
+        /// <summary>
+        /// Provides access to the underlying input action "PlayerActions/M2".
+        /// </summary>
+        public InputAction @M2 => m_Wrapper.m_PlayerActions_M2;
         /// <summary>
         /// Provides access to the underlying input action "PlayerActions/Sprint".
         /// </summary>
@@ -1050,6 +1076,9 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @QueM1.started += instance.OnQueM1;
             @QueM1.performed += instance.OnQueM1;
             @QueM1.canceled += instance.OnQueM1;
+            @M2.started += instance.OnM2;
+            @M2.performed += instance.OnM2;
+            @M2.canceled += instance.OnM2;
             @Sprint.started += instance.OnSprint;
             @Sprint.performed += instance.OnSprint;
             @Sprint.canceled += instance.OnSprint;
@@ -1103,6 +1132,9 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @QueM1.started -= instance.OnQueM1;
             @QueM1.performed -= instance.OnQueM1;
             @QueM1.canceled -= instance.OnQueM1;
+            @M2.started -= instance.OnM2;
+            @M2.performed -= instance.OnM2;
+            @M2.canceled -= instance.OnM2;
             @Sprint.started -= instance.OnSprint;
             @Sprint.performed -= instance.OnSprint;
             @Sprint.canceled -= instance.OnSprint;
@@ -1331,6 +1363,13 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnQueM1(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "M2" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnM2(InputAction.CallbackContext context);
         /// <summary>
         /// Method invoked when associated input action "Sprint" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>

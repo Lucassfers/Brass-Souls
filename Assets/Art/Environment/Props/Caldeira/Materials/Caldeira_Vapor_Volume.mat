@@ -1,0 +1,90 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Caldeira_Vapor_Volume
+  m_Shader: {fileID: 4800000, guid: 4672860513fdb7543b3fa40b18474757, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _DistortTex:
+        m_Texture: {fileID: 2800000, guid: 5c64e96f84994fc1922db531c22b3560, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Burst: 0
+    - _BurstDensity: 0.8
+    - _BurstRadius: 0.6
+    - _CapBrimHeight: 0.055
+    - _CapRadius: 0.145
+    - _CapTipHeight: 0.135
+    - _CapZoneDensity: 0.12
+    - _CapZoneErode: 0.3
+    - _CoreStrength: 1.1
+    - _CreviceHigh: 0.35
+    - _CreviceLow: 0.1
+    - _CreviceStrength: 0.25
+    - _Cutoff: 0.42
+    - _Density: 60
+    - _DetailWeight: 0.35
+    - _Distort: 0.6
+    - _DistortScale: 0.35
+    - _Fade: 1
+    - _Fill: 1
+    - _FullQualityDistance: 5
+    - _GlowFalloff: 6
+    - _HeightErode: 0.8
+    - _HeightErodeStart: 0.15
+    - _MinSteps: 10
+    - _MouthRadius: 0.06
+    - _NearFadeEnd: 2.8
+    - _NearFadeStart: 1.45
+    - _NoiseAmount: 1.15
+    - _PuffScale: 3.2
+    - _RadiusBottom: 0.035
+    - _RadiusTop: 0.45
+    - _RingMergeEnd: 0.4
+    - _RingMergeStart: 0.08
+    - _RingRadius: 0.16
+    - _RiseSpeed: 0.55
+    - _ShadowDistance: 0.08
+    - _ShadowStrength: 3
+    - _Softness: 0.06
+    - _SpreadPower: 0.7
+    - _StepCount: 28
+    - _StepJitter: 0.6
+    - _Sway: 0.2
+    - _SwayFreq: 0.8
+    - _SwaySpeed: 0.3
+    - _ToonSoftness: 0.04
+    - _ToonThreshold: 0.15
+    - _ToonThreshold2: 0.45
+    - _TopFade: 0.1
+    - _TopFadePower: 2.2
+    - _TopThin: 0.7
+    - _Wobble: 0.03
+    m_Colors:
+    - _GlowColor: {r: 0.108, g: 0.54, b: 0.57, a: 1}
+    - _Lean: {r: 0.08, g: 0.03, b: 0, a: 0}
+    - _LitColor: {r: 0.96999997, g: 0.97999996, b: 1, a: 1}
+    - _MidColor: {r: 0.82, g: 0.88, b: 0.97, a: 1}
+    - _ShadowColor: {r: 0.58, g: 0.65999997, b: 0.8, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

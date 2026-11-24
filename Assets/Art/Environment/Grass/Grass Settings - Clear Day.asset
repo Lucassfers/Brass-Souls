@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e369732e7b22ab4da03d4f8d656c988, type: 3}
+  m_Name: Grass Settings - Clear Day
+  m_EditorClassIdentifier: 
+  shaderToUse: {fileID: 7200000, guid: f7a7d1466764bb04d8181af3a3cd160b, type: 3}
+  materialToUse: {fileID: 2100000, guid: aa23ac9ffa3c124499b9bf4d435e9204, type: 2}
+  grassRandomHeightMin: -0.08
+  grassRandomHeightMax: 0.14
+  bladeRadius: 0.45
+  bladeForwardAmount: 0.38
+  bladeCurveAmount: 2
+  bottomWidth: 0.3
+  MinWidth: 0.02
+  MinHeight: 0.15
+  MaxWidth: 0.06
+  MaxHeight: 0.5
+  windSpeed: 2
+  windStrength: 0.15
+  windTexture: {fileID: 2800000, guid: 06405c140788c0a4aad2b5d1bde98845, type: 3}
+  windTextureScale: 0.03
+  windDirection: {x: 1, y: 0.4}
+  windGustStrength: 0.25
+  windGustSpeed: 0.08
+  allowedBladesPerVertex: 8
+  allowedSegmentsPerBlade: 4
+  affectStrength: 1
+  topTint: {r: 0.8, g: 0.93, b: 0.36, a: 1}
+  bottomTint: {r: 0.4, g: 0.72, b: 0.22, a: 1}
+  drawBounds: 0
+  minFadeDistance: 30
+  maxDrawDistance: 60
+  cullingTreeDepth: 4
+  castShadow: 0

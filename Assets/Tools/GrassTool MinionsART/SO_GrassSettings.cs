@@ -28,6 +28,14 @@ public class SO_GrassSettings : ScriptableObject
     public float windSpeed = 10;
     public float windStrength = 0.05f;
 
+    // BRASS SOULS: expõe a textura e os controles das rajadas que atravessam o campo.
+    [Header("Vento por textura (Brass Souls)")]
+    public Texture2D windTexture;
+    public float windTextureScale = 0.03f;
+    public Vector2 windDirection = new Vector2(1, 0.4f);
+    public float windGustStrength = 0.25f;
+    public float windGustSpeed = 0.08f;
+
     [Header("Grass")]
     [Range(1, 8)] public int allowedBladesPerVertex = 4;
     [Range(1, 5)] public int allowedSegmentsPerBlade = 4;

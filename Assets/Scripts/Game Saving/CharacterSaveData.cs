@@ -54,6 +54,9 @@ public class CharacterSaveData
     [Header("Stats")]
     public int vitality = 10;
     public int endurance = 10;
+
+    [Header("Caldeiras Da Ordem")]
+    public SerializableDictionary<int, bool> caldeirasDaOrdemActivated;    // O INT É O ID DA CALDEIRA, O BOOL É O STATUS DE ATIVADO
     
     [Header("Bosses")]
     public SerializableDictionary<int, bool> bossesAwakened;    // O INT É O ID DO BOSS, O BOOL É O STATUS DE DESPERTADO
@@ -61,6 +64,7 @@ public class CharacterSaveData
 
     public CharacterSaveData()
     {
+        caldeirasDaOrdemActivated = new SerializableDictionary<int, bool>();
         bossesAwakened = new SerializableDictionary<int, bool>();
         bossesDefeated = new SerializableDictionary<int, bool>();
     }

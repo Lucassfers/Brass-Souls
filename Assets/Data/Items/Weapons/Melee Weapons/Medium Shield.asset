@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7180a4058f1b2014da7ec983b0a77070, type: 3}
+  m_Name: Medium Shield
+  m_EditorClassIdentifier: 
+  itemName: Medium Shield
+  itemIcon: {fileID: 0}
+  itemDescription: A Sturdy Shield
+  itemID: 3
+  weaponClass: 2
+  weaponAnimator: {fileID: 22100000, guid: 1e86e82806be7de4cb40900e566f68db, type: 2}
+  weaponModelType: 1
+  weaponModel: {fileID: 754089571609035526, guid: c28077cc5d719fb4c8b02d2c8d1573ee, type: 3}
+  strengthREQ: 12
+  dexREQ: 0
+  intREQ: 0
+  faithREQ: 0
+  physicalDamage: 60
+  magicDamage: 0
+  fireDamage: 0
+  lightningDamage: 0
+  eterDamage: 0
+  poiseDamage: 20
+  light_Attack_01_Modifier: 1
+  light_Attack_02_Modifier: 1.2
+  heavy_Attack_01_Modifier: 1.4
+  heavy_Attack_02_Modifier: 1.6
+  charge_Attack_01_Modifier: 2
+  charge_Attack_02_Modifier: 2.2
+  running_Attack_01_Modifier: 1.1
+  rolling_Attack_01_Modifier: 1.1
+  backstep_Attack_01_Modifier: 1.1
+  physicalBaseDamageAbsorption: 100
+  magicBaseDamageAbsorption: 40
+  fireBaseDamageAbsorption: 40
+  lightningBaseDamageAbsorption: 40
+  eterBaseDamageAbsorption: 40
+  baseStaminaCost: 20
+  lightAttackStaminaCostMultiplier: 1
+  heavyAttackStaminaCostMultiplier: 1.3
+  chargedAttackStaminaCostMultiplier: 1.5
+  runningAttackStaminaCostMultiplier: 1.1
+  rollingAttackStaminaCostMultiplier: 1
+  backstepAttackStaminaCostMultiplier: 1
+  oh_M1_Action: {fileID: 11400000, guid: df50ad9b96675ba4987084fde133a087, type: 2}
+  oh_M1Heavy_Action: {fileID: 11400000, guid: f0ccf71fed5da0442be944c223597410, type: 2}
+  oh_M2_Action: {fileID: 11400000, guid: 84974dfd916094c4e9f573a65176da42, type: 2}
+  BrassSoulsAction: {fileID: 0}
+  swordSwingSounds: []

@@ -49,3 +49,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3c7021346d2bcd4419dd3ca4dc7bea2b, type: 2}
   - {fileID: 11400000, guid: b380a3245107f1047a4c4e0c6fde6758, type: 2}
   - {fileID: 11400000, guid: ce4a35fbcc6125549a30a9085099894a, type: 2}
+  - {fileID: 11400000, guid: dcf7cc19a8824a33b4e1bc0a713084ec, type: 2}
+  brassSouls:
+  - {fileID: 11400000, guid: 38929bb4bdb6c9d4db8a857bebc03b0a, type: 2}

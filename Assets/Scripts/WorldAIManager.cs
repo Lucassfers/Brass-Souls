@@ -49,6 +49,16 @@ public class WorldAIManager : MonoBehaviour
         return spawnedInBosses.FirstOrDefault(boss => boss.bossID == ID);
     }
 
+    public void ResetAllCharacters()
+    {
+        DespawnAllCharacters();
+        
+        foreach (var spawner in aiCharacterSpawners)
+        {
+            spawner.AttemptToSpawnCharacter();
+        }
+    }
+
     public void SpawnCharacter(AICharacterSpawner aiCharacterSpawner)
     {
         if (NetworkManager.Singleton.IsServer)
@@ -62,8 +72,14 @@ public class WorldAIManager : MonoBehaviour
     {
         foreach (var character in spawnedInCharacters)
         {
-            character.GetComponent<NetworkObject>().Despawn();
+            // A lista serializada no prefab pode conter referências antigas inválidas.
+            if (character == null) continue;
+            var netObj = character.GetComponent<NetworkObject>();
+            if (netObj != null && netObj.IsSpawned) netObj.Despawn();
         }
+
+        spawnedInCharacters.Clear();
+        spawnedInBosses.Clear();
     }
 
     private void DisableAllCharacters()

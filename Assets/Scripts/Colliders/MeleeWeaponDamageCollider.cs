@@ -16,21 +16,7 @@ public class MeleeWeaponDamageCollider : DamageCollider
     public float rolling_Attack_01_Modifier;
     public float backstep_Attack_01_Modifier;
 
-    [Header("Varredura do Golpe")]
-    // O TRIGGER SOZINHO PERDE GOLPES: A FÍSICA SÓ CHECA A CADA 0.02s E A LÂMINA CHEGA A ANDAR MAIS DE 1 METRO NESSE TEMPO,
-    // ENTÃO ELA PODE ATRAVESSAR O INIMIGO ENTRE DUAS CHECAGENS (PRINCIPALMENTE COLADO NELE).
-    // ENQUANTO O COLISOR ESTÁ ABERTO, A LÂMINA É VARRIDA ENTRE A POSE DO QUADRO ANTERIOR E A ATUAL.
-    // A VARREDURA TAMBÉM ENXERGA OS COLISORES DO CORPO DO ALVO, QUE NÃO GERAM EVENTO DE TRIGGER POR NÃO TEREM RIGIDBODY
-    [SerializeField] LayerMask sweepLayers = ~0;
-    [SerializeField] float sweepStepDistance = 0.05f;
-    [SerializeField] int maxSweepSteps = 16;
-
-    private BoxCollider bladeCollider;
-    private bool hasPreviousBladePose = false;
-    private Vector3 previousBladeCenter;
-    private Quaternion previousBladeRotation;
-    private static readonly Collider[] sweepResults = new Collider[32];
-
+    // A VARREDURA DA LÂMINA ENTRE QUADROS FICA NO DamageCollider E CHAMA O OnTriggerEnter DESTA CLASSE
     protected override void Awake()
     {
         base.Awake();
@@ -40,65 +26,7 @@ public class MeleeWeaponDamageCollider : DamageCollider
             damageCollider = GetComponent<Collider>();
         }
 
-        bladeCollider = damageCollider as BoxCollider;
         damageCollider.enabled = false;
-    }
-
-    private void LateUpdate()
-    {
-        // NO LATEUPDATE O ANIMATOR JÁ POSICIONOU A ARMA NESTE QUADRO
-        if (bladeCollider == null || !bladeCollider.enabled || characterCausingDamage == null)
-        {
-            hasPreviousBladePose = false;
-            return;
-        }
-
-        SweepBlade();
-    }
-
-    private void SweepBlade()
-    {
-        Transform bladeTransform = bladeCollider.transform;
-        Vector3 bladeCenter = bladeTransform.TransformPoint(bladeCollider.center);
-        Quaternion bladeRotation = bladeTransform.rotation;
-        Vector3 halfExtents = Vector3.Scale(bladeCollider.size, bladeTransform.lossyScale) * 0.5f;
-        halfExtents = new Vector3(Mathf.Abs(halfExtents.x), Mathf.Abs(halfExtents.y), Mathf.Abs(halfExtents.z));
-
-        if (!hasPreviousBladePose)
-        {
-            previousBladeCenter = bladeCenter;
-            previousBladeRotation = bladeRotation;
-            hasPreviousBladePose = true;
-        }
-
-        // AS PONTAS DA LÂMINA SÃO O QUE MAIS SE MOVE, ENTÃO O NÚMERO DE PASSOS VEM DELAS
-        Vector3 bladeEnd = new Vector3(0, halfExtents.y, 0);
-        float tipTravel = Vector3.Distance(previousBladeCenter + previousBladeRotation * bladeEnd, bladeCenter + bladeRotation * bladeEnd);
-        float baseTravel = Vector3.Distance(previousBladeCenter - previousBladeRotation * bladeEnd, bladeCenter - bladeRotation * bladeEnd);
-        int steps = Mathf.Clamp(Mathf.CeilToInt(Mathf.Max(tipTravel, baseTravel) / sweepStepDistance), 1, maxSweepSteps);
-
-        for (int i = 1; i <= steps; i++)
-        {
-            float t = (float)i / steps;
-            Vector3 center = Vector3.Lerp(previousBladeCenter, bladeCenter, t);
-            Quaternion rotation = Quaternion.Slerp(previousBladeRotation, bladeRotation, t);
-            int hitCount = Physics.OverlapBoxNonAlloc(center, halfExtents, sweepResults, rotation, sweepLayers, QueryTriggerInteraction.Ignore);
-
-            for (int j = 0; j < hitCount; j++)
-            {
-                TryDamageCollider(sweepResults[j]);
-            }
-        }
-
-        previousBladeCenter = bladeCenter;
-        previousBladeRotation = bladeRotation;
-    }
-
-    public override void EnableDamageCollider()
-    {
-        base.EnableDamageCollider();
-
-        hasPreviousBladePose = false;
     }
 
     protected override void OnTriggerEnter(Collider other)
@@ -124,6 +52,14 @@ public class MeleeWeaponDamageCollider : DamageCollider
             DamageTarget(damageTarget);
         }
     }
+
+    protected override void GetBlockingDotValue(CharacterManager damageTarget)
+    {
+        directionFromAttackToDamageTarget = characterCausingDamage.transform.position - damageTarget.transform.position;
+        dotValueFromAttackToDamageTarget = Vector3.Dot(directionFromAttackToDamageTarget, damageTarget.transform.forward);
+    }
+
+   
 
     protected override void DamageTarget(CharacterManager damageTarget)
     {
