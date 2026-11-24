@@ -9,7 +9,8 @@ public class EventTriggerBossFight : MonoBehaviour
 
         if (boss != null)
         {
-            boss.WakeBoss();
+            PlayerManager player = other.GetComponentInParent<PlayerManager>();
+            boss.WakeBoss(player);
         }
     }
 }

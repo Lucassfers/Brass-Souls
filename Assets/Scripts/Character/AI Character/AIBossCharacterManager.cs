@@ -163,7 +163,7 @@ public class AIBossCharacterManager : AICharacterManager
         // DESATIVA O CHARACTER
     }
 
-    public void WakeBoss()
+    public void WakeBoss(CharacterManager target = null)
     {
         if (IsOwner)
         {
@@ -175,6 +175,10 @@ public class AIBossCharacterManager : AICharacterManager
             bossFightIsActive.Value = true;
             hasBeenAwakened.Value = true;
             currentState = idle;
+
+            // O gatilho fica longe do boss (fora do detectionRadius); quem entrou na arena vira o alvo.
+            if (target != null && !target.isDead.Value)
+                characterCombatManager.SetTarget(target);
 
             if (!WorldSaveGameManager.instance.currentCharacterData.bossesAwakened.ContainsKey(bossID))
             {
