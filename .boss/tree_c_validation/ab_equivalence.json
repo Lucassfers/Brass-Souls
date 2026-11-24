@@ -1,0 +1,10 @@
+{
+  "A": {
+    "trunk": "b3f48ad7b88bf130da6b0f35baf103b7e84510fd6cc39eca17e46229fb47ae62",
+    "leaves": "236277726eb517288305609a56787001389468e7e371c0b561ddead1c68157df"
+  },
+  "B": {
+    "trunk": "832fd18a7a0bbca2f563a335d0502a51cec7e1c57aa23d8f501b21d4daa9c785",
+    "leaves": "44273f6ffd6b894b04c3c20ff969be435cc937856045e131ddc4067a73a2fa5b"
+  }
+}
