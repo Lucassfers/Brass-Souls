@@ -15,18 +15,18 @@ RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 10
   m_Fog: 1
-  m_FogColor: {r: 0.7, g: 0.82, b: 0.94, a: 1}
+  m_FogColor: {r: 0.06, g: 0.08, b: 0.15, a: 1}
   m_FogMode: 2
-  m_FogDensity: 0.0055
+  m_FogDensity: 0.0058
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
-  m_AmbientSkyColor: {r: 0.5, g: 0.62, b: 0.86, a: 1}
-  m_AmbientEquatorColor: {r: 0.52, g: 0.58, b: 0.64, a: 1}
-  m_AmbientGroundColor: {r: 0.34, g: 0.36, b: 0.3, a: 1}
+  m_AmbientSkyColor: {r: 0.16, g: 0.21, b: 0.38, a: 1}
+  m_AmbientEquatorColor: {r: 0.1, g: 0.12, b: 0.22, a: 1}
+  m_AmbientGroundColor: {r: 0.05, g: 0.06, b: 0.09, a: 1}
   m_AmbientIntensity: 1
   m_AmbientMode: 1
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 2100000, guid: 9d10932da1becc848b635d24ff12a011, type: 2}
+  m_SkyboxMaterial: {fileID: 2100000, guid: 9a006ed08229ecd4193071f3c5d6003a, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -14200,22 +14200,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7239546197920671061, guid: 91ac07f5a44d5a944b984ebb314ee724, type: 3}
-      propertyPath: weapons.Array.size
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 7239546197920671061, guid: 91ac07f5a44d5a944b984ebb314ee724, type: 3}
-      propertyPath: 'weapons.Array.data[0]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 3c7021346d2bcd4419dd3ca4dc7bea2b, type: 2}
-    - target: {fileID: 7239546197920671061, guid: 91ac07f5a44d5a944b984ebb314ee724, type: 3}
-      propertyPath: 'weapons.Array.data[1]'
-      value: 
-      objectReference: {fileID: 11400000, guid: b380a3245107f1047a4c4e0c6fde6758, type: 2}
-    - target: {fileID: 7239546197920671061, guid: 91ac07f5a44d5a944b984ebb314ee724, type: 3}
-      propertyPath: 'weapons.Array.data[2]'
-      value: 
-      objectReference: {fileID: 11400000, guid: ce4a35fbcc6125549a30a9085099894a, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
