@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using BrassSouls.UI;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -20,13 +21,21 @@ public class StoryUI : MonoBehaviour
     [SerializeField] Color textColor = new Color32(214, 207, 184, 255);
     [SerializeField] Color speakerColor = new Color32(232, 201, 140, 255);
     [SerializeField] int sortingOrder = 90;
+    [SerializeField] float charactersPerSecond = 40f;
+    [SerializeField] BrassUIPalette palette;
+    [SerializeField] AudioClip letterTick;
+    [SerializeField, Range(0, 1)] float letterTickVolume = .5f;
 
     public bool IsPlayingCard { get; private set; }
     public bool IsPlayingSubtitles { get; private set; }
 
-    CanvasGroup cardGroup, cardLettering, subtitleGroup;
+    CanvasGroup cardGroup, cardLettering, subtitleGroup, textGroup;
     TextMeshProUGUI cardText, speakerText, subtitleText;
     RectTransform canvasRect;
+    RectTransform subtitles;
+    BrassGraphic leftRule, rightRule, leftDiamond, rightDiamond, ornament;
+    Color nameColor, metalColor, bandColor, letterGlow;
+    AudioSource letterAudio;
     Coroutine cardRoutine, subtitleRoutine;
     float cardStarted;
     bool skipCard;
@@ -34,6 +43,14 @@ public class StoryUI : MonoBehaviour
     void Awake()
     {
         instance = this;
+        nameColor = palette ? palette.highlight : speakerColor;
+        metalColor = palette ? palette.metal : BrassUIPalette.WithAlpha(speakerColor * .75f, 1);
+        bandColor = palette ? palette.ink : Color.black;
+        letterGlow = Color.Lerp(palette ? palette.highlight : speakerColor, Color.white, .35f);
+        if (palette) textColor = palette.text;
+        letterAudio = gameObject.AddComponent<AudioSource>();
+        letterAudio.playOnAwake = false;
+        letterAudio.spatialBlend = 0;
         GameObject canvasObject = new GameObject("Story Canvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
         canvasObject.transform.SetParent(transform, false);
         canvasRect = canvasObject.GetComponent<RectTransform>();
@@ -45,14 +62,34 @@ public class StoryUI : MonoBehaviour
         scaler.referenceResolution = new Vector2(1920, 1080);
         scaler.matchWidthOrHeight = 1;
 
-        RectTransform subtitles = CreateRect("Subtitles", canvasRect, new Vector2(.22f, .03f), new Vector2(.78f, .18f));
+        subtitles = CreateRect("Subtitles", canvasRect, new Vector2(.5f, 0), new Vector2(.5f, 0));
+        subtitles.pivot = new Vector2(.5f, 0);
+        subtitles.sizeDelta = new Vector2(1240, 230);
+        subtitles.anchoredPosition = new Vector2(0, 24);
         subtitleGroup = AddGroup(subtitles);
-        AddBackground(subtitles, new Color(0, 0, 0, .55f));
-        speakerText = CreateText("Speaker", subtitles, 24, speakerColor, new Vector2(.03f, .74f), new Vector2(.97f, .97f));
-        subtitleText = CreateText("Text", subtitles, 30, textColor, new Vector2(.03f, .06f), new Vector2(.97f, .74f));
+        BrassGraphic band = CreateRect("Band", subtitles, Vector2.zero, Vector2.one).gameObject.AddComponent<BrassGraphic>();
+        band.shape = BrassGraphic.Shape.Band;
+        band.color = BrassUIPalette.WithAlpha(bandColor, .92f);
+        band.raycastTarget = false;
+        speakerText = CreateText("Speaker", subtitles, 20, nameColor, new Vector2(.5f, 0), new Vector2(.5f, 0));
+        speakerText.rectTransform.sizeDelta = new Vector2(700, 32);
+        speakerText.rectTransform.anchoredPosition = new Vector2(0, 172);
+        speakerText.characterSpacing = 6;
+        speakerText.textWrappingMode = TextWrappingModes.NoWrap;
+        leftRule = CreateDecoration("Left Rule", BrassGraphic.Shape.Fade, new Vector2(220, 1), BrassUIPalette.WithAlpha(metalColor, .9f));
+        rightRule = CreateDecoration("Right Rule", BrassGraphic.Shape.Fade, new Vector2(220, 1), BrassUIPalette.WithAlpha(metalColor, .9f));
+        leftRule.rectTransform.pivot = rightRule.rectTransform.pivot = new Vector2(0, .5f);
+        leftDiamond = CreateDecoration("Left Diamond", BrassGraphic.Shape.Diamond, new Vector2(7, 7), metalColor);
+        rightDiamond = CreateDecoration("Right Diamond", BrassGraphic.Shape.Diamond, new Vector2(7, 7), metalColor);
+        ornament = CreateDecoration("Ornament", BrassGraphic.Shape.Ornament, new Vector2(260, 20), metalColor);
+        subtitleText = CreateText("Text", subtitles, 28, textColor, new Vector2(.5f, 0), new Vector2(.5f, 0));
+        subtitleText.rectTransform.pivot = new Vector2(.5f, 0);
+        subtitleText.rectTransform.sizeDelta = new Vector2(960, 124);
+        subtitleText.rectTransform.anchoredPosition = new Vector2(0, 26);
         subtitleText.enableAutoSizing = true;
         subtitleText.fontSizeMin = 22;
-        subtitleText.fontSizeMax = 30;
+        subtitleText.fontSizeMax = 28;
+        textGroup = AddGroup(subtitleText.rectTransform);
 
         RectTransform card = CreateRect("Card", canvasRect, Vector2.zero, Vector2.one);
         cardGroup = AddGroup(card);
@@ -121,7 +158,8 @@ public class StoryUI : MonoBehaviour
     IEnumerator CardLine(string line)
     {
         cardText.text = line ?? "";
-        yield return CardFade(cardLettering, 1, .6f);
+        cardLettering.alpha = 1;
+        yield return Reveal(cardText, () => skipCard, false);
         float remaining = Mathf.Max(3.2f, 1.5f + .045f * cardText.text.Length);
         while (remaining > 0 && !skipCard)
         {
@@ -149,40 +187,189 @@ public class StoryUI : MonoBehaviour
     {
         if (subtitleRoutine != null) StopCoroutine(subtitleRoutine);
         subtitleGroup.alpha = 0;
+        subtitles.anchoredPosition = new Vector2(0, 24);
         IsPlayingSubtitles = lines != null && lines.Count > 0;
         subtitleRoutine = IsPlayingSubtitles ? StartCoroutine(SubtitleSequence(lines)) : null;
     }
 
     IEnumerator SubtitleSequence(IList<StoryLine> lines)
     {
+        bool first = true;
+        string previousSpeaker = null;
         foreach (StoryLine line in lines)
         {
             while (IsPlayingCard) yield return null;
-            speakerText.text = line.speaker ?? "";
-            speakerText.gameObject.SetActive(!string.IsNullOrEmpty(line.speaker));
+            if (!first)
+                yield return SubtitleStep(.18f, t => textGroup.alpha = 1 - t);
+            string speaker = (line.speaker ?? "").ToUpperInvariant();
+            bool speakerChanged = first || speaker != previousSpeaker;
+            if (speakerChanged) SetSpeaker(speaker);
             subtitleText.text = line.text ?? "";
-            yield return SubtitleStep(.25f, 0, 1);
+            textGroup.alpha = 0;
+            if (first)
+                yield return SubtitleStep(.3f, t =>
+                {
+                    subtitleGroup.alpha = t;
+                    subtitles.anchoredPosition = new Vector2(0, Mathf.Lerp(14, 24, t));
+                });
+            textGroup.alpha = 1;
+            // Advance both iterators here so replacing this sequence also stops its header animation.
+            IEnumerator reveal = Reveal(subtitleText, () => false, true);
+            IEnumerator header = speakerChanged ? AnimateSpeaker() : null;
+            bool revealing = true, animating = header != null;
+            while (revealing || animating)
+            {
+                if (revealing) revealing = reveal.MoveNext();
+                if (animating) animating = header.MoveNext();
+                if (revealing || animating) yield return null;
+            }
             float hold = line.seconds > 0 ? line.seconds : Mathf.Clamp(2 + .055f * subtitleText.text.Length, 3, 9);
-            yield return SubtitleStep(hold, 1, 1);
-            yield return SubtitleStep(.25f, 1, 0);
+            yield return SubtitleStep(hold, null);
+            previousSpeaker = speaker;
+            first = false;
         }
+        yield return SubtitleStep(.35f, t =>
+        {
+            subtitleGroup.alpha = 1 - t;
+            subtitles.anchoredPosition = new Vector2(0, Mathf.Lerp(24, 18, t));
+        });
         subtitleGroup.alpha = 0;
+        subtitles.anchoredPosition = new Vector2(0, 24);
         IsPlayingSubtitles = false;
         subtitleRoutine = null;
     }
 
-    IEnumerator SubtitleStep(float duration, float from, float to)
+    void SetSpeaker(string speaker)
+    {
+        bool named = !string.IsNullOrEmpty(speaker);
+        speakerText.text = speaker;
+        speakerText.gameObject.SetActive(named);
+        leftRule.gameObject.SetActive(named);
+        rightRule.gameObject.SetActive(named);
+        leftDiamond.gameObject.SetActive(named);
+        rightDiamond.gameObject.SetActive(named);
+        ornament.gameObject.SetActive(!named);
+        speakerText.characterSpacing = 6;
+        float halfWidth = speakerText.GetPreferredValues(speaker).x / 2;
+        leftRule.rectTransform.anchoredPosition = new Vector2(-(halfWidth + 22), 172);
+        rightRule.rectTransform.anchoredPosition = new Vector2(halfWidth + 22, 172);
+        leftDiamond.rectTransform.anchoredPosition = new Vector2(-(halfWidth + 13), 172);
+        rightDiamond.rectTransform.anchoredPosition = new Vector2(halfWidth + 13, 172);
+        ApplySpeakerAnimation(0);
+    }
+
+    IEnumerator AnimateSpeaker()
+    {
+        return SubtitleStep(.58f, t => ApplySpeakerAnimation(t * .58f), false);
+    }
+
+    void ApplySpeakerAnimation(float elapsed)
+    {
+        float nameAlpha = EaseOutCubic(Mathf.Clamp01(elapsed / .45f));
+        speakerText.color = BrassUIPalette.WithAlpha(nameColor, nameColor.a * nameAlpha);
+        speakerText.characterSpacing = Mathf.Lerp(16, 6, nameAlpha);
+        leftDiamond.color = rightDiamond.color = BrassUIPalette.WithAlpha(metalColor, metalColor.a * nameAlpha);
+        float scale = EaseOutCubic(Mathf.Clamp01((elapsed - .08f) / .5f));
+        leftRule.rectTransform.localScale = new Vector3(-scale, 1, 1);
+        rightRule.rectTransform.localScale = new Vector3(scale, 1, 1);
+        ornament.rectTransform.localScale = new Vector3(EaseOutCubic(Mathf.Clamp01(elapsed / .5f)), 1, 1);
+    }
+
+    IEnumerator Reveal(TextMeshProUGUI text, System.Func<bool> stop, bool pauseDuringCard)
+    {
+        text.ForceMeshUpdate(true);
+        int characterCount = text.textInfo.characterCount;
+        float[] starts = new float[characterCount];
+        float scheduled = 0;
+        for (int i = 0; i < characterCount; i++)
+        {
+            starts[i] = scheduled;
+            scheduled += 1 / Mathf.Max(.01f, charactersPerSecond);
+            if (i + 1 == characterCount || char.IsWhiteSpace(text.textInfo.characterInfo[i + 1].character))
+            {
+                switch (text.textInfo.characterInfo[i].character)
+                {
+                    case ',': case ';': case ':': scheduled += .12f; break;
+                    case '.': case '!': case '?': case '…': scheduled += .32f; break;
+                    case '—': scheduled += .18f; break;
+                }
+            }
+        }
+        float elapsed = 0;
+        float duration = characterCount > 0 ? starts[characterCount - 1] + .45f : 0;
+        int nextSound = 0, letterCount = 0;
+        while (elapsed < duration && !stop())
+        {
+            text.ForceMeshUpdate(true);
+            for (int i = 0; i < characterCount; i++)
+            {
+                TMP_CharacterInfo character = text.textInfo.characterInfo[i];
+                if (!character.isVisible) continue;
+                float progress = EaseOutCubic(Mathf.Clamp01((elapsed - starts[i]) / .22f));
+                float cooling = Mathf.Clamp01((elapsed - starts[i]) / .45f);
+                TMP_MeshInfo mesh = text.textInfo.meshInfo[character.materialReferenceIndex];
+                for (int j = 0; j < 4; j++)
+                {
+                    int vertex = character.vertexIndex + j;
+                    Color32 original = mesh.colors32[vertex];
+                    Color32 tint = Color32.Lerp((Color32)letterGlow, original, cooling);
+                    tint.a = (byte)(original.a * progress);
+                    mesh.colors32[vertex] = tint;
+                    mesh.vertices[vertex] += new Vector3(0, -7 * (1 - progress), 0);
+                }
+            }
+            text.UpdateVertexData(TMP_VertexDataUpdateFlags.Colors32 | TMP_VertexDataUpdateFlags.Vertices);
+            if (!pauseDuringCard || !IsPlayingCard)
+            {
+                while (nextSound < characterCount && starts[nextSound] <= elapsed)
+                {
+                    TMP_CharacterInfo character = text.textInfo.characterInfo[nextSound++];
+                    if (!character.isVisible || char.IsWhiteSpace(character.character)) continue;
+                    letterCount++;
+                    if (letterCount % 2 == 0 && letterTick)
+                    {
+                        letterAudio.pitch = Random.Range(.92f, 1.08f);
+                        letterAudio.PlayOneShot(letterTick, letterTickVolume);
+                    }
+                }
+            }
+            yield return null;
+            if (!pauseDuringCard || !IsPlayingCard) elapsed += Time.unscaledDeltaTime;
+        }
+        text.ForceMeshUpdate(true);
+    }
+
+    static float EaseOutCubic(float t)
+    {
+        return 1 - (1 - t) * (1 - t) * (1 - t);
+    }
+
+    IEnumerator SubtitleStep(float duration, System.Action<float> apply, bool ease = true)
     {
         float elapsed = 0;
         while (elapsed < duration)
         {
             // Cartões suspendem também o relógio da legenda.
             while (IsPlayingCard) yield return null;
-            subtitleGroup.alpha = Mathf.Lerp(from, to, elapsed / duration);
+            float progress = elapsed / duration;
+            apply?.Invoke(ease ? EaseOutCubic(progress) : progress);
             yield return null;
             if (!IsPlayingCard) elapsed += Time.unscaledDeltaTime;
         }
-        subtitleGroup.alpha = to;
+        while (IsPlayingCard) yield return null;
+        apply?.Invoke(1);
+    }
+
+    BrassGraphic CreateDecoration(string objectName, BrassGraphic.Shape shape, Vector2 size, Color color)
+    {
+        RectTransform rect = CreateRect(objectName, subtitles, new Vector2(.5f, 0), new Vector2(.5f, 0));
+        rect.sizeDelta = size;
+        rect.anchoredPosition = new Vector2(0, 172);
+        BrassGraphic graphic = rect.gameObject.AddComponent<BrassGraphic>();
+        graphic.shape = shape;
+        graphic.color = color;
+        graphic.raycastTarget = false;
+        return graphic;
     }
 
     RectTransform CreateRect(string objectName, Transform parent, Vector2 min, Vector2 max)

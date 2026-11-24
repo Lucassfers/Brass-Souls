@@ -9,7 +9,7 @@ namespace BrassSouls.UI
     public sealed class BrassGraphic : MaskableGraphic
     {
         // Keep serialized IDs so existing menu prefabs retain their original appearance.
-        public enum Shape { Rule = 2, Atmosphere = 5, Panel = 6, Ornament = 7, Diamond = 8, Fade = 9, Glow = 10 }
+        public enum Shape { Rule = 2, Atmosphere = 5, Panel = 6, Ornament = 7, Diamond = 8, Fade = 9, Glow = 10, Band = 11 }
         public Shape shape = Shape.Panel;
         [Tooltip("Atmosphere only: colour at the rim. The graphic colour is the halo centre.")]
         public Color edge = new Color(.008f, .011f, .013f, 1);
@@ -61,6 +61,19 @@ namespace BrassSouls.UI
                 return;
             }
             Color fade = new Color(brass.r, brass.g, brass.b, 0);
+            if (shape == Shape.Band)
+            {
+                // Solid centre with a transparent feather along all four edges.
+                float[] xs = { r.xMin, r.xMin + .22f * r.width, r.xMax - .22f * r.width, r.xMax };
+                float[] ys = { r.yMin, r.yMin + .18f * r.height, r.yMax - .18f * r.height, r.yMax };
+                for (int x = 0; x < 3; x++)
+                    for (int y = 0; y < 3; y++)
+                        Corners(vh, new Vector2(xs[x], ys[y]), new Vector2(xs[x], ys[y + 1]),
+                            new Vector2(xs[x + 1], ys[y + 1]), new Vector2(xs[x + 1], ys[y]),
+                            x > 0 && y > 0 ? brass : fade, x > 0 && y < 2 ? brass : fade,
+                            x < 2 && y < 2 ? brass : fade, x < 2 && y > 0 ? brass : fade);
+                return;
+            }
             if (shape == Shape.Fade)
             {
                 Quad(vh, r.xMin, r.yMin, r.xMax, r.yMax, brass, fade);

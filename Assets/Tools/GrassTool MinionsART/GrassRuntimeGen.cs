@@ -18,6 +18,10 @@ public class GrassRuntimeGen : MonoBehaviour
     // BRASS SOULS: a semente fixa reproduz a grama entre clientes.
     [SerializeField] int seed = 12345;
 
+    // BRASS SOULS: caixas (posição/rotação/escala do Transform = caixa de 1 m escalada)
+    // onde a grama de runtime não nasce, ex.: lajes do portão da arena.
+    [SerializeField] Transform[] areasSemGrama;
+
     NativeArray<float> sizes;
     NativeArray<float> cumulativeSizes;
     NativeArray<float> total;
@@ -173,6 +177,8 @@ public class GrassRuntimeGen : MonoBehaviour
                 {
                     valid = false;
                 }
+                if (EstaEmAreaSemGrama(newData.position, areasSemGrama))
+                    valid = false;
                 // Limite de inclinação
 
                 Vector3 worldNormal = selection.transform.TransformDirection(normals[0]);
@@ -234,7 +240,7 @@ public class GrassRuntimeGen : MonoBehaviour
                 bool valid = true;
                 Vector3 newPoint = default;
                 Vector3 newNormal = default;
-                GetRandomPointOnTerrain(localToWorld, terrain, terrainData.size, ref newPoint, ref newNormal, out int terrainx, out int terrainz);
+                GetRandomPointOnTerrain(localToWorld, terrain, terrainData.size, ref newPoint, ref newNormal, out float fx, out float fz);
                 newData.position = newPoint;
 
                 // BRASS SOULS: máscara vazia dispensa física; CheckBox evita alocações.
@@ -245,12 +251,16 @@ public class GrassRuntimeGen : MonoBehaviour
                 }
 
 
+                if (EstaEmAreaSemGrama(newData.position, areasSemGrama))
+                    valid = false;
+
                 float getFadeMap = 0;
                 // Camadas do Terrain
                 for (int i = 0; i < maps.GetLength(2); i++)
                 {
-                    getFadeMap += System.Convert.ToInt32(toolSettings.layerFading[i]) * maps[terrainz, terrainx, i];
-                    if (maps[terrainz, terrainx, i] > toolSettings.layerBlocking[i])
+                    float layerValue = SampleTerrainLayer(maps, fx, fz, i);
+                    getFadeMap += System.Convert.ToInt32(toolSettings.layerFading[i]) * layerValue;
+                    if (layerValue > toolSettings.layerBlocking[i])
                     {
                         valid = false;
                     }
@@ -276,6 +286,33 @@ public class GrassRuntimeGen : MonoBehaviour
 
     }
 
+    // BRASS SOULS: recorte por caixas orientadas, sem consumir Random.
+    static bool EstaEmAreaSemGrama(Vector3 ponto, Transform[] areas)
+    {
+        if (areas == null) return false;
+        foreach (Transform area in areas)
+        {
+            if (area == null) continue;
+            Vector3 local = area.InverseTransformPoint(ponto);
+            if (Mathf.Abs(local.x) <= 0.5f && Mathf.Abs(local.y) <= 0.5f && Mathf.Abs(local.z) <= 0.5f)
+                return true;
+        }
+        return false;
+    }
+
+    void OnDrawGizmosSelected()
+    {
+        if (areasSemGrama == null) return;
+        Matrix4x4 matrix = Gizmos.matrix;
+        foreach (Transform area in areasSemGrama)
+        {
+            if (area == null) continue;
+            Gizmos.matrix = area.localToWorldMatrix;
+            Gizmos.DrawWireCube(Vector3.zero, Vector3.one);
+        }
+        Gizmos.matrix = matrix;
+    }
+
     void RebuildMesh()
     {
 
@@ -291,7 +328,18 @@ public class GrassRuntimeGen : MonoBehaviour
         return color;
     }
 
-    void GetRandomPointOnTerrain(Matrix4x4 localToWorld, Terrain terrain, Vector3 size, ref Vector3 point, ref Vector3 normal, out int terrainx, out int terrainz)
+    static float SampleTerrainLayer(float[,,] maps, float fx, float fz, int layer)
+    {
+        int x0 = Mathf.FloorToInt(fx);
+        int z0 = Mathf.FloorToInt(fz);
+        int x1 = Mathf.Min(x0 + 1, maps.GetLength(1) - 1);
+        int z1 = Mathf.Min(z0 + 1, maps.GetLength(0) - 1);
+        return Mathf.Lerp(
+            Mathf.Lerp(maps[z0, x0, layer], maps[z0, x1, layer], fx - x0),
+            Mathf.Lerp(maps[z1, x0, layer], maps[z1, x1, layer], fx - x0), fz - z0);
+    }
+
+    void GetRandomPointOnTerrain(Matrix4x4 localToWorld, Terrain terrain, Vector3 size, ref Vector3 point, ref Vector3 normal, out float fx, out float fz)
     {
         point = new Vector3(Random.Range(0, size.x), 0, Random.Range(0, size.z));
         // Coordenadas normalizadas
@@ -299,9 +347,9 @@ public class GrassRuntimeGen : MonoBehaviour
         float pointSizeX = (point.x / size.x);
         float pointSizeZ = (point.z / size.z);
 
-        // BRASS SOULS: limita as bordas e mantém a indexação do alphamap em z/x.
-        terrainx = Mathf.Clamp(Mathf.RoundToInt(pointSizeX * terrain.terrainData.alphamapWidth), 0, terrain.terrainData.alphamapWidth - 1);
-        terrainz = Mathf.Clamp(Mathf.RoundToInt(pointSizeZ * terrain.terrainData.alphamapHeight), 0, terrain.terrainData.alphamapHeight - 1);
+        // BRASS SOULS: bilinear alinhado ao Terrain deixa o corte da grama seguir a borda pintada abaixo de um texel.
+        fx = Mathf.Clamp(pointSizeX * (terrain.terrainData.alphamapWidth - 1), 0, terrain.terrainData.alphamapWidth - 1);
+        fz = Mathf.Clamp(pointSizeZ * (terrain.terrainData.alphamapHeight - 1), 0, terrain.terrainData.alphamapHeight - 1);
 
         normal = terrain.terrainData.GetInterpolatedNormal(pointSizeX, pointSizeZ);
         point = localToWorld.MultiplyPoint3x4(point);

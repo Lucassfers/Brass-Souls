@@ -221,6 +221,8 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
         playerNetworkManager.characterName.Value = currentCharacterData.characterName;
         Vector3 myPosition = new Vector3(currentCharacterData.xPosition, currentCharacterData.yPosition, currentCharacterData.zPosition);
         transform.position = myPosition;
+        // O prefab fica girado 180° para aparecer de frente na tela de título; no mundo o jogador começa olhando para +Z, como a câmera.
+        transform.rotation = Quaternion.identity;
 
         playerNetworkManager.vitality.Value = currentCharacterData.vitality;
         playerNetworkManager.endurance.Value = currentCharacterData.endurance;

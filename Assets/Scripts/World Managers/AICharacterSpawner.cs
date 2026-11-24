@@ -7,6 +7,9 @@ public class AICharacterSpawner : MonoBehaviour
     [SerializeField] GameObject characterGameObject;
     [SerializeField] GameObject instantiatedGameObject;
 
+    [Header("Drop")]
+    [SerializeField] GameObject dropAoMorrer;   // prefab de rede largado quando este inimigo morre (ex.: a lanterna do acendedor)
+
     private void Awake()
     {
     }
@@ -25,7 +28,9 @@ public class AICharacterSpawner : MonoBehaviour
             instantiatedGameObject.transform.position = transform.position;
             instantiatedGameObject.transform.rotation = transform.rotation;
             instantiatedGameObject.GetComponent<NetworkObject>().Spawn();
-            WorldAIManager.instance.AddCharacterToSpawnedCharactersList(instantiatedGameObject.GetComponent<AICharacterManager>());
+            AICharacterManager aiCharacter = instantiatedGameObject.GetComponent<AICharacterManager>();
+            aiCharacter.dropAoMorrer = dropAoMorrer;
+            WorldAIManager.instance.AddCharacterToSpawnedCharactersList(aiCharacter);
         }
     }
 }

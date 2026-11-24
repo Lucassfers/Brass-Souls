@@ -3,7 +3,12 @@ guid: 592ca6ccd85132b4186a553bca375523
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_Feixe
+    second: {fileID: 2100000, guid: 0ff3f19ec430454d867a8a80e754877f, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
