@@ -43,5 +43,6 @@ MonoBehaviour:
   lightAttackStaminaCostMultiplier: 1
   oh_M1_Action: {fileID: 0}
   oh_M1Heavy_Action: {fileID: 0}
+  oh_M2_Action: {fileID: 11400000, guid: 84974dfd916094c4e9f573a65176da42, type: 2}
   BrassSoulsAction: {fileID: 11400000, guid: 38929bb4bdb6c9d4db8a857bebc03b0a, type: 2}
   swordSwingSounds: []

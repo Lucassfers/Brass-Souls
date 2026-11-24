@@ -146,6 +146,9 @@ public class PlayerInputManager : MonoBehaviour
             playerControls.PlayerActions.M2.performed += i => M2_Input = true;
             playerControls.PlayerActions.M2.canceled += i =>
             {
+                // CLIQUE RÁPIDO: SOLTOU ANTES DO UPDATE PROCESSAR O APERTO, ENTÃO DESCARTA PARA O BLOQUEIO NÃO FICAR PRESO
+                M2_Input = false;
+
                 if (player != null && player.IsOwner)
                     player.playerNetworkManager.isBlocking.Value = false;
             };
@@ -553,11 +556,20 @@ public class PlayerInputManager : MonoBehaviour
         {
             M2_Input = false;
 
-            WeaponItem weaponPerformingBrassSouls = player.playerCombatManager.SelectWeaponForBrassSouls();
-            if (weaponPerformingBrassSouls == null || weaponPerformingBrassSouls.BrassSoulsAction == null)
+            // METODO ANTIGO: o Mouse 2 executava o BrassSoulsAction (Parry) da arma da mão esquerda.
+            // WeaponItem weaponPerformingBrassSouls = player.playerCombatManager.SelectWeaponForBrassSouls();
+            // if (weaponPerformingBrassSouls == null || weaponPerformingBrassSouls.BrassSoulsAction == null)
+            //     return;
+            //
+            // weaponPerformingBrassSouls.BrassSoulsAction.AttemptToPerformAction(player);
+
+            // MOUSE 2 (LB) EXECUTA A ACTION DA MÃO ESQUERDA (EX: OFF HAND MELEE ACTION = BLOQUEIO)
+            WeaponItem weapon = player.playerInventoryManager.currentLeftHandWeapon;
+            if (weapon == null || weapon.oh_M2_Action == null)
                 return;
 
-            weaponPerformingBrassSouls.BrassSoulsAction.AttemptToPerformAction(player);
+            player.playerNetworkManager.SetCharacterActionHand(false);
+            player.playerCombatManager.PerformWeaponBasedAction(weapon.oh_M2_Action, weapon);
         }
     }
 

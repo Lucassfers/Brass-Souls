@@ -101,6 +101,7 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
         playerNetworkManager.currentRightHandWeaponID.OnValueChanged += playerNetworkManager.OnCurrentRightHandWeaponIDChange;
         playerNetworkManager.currentLeftHandWeaponID.OnValueChanged += playerNetworkManager.OnCurrentLeftHandWeaponIDChange;
         playerNetworkManager.currentWeaponBeingUsed.OnValueChanged += playerNetworkManager.OnCurrentWeaponBeingUsedIDChange;
+        playerNetworkManager.isBlocking.OnValueChanged += playerNetworkManager.OnIsBlockingChanged;
 
         // FLAGS
         playerNetworkManager.isChargingAttack.OnValueChanged += playerNetworkManager.OnIsChargingAttackChaged;
@@ -231,6 +232,8 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
     {
         playerNetworkManager.OnCurrentRightHandWeaponIDChange(0, playerNetworkManager.currentRightHandWeaponID.Value);
         playerNetworkManager.OnCurrentLeftHandWeaponIDChange(0, playerNetworkManager.currentLeftHandWeaponID.Value);
+        
+        playerNetworkManager.OnIsBlockingChanged(false, playerNetworkManager.isBlocking.Value);
 
         if (playerNetworkManager.isLockedOn.Value)
         {

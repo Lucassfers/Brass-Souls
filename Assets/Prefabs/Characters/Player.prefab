@@ -72698,7 +72698,7 @@ MonoBehaviour:
   weaponInLeftHandSlots:
   - {fileID: 11400000, guid: 3c7021346d2bcd4419dd3ca4dc7bea2b, type: 2}
   - {fileID: 11400000, guid: b380a3245107f1047a4c4e0c6fde6758, type: 2}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: dcf7cc19a8824a33b4e1bc0a713084ec, type: 2}
   leftHandWeaponIndex: 0
 --- !u!114 &-3644200957325024884
 MonoBehaviour:

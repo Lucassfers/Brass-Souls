@@ -61,6 +61,7 @@ public class WeaponItem : Item
     [Header("Actions")]
     public WeaponItemAction oh_M1_Action; // ONE HAND, MOUSE 1
     public WeaponItemAction oh_M1Heavy_Action;
+    public WeaponItemAction oh_M2_Action; // ONE HAND, MOUSE 2
     public BrassSoulsItem BrassSoulsAction; // ONE HAND, MOUSE 2
 
     [Header("Sword Swing Sounds")]

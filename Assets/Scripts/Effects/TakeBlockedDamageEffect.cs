@@ -68,6 +68,7 @@ public class TakeBlockedDamageEffect : InstantCharacterEffect
         }
 
         Debug.Log("ORIGINAL PHYSICAL DAMAGE: " + physicalDamage);
+        
         physicalDamage -= (physicalDamage * (character.characterStatsManager.blockingPhysicalAbsorption / 100));
         magicDamage -= (magicDamage * (character.characterStatsManager.blockingMagicAbsorption / 100));
         fireDamage -= (fireDamage * (character.characterStatsManager.blockingFireAbsorption / 100));
