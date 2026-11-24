@@ -99,6 +99,8 @@ float _MinFadeDist, _MaxFadeDist;
 
 // Uniforms
 uniform float4 _PositionsMoving[100];
+// BRASS SOULS: recebe a altura do segmento vertical de cada interator.
+uniform float4 _InteractorExtras[100];
 uniform float _InteractorsLength;
 uniform float3 _CameraPositionWS;
 
@@ -234,8 +236,12 @@ void Main(uint id : SV_DispatchThreadID)
         float3 offsetWorldPos = sv.positionWS + mul(facingRotationMatrix, float3(0, 0, offset));
         for (int p = 0; p < _InteractorsLength; p++)
         {
-            float3 playerToVertex = offsetWorldPos - _PositionsMoving[p].xyz;
-            float3 directionFromPlayer = normalize(playerToVertex);
+            // BRASS SOULS: usa o ponto mais proximo no segmento dos pes ate a cintura.
+            float3 c = _PositionsMoving[p].xyz;
+            c.y += clamp(offsetWorldPos.y - c.y, 0, _InteractorExtras[p].x);
+            float3 playerToVertex = offsetWorldPos - c;
+            // BRASS SOULS: evita divisao por zero quando a grama coincide com o interator.
+            float3 directionFromPlayer = playerToVertex / max(length(playerToVertex), 1e-4);
             float distanceFromSphere = abs(length(playerToVertex)) + _PositionsMoving[p].w;
 
             float3 baseXZOffset = float3(directionFromPlayer.x, 0, directionFromPlayer.z) * distanceFromSphere;
@@ -243,7 +249,8 @@ void Main(uint id : SV_DispatchThreadID)
             // ALTERAÇÃO BRASS SOULS: mantém a interação apenas no plano horizontal para não afundar a grama.
             float3 sphereDisp = baseXZOffset * _InteractorStrength;
 
-            float3 dis = distance(_PositionsMoving[p].xyz, offsetWorldPos);
+            // BRASS SOULS: calcula a influencia a partir do mesmo segmento vertical.
+            float3 dis = distance(c, offsetWorldPos);
             float3 radius = 1 - saturate(dis / _PositionsMoving[p].w);
             // in world radius based on objects interaction radius
             sphereDisp *= radius;

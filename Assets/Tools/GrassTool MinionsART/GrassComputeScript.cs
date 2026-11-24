@@ -19,8 +19,9 @@ public class GrassComputeScript : MonoBehaviour
     // grass settings to send to the compute shader
     public SO_GrassSettings currentPresets;
 
-    // interactors
-    ShaderInteractor[] interactors;
+    // BRASS SOULS: reutiliza os buffers com o limite de cem interatores do shader.
+    private readonly Vector4[] interactorPositions = new Vector4[100];
+    private readonly Vector4[] interactorExtras = new Vector4[100];
 
     // base data lists
     [SerializeField, HideInInspector]
@@ -423,7 +424,7 @@ public class GrassComputeScript : MonoBehaviour
         {
             m_InstantiatedComputeShader.SetFloat("_MinFadeDist", currentPresets.minFadeDistance);
             m_InstantiatedComputeShader.SetFloat("_MaxFadeDist", currentPresets.maxDrawDistance);
-            interactors = (ShaderInteractor[])FindObjectsOfType(typeof(ShaderInteractor));
+            // BRASS SOULS: os interatores sao consultados no registro a cada quadro.
         }
         else
         {
@@ -479,27 +480,23 @@ public class GrassComputeScript : MonoBehaviour
         // BRASS SOULS: atualiza os segundos das senoides e das rajadas em cada quadro.
         m_InstantiatedComputeShader.SetVector("_Time", new Vector4(Time.time, Time.time, 0f, 0f));
         m_InstantiatedComputeShader.SetMatrix("_LocalToWorld", transform.localToWorldMatrix);
-        if (interactors.Length > 0)
+        // BRASS SOULS: compacta interatores validos, incluindo jogadores que entram durante a partida.
+        int interactorCount = 0;
+        for (int i = 0; i < ShaderInteractor.All.Count && interactorCount < interactorPositions.Length; i++)
         {
-            Vector4[] positions = new Vector4[interactors.Length];
+            ShaderInteractor interactor = ShaderInteractor.All[i];
+            if (interactor == null)
+                continue;
 
-            for (int i = 0; i < interactors.Length; i++)
-            {
-                // ALTERAÇÃO BRASS SOULS: um interator destruído (jogador que saiu da sessão) fica
-                // longe e sem alcance, em vez de lançar exceção a cada quadro.
-                if (interactors[i] == null)
-                {
-                    positions[i] = new Vector4(0f, -10000f, 0f, 0.001f);
-                    continue;
-                }
-
-                positions[i] = new Vector4(interactors[i].transform.position.x, interactors[i].transform.position.y, interactors[i].transform.position.z,
-                interactors[i].radius);
-
-            }
-            m_InstantiatedComputeShader.SetVectorArray(shaderID, positions);
-            m_InstantiatedComputeShader.SetFloat("_InteractorsLength", interactors.Length);
+            Vector3 position = interactor.transform.position;
+            interactorPositions[interactorCount] = new Vector4(position.x, position.y, position.z, interactor.radius);
+            interactorExtras[interactorCount] = new Vector4(interactor.height, 0f, 0f, 0f);
+            interactorCount++;
         }
+        // BRASS SOULS: envia inclusive a contagem zero para nao manter interacoes antigas.
+        m_InstantiatedComputeShader.SetVectorArray(shaderID, interactorPositions);
+        m_InstantiatedComputeShader.SetVectorArray("_InteractorExtras", interactorExtras);
+        m_InstantiatedComputeShader.SetFloat("_InteractorsLength", interactorCount);
         if (m_MainCamera != null)
         {
             m_InstantiatedComputeShader.SetVector("_CameraPositionWS", m_MainCamera.transform.position);
