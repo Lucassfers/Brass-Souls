@@ -14,7 +14,7 @@ public class CharacterStatsManager : MonoBehaviour
     public float blockingMagicAbsorption;
     public float blockingFireAbsorption;
     public float blockingLightningAbsorption;
-    public float blockingHolyAbsorption;
+    public float blockingEterAbsorption;
 
 
     protected virtual void Awake()

@@ -16,7 +16,9 @@ MonoBehaviour:
   itemIcon: {fileID: 0}
   itemDescription: A Sturdy Shield
   itemID: 3
+  weaponClass: 2
   weaponAnimator: {fileID: 22100000, guid: 1e86e82806be7de4cb40900e566f68db, type: 2}
+  weaponModelType: 1
   weaponModel: {fileID: 754089571609035526, guid: c28077cc5d719fb4c8b02d2c8d1573ee, type: 3}
   strengthREQ: 12
   dexREQ: 0
@@ -41,7 +43,7 @@ MonoBehaviour:
   magicBaseDamageAbsorption: 40
   fireBaseDamageAbsorption: 40
   lightningBaseDamageAbsorption: 40
-  holyBaseDamageAbsorption: 40
+  eterBaseDamageAbsorption: 40
   baseStaminaCost: 20
   lightAttackStaminaCostMultiplier: 1
   heavyAttackStaminaCostMultiplier: 1.3

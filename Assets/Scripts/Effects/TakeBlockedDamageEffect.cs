@@ -73,7 +73,7 @@ public class TakeBlockedDamageEffect : InstantCharacterEffect
         magicDamage -= (magicDamage * (character.characterStatsManager.blockingMagicAbsorption / 100));
         fireDamage -= (fireDamage * (character.characterStatsManager.blockingFireAbsorption / 100));
         lightningDamage -= (lightningDamage * (character.characterStatsManager.blockingLightningAbsorption / 100));
-        eterDamage -= (eterDamage * (character.characterStatsManager.blockingHolyAbsorption / 100));
+        eterDamage -= (eterDamage * (character.characterStatsManager.blockingEterAbsorption / 100));
 
         finalDamageDealt = Mathf.RoundToInt(physicalDamage + magicDamage + fireDamage + lightningDamage + eterDamage);
 

@@ -87,6 +87,20 @@ public class PlayerNetworkManager : CharacterNetworkManager
         
     }
 
+    public override void OnIsBlockingChanged(bool oldStatus, bool newStatus)
+    {
+        base.OnIsBlockingChanged(oldStatus, newStatus);
+
+        if (IsOwner)
+        {
+            player.playerStatsManager.blockingPhysicalAbsorption = player.playerCombatManager.currentWeaponBeingUsed.physicalBaseDamageAbsorption;
+            player.playerStatsManager.blockingMagicAbsorption = player.playerCombatManager.currentWeaponBeingUsed.magicBaseDamageAbsorption;
+            player.playerStatsManager.blockingFireAbsorption = player.playerCombatManager.currentWeaponBeingUsed.fireBaseDamageAbsorption;
+            player.playerStatsManager.blockingLightningAbsorption = player.playerCombatManager.currentWeaponBeingUsed.lightningBaseDamageAbsorption;
+            player.playerStatsManager.blockingEterAbsorption = player.playerCombatManager.currentWeaponBeingUsed.eterBaseDamageAbsorption;
+        }
+    }
+
     // ITEM ACTIONS
     [ServerRpc]
     public void NotifyTheServerOfWeaponActionServerRpc(ulong clientID, int actionID, int weaponID)

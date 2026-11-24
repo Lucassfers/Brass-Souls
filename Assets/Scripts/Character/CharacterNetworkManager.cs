@@ -100,7 +100,7 @@ public class CharacterNetworkManager : NetworkBehaviour
         gameObject.SetActive(isActive.Value);
     }
 
-    public void OnIsBlockingChanged(bool oldStatus, bool newStatus)
+    public virtual void OnIsBlockingChanged(bool oldStatus, bool newStatus)
     {
         character.animator.SetBool("isBlocking", isBlocking.Value);
     }

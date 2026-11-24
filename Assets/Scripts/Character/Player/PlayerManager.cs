@@ -36,6 +36,11 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
     {
         base.Update();
 
+        // TROCAR O runtimeAnimatorController (ARMA/ATAQUE) ZERA OS PARÂMETROS: REAPLICA TODO FRAME, EM TODOS OS CLIENTES
+        WeaponItem leftWeapon = playerInventoryManager.currentLeftHandWeapon;
+        animator.SetBool("hasShield", leftWeapon != null && leftWeapon.weaponClass == WeaponClass.MediumShield);
+        animator.SetBool("isBlocking", playerNetworkManager.isBlocking.Value);
+
         if (!IsOwner) return;
 
         // PEGA TODO O MOVIMENTO DO PLAYER AQUI

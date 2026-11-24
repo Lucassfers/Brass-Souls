@@ -6,7 +6,8 @@ public class PlayerEquipmentManager : CharacterEquipmentManager
 {
     PlayerManager player;
     public WeaponModelInstantiationSlot rightHandSlot;
-    public WeaponModelInstantiationSlot leftHandSlot;
+    public WeaponModelInstantiationSlot leftHandWeaponSlot;
+    public WeaponModelInstantiationSlot leftHandShieldSlot;
 
     [SerializeField] WeaponManager rightWeaponManager;
     [SerializeField] WeaponManager leftWeaponManager;
@@ -37,9 +38,13 @@ public class PlayerEquipmentManager : CharacterEquipmentManager
             {
                 rightHandSlot = weaponSlot;
             }
-            else if (weaponSlot.weaponSlot == WeaponModelSlot.LeftHand)
+            else if (weaponSlot.weaponSlot == WeaponModelSlot.LeftHandWeaponSlot)
             {
-                leftHandSlot = weaponSlot;
+                leftHandWeaponSlot = weaponSlot;
+            }
+            else if (weaponSlot.weaponSlot == WeaponModelSlot.LeftHandShieldSlot)
+            {
+                leftHandShieldSlot = weaponSlot;
             }
         }
     }
@@ -83,7 +88,7 @@ public class PlayerEquipmentManager : CharacterEquipmentManager
 
     public void LoadLeftWeapon()
     {
-        leftHandSlot.UnloadWeapon();
+        leftHandWeaponSlot.UnloadWeapon();
         leftHandWeaponModel = null;
         leftWeaponManager = null;
 
@@ -92,7 +97,7 @@ public class PlayerEquipmentManager : CharacterEquipmentManager
             return;
 
         leftHandWeaponModel = Instantiate(weapon.weaponModel);
-        leftHandSlot.LoadWeapon(leftHandWeaponModel);
+        leftHandWeaponSlot.LoadWeapon(leftHandWeaponModel);
         leftWeaponManager = leftHandWeaponModel.GetComponent<WeaponManager>();
         leftWeaponManager.SetWeaponDamage(player, weapon);
     }
