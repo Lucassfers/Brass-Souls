@@ -71935,11 +71935,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7007065603010737039, guid: 8d43d3737bbaf824cb4aa227dfdc7529, type: 3}
       propertyPath: m_Size.y
-      value: 0.86
+      value: 1.1
       objectReference: {fileID: 0}
     - target: {fileID: 7007065603010737039, guid: 8d43d3737bbaf824cb4aa227dfdc7529, type: 3}
       propertyPath: m_Center.y
-      value: 0.52
+      value: 0.4
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 5235060795427823310, guid: 8d43d3737bbaf824cb4aa227dfdc7529, type: 3}

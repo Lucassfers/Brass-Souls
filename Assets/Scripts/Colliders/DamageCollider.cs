@@ -24,10 +24,79 @@ public class DamageCollider : MonoBehaviour
     protected Vector3 directionFromAttackToDamageTarget;
     protected float dotValueFromAttackToDamageTarget;
 
+    [Header("Varredura do Golpe")]
+    // O TRIGGER SOZINHO PERDE GOLPES: A FÍSICA SÓ CHECA A CADA 0.02s E A LÂMINA CHEGA A ANDAR MAIS DE 1 METRO NESSE TEMPO,
+    // ENTÃO ELA PODE ATRAVESSAR O ALVO ENTRE DUAS CHECAGENS (PRINCIPALMENTE COLADO NELE).
+    // ENQUANTO O COLISOR ESTÁ ABERTO, A LÂMINA É VARRIDA ENTRE A POSE DO QUADRO ANTERIOR E A ATUAL.
+    // A VARREDURA TAMBÉM ENXERGA OS COLISORES DO CORPO DO ALVO, QUE NÃO GERAM EVENTO DE TRIGGER POR NÃO TEREM RIGIDBODY
+    [SerializeField] LayerMask sweepLayers = ~0;
+    [SerializeField] float sweepStepDistance = 0.05f;
+    [SerializeField] int maxSweepSteps = 16;
+
+    private bool hasPreviousBladePose = false;
+    private Vector3 previousBladeCenter;
+    private Quaternion previousBladeRotation;
+    private static readonly Collider[] sweepResults = new Collider[32];
+
+    // QUEM EMPUNHA ESTE COLISOR (INIMIGOS); A VARREDURA ENXERGA O PRÓPRIO CORPO DELE
+    private CharacterManager owningCharacter;
+
 
     protected virtual void Awake()
     {
+        owningCharacter = GetComponentInParent<CharacterManager>();
+    }
 
+    private void LateUpdate()
+    {
+        // NO LATEUPDATE O ANIMATOR JÁ POSICIONOU A ARMA NESTE QUADRO
+        BoxCollider bladeCollider = damageCollider as BoxCollider;
+
+        if (bladeCollider == null || !bladeCollider.enabled)
+        {
+            hasPreviousBladePose = false;
+            return;
+        }
+
+        SweepBlade(bladeCollider);
+    }
+
+    private void SweepBlade(BoxCollider bladeCollider)
+    {
+        Transform bladeTransform = bladeCollider.transform;
+        Vector3 bladeCenter = bladeTransform.TransformPoint(bladeCollider.center);
+        Quaternion bladeRotation = bladeTransform.rotation;
+        Vector3 halfExtents = Vector3.Scale(bladeCollider.size, bladeTransform.lossyScale) * 0.5f;
+        halfExtents = new Vector3(Mathf.Abs(halfExtents.x), Mathf.Abs(halfExtents.y), Mathf.Abs(halfExtents.z));
+
+        if (!hasPreviousBladePose)
+        {
+            previousBladeCenter = bladeCenter;
+            previousBladeRotation = bladeRotation;
+            hasPreviousBladePose = true;
+        }
+
+        // AS PONTAS DA LÂMINA SÃO O QUE MAIS SE MOVE, ENTÃO O NÚMERO DE PASSOS VEM DELAS (EIXO LONGO = Y)
+        Vector3 bladeEnd = new Vector3(0, halfExtents.y, 0);
+        float tipTravel = Vector3.Distance(previousBladeCenter + previousBladeRotation * bladeEnd, bladeCenter + bladeRotation * bladeEnd);
+        float baseTravel = Vector3.Distance(previousBladeCenter - previousBladeRotation * bladeEnd, bladeCenter - bladeRotation * bladeEnd);
+        int steps = Mathf.Clamp(Mathf.CeilToInt(Mathf.Max(tipTravel, baseTravel) / sweepStepDistance), 1, maxSweepSteps);
+
+        for (int i = 1; i <= steps; i++)
+        {
+            float t = (float)i / steps;
+            Vector3 center = Vector3.Lerp(previousBladeCenter, bladeCenter, t);
+            Quaternion rotation = Quaternion.Slerp(previousBladeRotation, bladeRotation, t);
+            int hitCount = Physics.OverlapBoxNonAlloc(center, halfExtents, sweepResults, rotation, sweepLayers, QueryTriggerInteraction.Ignore);
+
+            for (int j = 0; j < hitCount; j++)
+            {
+                OnTriggerEnter(sweepResults[j]);
+            }
+        }
+
+        previousBladeCenter = bladeCenter;
+        previousBladeRotation = bladeRotation;
     }
 
     protected virtual void OnTriggerEnter(Collider other)
@@ -36,9 +105,11 @@ public class DamageCollider : MonoBehaviour
 
         if (damageTarget != null)
         {
-            contactPoint = other.gameObject.GetComponent<Collider>().ClosestPointOnBounds(transform.position);
+            // CHECA SE PODEMOS DANO A ESTE ALVO COM BASE NO FOGO AMIGO (TAMBÉM IMPEDE ACERTAR O PRÓPRIO CORPO)
+            if (owningCharacter != null && !WorldUtilityManager.Instance.CanIDamageThisTarget(owningCharacter.characterGroup, damageTarget.characterGroup))
+                return;
 
-            // CHECA SE PODEMOS DANO A ESTE ALVO COM BASE NO FOGO AMIGO
+            contactPoint = other.gameObject.GetComponent<Collider>().ClosestPointOnBounds(transform.position);
 
             // CHECA SE O ALVO ESTÁ BLOQUEANDO
 
@@ -108,6 +179,7 @@ public class DamageCollider : MonoBehaviour
         // SE O ATAQUE ANTERIOR FOI INTERROMPIDO ANTES DE FECHAR O COLISOR, A LISTA AINDA TERIA OS ALVOS DELE
         // E ESTE ATAQUE NÃO CONSEGUIRIA ACERTAR NINGUÉM QUE JÁ TIVESSE SIDO ATINGIDO
         charactersDamaged.Clear();
+        hasPreviousBladePose = false;
         damageCollider.enabled = true;
     }
 

@@ -17,6 +17,6 @@ public class Parry : BrassSoulsItem
         PlayerPerfomingAction.playerStatsManager.blockingMagicAbsorption = weapon.magicBaseDamageAbsorption;
         PlayerPerfomingAction.playerStatsManager.blockingFireAbsorption = weapon.fireBaseDamageAbsorption;
         PlayerPerfomingAction.playerStatsManager.blockingLightningAbsorption = weapon.lightningBaseDamageAbsorption;
-        PlayerPerfomingAction.playerStatsManager.blockingHolyAbsorption = weapon.holyBaseDamageAbsorption;
+        PlayerPerfomingAction.playerStatsManager.blockingEterAbsorption = weapon.eterBaseDamageAbsorption;
     }
 }

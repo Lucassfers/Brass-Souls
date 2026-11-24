@@ -15,9 +15,11 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
     [Header("MOVEMENT SETTINGS")]
     private Vector3 moveDirection;
     private Vector3 targetRotationDirection;
-    [SerializeField] float walkingSpeed = 2;
-    [SerializeField] float runningSpeed = 5;
-    [SerializeField] float sprintingSpeed = 6.5f;
+    // VELOCIDADES IGUAIS AOS PÉS DAS ANIMAÇÕES (core_oh_walk 1.35, run 3.78, sprint 5.32 x 1.07); SPRINT ~1.5x A CORRIDA COMO NO ELDEN RING
+    [SerializeField] float walkingSpeed = 1.35f;
+    [SerializeField] float runningSpeed = 3.8f;
+    [SerializeField] float sprintingSpeed = 5.7f;
+    [SerializeField] float blockingSpeed = 1.25f; // GUARDA ANDANDO (straight_sword_off_walk_guard 1.23)
     [SerializeField] float rotationSpeed = 15;
     [SerializeField] float sprintingStaminaCost = 2;
 
@@ -131,7 +133,14 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
         moveDirection = PlayerCamera.instance.transform.forward * verticalMovement;
         moveDirection = moveDirection + PlayerCamera.instance.transform.right * horizontalMovement;
         moveDirection.Normalize(); // Isso é para evitar que o player se mova mais rápido quando ele estiver se movendo na diagonal, porque a soma dos vetores forward e right pode resultar em um vetor com magnitude maior que 1
-        moveDirection.y = 0; // Isso é para evitar que o player se mova para cima ou para baixo quando a câmera estiver inclinada para cima ou para baixo 
+        moveDirection.y = 0; // Isso é para evitar que o player se mova para cima ou para baixo quando a câmera estiver inclinada para cima ou para baixo
+
+        // DE GUARDA SÓ DÁ PARA ANDAR, COMO NO ELDEN RING (A ÁRVORE DE BLOQUEIO SÓ TEM A CAMINHADA DE GUARDA)
+        if (player.playerNetworkManager.isBlocking.Value)
+        {
+            player.characterController.Move(moveDirection * blockingSpeed * Time.deltaTime);
+            return;
+        }
 
         if (player.playerNetworkManager.isSprinting.Value)
         {
@@ -264,7 +273,7 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
             player.playerNetworkManager.isSprinting.Value = false;
         }
 
-        if (player.playerNetworkManager.currentStamina.Value <= 0)
+        if (player.playerNetworkManager.currentStamina.Value <= 0 || player.playerNetworkManager.isBlocking.Value)
         {
             player.playerNetworkManager.isSprinting.Value = false;
             return;

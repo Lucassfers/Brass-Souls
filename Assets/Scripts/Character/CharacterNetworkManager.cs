@@ -100,6 +100,11 @@ public class CharacterNetworkManager : NetworkBehaviour
         gameObject.SetActive(isActive.Value);
     }
 
+    public virtual void OnIsBlockingChanged(bool oldStatus, bool newStatus)
+    {
+        character.animator.SetBool("isBlocking", isBlocking.Value);
+    }
+
     // UM SERVER RPC É UMA FUNÇÃO QUE PODE SER CHAMADA PELO CLIENTE PARA EXECUTAR NO SERVIDOR (NO NOSSO CASO O HOST)
     [ServerRpc]
     public void NotifyTheServerOFActionAnimationServerRpc(ulong clientID, string animationID, bool applyRootMotion)
