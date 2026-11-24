@@ -24,6 +24,7 @@ public class NetworkObjectSpawner : MonoBehaviour
             instantiatedGameObject = Instantiate(networkGameObject);
             instantiatedGameObject.transform.position = transform.position;
             instantiatedGameObject.transform.rotation = transform.rotation;
+            instantiatedGameObject.transform.localScale = transform.localScale;   // o Netcode replica a escala no spawn
             instantiatedGameObject.GetComponent<NetworkObject>().Spawn();
         }
     }

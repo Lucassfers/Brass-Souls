@@ -1,10 +1,14 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
+using Unity.Netcode;
 
 public class AICharacterManager : CharacterManager
 {
     [Header("Character Name")]
     public string characterName = "";
+
+    [HideInInspector] public GameObject dropAoMorrer;   // definido pelo AICharacterSpawner
 
     [Header("Stats")]
     // O INSPECTOR DO NETCODE NÃO SALVA O VALOR DE UMA NetworkVariable NO PREFAB, ENTÃO A VIDA DA IA É DEFINIDA AQUI
@@ -62,6 +66,17 @@ public class AICharacterManager : CharacterManager
         base.OnNetworkDespawn();
 
         aiCharacterNetworkManager.currentHealth.OnValueChanged -= aiCharacterNetworkManager.CheckHP;
+    }
+
+    public override IEnumerator ProcessDeathEvent(bool manuallySelectDeathAnimation = false)
+    {
+        if (IsServer && !isDead.Value && dropAoMorrer != null)
+        {
+            GameObject drop = Instantiate(dropAoMorrer, transform.position + Vector3.up * 0.05f, Quaternion.Euler(0f, transform.eulerAngles.y, 0f));
+            drop.GetComponent<NetworkObject>().Spawn(true);
+        }
+
+        return base.ProcessDeathEvent(manuallySelectDeathAnimation);
     }
 
     protected override void OnEnable()
