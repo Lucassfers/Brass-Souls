@@ -112,8 +112,6 @@ sphere(3.0, (0, 0, TZ + 23), "Cristal", sub=1, scale=(1, 1, 1.9))
 for k in range(4):
     a = k * math.pi / 2
     beam((math.cos(a) * 1.0, math.sin(a) * 1.0, TZ + 19), (math.cos(a) * 2.6, math.sin(a) * 2.6, TZ + 24), 0.25, "Latao")
-# feixe de éter subindo ao céu (marco visível de longe)
-cyl(0.9, 90, (0, 0, TZ + 26 + 45), "Cristal", verts=10, r2=0.3)
 # chaminés da Ordem
 CHIM = [(-14, 12), (15, 8), (-6, 18)]
 for (x, y) in CHIM:
@@ -127,6 +125,22 @@ for (x, y) in CHIM:
 for k in range(5):
     y = -27 - k * 0.1
 finish_model("Cidadela_Ordem", sub="Marcos")
+# feixe de éter subindo ao céu (marco visível de longe): filho próprio, sem tampas e liso, para o
+# shader de luz da Unity (Feixe de Luz) sumir nas bordas e no topo. UV.y = 0 na base, 1 no topo.
+mat("Feixe", (0.3, 0.7, 1.0), emit=(0.3, 0.7, 1.0), strength=3.0)
+FH = 180.0
+bpy.ops.mesh.primitive_cone_add(radius1=1.6, radius2=3.5, depth=FH, location=(0, 0, TZ + 26 + FH / 2),
+                                vertices=24, end_fill_type="NOTHING")
+fx = bpy.context.active_object
+fx.name = fx.data.name = "SM_Cidadela_Ordem_Feixe"
+fx.data.materials.append(MATS["Feixe"])
+uv = fx.data.uv_layers.active or fx.data.uv_layers.new()
+for lp in fx.data.loops:
+    co = fx.data.vertices[lp.vertex_index].co
+    uv.data[lp.index].uv = (math.atan2(co.y, co.x) / (2 * math.pi) + 0.5, co.z / FH + 0.5)
+fx.data.polygons.foreach_set("use_smooth", [True] * len(fx.data.polygons))
+bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+fx.parent = MODELS[-1]
 
 # ================================================================= 2) ANEL DA ARENA (muralha em ruína com abertura para o portão em +Y)
 RA = 23.0
