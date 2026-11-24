@@ -61,3 +61,30 @@ câmera ortográfica, revelação tinta->aquarela por máscara de ruído, parall
 2. [x] intro-02-blender-prototipo (sol) — script Blender + render 8 s `Cinematics/Intro/renders/prototype_scene01.mp4`. Precisa de 01.
 3. [x] protótipo validado pelo Claude (Blender > Whiteboard)
 4. [x] intro-03..07 (vídeo final pronto; Unity compila; falta ver tocar no Editor com foco) cenas 2-6 (ilustrações) / intro-04 montagem final / intro-05 Unity VideoPlayer (branch feat/cinematica-de-introducao).
+
+# Caminhos da vila (24/11/2026) — Scene_World_02
+Malhas de caminho geradas fora do Editor por `caminhos_queimado.py` (porte Python do GeradorCaminhoCurvo.cs, no scratchpad da sessão).
+O chão sob os caminhos é pintado com Dirt B (camada 1) no splat; é isso que bloqueia a grama de runtime.
+1. [x] Caminhos Queimado 2/3/4 refeitos (sem sobreposição; o 2 contorna a casa) — feito pelo Claude antes do fim da exceção
+2. [x] caminho-01-praca-leste (sol): regerar Caminho Casa Praca Leste saindo da ponta do toco leste + repintar splat (Dirt B nos traçados novos, grama nos antigos)
+3. [x] agua-01-margem-rio (terra): listra azul na margem do rio = espuma de interseção larga (1,48 m > 0,7 m de profundidade) + malha acabando antes da linha d'água. Espuma 0,3 m e malha alargada até 66,8..77,2.
+
+# Grama x player (24/11/2026)
+Causa: GrassComputeScript coleta ShaderInteractor só no setup (antes do spawn de rede) e o Player só tinha esferas de 0,25 m nos dedos.
+4. [x] grama-01-interacao (sol): registro dinâmico de interatores + cilindro vertical (altura) no compute + Player com 1 interator na raiz (r 0,6, h 1,0)
+
+# Player nasce de costas (24/11/2026)
+Causa: raiz do Player.prefab tem yaw 180° (de frente na tela de título); LoadGameDataFromCurrentCharacterData só trocava a posição.
+5. [x] player-01-spawn-virado (luna): rotação identity ao carregar os dados no mundo (prefab intocado). Verificado em Play: yaw 0, câmera atrás, vila à frente.
+
+# Entrada da arena do Gorvak (24/11/2026)
+Problema: grama de runtime sobre o pátio/túnel do portão (splat = grama) e estrada chegando torta (yaw 147, dobra de 12° sem curva em (-15,9;126,4), peça Fim com frades encostada no pátio).
+Solução: adro escalonado no gerador do portão + estrada 135° -> Curva45 (yaw 0) saindo em (-26,14;139,12) de frente para o adro + Dirt B sob adro/pátio/túnel/traçado novo.
+6. [x] arena-01-adro-portao (terra): adro de 4 fileiras (6/8/10/10 lajes) com RNG próprio; backup + checagem de reprodutibilidade antes de regerar (FBX fora do git)
+7. [x] arena-02-estrada-e-chao (sol; 02c/terra: terra da faixa antiga + static da vegetação da curva): retas P1..P3 em 135°, Curva45 nova, reta + Fim apagadas; splat; verificado em Play (capturas arena_entrada_*_final)
+8. [x] arena-03-grama-rente (sol): usuário não quis clareira de terra. GrassRuntimeGen.areasSemGrama (caixas por Transform, sem Random) + 3 caixas
+       sob "Grass System - Holder/Áreas Sem Grama" cobrindo as lajes (folga 0,15 m); retângulo de Dirt B revertido ao backup (só a faixa da estrada fica). Verificado em Play.
+
+# Boss não enxerga o player (24/11/2026)
+Causa: gatilho Event_Trigget _Wake_Orc_01 (z 151) fica a ~24 m do Orc (z 175); detectionRadius 15 -> boss acordava e ficava em Idle.
+9. [x] boss-01-alvo-ao-acordar (terra): WakeBoss(CharacterManager target) + gatilho passa o PlayerManager. Verificado em Play: alvo a 24 m, Pursue, boss avança.
