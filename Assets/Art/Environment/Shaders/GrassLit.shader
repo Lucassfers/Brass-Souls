@@ -21,10 +21,18 @@ Shader "BrassSouls/Environment/Grass Lit"
         _GradientPower ("Curva do gradiente", Range(0.1, 4)) = 1.4
         _TipHighlight ("Cor do brilho da ponta", Color) = (1.0, 0.98, 0.75, 1)
         _TipHighlightStrength ("Brilho da ponta", Range(0, 1)) = 0.35
-        // Controles das manchas de cor em escala de mundo.
-        _PatchColor ("Cor das manchas", Color) = (0.85, 0.92, 0.4, 1)
-        _PatchStrength ("Força das manchas", Range(0, 1)) = 0.3
-        _PatchScale ("Frequência das manchas por metro", Range(0.067, 0.2)) = 0.1
+        // Manchas de cor em escala de mundo: três verdes que variam no tom (frio a quente), com borda toon.
+        _PatchDarkColor ("Mancha fria (verde-azulado)", Color) = (0.35, 0.80, 0.41, 1)
+        _PatchMidColor ("Mancha média (verde)", Color) = (0.46, 0.87, 0.41, 1)
+        _PatchLightColor ("Mancha quente (verde-claro)", Color) = (0.60, 0.93, 0.43, 1)
+        _PatchBaseShade ("Escurecimento da base nas manchas", Range(0, 1)) = 0.7
+        // 0 usa as cores do preset de grama; 1 usa só as cores das manchas.
+        _PatchStrength ("Força das manchas", Range(0, 1)) = 1
+        _PatchScale ("Frequência das manchas por metro", Range(0.02, 0.5)) = 0.12
+        _PatchWarp ("Distorção das manchas", Range(0, 3)) = 1.2
+        _PatchDarkThreshold ("Limiar das manchas escuras", Range(0, 1)) = 0.42
+        _PatchLightThreshold ("Limiar das manchas claras", Range(0, 1)) = 0.6
+        _PatchEdge ("Suavidade da borda das manchas", Range(0.001, 0.2)) = 0.03
         // Controle do contorno iluminado pelo céu nas pontas.
         _RimStrength ("Brilho do contorno", Range(0, 1)) = 0.15
     }
@@ -90,9 +98,16 @@ Shader "BrassSouls/Environment/Grass Lit"
                 half _GradientPower;
                 half4 _TipHighlight;
                 half _TipHighlightStrength;
-                half4 _PatchColor;
+                half4 _PatchDarkColor;
+                half4 _PatchMidColor;
+                half4 _PatchLightColor;
+                half _PatchBaseShade;
                 half _PatchStrength;
                 float _PatchScale;
+                half _PatchWarp;
+                half _PatchDarkThreshold;
+                half _PatchLightThreshold;
+                half _PatchEdge;
                 half _RimStrength;
             CBUFFER_END
 
@@ -120,6 +135,15 @@ Shader "BrassSouls/Environment/Grass Lit"
                 return lerp(lerp(hash00, hash10, blendXZ.x), lerp(hash01, hash11, blendXZ.x), blendXZ.y);
             }
 
+            float GrassPatchField(float2 worldXZ)
+            {
+                float2 p = worldXZ * _PatchScale;
+                // Distorcer as coordenadas deixa as manchas orgânicas em vez de quadriculadas.
+                float2 warp = float2(GrassPatchNoise(p + float2(17.3, 5.1)), GrassPatchNoise(p + float2(41.7, 23.9))) - 0.5;
+                p += warp * _PatchWarp;
+                return GrassPatchNoise(p) * 0.65 + GrassPatchNoise(p * 2.3 + float2(7.1, 3.7)) * 0.35;
+            }
+
             Varyings Vert(uint vertexID : SV_VertexID)
             {
                 DrawTriangle tri = _DrawTriangles[vertexID / 3];
@@ -141,11 +165,17 @@ Shader "BrassSouls/Environment/Grass Lit"
             {
                 // 0 na base da lâmina, 1 na ponta.
                 half tip = saturate(input.uv.y);
-                // Gradiente curvo, manchas amplas e brilho restrito aos quinze por cento finais.
+                // Gradiente curvo, manchas em três faixas com borda toon e brilho restrito aos quinze por cento finais.
                 half gradient = pow(tip, max(_GradientPower, 0.1));
-                half3 albedo = lerp(_BottomTint.rgb, _TopTint.rgb, gradient) * input.tint;
-                half patchNoise = (half)GrassPatchNoise(input.positionWS.xz * _PatchScale);
-                albedo = lerp(albedo, _PatchColor.rgb * input.tint, patchNoise * _PatchStrength);
+                half3 presetAlbedo = lerp(_BottomTint.rgb, _TopTint.rgb, gradient);
+                half patchField = (half)GrassPatchField(input.positionWS.xz);
+                half darkMask = 1.0 - smoothstep(_PatchDarkThreshold - _PatchEdge, _PatchDarkThreshold + _PatchEdge, patchField);
+                half lightMask = smoothstep(_PatchLightThreshold - _PatchEdge, _PatchLightThreshold + _PatchEdge, patchField);
+                half3 patchColor = lerp(_PatchMidColor.rgb, _PatchDarkColor.rgb, darkMask);
+                patchColor = lerp(patchColor, _PatchLightColor.rgb, lightMask);
+                // A mancha troca o tom; o degradê da lâmina só escurece a base.
+                half3 patchAlbedo = patchColor * lerp(_PatchBaseShade, 1.0, gradient);
+                half3 albedo = lerp(presetAlbedo, patchAlbedo, _PatchStrength) * input.tint;
                 half tipHighlightMask = smoothstep(0.85, 1.0, tip);
                 albedo = lerp(albedo, _TipHighlight.rgb * input.tint, tipHighlightMask * _TipHighlightStrength);
                 albedo *= lerp(1.0 - _BaseOcclusion, 1.0, tip);
