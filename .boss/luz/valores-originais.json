@@ -1,0 +1,1311 @@
+{
+  "savedAtUtc": "2026-11-25T22:35:47.4366022Z",
+  "scene": "Assets/Scenes/Scene_World_02.unity",
+  "worldAtmosphere": {
+    "MonoBehaviour": {
+      "m_Enabled": true,
+      "m_EditorHideFlags": 0,
+      "m_Name": "",
+      "m_EditorClassIdentifier": "",
+      "skybox": {
+        "fileID": 2100000,
+        "guid": "9a006ed08229ecd4193071f3c5d6003a",
+        "type": 2
+      },
+      "sun": {
+        "instanceID": 0
+      },
+      "fog": true,
+      "fogColor": {
+        "r": 0.059999998658895493,
+        "g": 0.079999998211860657,
+        "b": 0.15000000596046448,
+        "a": 1.0
+      },
+      "fogDensity": 0.0057999999262392521,
+      "ambientSky": {
+        "r": 0.15999999642372131,
+        "g": 0.20999999344348907,
+        "b": 0.37999999523162842,
+        "a": 1.0
+      },
+      "ambientEquator": {
+        "r": 0.10000000149011612,
+        "g": 0.11999999731779099,
+        "b": 0.2199999988079071,
+        "a": 1.0
+      },
+      "ambientGround": {
+        "r": 0.05000000074505806,
+        "g": 0.059999998658895493,
+        "b": 0.090000003576278687,
+        "a": 1.0
+      },
+      "foliageNight": 0.0
+    }
+  },
+  "moon": {
+    "Light": {
+      "m_Enabled": true,
+      "serializedVersion": "11",
+      "m_Type": 1,
+      "m_Color": {
+        "r": 0.57999998331069946,
+        "g": 0.68000000715255737,
+        "b": 1.0,
+        "a": 1.0
+      },
+      "m_Intensity": 0.44999998807907104,
+      "m_Range": 10.0,
+      "m_SpotAngle": 30.0,
+      "m_InnerSpotAngle": 21.802080154418945,
+      "m_CookieSize": 10.0,
+      "m_Shadows": {
+        "m_Type": 2,
+        "m_Resolution": -1,
+        "m_CustomResolution": -1,
+        "m_Strength": 0.60000002384185791,
+        "m_Bias": 0.05000000074505806,
+        "m_NormalBias": 0.40000000596046448,
+        "m_NearPlane": 0.20000000298023224,
+        "m_CullingMatrixOverride": {
+          "e00": 1.0,
+          "e01": 0.0,
+          "e02": 0.0,
+          "e03": 0.0,
+          "e10": 0.0,
+          "e11": 1.0,
+          "e12": 0.0,
+          "e13": 0.0,
+          "e20": 0.0,
+          "e21": 0.0,
+          "e22": 1.0,
+          "e23": 0.0,
+          "e30": 0.0,
+          "e31": 0.0,
+          "e32": 0.0,
+          "e33": 1.0
+        },
+        "m_UseCullingMatrixOverride": false
+      },
+      "m_Cookie": {
+        "instanceID": 0
+      },
+      "m_DrawHalo": false,
+      "m_Flare": {
+        "instanceID": 0
+      },
+      "m_RenderMode": 0,
+      "m_CullingMask": {
+        "serializedVersion": "2",
+        "m_Bits": 4294967295
+      },
+      "m_RenderingLayerMask": 1,
+      "m_Lightmapping": 4,
+      "m_LightShadowCasterMode": 0,
+      "m_AreaSize": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "m_BounceIntensity": 1.0,
+      "m_ColorTemperature": 6570.0,
+      "m_UseColorTemperature": false,
+      "m_BoundingSphereOverride": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 0.0
+      },
+      "m_UseBoundingSphereOverride": false,
+      "m_UseViewFrustumForShadowCasterCull": true,
+      "m_ForceVisible": false,
+      "m_ShadowRadius": 0.0,
+      "m_ShadowAngle": 0.0,
+      "m_LightUnit": 1,
+      "m_LuxAtDistance": 1.0,
+      "m_EnableSpotReflector": true
+    }
+  },
+  "volume": {
+    "MonoBehaviour": {
+      "m_Enabled": true,
+      "m_EditorHideFlags": 0,
+      "m_Name": "",
+      "m_EditorClassIdentifier": "",
+      "m_IsGlobal": true,
+      "priority": 0.0,
+      "blendDistance": 0.0,
+      "weight": 1.0,
+      "sharedProfile": {
+        "fileID": 11400000,
+        "guid": "4d345a2c45167924e984f4baca513c9f",
+        "type": 2
+      }
+    }
+  },
+  "profilePath": "Assets/Art/Environment/Atmosphere/Clear Day Profile.asset",
+  "profileComponents": [
+    {
+      "MonoBehaviour": {
+        "m_Enabled": true,
+        "m_EditorHideFlags": 0,
+        "m_Name": "Tonemapping",
+        "m_EditorClassIdentifier": "",
+        "active": true,
+        "mode": {
+          "m_OverrideState": true,
+          "m_Value": 1
+        },
+        "neutralHDRRangeReductionMode": {
+          "m_OverrideState": false,
+          "m_Value": 2
+        },
+        "acesPreset": {
+          "m_OverrideState": false,
+          "m_Value": 3
+        },
+        "hueShiftAmount": {
+          "m_OverrideState": false,
+          "m_Value": 0.0
+        },
+        "detectPaperWhite": {
+          "m_OverrideState": false,
+          "m_Value": false
+        },
+        "paperWhite": {
+          "m_OverrideState": false,
+          "m_Value": 300.0
+        },
+        "detectBrightnessLimits": {
+          "m_OverrideState": false,
+          "m_Value": true
+        },
+        "minNits": {
+          "m_OverrideState": false,
+          "m_Value": 0.004999999888241291
+        },
+        "maxNits": {
+          "m_OverrideState": false,
+          "m_Value": 1000.0
+        }
+      }
+    },
+    {
+      "MonoBehaviour": {
+        "m_Enabled": true,
+        "m_EditorHideFlags": 0,
+        "m_Name": "ColorAdjustments",
+        "m_EditorClassIdentifier": "",
+        "active": true,
+        "postExposure": {
+          "m_OverrideState": true,
+          "m_Value": 0.0
+        },
+        "contrast": {
+          "m_OverrideState": true,
+          "m_Value": 6.0
+        },
+        "colorFilter": {
+          "m_OverrideState": false,
+          "m_Value": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          }
+        },
+        "hueShift": {
+          "m_OverrideState": false,
+          "m_Value": 0.0
+        },
+        "saturation": {
+          "m_OverrideState": true,
+          "m_Value": 6.0
+        }
+      }
+    },
+    {
+      "MonoBehaviour": {
+        "m_Enabled": true,
+        "m_EditorHideFlags": 0,
+        "m_Name": "Bloom",
+        "m_EditorClassIdentifier": "",
+        "active": true,
+        "skipIterations": {
+          "m_OverrideState": false,
+          "m_Value": 1
+        },
+        "threshold": {
+          "m_OverrideState": true,
+          "m_Value": 1.0
+        },
+        "intensity": {
+          "m_OverrideState": true,
+          "m_Value": 0.25
+        },
+        "scatter": {
+          "m_OverrideState": true,
+          "m_Value": 0.60000002384185791
+        },
+        "clamp": {
+          "m_OverrideState": false,
+          "m_Value": 65472.0
+        },
+        "tint": {
+          "m_OverrideState": false,
+          "m_Value": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          }
+        },
+        "highQualityFiltering": {
+          "m_OverrideState": true,
+          "m_Value": true
+        },
+        "downscale": {
+          "m_OverrideState": false,
+          "m_Value": 0
+        },
+        "maxIterations": {
+          "m_OverrideState": false,
+          "m_Value": 6
+        },
+        "dirtTexture": {
+          "m_OverrideState": false,
+          "m_Value": {
+            "instanceID": 0
+          },
+          "dimension": 1
+        },
+        "dirtIntensity": {
+          "m_OverrideState": false,
+          "m_Value": 0.0
+        }
+      }
+    },
+    {
+      "MonoBehaviour": {
+        "m_Enabled": true,
+        "m_EditorHideFlags": 0,
+        "m_Name": "Vignette",
+        "m_EditorClassIdentifier": "",
+        "active": true,
+        "color": {
+          "m_OverrideState": false,
+          "m_Value": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 1.0
+          }
+        },
+        "center": {
+          "m_OverrideState": false,
+          "m_Value": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "intensity": {
+          "m_OverrideState": true,
+          "m_Value": 0.15999999642372131
+        },
+        "smoothness": {
+          "m_OverrideState": true,
+          "m_Value": 0.40000000596046448
+        },
+        "rounded": {
+          "m_OverrideState": false,
+          "m_Value": false
+        }
+      }
+    }
+  ],
+  "existingNightProfileAsset": "%YAML 1.1\r\n%TAG !u! tag:unity3d.com,2011:\r\n--- !u!114 &-8774707725376940738\r\nMonoBehaviour:\r\n  m_ObjectHideFlags: 3\r\n  m_CorrespondingSourceObject: {fileID: 0}\r\n  m_PrefabInstance: {fileID: 0}\r\n  m_PrefabAsset: {fileID: 0}\r\n  m_GameObject: {fileID: 0}\r\n  m_Enabled: 1\r\n  m_EditorHideFlags: 0\r\n  m_Script: {fileID: 11500000, guid: 0b2db86121404754db890f4c8dfe81b2, type: 3}\r\n  m_Name: Bloom\r\n  m_EditorClassIdentifier: \r\n  active: 1\r\n  skipIterations:\r\n    m_OverrideState: 0\r\n    m_Value: 1\r\n  threshold:\r\n    m_OverrideState: 1\r\n    m_Value: 0.75\r\n  intensity:\r\n    m_OverrideState: 1\r\n    m_Value: 1.5\r\n  scatter:\r\n    m_OverrideState: 1\r\n    m_Value: 0.6\r\n  clamp:\r\n    m_OverrideState: 0\r\n    m_Value: 65472\r\n  tint:\r\n    m_OverrideState: 0\r\n    m_Value: {r: 1, g: 1, b: 1, a: 1}\r\n  highQualityFiltering:\r\n    m_OverrideState: 1\r\n    m_Value: 1\r\n  downscale:\r\n    m_OverrideState: 0\r\n    m_Value: 0\r\n  maxIterations:\r\n    m_OverrideState: 0\r\n    m_Value: 6\r\n  dirtTexture:\r\n    m_OverrideState: 0\r\n    m_Value: {fileID: 0}\r\n    dimension: 1\r\n  dirtIntensity:\r\n    m_OverrideState: 0\r\n    m_Value: 0\r\n--- !u!114 &-7536019916347075429\r\nMonoBehaviour:\r\n  m_ObjectHideFlags: 3\r\n  m_CorrespondingSourceObject: {fileID: 0}\r\n  m_PrefabInstance: {fileID: 0}\r\n  m_PrefabAsset: {fileID: 0}\r\n  m_GameObject: {fileID: 0}\r\n  m_Enabled: 1\r\n  m_EditorHideFlags: 0\r\n  m_Script: {fileID: 11500000, guid: 899c54efeace73346a0a16faa3afe726, type: 3}\r\n  m_Name: Vignette\r\n  m_EditorClassIdentifier: \r\n  active: 1\r\n  color:\r\n    m_OverrideState: 0\r\n    m_Value: {r: 0, g: 0, b: 0, a: 1}\r\n  center:\r\n    m_OverrideState: 0\r\n    m_Value: {x: 0.5, y: 0.5}\r\n  intensity:\r\n    m_OverrideState: 1\r\n    m_Value: 0.16\r\n  smoothness:\r\n    m_OverrideState: 1\r\n    m_Value: 0.4\r\n  rounded:\r\n    m_OverrideState: 0\r\n    m_Value: 0\r\n--- !u!114 &-3260182969805126740\r\nMonoBehaviour:\r\n  m_ObjectHideFlags: 3\r\n  m_CorrespondingSourceObject: {fileID: 0}\r\n  m_PrefabInstance: {fileID: 0}\r\n  m_PrefabAsset: {fileID: 0}\r\n  m_GameObject: {fileID: 0}\r\n  m_Enabled: 1\r\n  m_EditorHideFlags: 0\r\n  m_Script: {fileID: 11500000, guid: 66f335fb1ffd8684294ad653bf1c7564, type: 3}\r\n  m_Name: ColorAdjustments\r\n  m_EditorClassIdentifier: \r\n  active: 1\r\n  postExposure:\r\n    m_OverrideState: 1\r\n    m_Value: 0.25\r\n  contrast:\r\n    m_OverrideState: 1\r\n    m_Value: 6\r\n  colorFilter:\r\n    m_OverrideState: 1\r\n    m_Value: {r: 0.86, g: 0.92, b: 1, a: 1}\r\n  hueShift:\r\n    m_OverrideState: 0\r\n    m_Value: 0\r\n  saturation:\r\n    m_OverrideState: 1\r\n    m_Value: -8\r\n--- !u!114 &11400000\r\nMonoBehaviour:\r\n  m_ObjectHideFlags: 0\r\n  m_CorrespondingSourceObject: {fileID: 0}\r\n  m_PrefabInstance: {fileID: 0}\r\n  m_PrefabAsset: {fileID: 0}\r\n  m_GameObject: {fileID: 0}\r\n  m_Enabled: 1\r\n  m_EditorHideFlags: 0\r\n  m_Script: {fileID: 11500000, guid: d7fd9488000d3734a9e00ee676215985, type: 3}\r\n  m_Name: Noite Profile\r\n  m_EditorClassIdentifier: \r\n  components:\r\n  - {fileID: 2578960144426004619}\r\n  - {fileID: -3260182969805126740}\r\n  - {fileID: -8774707725376940738}\r\n  - {fileID: -7536019916347075429}\r\n--- !u!114 &2578960144426004619\r\nMonoBehaviour:\r\n  m_ObjectHideFlags: 3\r\n  m_CorrespondingSourceObject: {fileID: 0}\r\n  m_PrefabInstance: {fileID: 0}\r\n  m_PrefabAsset: {fileID: 0}\r\n  m_GameObject: {fileID: 0}\r\n  m_Enabled: 1\r\n  m_EditorHideFlags: 0\r\n  m_Script: {fileID: 11500000, guid: 97c23e3b12dc18c42a140437e53d3951, type: 3}\r\n  m_Name: Tonemapping\r\n  m_EditorClassIdentifier: \r\n  active: 1\r\n  mode:\r\n    m_OverrideState: 1\r\n    m_Value: 1\r\n  neutralHDRRangeReductionMode:\r\n    m_OverrideState: 0\r\n    m_Value: 2\r\n  acesPreset:\r\n    m_OverrideState: 0\r\n    m_Value: 3\r\n  hueShiftAmount:\r\n    m_OverrideState: 0\r\n    m_Value: 0\r\n  detectPaperWhite:\r\n    m_OverrideState: 0\r\n    m_Value: 0\r\n  paperWhite:\r\n    m_OverrideState: 0\r\n    m_Value: 300\r\n  detectBrightnessLimits:\r\n    m_OverrideState: 0\r\n    m_Value: 1\r\n  minNits:\r\n    m_OverrideState: 0\r\n    m_Value: 0.005\r\n  maxNits:\r\n    m_OverrideState: 0\r\n    m_Value: 1000\r\n",
+  "existingNightProfileMeta": "fileFormatVersion: 2\r\nguid: a03e713073e2c7f489b1d17665aa5c45\r\nNativeFormatImporter:\r\n  externalObjects: {}\r\n  mainObjectFileID: 11400000\r\n  userData: \r\n  assetBundleName: \r\n  assetBundleVariant: \r\n",
+  "pointLights": [
+    {
+      "path": "Mapa Novo/Vila Steampunk/Arena/SM_Arena_Portao_Grande/Socket_Fogo_01/Luz do braseiro",
+      "instanceID": 282838,
+      "intensity": 2.2,
+      "range": 9.0,
+      "color": [
+        1.0,
+        0.45,
+        0.15,
+        1.0
+      ],
+      "position": [
+        -33.0,
+        2.3,
+        141.799988
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz do lampião",
+      "instanceID": 287114,
+      "intensity": 2.4,
+      "range": 8.0,
+      "color": [
+        0.45,
+        0.72,
+        1.0,
+        1.0
+      ],
+      "position": [
+        -2.39999962,
+        2.3118217,
+        10.0
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "Mapa Novo/Vila Steampunk/Arena/SM_Arena_Guardiao/Socket_Fogo_04/Luz do braseiro",
+      "instanceID": 284220,
+      "intensity": 2.2,
+      "range": 9.0,
+      "color": [
+        1.0,
+        0.45,
+        0.15,
+        1.0
+      ],
+      "position": [
+        -10.4785309,
+        2.35,
+        178.25
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da porta",
+      "instanceID": 286580,
+      "intensity": 2.2,
+      "range": 8.0,
+      "color": [
+        1.0,
+        0.68,
+        0.32,
+        1.0
+      ],
+      "position": [
+        13.8689041,
+        2.42248678,
+        7.65605164
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "História da Demo/Vila Queimada/Éter no frasco - vila",
+      "instanceID": 283100,
+      "intensity": 1.8,
+      "range": 2.5,
+      "color": [
+        0.3019608,
+        0.5803922,
+        1.0,
+        1.0
+      ],
+      "position": [
+        6.5,
+        0.416087329,
+        100.5
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "História da Demo/Batedor da Ordem/Luz da lanterna",
+      "instanceID": 285204,
+      "intensity": 1.4,
+      "range": 3.6,
+      "color": [
+        1.0,
+        0.48,
+        0.19,
+        1.0
+      ],
+      "position": [
+        -4.0,
+        0.6530765,
+        63.8
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da ponte (sul)",
+      "instanceID": 286714,
+      "intensity": 2.0,
+      "range": 7.0,
+      "color": [
+        0.45,
+        0.72,
+        1.0,
+        1.0
+      ],
+      "position": [
+        0.0,
+        2.5,
+        64.3
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "História da Demo/Arena/Plinto de alma 2/Frasco de alma 2 (Bottle_02)/Fogo azul/Point Light",
+      "instanceID": 287456,
+      "intensity": 1.6,
+      "range": 4.0,
+      "color": [
+        0.3,
+        0.55,
+        1.0,
+        1.0
+      ],
+      "position": [
+        -39.0,
+        2.19918346,
+        175.0
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da porta",
+      "instanceID": 282632,
+      "intensity": 2.2,
+      "range": 8.0,
+      "color": [
+        1.0,
+        0.68,
+        0.32,
+        1.0
+      ],
+      "position": [
+        10.4749985,
+        2.62248659,
+        56.1232758
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "Mapa Novo/Vila Steampunk/Arena/SM_Arena_Guardiao/Socket_Fogo_01.001/Luz do braseiro",
+      "instanceID": 284150,
+      "intensity": 2.2,
+      "range": 9.0,
+      "color": [
+        1.0,
+        0.45,
+        0.15,
+        1.0
+      ],
+      "position": [
+        -42.52147,
+        2.35,
+        159.75
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "História da Demo/Arena/Plinto de alma 5/Alma presa 5",
+      "instanceID": 282950,
+      "intensity": 2.5,
+      "range": 3.8,
+      "color": [
+        0.3019608,
+        0.5803922,
+        1.0,
+        1.0
+      ],
+      "position": [
+        -14.0,
+        1.45,
+        162.0
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "História da Demo/Vila Queimada/Éter no frasco - casa",
+      "instanceID": 287048,
+      "intensity": 1.7,
+      "range": 2.4,
+      "color": [
+        0.3019608,
+        0.5803922,
+        1.0,
+        1.0
+      ],
+      "position": [
+        8.799999,
+        0.468108177,
+        102.5
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "Mapa Novo/Vila Steampunk/Arena/SM_Arena_Guardiao/Socket_Fogo_02.001/Luz do braseiro",
+      "instanceID": 286974,
+      "intensity": 2.2,
+      "range": 9.0,
+      "color": [
+        1.0,
+        0.45,
+        0.15,
+        1.0
+      ],
+      "position": [
+        -17.6306267,
+        2.35,
+        152.764709
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "História da Demo/Arena/Plinto de alma 3/Frasco de alma 3 (Bottle_03)/Fogo azul/Point Light",
+      "instanceID": 287448,
+      "intensity": 1.6,
+      "range": 4.0,
+      "color": [
+        0.3,
+        0.55,
+        1.0,
+        1.0
+      ],
+      "position": [
+        -30.0,
+        2.25491762,
+        185.0
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "História da Demo/Vila Queimada/Luz do fogo 1",
+      "instanceID": 283060,
+      "intensity": 1.7,
+      "range": 4.0,
+      "color": [
+        1.0,
+        0.52,
+        0.22,
+        1.0
+      ],
+      "position": [
+        11.5,
+        0.6198188,
+        84.0
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da porta",
+      "instanceID": 286236,
+      "intensity": 2.2,
+      "range": 8.0,
+      "color": [
+        1.0,
+        0.68,
+        0.32,
+        1.0
+      ],
+      "position": [
+        -7.97499847,
+        2.62248659,
+        15.8767242
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "História da Demo/Acampamento/Éter dos carrinhos 1",
+      "instanceID": 287244,
+      "intensity": 2.2,
+      "range": 3.5,
+      "color": [
+        0.3019608,
+        0.5803922,
+        1.0,
+        1.0
+      ],
+      "position": [
+        -43.5,
+        1.45,
+        97.5
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "Mapa Novo/Vila Steampunk/Arena/Luz dos olhos do Guardiao",
+      "instanceID": 284040,
+      "intensity": 3.0,
+      "range": 14.0,
+      "color": [
+        1.0,
+        0.1,
+        0.06,
+        1.0
+      ],
+      "position": [
+        -26.5,
+        3.8,
+        188.0
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "Mapa Novo/Vila Steampunk/Arena/SM_Arena_Guardiao/Socket_Fogo_06/Luz do braseiro",
+      "instanceID": 287230,
+      "intensity": 2.2,
+      "range": 9.0,
+      "color": [
+        1.0,
+        0.45,
+        0.15,
+        1.0
+      ],
+      "position": [
+        -42.52147,
+        2.35,
+        178.25
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da porta",
+      "instanceID": 286030,
+      "intensity": 2.2,
+      "range": 8.0,
+      "color": [
+        1.0,
+        0.68,
+        0.32,
+        1.0
+      ],
+      "position": [
+        8.658707,
+        2.42248678,
+        36.3995667
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "História da Demo/Arena/Plinto de alma 5/Frasco de alma 5 (Bottle_02)/Fogo azul/Point Light",
+      "instanceID": 287438,
+      "intensity": 1.6,
+      "range": 4.0,
+      "color": [
+        0.3,
+        0.55,
+        1.0,
+        1.0
+      ],
+      "position": [
+        -14.0,
+        2.19918346,
+        162.0
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz do lampião",
+      "instanceID": 287266,
+      "intensity": 2.4,
+      "range": 8.0,
+      "color": [
+        0.45,
+        0.72,
+        1.0,
+        1.0
+      ],
+      "position": [
+        2.39999962,
+        2.33751655,
+        2.0
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da porta",
+      "instanceID": 283316,
+      "intensity": 2.2,
+      "range": 8.0,
+      "color": [
+        1.0,
+        0.68,
+        0.32,
+        1.0
+      ],
+      "position": [
+        -8.658707,
+        2.42248678,
+        29.6004333
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz do lampião",
+      "instanceID": 286592,
+      "intensity": 2.4,
+      "range": 8.0,
+      "color": [
+        0.45,
+        0.72,
+        1.0,
+        1.0
+      ],
+      "position": [
+        -3.60000038,
+        2.2842958,
+        48.3999939
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "História da Demo/Arena/Plinto de alma 1/Frasco de alma 1 (Bottle_01)/Fogo azul/Point Light",
+      "instanceID": 287444,
+      "intensity": 1.6,
+      "range": 4.0,
+      "color": [
+        0.3,
+        0.55,
+        1.0,
+        1.0
+      ],
+      "position": [
+        -37.9999847,
+        2.33149767,
+        161.0
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "História da Demo/Arena/Plinto de alma 2/Alma presa 2",
+      "instanceID": 284810,
+      "intensity": 2.5,
+      "range": 3.8,
+      "color": [
+        0.3019608,
+        0.5803922,
+        1.0,
+        1.0
+      ],
+      "position": [
+        -39.0,
+        1.45,
+        175.0
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz do lampião",
+      "instanceID": 285870,
+      "intensity": 2.4,
+      "range": 8.0,
+      "color": [
+        0.45,
+        0.72,
+        1.0,
+        1.0
+      ],
+      "position": [
+        -2.39999962,
+        2.30039477,
+        42.0
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "História da Demo/Arena/Plinto de alma 1/Alma presa 1",
+      "instanceID": 282570,
+      "intensity": 2.5,
+      "range": 3.8,
+      "color": [
+        0.3019608,
+        0.5803922,
+        1.0,
+        1.0
+      ],
+      "position": [
+        -38.0,
+        1.45,
+        161.0
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "História da Demo/Acampamento/Máquina de extração/Éter da válvula",
+      "instanceID": 282354,
+      "intensity": 2.4,
+      "range": 3.5,
+      "color": [
+        0.3019608,
+        0.5803922,
+        1.0,
+        1.0
+      ],
+      "position": [
+        -38.9,
+        1.45,
+        107.0
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da porta",
+      "instanceID": 284084,
+      "intensity": 2.2,
+      "range": 8.0,
+      "color": [
+        1.0,
+        0.68,
+        0.32,
+        1.0
+      ],
+      "position": [
+        -10.6587057,
+        2.42248678,
+        54.6004333
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz do lampião",
+      "instanceID": 285396,
+      "intensity": 2.4,
+      "range": 8.0,
+      "color": [
+        0.45,
+        0.72,
+        1.0,
+        1.0
+      ],
+      "position": [
+        2.39999962,
+        2.30552173,
+        34.0
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz do lampião",
+      "instanceID": 287156,
+      "intensity": 2.4,
+      "range": 8.0,
+      "color": [
+        0.45,
+        0.72,
+        1.0,
+        1.0
+      ],
+      "position": [
+        3.60000038,
+        2.31804824,
+        48.3999939
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "Mapa Novo/Estruturas/Acampamento Orc/Fogueira/Point Light",
+      "instanceID": -329938,
+      "intensity": 2.5,
+      "range": 5.0,
+      "color": [
+        0.9607843,
+        0.467847347,
+        0.08627448,
+        1.0
+      ],
+      "position": [
+        -21.5,
+        2.25,
+        94.0
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz do lampião",
+      "instanceID": 287296,
+      "intensity": 2.4,
+      "range": 8.0,
+      "color": [
+        0.45,
+        0.72,
+        1.0,
+        1.0
+      ],
+      "position": [
+        3.60000038,
+        2.28504348,
+        55.6000061
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "Mapa Novo/Vila Steampunk/Arena/SM_Arena_Guardiao/Socket_Fogo_03/Luz do braseiro",
+      "instanceID": 284918,
+      "intensity": 2.2,
+      "range": 9.0,
+      "color": [
+        1.0,
+        0.45,
+        0.15,
+        1.0
+      ],
+      "position": [
+        -10.4785309,
+        2.35,
+        159.75
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "História da Demo/Arena/Plinto de alma 3/Alma presa 3",
+      "instanceID": 285356,
+      "intensity": 2.5,
+      "range": 3.8,
+      "color": [
+        0.3019608,
+        0.5803922,
+        1.0,
+        1.0
+      ],
+      "position": [
+        -30.0,
+        1.45,
+        185.0
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da ponte (norte)",
+      "instanceID": 283588,
+      "intensity": 2.0,
+      "range": 7.0,
+      "color": [
+        0.45,
+        0.72,
+        1.0,
+        1.0
+      ],
+      "position": [
+        0.0,
+        2.5,
+        79.7
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz do lampião",
+      "instanceID": 283282,
+      "intensity": 2.4,
+      "range": 8.0,
+      "color": [
+        0.45,
+        0.72,
+        1.0,
+        1.0
+      ],
+      "position": [
+        -2.39999962,
+        2.27158046,
+        26.0
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz do lampião",
+      "instanceID": 286092,
+      "intensity": 2.4,
+      "range": 8.0,
+      "color": [
+        0.45,
+        0.72,
+        1.0,
+        1.0
+      ],
+      "position": [
+        -3.60000038,
+        2.27017379,
+        55.6000061
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "História da Demo/Arena/Plinto de alma 4/Alma presa 4",
+      "instanceID": 286284,
+      "intensity": 2.5,
+      "range": 3.8,
+      "color": [
+        0.3019608,
+        0.5803922,
+        1.0,
+        1.0
+      ],
+      "position": [
+        -15.0,
+        1.45,
+        178.0
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "História da Demo/Acampamento/Éter dos carrinhos 2",
+      "instanceID": 284278,
+      "intensity": 2.2,
+      "range": 3.5,
+      "color": [
+        0.3019608,
+        0.5803922,
+        1.0,
+        1.0
+      ],
+      "position": [
+        -46.0,
+        1.45,
+        101.5
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "Mapa Novo/Vila Steampunk/Arena/SM_Arena_Portao_Grande/Socket_Fogo_02/Luz do braseiro",
+      "instanceID": 283120,
+      "intensity": 2.2,
+      "range": 9.0,
+      "color": [
+        1.0,
+        0.45,
+        0.15,
+        1.0
+      ],
+      "position": [
+        -20.0,
+        2.3,
+        141.799988
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "Mapa Novo/Vila Steampunk/Arena/SM_Arena_Guardiao/Socket_Fogo_05/Luz do braseiro",
+      "instanceID": 283966,
+      "intensity": 2.2,
+      "range": 9.0,
+      "color": [
+        1.0,
+        0.45,
+        0.15,
+        1.0
+      ],
+      "position": [
+        -26.5,
+        2.35,
+        187.5
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz do lampião",
+      "instanceID": 287030,
+      "intensity": 2.4,
+      "range": 8.0,
+      "color": [
+        0.45,
+        0.72,
+        1.0,
+        1.0
+      ],
+      "position": [
+        2.39999962,
+        2.28284621,
+        18.0
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "Caldeira da Ordem/Caldeira_Ordem/Caldeira_Luz/Luz Éter",
+      "instanceID": -326242,
+      "intensity": 0.0,
+      "range": 4.0,
+      "color": [
+        0.180392161,
+        0.9019608,
+        0.9411765,
+        1.0
+      ],
+      "position": [
+        -5.59505757E-08,
+        0.7972352,
+        51.36
+      ],
+      "enabled": false,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "História da Demo/Vila Queimada/Luz do fogo 3",
+      "instanceID": 282424,
+      "intensity": 1.7,
+      "range": 4.0,
+      "color": [
+        1.0,
+        0.52,
+        0.22,
+        1.0
+      ],
+      "position": [
+        20.6,
+        0.6479417,
+        113.0
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz do lampião",
+      "instanceID": 285624,
+      "intensity": 2.4,
+      "range": 8.0,
+      "color": [
+        0.45,
+        0.72,
+        1.0,
+        1.0
+      ],
+      "position": [
+        3.60000038,
+        2.27619433,
+        92.3999939
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "História da Demo/Arena/Plinto de alma 4/Frasco de alma 4 (Bottle_01)/Fogo azul/Point Light",
+      "instanceID": 287434,
+      "intensity": 1.6,
+      "range": 4.0,
+      "color": [
+        0.3,
+        0.55,
+        1.0,
+        1.0
+      ],
+      "position": [
+        -14.9999866,
+        2.33149767,
+        178.0
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    },
+    {
+      "path": "História da Demo/Vila Queimada/Luz do fogo 2",
+      "instanceID": 286428,
+      "intensity": 1.7,
+      "range": 4.0,
+      "color": [
+        1.0,
+        0.52,
+        0.22,
+        1.0
+      ],
+      "position": [
+        8.242547,
+        0.7246614,
+        103.532394
+      ],
+      "enabled": true,
+      "active": true,
+      "shadows": "None"
+    }
+  ],
+  "activePointLights": 48
+}

@@ -5,6 +5,9 @@
 
 #define COLLAPSIBLE_GROUP 1
 
+// BRASS SOULS: anéis de interação dos personagens (WaterRippleSystem.cs)
+#include "Assets/Art/Environment/Shaders/WaterRipples.hlsl"
+
 //Normalize the amount of normal-based distortion between reflection probes and screen-space reflections
 #define SCREENSPACE_REFLECTION_DISTORTION_MULTIPLIER 0.15
 
@@ -523,6 +526,9 @@ float4 ForwardPass(Varyings input, FRONT_FACE_TYPE_REAL vertexFace : FRONT_FACE_
 	if(positionWS.y < scene.positionWS.y) water.intersection = 0;
 	#endif
 
+	// BRASS SOULS: anéis de interação viram espuma de interseção
+	water.intersection = max(water.intersection, BrassWaterRipple(positionWS));
+
 	//water.density += water.intersection;
 	
 	//Flatten normals on intersection foam
@@ -859,6 +865,10 @@ float4 ForwardPass(Varyings input, FRONT_FACE_TYPE_REAL vertexFace : FRONT_FACE_
 	surfaceData.smoothness = 0;
 	surfaceData.normalTS = water.tangentNormal;
 	surfaceData.emission = 0; //To be populated with translucency+caustics
+	#if _INTERSECTION_FOAM
+	// BRASS SOULS: brilho dos anéis de interação, para lerem à noite (como no tutorial)
+	surfaceData.emission += _IntersectionColor.rgb * BrassWaterRipple(positionWS) * _BrassRippleGlow;
+	#endif
 	surfaceData.occlusion = 1.0;
 	surfaceData.alpha = water.alpha;
 

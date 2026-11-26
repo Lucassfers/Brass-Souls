@@ -3,7 +3,22 @@ guid: dd401127efbd6794b929d3a32fdcce39
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_Pedra
+    second: {fileID: 2100000, guid: d939160a8bf852c4ab72c654c7dcea58, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_PedraEscura
+    second: {fileID: 2100000, guid: 6841793d63b6f85499cd659305d8616f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_Rejunte
+    second: {fileID: 2100000, guid: cb046dd2bf315e644adebd90dc89f8fb, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

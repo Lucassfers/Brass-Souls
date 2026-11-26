@@ -10,6 +10,9 @@ using UnityEngine;
 [ExecuteInEditMode]
 public class GrassComputeScript : MonoBehaviour
 {
+    // O controle de qualidade gráfica ajusta esse valor.
+    public static float DrawDistanceScale = 1f;
+
     // very slow, but will update always
     public bool autoUpdate;
 
@@ -40,6 +43,7 @@ public class GrassComputeScript : MonoBehaviour
     private ComputeBuffer m_ArgsBuffer;
     // Instantiate the shaders so data belong to their unique compute buffers
     private ComputeShader m_InstantiatedComputeShader;
+    private float m_AppliedDistanceScale;
     // buffer that contains the ids of all visible instances
     private ComputeBuffer m_VisibleIDBuffer;
     [SerializeField] Material m_InstantiatedMaterial;
@@ -316,7 +320,7 @@ public class GrassComputeScript : MonoBehaviour
         }
         // get frustum data from the main camera
         cameraOriginalFarPlane = m_MainCamera.farClipPlane;
-        m_MainCamera.farClipPlane = currentPresets.maxDrawDistance;//allow drawDistance control    
+        m_MainCamera.farClipPlane = currentPresets.maxDrawDistance * Mathf.Max(0.1f, DrawDistanceScale);//allow drawDistance control
         GeometryUtility.CalculateFrustumPlanes(m_MainCamera, cameraFrustumPlanes);
         m_MainCamera.farClipPlane = cameraOriginalFarPlane;//revert far plane edit
 
@@ -377,6 +381,12 @@ public class GrassComputeScript : MonoBehaviour
             // or just because there is not vertex being painted.
             return;
         }
+        if (Application.isPlaying && m_InstantiatedComputeShader != null && DrawDistanceScale != m_AppliedDistanceScale)
+        {
+            m_InstantiatedComputeShader.SetFloat("_MinFadeDist", currentPresets.minFadeDistance * Mathf.Max(0.1f, DrawDistanceScale));
+            m_InstantiatedComputeShader.SetFloat("_MaxFadeDist", currentPresets.maxDrawDistance * Mathf.Max(0.1f, DrawDistanceScale));
+            m_AppliedDistanceScale = DrawDistanceScale;
+        }
         // get the data from the camera for culling
         GetFrustumData();
         // Update the shader with frame specific data
@@ -422,8 +432,9 @@ public class GrassComputeScript : MonoBehaviour
 
         if (full)
         {
-            m_InstantiatedComputeShader.SetFloat("_MinFadeDist", currentPresets.minFadeDistance);
-            m_InstantiatedComputeShader.SetFloat("_MaxFadeDist", currentPresets.maxDrawDistance);
+            m_InstantiatedComputeShader.SetFloat("_MinFadeDist", currentPresets.minFadeDistance * Mathf.Max(0.1f, DrawDistanceScale));
+            m_InstantiatedComputeShader.SetFloat("_MaxFadeDist", currentPresets.maxDrawDistance * Mathf.Max(0.1f, DrawDistanceScale));
+            m_AppliedDistanceScale = DrawDistanceScale;
             // BRASS SOULS: os interatores sao consultados no registro a cada quadro.
         }
         else
@@ -436,8 +447,9 @@ public class GrassComputeScript : MonoBehaviour
             }
             else
             {
-                m_InstantiatedComputeShader.SetFloat("_MinFadeDist", currentPresets.minFadeDistance);
-                m_InstantiatedComputeShader.SetFloat("_MaxFadeDist", currentPresets.maxDrawDistance);
+                m_InstantiatedComputeShader.SetFloat("_MinFadeDist", currentPresets.minFadeDistance * Mathf.Max(0.1f, DrawDistanceScale));
+                m_InstantiatedComputeShader.SetFloat("_MaxFadeDist", currentPresets.maxDrawDistance * Mathf.Max(0.1f, DrawDistanceScale));
+                m_AppliedDistanceScale = DrawDistanceScale;
             }
 
         }

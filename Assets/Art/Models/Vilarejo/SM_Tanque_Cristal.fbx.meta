@@ -3,7 +3,17 @@ guid: 6c0635b146bf6b34a96d651732c5f419
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_Cobre
+    second: {fileID: 2100000, guid: 6ba57adbb4a8a2345b83fa5d33fedb19, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_Latao
+    second: {fileID: 2100000, guid: 0540cb9ccafb3fa49b1c38594df305af, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

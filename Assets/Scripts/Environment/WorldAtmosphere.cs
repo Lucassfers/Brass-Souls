@@ -27,6 +27,10 @@ public class WorldAtmosphere : MonoBehaviour
     [SerializeField] Color ambientEquator = new Color(0.52f, 0.58f, 0.64f);
     [SerializeField] Color ambientGround = new Color(0.34f, 0.36f, 0.30f);
 
+    [Header("Folhagem")]
+    [Tooltip("0 = dia (padrão). Perto de 1 = noite: tira o brilho próprio das folhas.")]
+    [SerializeField, Range(0f, 1f)] float foliageNight = 0f;
+
     private void OnEnable()
     {
         Apply();
@@ -73,6 +77,7 @@ public class WorldAtmosphere : MonoBehaviour
         RenderSettings.ambientSkyColor = ambientSky;
         RenderSettings.ambientEquatorColor = ambientEquator;
         RenderSettings.ambientGroundColor = ambientGround;
+        Shader.SetGlobalFloat("_BrassFoliageNight", foliageNight);
 
         // Atualiza os reflexos de ambiente para o céu novo.
         DynamicGI.UpdateEnvironment();
