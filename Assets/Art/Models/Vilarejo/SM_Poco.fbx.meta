@@ -3,7 +3,42 @@ guid: c101dabf33854cf4c9be6913c05c54e9
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_Ferro
+    second: {fileID: 2100000, guid: 37209e4301237de40a82c740d0b91f79, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_Madeira
+    second: {fileID: 2100000, guid: 2dd4f2dda5538b141a3d1c1cc1406dfb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_MadeiraClara
+    second: {fileID: 2100000, guid: c9eb6cac977938a4784322d3b78c67cc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_Musgo
+    second: {fileID: 2100000, guid: 1328fe3c31c15164e8654e0c7bc45a1e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_Pedra
+    second: {fileID: 2100000, guid: d939160a8bf852c4ab72c654c7dcea58, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_PedraEscura
+    second: {fileID: 2100000, guid: 6841793d63b6f85499cd659305d8616f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_Telhado
+    second: {fileID: 2100000, guid: 37065cd08c6aea64690b1f6b02d57270, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

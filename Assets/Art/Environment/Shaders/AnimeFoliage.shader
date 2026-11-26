@@ -20,6 +20,7 @@ Shader "BrassSouls/Environment/Anime Foliage"
         _RimStrength ("Intensidade da borda", Range(0, 1)) = 0.12
         _SubsurfaceStrength ("Intensidade da translucidez", Range(0, 1)) = 0.28
         _SubsurfacePower ("Foco da translucidez", Range(1, 8)) = 4
+        _PointLightStrength ("Luz de lampiões", Range(0, 3)) = 1
         _WindStrength ("Vento (m por metro de altura)", Range(0, 0.05)) = 0.012
         _WindSpeed ("Velocidade do vento", Range(0, 3)) = 0.85
     }
@@ -39,8 +40,10 @@ Shader "BrassSouls/Environment/Anime Foliage"
             float _CrownBase, _CrownHeight;
             half _BandSoftness, _ShadowStrength, _RimStrength;
             half _SubsurfaceStrength, _SubsurfacePower;
+            half _PointLightStrength;
             float _WindStrength, _WindSpeed;
         CBUFFER_END
+        float _BrassFoliageNight;
         struct Attributes
         {
             float4 positionOS : POSITION;
@@ -108,6 +111,8 @@ Shader "BrassSouls/Environment/Anime Foliage"
             #pragma shader_feature_local _ _LEAF_CARDS
             #pragma multi_compile_instancing
             #pragma multi_compile_fog
+            #pragma multi_compile _ _ADDITIONAL_LIGHTS
+            #pragma multi_compile _ _FORWARD_PLUS
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
             half4 Frag(Varyings input) : SV_Target
@@ -137,7 +142,7 @@ Shader "BrassSouls/Environment/Anime Foliage"
                 half3 shadeAlbedo = lerp(albedo * _ShadowColor.rgb,coolShade,0.55);
                 half3 toon = lerp(shadeAlbedo,albedo,band * shadow);
                 // Broad ambient fill preserves the three soft bands in cast shadows.
-                half3 illumination = 0.65 + 0.35 * sun.color * sun.distanceAttenuation;
+                half3 illumination = 0.65 * (1 - 0.85 * _BrassFoliageNight) + 0.35 * sun.color * sun.distanceAttenuation;
                 illumination += max(half3(0,0,0),SampleSH(n)) * 0.18;
                 half3 color = toon * illumination;
                 #if !defined(_LEAF_CARDS)
@@ -146,7 +151,7 @@ Shader "BrassSouls/Environment/Anime Foliage"
                 half3 viewDir = GetWorldSpaceNormalizeViewDir(input.positionWS);
                 half rim = pow(1-saturate(dot(n,viewDir)),3);
                 half skyExposure = smoothstep(-0.35,0.8,n.y);
-                half3 skyFill = saturate(SampleSH(half3(0,1,0)) + half3(0.25,0.25,0.25));
+                half3 skyFill = saturate(SampleSH(half3(0,1,0)) + half3(0.25,0.25,0.25) * (1 - 0.85 * _BrassFoliageNight));
                 color += _RimColor.rgb * skyFill * rim * _RimStrength * skyExposure;
                 // Transmission is strongest at thin edges viewed towards the sun.
                 half backlight = pow(saturate(dot(viewDir,-sun.direction)),_SubsurfacePower);
@@ -155,6 +160,24 @@ Shader "BrassSouls/Environment/Anime Foliage"
                     * thinEdge * sun.shadowAttenuation * sun.distanceAttenuation;
                 #if defined(_LEAF_CARDS)
                     color *= lerp(1.0,saturate(input.tintAO.y),_VertexOcclusion);
+                #endif
+                #if defined(_ADDITIONAL_LIGHTS)
+                    // Additional light receives the same vertex occlusion as the foliage.
+                    #if defined(_LEAF_CARDS)
+                        albedo *= lerp(1.0,saturate(input.tintAO.y),_VertexOcclusion);
+                    #else
+                        albedo *= lerp(0.82,1,saturate(input.tintAO.y));
+                    #endif
+                    InputData inputData = (InputData)0;
+                    inputData.positionWS = input.positionWS;
+                    inputData.normalizedScreenSpaceUV = GetNormalizedScreenSpaceUV(input.positionCS);
+
+                    uint lightCount = GetAdditionalLightsCount();
+                    LIGHT_LOOP_BEGIN(lightCount)
+                        Light light = GetAdditionalLight(lightIndex, input.positionWS);
+                        half wrapL = saturate(dot(n, light.direction) * 0.5 + 0.5);
+                        color += albedo * light.color * light.distanceAttenuation * wrapL * _PointLightStrength;
+                    LIGHT_LOOP_END
                 #endif
                 return half4(MixFog(color,input.fogFactor),1);
             }

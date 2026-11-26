@@ -3,7 +3,57 @@ guid: 497d649662fc2354e91d6e9cd188010a
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_Cobre
+    second: {fileID: 2100000, guid: 6ba57adbb4a8a2345b83fa5d33fedb19, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_Ferro
+    second: {fileID: 2100000, guid: 37209e4301237de40a82c740d0b91f79, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_Latao
+    second: {fileID: 2100000, guid: 0540cb9ccafb3fa49b1c38594df305af, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_Lona
+    second: {fileID: 2100000, guid: d2236447eff208040bc940722615c2c4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_Madeira
+    second: {fileID: 2100000, guid: 2dd4f2dda5538b141a3d1c1cc1406dfb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_Pedra
+    second: {fileID: 2100000, guid: d939160a8bf852c4ab72c654c7dcea58, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_PedraEscura
+    second: {fileID: 2100000, guid: 6841793d63b6f85499cd659305d8616f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_Porta
+    second: {fileID: 2100000, guid: fdef7cd67ba967245bad8f0ee213588f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_PortaEscura
+    second: {fileID: 2100000, guid: 0be25a1a2c456a044a26c192e296da99, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_Vidro
+    second: {fileID: 2100000, guid: cce38d2624cda154aaccfe47c6f6751b, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

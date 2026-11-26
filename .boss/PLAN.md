@@ -1,3 +1,10 @@
+# Água interativa (26/11/2026) — branch feat/otimizacao-de-desempenho (decisão do usuário)
+
+Tutorial "Shader Graph Interactive Water" (Minions Art) aplicado ao SW3 do rio: só a parte de ondulação (refração, espuma
+de borda e cor por profundidade o SW3 já tem). Decisão do usuário: integrar no SW3, sem trocar o shader do rio.
+Sem câmera ortográfica/layer/particle system: anéis desenhados por CommandBuffer numa RT que segue a câmera.
+1. [x] agua-01-ondas — Codex bateu o limite de uso; com autorização do usuário o Claude implementou direto. Feito: sistema + shaders + patch SW3 (interseção + emissão `_BrassRippleGlow` 0,35) + objeto `Ondas da Água`; orientação da RT ok; testado em Play (host, World_02, player no rio). Câmera via `PlayerCamera.instance` (a câmera do jogo não tem a tag MainCamera).
+
 # História e cenário da demo — "A Colheita de Pedraluz"
 
 Cena: `Assets/Scenes/Scene_World_02.unity` (mapa novo). Branch: `feat/visual-do-mundo` (decisão do usuário, sem commit).
@@ -88,3 +95,68 @@ Solução: adro escalonado no gerador do portão + estrada 135° -> Curva45 (yaw
 # Boss não enxerga o player (24/11/2026)
 Causa: gatilho Event_Trigget _Wake_Orc_01 (z 151) fica a ~24 m do Orc (z 175); detectionRadius 15 -> boss acordava e ficava em Idle.
 9. [x] boss-01-alvo-ao-acordar (terra): WakeBoss(CharacterManager target) + gatilho passa o PlayerManager. Verificado em Play: alvo a 24 m, Pursue, boss avança.
+
+# Otimização de desempenho (24/11/2026) — branch `feat/otimizacao-de-desempenho`
+Diagnóstico (Claude, Play Mode na Scene_World_02, Game view 4K): 11,29 M tris; 5.267 draw calls; 1.051 shadow casters; CPU main ~10,6 ms.
+Árvores do terreno = 9,3 M tris (LODGroup de 1 nível). Sombras ~1,2 M tris/840 DC. Scripts/física baratos. Contexto comum: briefs/otim-00-contexto.md.
+Medições em Play e capturas: Claude (o Codex só tem execute_code).
+10. [x] otim-01-lod-arvores (sol/high; medido: tris 11,29 M -> 4,52 M; draw calls iguais ~5.256) — LOD1/LOD2 no Blender headless + LODGroup de 3 níveis nos prefabs. Paralelo com 11.
+11. [x] otim-02-texturas (luna/low; 02b corrigiu Synty que o 1º relatório só alegou) — só .meta: comprimir HUD/Stone_Floor, Synty 4096 -> 2048. Sem Editor.
+12. [x] otim-03-niveis-qualidade (sol/high; medido Alto 4,19 M tris/4.982 DC/739 sombras; Baixo 1,16 M/1.648/331) — níveis Alto/Médio/Baixo + URP assets + SSAO downsample + gancho da grama. Precisa de 10 fora do Editor.
+13. [x] otim-04-menu-qualidade (sol/medium; + 03b/terra: fade da grama acompanha a escala em runtime; testado em Play, prefs de teste apagadas) — GraphicsQualityManager (F4, presets, limite de FPS, PlayerPrefs). Precisa de 12.
+14. [x] otim-05-gpu-resident-drawer (astra/high; MEDIDO SEM GANHO: DC 5.031->5.806, CPU/GPU +1-2 ms -> revertido em 05b/terra + 05c/luna. Árvores do terreno fora do GRD) — ligar GRD/occlusion só se o Claude medir ganho. Precisa de 12.
+15. [x] otim-06-personagens (sol/high; 06b pesos da cópia p/ build, 06c Animator.Rebind (T-pose achado em Play), 06d/terra OnDestroy; skinned visíveis 64->23) — juntar as SkinnedMeshRenderers ativas do Player/Enemy. Último (Editor).
+
+# Hera das casas (24/11/2026) — mesma árvore de trabalho, NÃO misturar no commit da otimização
+Pedido: "a vegetação das casas parece um musgo feio". Origem: `ivy()` em `Assets/Art/Models/Vilarejo/Fonte~/gerar_vilarejo.py`
+empilha arbustos Synty (Shrub_01/Bush_Part_04) achatados a cada 0,3 m. Só a Scene_World_02 usa os 6 FBX das casas; sem override de material na cena.
+16. [x] hera-01/01b (sol/high) — folhas geométricas low poly: REJEITADAS (escuras/espetadas; depois "lagarta" verde). Não repetir.
+17. [x] hera-02 (Codex sem cota às 22:33; usuário autorizou o Claude a implementar direto) — tufos de cartões com `LeafTexture2` +
+    `Anime Foliage` (normais de almofada + oclusão por vértice), filho `SM_<casa>_Hera`, registro `OPEN` de janelas/porta/lampião/
+    floreira, "dedos" que sobem e afinam em vãos estreitos, margem irregular nas aberturas. `M_Vil_HeraFolhas.mat` remapeado nos 6
+    FBX (.meta externalObjects). Checagem (b) contra o HEAD passou (só `_Vegetacao`/`_Hera` mudam). Capturas `UIReview/Visual/hera6-*`.
+    REJEITADO pelo usuário ("folhagem atirada"). Versão 04: ramos + folha por cartão com atlas `Hera_Folha.png`; capturas `hera8-*`. Pendente: aprovação.
+
+# Detalhes das casas (24/11/2026, 23:15) — pedido: portas, janelas, floreiras + steampunk com função (sem engrenagem solta)
+Contexto: briefs/det-00-contexto.md. Codex sem cota até 23:44 (det-01 agendado para 23:46).
+18. [x] det-01-arquitetura (+01b retomada após o kill por memória, +01c telhadinho 2 águas e calhas) (sol/high) — janelas (grade, arco de pedra, mísulas, cortinas), porta (cobertura, postigo, espelho),
+    lampião de latão, cantoneiras rebitadas, calhas/condutor de cobre. Copia 6 casas + moinho.
+19. [x] det-02-floreiras (+02b cheias/flores maiores, 02c/02d/02e luna: cantos, densidade da solta, volume) (sol/high; precisa de 18) — caixa melhorada, folhagem de cartões (Hera_Folha), pendentes, flores (Flor_Atlas).
+20. [x] det-03-unity (Claude; M_Vil_Flores + remaps feitos; capturas det6-*) — M_Vil_Flores + remaps (casas + SM_Floreira), reimport, capturas à noite antes de mostrar.
+21. [x] det-03 (astra/high; interrompido por memória, 03b retomado) + det-03c (terra) — floreira de tábuas com texturas pintadas
+    (Vaso_Madeira/Vaso_Terra, filtro Point, URP Lit), touceiras Folha_Vaso (M_Vil_FolhasVaso), flores agrupadas, cortinas com pregas,
+    varão, laço e bandô (Cortina_Tecido). Materiais criados e remapeados pelo Claude. Capturas det8-*. Pendente: aprovação do usuário.
+22. [x] det-04 (sol/high) — cortina DENTRO: fundo Janela emissivo, cortina/varão/bandô, vidro M_Vil_Vidro (URP Lit transparente, criado pelo Claude), caixilhos na frente, vão fechado em Madeira. Cortinas com material de dupla face (_Cull 0). Capturas vidro-*.
+23. [x] correções do usuário (25/11): det-04b batente sem fresta (luna; geração falhou) + det-03d pendentes rentes + det-03e hastes sem bpy.ops (gerador travava >9 min; agora ~7 min) + det-04c esteio da empena contornando a janelinha (z-fighting com o vidro transparente). RANDSTATE ok; capturas fix-*.
+
+# Roda d'água (25/11/2026) — pedido: "a água cai de cima? vem de onde? parece vidro; a roda mexe num tapete azul sobre pedra"
+Contexto: briefs/det-00-contexto.md. Ciclo: bomba de éter -> caixa d'água na torre -> calha -> roda -> tanque de pedra.
+24. [x] roda-01-gerador (sol/high; RANDSTATE 27/27, folgas 0; tris 26,7k->41,7k; renders .boss/roda/) — roda com pás radiais/caçambas, tanque com paredes e água funda, calha em U com água rasa,
+    torre + caixa d'água, bomba com volante (filho `_Bomba`), `Pedra_Tanque.png`, filhos `_AguaTanque`/`_Bomba`. Copia 2 FBX.
+25. [x] roda-02-unity (sol/high) + roda-03 (sol/medium: Cascata_Roda.mat sem depth/refração, Agua_Calha_Casa_Roda.mat com direção invertida, Espuma da queda) + roda-04 (luna/low: ondas off, cores claras). Capturas UIReview/Visual/roda/claude4_*. Pendente: aprovação do usuário. (precisa de 24) — M_Vil_PedraTanque + remaps (.meta), cascata SW3 na boca, respingos/névoa/ondas,
+    sentido do giro, GiroContinuo no volante, apagar "Agua do tanque" da cena. Capturas à noite.
+    Usuário (25/11): "não ficou bom, mas beleza" — seguiu para outro pedido.
+
+# Props flutuando (25/11/2026) — pedido: "arrume esses props que estão flutuando" (fogueira da Vila Queimada)
+26. [x] props-01-chao (sol/medium; alvos se apoiaram uns nos outros -> 01b) — assentar no chão os props da `História da Demo` (+2 cercas do spawn, caixote do Acampamento
+    Orc) por raycast dos vértices de baixo contra terreno + colisores temporários; pilhas de tábuas como grupo com fogo/luz/fumaça.
+27. [x] props-01b-apoios (sol/medium; 49/51 ok, fita 1 e corrente 3.1 com 1-2 cm aceitos) — alvos fora dos apoios; cerca (19,27.1) desenterrada; pilha 2 sai de cima da nota/poção.
+28. [ ] props-02-porta-caida (terra/medium; 2ª rodada MORTA por falta de memória no meio da geração: door_at RUIN alterado e não verificado, FBX não copiados, _det_build sobrou) — porta caída das ruínas (door_at RUIN) deitada no chão; copia só *_Destruida alterados.
+29. [x] props-01c-cercas (terra/medium; mourões a -0.03; captura cercas_depois.png) — 4 SM_Cerca_Madeira na ladeira inclinadas para acompanhar o terreno.
+
+# Iluminação noturna (25/11/2026) — pedido: "luzes/props brilhantes não iluminam nada; quero testar mais escuro com as luzes iluminando"
+Diagnóstico: AnimeFoliage sem luzes adicionais e com preenchimento fixo 0.65 (copas acesas à noite); lua 0.45 clareia tudo; luzes
+pontuais fracas (int 1.4-3); janelas/tanque de cristal/runas sem luz.
+30. [x] luz-01-folhagem (sol/high; dia idêntico 0,06%) — AnimeFoliage com laço Forward+ e global `_BrassFoliageNight`; campo `foliageNight` na WorldAtmosphere.
+31. [x] luz-02-noite (sol/medium) + luz-02b (luna: perfil novo = Noite Vila Profile, Noite Profile original restaurado). Pendente: teste do usuário em Play. (precisa de 30) — cena: noite mais escura, luzes mais fortes, luzes novas nos emissivos, perfil de volume da noite; valores originais registrados.
+
+# Poço e postes (25/11/2026) — pedido: grama atravessando o poço; corda presa no meio do balde; balde maciço; corda = cilindro; poste sobre a rua
+32. [x] poco-01-balde-corda (sol/high; tris 1348->8940; mas a cena usa override SM_Poco_SemTampa.asset -> poco-03) — gerador: voltas de corda no sarilho, corda torcida tangente, balde de aduelas aberto com alça em arco.
+33. [x] poco-02-grama-postes (terra/medium; poste (-2.4,26)->(-2.4,25.34) + luz; (2.4,34) não estava no caminho) — 2 áreas sem grama no poço; postes de (-2.4,26) e (2.4,34) fora dos caminhos (+ luzes).
+34. [x] poco-03-boca-aberta (sol/medium; tris 8930; SM_Poco_SemTampa.asset sem uso). Pendente: teste do usuário em Play (grama). — gerador: tubo de pedra aberto em cima; cena volta ao mesh do FBX (sem override SemTampa).
+35. [x] poco-04-corda-enrolada (sol/high; hélice 3 fios, 6,25k tris; FBX 9.326 tris). Pendente: aprovação do usuário. — usuário: corda que desce bonita, a enrolada 'horrenda' (12 toros); hélice contínua de corda torcida.
+
+# Grama com manchas de cor (26/11/2026) — referência: reel do vanyakobernyk (Bevy)
+Branch: feat/otimizacao-de-desempenho (decisão do usuário; commit só da grama, separado). Capturas "antes" em `UIReview/Visual/grama_antes_*`.
+1. [x] grama-01-manchas-de-cor (Claude editou direto com autorização; Codex sem cota) — padrão escuro (0.45,0.70,0.68) = v2 — GrassLit.shader: 3 faixas de verde com borda toon no lugar da mancha única.
+2. [ ] (opcional) mesmas manchas nas camadas de grama do terreno, só se a etapa 1 não bastar.
