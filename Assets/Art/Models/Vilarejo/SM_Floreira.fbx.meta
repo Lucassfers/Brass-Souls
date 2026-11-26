@@ -3,7 +3,57 @@ guid: aa2e2e076def5cc44b64bf43385c375b
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_Cortina
+    second: {fileID: 2100000, guid: dfe384ece219f4a469cfeb351fc0ce9a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_CortinaAzul
+    second: {fileID: 2100000, guid: d578c75bada718943a424af41aa977bf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_CortinaVerde
+    second: {fileID: 2100000, guid: c15f3df6200901d4eb5afdd8f7b364af, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_Ferro
+    second: {fileID: 2100000, guid: 37209e4301237de40a82c740d0b91f79, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_Flores
+    second: {fileID: 2100000, guid: 4f14f8d750fbe7c40b00c61695cc4049, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_FolhasVaso
+    second: {fileID: 2100000, guid: 13c96d2425870a14ab978e3dfbe8a6de, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_HeraFolhas
+    second: {fileID: 2100000, guid: 92257724b1b634845be0debcc2756c5b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_Latao
+    second: {fileID: 2100000, guid: 0540cb9ccafb3fa49b1c38594df305af, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_MadeiraVaso
+    second: {fileID: 2100000, guid: a6e03f14e2d3beb468643b08b4834ddc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_TerraVaso
+    second: {fileID: 2100000, guid: 98e8b3db1a927214784cf94815139992, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

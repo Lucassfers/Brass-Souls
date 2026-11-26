@@ -3,7 +3,57 @@ guid: be394230a24328242bb2f0224d5e514c
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_Cobre
+    second: {fileID: 2100000, guid: 6ba57adbb4a8a2345b83fa5d33fedb19, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_Ferro
+    second: {fileID: 2100000, guid: 37209e4301237de40a82c740d0b91f79, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_Folha
+    second: {fileID: 2100000, guid: 5ac793ba69bfdae41a6092d9f8fb1d19, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_Folha2
+    second: {fileID: 2100000, guid: 59428d29e8f4ff449a29f78a09ac142f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_Latao
+    second: {fileID: 2100000, guid: 0540cb9ccafb3fa49b1c38594df305af, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_Musgo
+    second: {fileID: 2100000, guid: 1328fe3c31c15164e8654e0c7bc45a1e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_Pedra
+    second: {fileID: 2100000, guid: d939160a8bf852c4ab72c654c7dcea58, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_PedraEscura
+    second: {fileID: 2100000, guid: 6841793d63b6f85499cd659305d8616f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_Terra
+    second: {fileID: 2100000, guid: 9e1c5d3f96cc30d4b885f2d33247eef8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_Tronco
+    second: {fileID: 2100000, guid: 5872cc5c9db8bd44b82d85b34c723f29, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
