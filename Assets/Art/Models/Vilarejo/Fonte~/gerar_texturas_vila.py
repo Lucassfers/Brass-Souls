@@ -1,30 +1,43 @@
-"""Pintura procedural do vilarejo: Python 3, NumPy e Pillow, sem outros pacotes.
+"""Pintura densa do vilarejo com ArtSource/Pincel: Python 3, NumPy e Pillow.
 
-python gerar_texturas_vila.py                 # os 20 PNG + folhas de revisao
-python gerar_texturas_vila.py Reboco Telhado  # somente esses PNG + revisao
+python gerar_texturas_vila.py                       # 28 existentes + 11 Marcos; preservar albedos existentes
+python gerar_texturas_vila.py Reboco Telhado_B      # nomes opcionais + revisao
 
-Cada material tem sua propria semente, independente da ordem de execucao.
-Formas usam coordenadas toroidais ou copias com wrap; nao ha ruido por pixel,
-blur, alpha, normal map, alteracao de FBX, .meta ou acesso ao Unity Editor.
-As cores alvo sao sRGB. A luminancia de pintura reportada e Y' Rec.709 sobre
-sRGB (0.2126 R + 0.7152 G + 0.0722 B), nao irradiancia linear: o proprio alvo
-de MadeiraQueimada tem Y linear < 15%, mas Y' = 35.6%.
+Familias por cor do esboco e sementes independentes. Unidades em metros por face:
+V e a direcao das tabuas; telhas seguem V, em quatro fileiras alinhadas as ripas.
+Os layouts periodicos de tabuas, pedras, telhas e frestas sao mascaras;
+todo preenchimento e pintado pincelada por pincelada, opaco, sem ruido por
+pixel, blur ou degrade. SS vem do motor aprovado. Nenhum .meta e gerado.
+calibrate corrige a media sRGB; validate mede Y' Rec.709 (0-255), piso de
+15%, desvio e emendas. Variantes mantem a luminancia media da A (+/-3%).
+Somente os PNG em Materiais, folhas/CSV em .boss/tex e vila_ab.png sao gravados.
 """
 
 from pathlib import Path
 import argparse
+import colorsys
 import csv
+import json
 import math
 import random
+import sys
+import time
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-
 ROOT = Path(__file__).resolve().parents[5]
+# A importacao nao deve criar __pycache__ no motor, que e somente leitura.
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(ROOT / 'ArtSource' / 'Pincel'))
+import pincel
+from pincel import family, lavender, Canvas, scatter, recolor
+import gerar_texturas_vila_esboco as antigo
+
+SS = getattr(pincel, 'SS', 2)
 OUT = Path(__file__).resolve().parent.parent / 'Materiais'
 REVIEW = ROOT / '.boss' / 'tex'
-# nome: (resolucao, metros por tile, cor sRGB); telhado so tem escala U em m.
+
 SPECS = {
     'Reboco': (512, 3., '#E3D6B9'),  # abaixo do alvo original para o contraste não estourar no branco
     'RebocoSujo': (512, 3., '#CBC4B3'),
@@ -47,6 +60,15 @@ SPECS = {
     'Cobre': (128, .5, '#E5AD81'),
     'Ferro': (128, .5, '#76767C'),
 }
+NEW_SPECS = {
+    'Basalto': (256, 2., '#69656C'), 'BasaltoMedio': (256, 2., '#79767C'),
+    'BasaltoClaro': (256, 2., '#898489'), 'PedraEntalhe': (256, 1., '#A29BA0'),
+    'BronzeVelho': (128, .5, '#AD8E61'), 'FerroPortao': (128, .5, '#595961'),
+    'Ferrugem': (128, .5, '#A67C61'), 'Patina': (128, .5, '#7CADA2'),
+    'Estandarte': (256, 1., '#95383F'), 'Domo': (256, 1., '#59B3AD'),
+    'Cera': (128, .5, '#E5DFCE'),
+}
+SPECS.update(NEW_SPECS)
 LUMA = np.array([.2126, .7152, .0722])
 NEAREST = Image.Resampling.NEAREST
 
@@ -56,103 +78,25 @@ def rgb(hex_color):
 
 
 def color(values):
-    return tuple(np.uint8(np.clip(np.rint(values), 0, 255)))
+    return tuple(int(v) for v in np.clip(np.rint(values), 0, 255))
 
 
 def to_image(values):
     return Image.fromarray(np.uint8(np.clip(np.rint(values), 0, 255)))
 
 
-def tone(base, level):
-    """Sombras frias, luz quente; sem multiplicacao que escureca para preto."""
-    shift = np.array([1.14, .98, .66]) if level >= 0 else np.array([1.10, .94, .54])
-    return color(base + level * shift)
-
-
 class Paint:
-    """Primitivas discretas periodicas; arredondar ANTES de transladar o wrap."""
+    """Poligonos apenas para mascaras estruturais, com wrap inteiro."""
     def __init__(self, image):
-        self.im = image
         self.n = image.width
         self.d = ImageDraw.Draw(image)
 
-    def draw(self, kind, points, fill, width=1):
+    def poly(self, points, fill):
         points = [(round(x), round(y)) for x, y in points]
         for ox in (-self.n, 0, self.n):
             for oy in (-self.n, 0, self.n):
                 p = [(x+ox, y+oy) for x, y in points]
-                if kind == 'line':
-                    self.d.line(p, fill=fill, width=width)
-                elif kind == 'poly':
-                    self.d.polygon(p, fill=fill)
-                elif kind == 'ellipse':
-                    self.d.ellipse(p, fill=fill)
-                elif kind == 'ring':
-                    self.d.ellipse(p, outline=fill, width=width)
-
-    def line(self, points, fill, width=1):
-        self.draw('line', points, fill, width)
-
-    def poly(self, points, fill):
-        self.draw('poly', points, fill)
-
-    def oval(self, x, y, rx, ry, fill, ring=False):
-        self.draw('ring' if ring else 'ellipse', [(x-rx, y-ry), (x+rx, y+ry)], fill)
-
-
-def cloud(n, rng, amplitude=1., steps=0, directional=False):
-    """Pinceladas largas: apenas harmonicos inteiros, sempre periodicos."""
-    y, x = np.mgrid[:n, :n] / n
-    v = np.zeros((n, n), float)
-    for kx, ky, weight in ((1, 2, 1.), (2, -1, .65), (3, 2, .4), (4, -3, .23)):
-        if directional:
-            kx, ky = ky, kx * 3
-        v += weight * np.cos(math.tau * (kx*x + ky*y) + rng.random()*math.tau)
-    v /= 2.28
-    if steps:
-        v = np.round(v * steps) / steps
-    return v * amplitude
-
-
-def base_image(base, field):
-    return to_image(base + field[..., None] * np.array([1.12, 1., .72]))
-
-
-def blob(rng, x, y, rx, ry, count=16):
-    radii = [rng.uniform(.76, 1.12) for _ in range(count)]
-    return [(x+math.cos(i*math.tau/count)*rx*r,
-             y+math.sin(i*math.tau/count)*ry*r) for i, r in enumerate(radii)]
-
-
-def flake(rng, x, y, rx, ry, count=20):
-    """Descascado angular com reentrancias, em vez de uma mancha oval."""
-    phase = rng.uniform(0, math.tau)
-    points = []
-    for i in range(count):
-        a = i*math.tau/count
-        r = rng.uniform(.53, 1.14) * (1+.19*math.sin(3*a+phase))
-        points.append((x+math.cos(a)*rx*r, y+math.sin(a)*ry*r))
-    return points
-
-
-def cracks(p, rng, count, base, length=30):
-    for _ in range(count):
-        x, y = rng.randrange(p.n), rng.randrange(p.n)
-        sign = rng.choice((-1, 1))
-        pts = [(x, y)]
-        for _ in range(5):
-            x += rng.randint(-3, 5)*sign
-            y += rng.uniform(length*.10, length*.25)
-            pts.append((x, y))
-        p.line(pts, tone(base, -34))
-        bx, by = pts[2]
-        p.line([(bx, by), (bx-5*sign, by+2), (bx-9*sign, by+8)], tone(base, -27))
-
-
-def specks(p, rng, count, base, level=-24):
-    for _ in range(count):
-        x, y = rng.randrange(p.n), rng.randrange(p.n)
-        p.line([(x, y), (x+rng.randrange(2), y)], tone(base, level))
+                self.d.polygon(p, fill=fill)
 
 
 def coverage_mask(n, shapes, fraction):
@@ -172,77 +116,8 @@ def coverage_mask(n, shapes, fraction):
     return np.asarray(mask).astype(bool)
 
 
-def plaster(n, base, rng, dirty=False):
-    # Massas largas e pinceladas suaves, com temperatura independente do valor.
-    field = cloud(n, rng, 22 if not dirty else 25, steps=0 if dirty else 3)  # degraus chapados: pintura, não aerógrafo
-    field += cloud(n, rng, 6, directional=True)
-    temperature = cloud(n, rng, 1)
-    if dirty:
-        y, x = np.mgrid[:n, :n]
-        stains = np.zeros((n, n))
-        for _ in range(18):
-            cx, cy = rng.randrange(n), rng.randrange(n)
-            dx = (x-cx+n/2) % n-n/2
-            dy = (y-cy) % n
-            length = rng.uniform(55, 155)
-            # Comeco discreto, fuligem mais forte logo abaixo, final afilado.
-            run = np.where(dy < length, np.sin(math.pi*np.minimum(dy/length, 1))**.8, 0)
-            stains += np.exp(-(dx/rng.uniform(2, 8))**2) * run * rng.uniform(24, 43)
-        field -= stains
-        field += cloud(n, rng, 8, steps=3)
-    im = to_image(base + field[..., None]*[1.04, 1., .86]
-                  + temperature[..., None]*[5., -.5, -7.])
-    p = Paint(im)
-    cracks(p, rng, 16 if dirty else 5, base-12, 52 if dirty else 53)
-    shapes = []
-    centers = [(91, 122), (375, 289), (206, 455), (462, 63), (300, 150), (140, 330)]
-    if dirty:
-        # Tres grupos assimetricos; o miolo superior continua amplamente limpo.
-        centers = [(rng.gauss(cx, sx) % n, rng.gauss(cy, sy) % n)
-                   for cx, cy, sx, sy, count in
-                   ((28, 455, 46, 47, 9), (438, 420, 50, 45, 10), (8, 48, 35, 38, 5))
-                   for _ in range(count)]
-    for i, (x, y) in enumerate(centers):
-        size = (rng.uniform(25, 45) if i % 5 == 0 else rng.uniform(65, 90)) if dirty else rng.uniform(45, 85)
-        aspect = rng.uniform(.38, .77)
-        rx, ry = size/2, size*aspect/2
-        if i % 2:
-            rx, ry = ry, rx
-        shape = organic_patch(rng, x, y, rx, ry)
-        shapes.append((x, y, shape))
-        # Pequenas fissuras nascidas na borda do descascado.
-        tip = shape[rng.randrange(len(shape))]
-        dx, dy = tip[0]-x, tip[1]-y
-        p.line([tip, (tip[0]+dx*.23, tip[1]+dy*.2),
-                (tip[0]+dx*.36+3, tip[1]+dy*.32)], tone(base, -32))
-    mask_im = Image.new('L', (n, n))
-    for _, _, shape in shapes:
-        Paint(mask_im).poly(shape, 255)
-    mask = np.asarray(mask_im).astype(bool)
-    assert mask.mean() <= (.18 if dirty else .09)
-    brick = Image.new('RGB', (n, n), tone(base, -42))
-    bp = Paint(brick)
-    for row in range(32):
-        y = row*16
-        offset = (row % 2)*16
-        for col in range(16):
-            x = col*32+offset
-            b = np.array((151, 126, 115) if dirty else (174, 139, 126)) + rng.choice((-7, 0, 6))
-            bp.poly([(x+1, y+2), (x+29, y+2), (x+30, y+14), (x+2, y+14)], color(b))
-            bp.line([(x+2, y+3), (x+28, y+3)], color(b+[12, 10, 6]))
-    a = np.array(im)
-    a[mask] = np.asarray(brick)[mask]
-    top = mask & ~np.roll(mask, 2, axis=0)
-    bottom = np.roll(mask, 1, axis=0) & ~mask
-    a[top] = tone(base, -60)
-    a[bottom] = tone(base, 12)
-    im = to_image(a)
-    specks(Paint(im), rng, 150 if dirty else 65, base, -27 if dirty else -20)
-    return im, {'tijolo_pct': 100*mask.mean()}
-
-
 def organic_patch(rng, x, y, rx, ry):
-    """Contorno proprio por ruido angular correlacionado e rotacao independente."""
+    """Contorno angular do descascado, sem campo de ruido no preenchimento."""
     count = rng.randrange(28, 45)
     phases = [rng.uniform(0, math.tau) for _ in range(4)]
     angle = rng.uniform(-.65, .65)
@@ -258,56 +133,6 @@ def organic_patch(rng, x, y, rx, ry):
     # Dimensoes finais controladas, mesmo depois de rotacionar o contorno.
     a = (a-(a.max(axis=0)+a.min(axis=0))/2)/np.ptp(a, axis=0)
     return list(map(tuple, a*[rx*2, ry*2]+[x, y]))
-
-
-def wood(n, base, rng, bark=False, door=False):
-    y, x = np.mgrid[:n, :n]
-    bend = 3*np.sin(math.tau*y/n)+1.4*np.sin(2*math.tau*y/n+.8)
-    field = 4*np.cos(math.tau*(x+bend)*5/n)+2*np.cos(math.tau*(x+bend)*11/n)
-    im = base_image(base, field)
-    p = Paint(im)
-    positions = np.cumsum([rng.uniform(8, 14) for _ in range(30)])
-    positions = positions[positions < n]
-    for i, xx in enumerate(positions):
-        phase = rng.uniform(0, math.tau)
-        pts = [(xx+3*math.sin(yy*math.tau/n+phase)+1.5*math.sin(yy*math.tau*2/n+.4), yy)
-               for yy in range(n+1)]
-        dark = -13 if door else (-37 if bark else -24)
-        p.line(pts, tone(base, dark), 3 if bark and i % 3 == 0 else 1)
-        if i % 3 == 0 or bark:
-            p.line([(px+2, py) for px, py in pts], tone(base, 10 if door else 17), 2 if bark else 1)
-        if i % 2 == 0:
-            start = rng.randrange(n)
-            part = [(xx-3+3*math.sin(yy*math.tau/n+phase)+1.5*math.sin(yy*math.tau*2/n+.4), yy)
-                    for yy in range(start, start+100)]
-            p.line(part, tone(base, dark*.6))
-    if not door:
-        for _ in range(2):
-            cx, cy = rng.randrange(n), rng.randrange(n)
-            for rx, ry, value in ((10, 24, -20), (7, 18, 15), (5, 12, -26), (2, 6, -34)):
-                p.oval(cx, cy, rx, ry, tone(base, value), ring=True)
-        for _ in range(3 if not bark else 11):
-            cx, cy = rng.randrange(n), rng.randrange(n)
-            p.line([(cx, cy), (cx+1, cy+13), (cx-1, cy+30), (cx+2, cy+44)], tone(base, -38), 1)
-    if door:
-        shapes = []
-        centers = [(40, 30), (72, 55), (40, 91), (170, 170),
-                   (205, 195), (170, 231), (125, 105), (132, 145)]
-        # Espacos dentro dos grupos impedem que oito lascas virem quatro ilhas.
-        for i, (gx, gy) in enumerate(centers):
-            cx, cy = gx+rng.uniform(-4, 4), gy+rng.uniform(-4, 4)
-            rx, ry = rng.uniform(4, 7), rng.uniform(12, 24)
-            if i in (1, 6):
-                rx, ry = 3, 9
-            shapes.append((cx, cy, organic_patch(rng, cx, cy, rx, ry)))
-        mask = coverage_mask(n, shapes, .04)
-        a = np.array(im)
-        underlying = np.array((143, 119, 93))+field[..., None]
-        a[mask] = np.uint8(underlying[mask])
-        edge = np.roll(mask, 1, axis=1) & ~mask
-        a[edge] = tone(base, 24)
-        return to_image(a), {'madeira_exposta_pct': 100*mask.mean()}
-    return im, {}
 
 
 def voronoi(n, rng, columns, rows):
@@ -332,273 +157,7 @@ def voronoi(n, rng, columns, rows):
     return labels, np.sqrt(second)-np.sqrt(first), centers
 
 
-def charred(n, base, rng):
-    # Celulas de 18-24 x 55-80 px, fileiras desencontradas ao longo da fibra.
-    y, x = np.mgrid[:n, :n]
-    first = np.full((n, n), np.inf)
-    second = first.copy()
-    labels = np.zeros((n, n), int)
-    count = 0
-    for j in range(4):
-        for i in range(12):
-            cx = (i+(j % 2)*.5+rng.uniform(.18, .82))*n/12
-            cy = (j+rng.uniform(.12, .88))*n/4
-            dx, dy = (x-cx+n/2) % n-n/2, (y-cy+n/2) % n-n/2
-            dist = dx*dx+(dy/3.2)**2
-            near = dist < first
-            second = np.where(near, first, np.minimum(second, dist))
-            labels = np.where(near, count, labels)
-            first = np.minimum(first, dist)
-            count += 1
-    palette = np.array([tone(base, v) for v in (-4, 1, 7, 12)], float)
-    a = palette[np.array([rng.randrange(4) for _ in range(count)])[labels]]
-    gap = np.sqrt(second)-np.sqrt(first)
-    a[gap < 2.1] = (45, 48, 50)
-    edge = (gap >= 2.1) & (gap < 3.2) & (gap-np.roll(gap, 1, axis=1) > .4)
-    a[edge] = tone(base, 15)
-    bend = 2*np.sin(math.tau*y/n)+np.sin(2*math.tau*y/n)
-    phase = math.tau*(x+bend)/n
-    # Faixas de madeira apenas tostada, sem a malha transversal de carvao.
-    intact = np.sin(phase*3+.4)+.35*np.sin(phase*5) > .73
-    grain = 5*np.cos(phase*29)+3*np.cos(phase*43)
-    fiber_surface = base + (grain+3)[..., None]*[.9, .95, .8]
-    a[intact] = fiber_surface[intact]
-    fiber = (np.sin(phase*36) > .94) & (gap > 3)
-    a[fiber] -= (7, 6, 4)
-    red = (gap < 1.2) & ~intact & (cloud(n, rng, 1) > .22)
-    a[red] = (87, 61, 53)
-    return to_image(a), {'fibra_sem_celulas_pct': 100*intact.mean()}
-
-
-def stone(n, base, rng, dark=False):
-    labels, _, centers = voronoi(n, rng, 4, 3)
-    # Variacao entre facetas <=5%; sem argamassa nem grade de blocos.
-    levels = [rng.choice((-8, -3, 2, 7)) for _ in centers]
-    palette = np.array([tone(base, v) for v in levels])
-    if dark:
-        palette = np.clip(palette.astype(float)+[-3, 0, 5], 0, 255).astype(np.uint8)
-    a = palette[labels].astype(float)
-    # Juntas/fissuras em ~60% das divisas entre facetas: escuro na divisa, chanfro claro logo abaixo/à direita.
-    keep = {i: rng.random() < .6 for i in range(len(centers) ** 2)}
-    for axis in (0, 1):
-        nb = np.roll(labels, -1, axis=axis)
-        edge = labels != nb
-        pair = np.minimum(labels, nb) * len(centers) + np.maximum(labels, nb)
-        edge &= np.vectorize(lambda k: keep.get(int(k), False))(pair)
-        a[edge] = tone(base, -34)
-        a[np.roll(edge, 1, axis=axis) & ~edge] = tone(base, 12)
-    im = to_image(a)
-    p = Paint(im)
-    for _ in range(11):
-        x, y = rng.randrange(n), rng.randrange(n)
-        w = rng.randrange(5, 15)
-        p.poly([(x, y), (x+w, y-2), (x+w-3, y+3), (x+2, y+5)], tone(base, -19))
-        p.line([(x+2, y+5), (x+w-3, y+3)], tone(base, 14))
-    specks(p, rng, 65, base, -33)
-    for _ in range(4):
-        x, y = rng.randrange(n), rng.randrange(n)
-        p.poly(blob(rng, x, y, 3, 2, 8), (178, 187, 142) if not dark else (151, 164, 134))
-        p.line([(x-1, y-1), (x+1, y-1)], (205, 209, 165))
-    return im, {}
-
-
-def roof(n, base, rng):
-    im = Image.new('RGB', (n, n), tone(base, -21))
-    p = Paint(im)
-    for row in range(4):
-        top = row*64
-        widths = [rng.uniform(.88, 1.12) for _ in range(6)]
-        edges = np.concatenate(([0], np.cumsum(widths)/sum(widths)*n))
-        edges += (row % 2)*n/12
-        for i in range(6):
-            left, right = round(edges[i]), round(edges[i+1])-1
-            level = rng.choice((-7, -3, 1, 5, 8))
-            # Luz embaixo; as duas primeiras linhas recebem sombra da telha acima.
-            for yy in range(64):
-                value = level+(yy/63-.5)*9
-                p.line([(left, top+yy), (right, top+yy)], tone(base, value))
-            p.line([(left, top+2), (left, top+62)], tone(base, level-16))
-            p.line([(left+2, top+4), (left+2, top+60)], tone(base, level+9))
-            p.line([(left+1, top+63), (right, top+63)], tone(base, level+20))
-            p.line([(left, top), (right, top)], tone(base, -27), 2)
-            # Pinceladas quebradas de ardosia, sem ruido.
-            for _ in range(2):
-                xx = rng.randint(left+5, max(left+5, right-9))
-                yy = top+rng.randint(12, 48)
-                p.line([(xx, yy), (xx+2, yy+8), (xx+1, yy+14)], tone(base, level-7))
-        for i in rng.sample(range(6), 2):
-            xx = round(edges[i+1])-2
-            p.poly([(xx-5, top+63), (xx, top+57), (xx+1, top+63)], tone(base, -26))
-            p.line([(xx-6, top+62), (xx-1, top+57)], tone(base, 12))
-    for _ in range(8):
-        x, y = 112+rng.randrange(13), 120+rng.randrange(7)
-        p.oval(x, y, 3, 2, rng.choice(((112, 139, 100), (141, 159, 109), (160, 175, 120))))
-    return im, {}
-
-
-def ground(n, base, rng, earth=False):
-    im = base_image(base, cloud(n, rng, 10 if earth else 7, steps=4))
-    p = Paint(im)
-    for _ in range(58 if earth else 85):
-        x, y = rng.randrange(n), rng.randrange(n)
-        w = rng.randint(2, 5 if earth else 4)
-        c = np.array((142, 149, 151)) if earth else base-22
-        c += rng.choice((-8, 0, 7))
-        p.poly([(x, y), (x+w-1, y-1), (x+w, y+1), (x+1, y+2)], color(c))
-        p.line([(x, y), (x+w-2, y-1)], color(c+22))
-    if earth:
-        cracks(p, rng, 4, base, 19)
-        for _ in range(6):
-            x, y = rng.randrange(n), rng.randrange(n)
-            p.line([(x-3, y-5), (x, y), (x+1, y-7)], (132, 153, 102))
-            p.line([(x, y), (x+4, y-3)], (161, 174, 117))
-    specks(p, rng, 48, base, -18)
-    return im, {}
-
-
-def greenery(n, base, rng, moss=False):
-    im = Image.new('RGB', (n, n), tone(base, -31))
-    p = Paint(im)
-    # Centros estratificados com jitter: cobertura homogenea sem ilhas solitarias.
-    spacing = 12 if moss else 8
-    count = round(n/spacing)
-    centers = [((i+rng.random())*n/count, (j+rng.random())*n/count)
-               for j in range(count) for i in range(count)]
-    rng.shuffle(centers)
-    palette = [tone(base, v) for v in (-18, -5, 9, 22)]
-    grouping = cloud(n, rng, 1., steps=0)
-    for x, y in centers:
-        # Massas maiores unem as folhas: o detalhe nao vira confete aleatorio.
-        shade = int(np.clip(round(1+grouping[int(y) % n, int(x) % n]*2.5+rng.uniform(-.35, .35)), 0, 2))
-        if moss:
-            rx, ry = rng.randint(7, 13), rng.randint(5, 9)
-            p.oval(x, y, rx, ry, palette[shade])
-            p.oval(x-rx*.65, y+ry*.2, rx*.5, ry*.6, palette[shade])
-            p.oval(x+rx*.65, y+ry*.2, rx*.5, ry*.6, palette[shade])
-            p.line([(x-rx*.6, y-ry*.45), (x-2, y-ry*.7), (x+rx*.4, y-ry*.5)], palette[shade+1], 2)
-            if rng.random() < .4:
-                xx, yy = x+rng.uniform(-rx*.5, rx*.5), y+rng.uniform(-ry*.4, ry*.5)
-                p.line([(xx, yy), (xx+1, yy)], tone(base, 23))
-        else:
-            length = rng.uniform(9, 18)
-            half = length/2
-            width = length*rng.uniform(.23, .35)
-            angle = rng.uniform(-math.pi, math.pi)
-            ca, sa = math.cos(angle), math.sin(angle)
-            def pt(u, v):
-                return (x+u*ca-v*sa, y+u*sa+v*ca)
-            points = [pt(-half, 0), pt(-half*.45, -width*.8), pt(half*.35, -width),
-                      pt(half, 0), pt(half*.25, width*.7), pt(-half*.55, width*.7)]
-            p.poly(points, palette[shade])
-            # Aresta que olha para cima na imagem, independente da rotacao.
-            top = sorted(range(6), key=lambda i: points[i][1])[:3]
-            for i in range(6):
-                if i in top and (i+1) % 6 in top:
-                    p.line([points[i], points[(i+1) % 6]], palette[shade+1])
-            if rng.random() < .20:
-                p.line([pt(-half*.5, 0), pt(half*.6, 0)], palette[shade+1])
-    return im, {}
-
-
-def canvas(n, base, rng):
-    y, x = np.mgrid[:n, :n]
-    weave = ((x % 4 < 2).astype(float)-(y % 4 < 2).astype(float))*3
-    stains = np.zeros((n, n))
-    for _ in range(2):
-        cx, cy = rng.randrange(n), rng.randrange(n)
-        dx, dy = (x-cx+n/2) % n-n/2, (y-cy+n/2) % n-n/2
-        radius = np.sqrt((dx/45)**2+(dy/28)**2)
-        stains -= 5*np.exp(-radius**2)+2*np.exp(-((radius-1)/.17)**2)
-    im = base_image(base, weave+stains+cloud(n, rng, 2))
-    p = Paint(im)
-    p.line([(0, 127), (n, 127)], tone(base, -9))
-    for xx in range(0, n, 8):
-        p.line([(xx+1, 125), (xx+4, 125)], tone(base, -23))
-        p.line([(xx+1, 124), (xx+4, 124)], tone(base, 5))
-    return im, {}
-
-
-def metal(n, base, rng, kind):
-    if kind != 'Ferro':
-        return painted_alloy(n, base, rng, kind)
-    y, x = np.mgrid[:n, :n]
-    if kind == 'Cobre':
-        # Reflexo rosado frio; o alvo ainda e o cobre atual da tabela.
-        hue = np.array([3., -2., 4.])
-    else:
-        hue = np.zeros(3)
-    bands = np.cos(math.tau*(x+6*np.sin(math.tau*y/n))/n*2+.4)
-    field = bands*9+cloud(n, rng, 3)
-    im = base_image(base+hue, field)
-    if kind == 'Ferro':
-        a = np.array(im, float)
-        for _ in range(30):
-            cx, cy = rng.randrange(n), rng.randrange(n)
-            dx, dy = (x-cx+n/2) % n-n/2, (y-cy+n/2) % n-n/2
-            r2 = (dx/7)**2+(dy/5)**2
-            dab = 6*np.exp(-r2)-10*np.exp(-((dx+2)/6)**2-((dy-2)/4)**2)
-            a += dab[..., None]*[.8, 1., 1.1]
-        dx = (x-31+n/2) % n-n/2
-        a -= (np.exp(-(dx/3)**2)*(1+np.sin(math.tau*y/n))*3)[..., None]
-        im = to_image(a)
-    p = Paint(im)
-    for _ in range(6):
-        cx, cy = rng.randrange(n), rng.randrange(n)
-        p.poly(flake(rng, cx, cy, rng.uniform(3, 7), rng.uniform(3, 7), 14), tone(base, -17))
-    shapes = []
-    count = 12 if kind == 'Cobre' else 7
-    for _ in range(count):
-        cx, cy = rng.randrange(n), rng.randrange(n)
-        shapes.append((cx, cy, flake(rng, cx, cy, rng.uniform(2, 6), rng.uniform(2, 7), 18)))
-    fraction = {'Latao': .012, 'Cobre': .06, 'Ferro': .025}[kind]
-    mask = coverage_mask(n, shapes, fraction)
-    a = np.array(im)
-    c = np.array((118, 164, 147)) if kind != 'Ferro' else np.array((133, 92, 79))
-    a[mask] = c
-    inner = mask & np.roll(mask, 2, axis=0) & np.roll(mask, 2, axis=1)
-    a[inner] = c+np.array((9, 10, 5))
-    im = to_image(a)
-    p = Paint(im)
-    for _ in range(9):
-        cx, cy = rng.randrange(n), rng.randrange(n)
-        length = rng.randrange(4, 14)
-        p.line([(cx, cy), (cx+length, cy-2)], tone(base, -15))
-        if rng.random() < .4:
-            p.line([(cx+1, cy+1), (cx+length-1, cy-1)], tone(base, 12))
-    return im, {('ferrugem_pct' if kind == 'Ferro' else 'patina_pct'): 100*mask.mean()}
-
-
-def painted_alloy(n, base, rng, kind):
-    y, x = np.mgrid[:n, :n]
-    u = (x+3*np.sin(math.tau*y/n))/n
-    # Dois reflexos com patamares pintados e transicoes suaves, periodicos.
-    bands = np.cos(math.tau*u*2+.4)
-    light = np.maximum(0, bands)**3
-    field = 26*light-12*np.maximum(0, -bands)+cloud(n, rng, 3)
-    a = base + field[..., None]*[1., .93, .76]
-    oxide = np.maximum(0, cloud(n, rng, 1)-.12)*30
-    a -= oxide[..., None]*[.95, .78, .90]
-    shapes = []
-    centers = [(25, 88), (44, 102)] if kind == 'Cobre' else [(31, 99)]
-    for cx, cy in centers:
-        cx, cy = cx+rng.uniform(-5, 5), cy+rng.uniform(-5, 5)
-        shapes.append((cx, cy, organic_patch(rng, cx, cy,
-                       rng.uniform(7, 12), rng.uniform(7, 14))))
-    mask = coverage_mask(n, shapes, .048 if kind == 'Cobre' else .012)
-    patina = np.array((105, 145, 123) if kind == 'Cobre' else (134, 151, 107))
-    a[mask] = patina
-    inner = mask & np.roll(mask, 2, axis=0) & np.roll(mask, 2, axis=1)
-    a[inner] = patina+[10, 12, 7]
-    im = to_image(a)
-    p = Paint(im)
-    for _ in range(6):
-        cx, cy = rng.randrange(n), rng.randrange(n)
-        length = rng.randrange(4, 14)
-        p.line([(cx, cy), (cx+length, cy-2)], tone(base, -18))
-    return im, {'patina_pct': 100*mask.mean()}
-
-
-def calibrate(im, target):
+def calibrate(im, target, saturation_limit=None):
     """Preserva marcas; corrige apenas media sRGB, incluindo clipping de luz."""
     a = np.array(im, float)
     for _ in range(24):
@@ -606,65 +165,603 @@ def calibrate(im, target):
     # Piso de Y' conservador, aplicado so se necessario.
     luminance = a @ LUMA
     a += np.maximum(0, 39-luminance)[..., None]
+    if saturation_limit is not None:
+        # Teto de saturacao medido nos PNG anteriores. Uma unica mistura
+        # cromatica global preserva Y' de cada pixel e todas as pinceladas.
+        gray = (a @ LUMA)[..., None]
+        lo, hi = 0., 1.
+        for _ in range(18):
+            factor = (lo+hi)/2
+            candidate = np.asarray(to_image(gray+(a-gray)*factor), float)
+            maximum = candidate.max(axis=2)
+            saturation = np.divide(maximum-candidate.min(axis=2), maximum,
+                                   out=np.zeros_like(maximum), where=maximum > 0).mean()
+            if saturation <= saturation_limit:
+                lo = factor
+            else:
+                hi = factor
+        a = gray+(a-gray)*lo
     return to_image(a)
 
 
-def generate(name):
-    n, _, hex_color = SPECS[name]
-    base = rgb(hex_color)
-    # Preservar a pedra escura aprovada; cobre segue o alvo bronze quente.
-    if name == 'PedraEscura':
-        base += (-6, 0, 9)
-    rng = random.Random('brass-souls:tex01:v1:'+name)
-    if name in ('Reboco', 'RebocoSujo'):
-        im, measures = plaster(n, base, rng, name == 'RebocoSujo')
-    elif name in ('Madeira', 'MadeiraClara', 'Tronco', 'Porta', 'PortaEscura'):
-        im, measures = wood(n, base, rng, name == 'Tronco', name.startswith('Porta'))
-    elif name == 'MadeiraQueimada':
-        im, measures = charred(n, base, rng)
-    elif name.startswith('Pedra'):
-        im, measures = stone(n, base, rng, name == 'PedraEscura')
-    elif name == 'Telhado':
-        im, measures = roof(n, base, rng)
-    elif name in ('Rejunte', 'Terra'):
-        im, measures = ground(n, base, rng, name == 'Terra')
-    elif name in ('Musgo', 'Folha', 'Folha2'):
-        im, measures = greenery(n, base, rng, name == 'Musgo')
-    elif name == 'Lona':
-        im, measures = canvas(n, base, rng)
+VARIANT_NAMES = ('Reboco', 'RebocoSujo', 'Madeira', 'Telhado')
+
+
+def shifted_base(name, variant):
+    """Deslocamento HSV pedido; normaliza Y' para a mesma media da A."""
+    base = rgb(SPECS[name][2])
+    h, s, v = colorsys.rgb_to_hsv(*(base / 255))
+    if name == 'Telhado':
+        h += (10 if variant == 'B' else -12) / 360
+    elif variant == 'B':
+        h -= 4 / 360
+        s *= 1.04
     else:
-        im, measures = metal(n, base, rng, name)
-    # Reforço de leitura (25/11): com o contraste original a textura sumia no jogo (desvio de 4-8 em 255).
-    k = CONTRAST.get(name)
-    if k:
-        a = np.asarray(im, float)
-        m = a.mean(axis=(0, 1))
-        im = to_image(m + (a - m) * k)
-    return calibrate(im, base), measures
+        s *= .95
+        v *= 1.03
+    shifted = np.array(colorsys.hsv_to_rgb(h % 1, min(s, 1), min(v, 1))) * 255
+    shifted *= (base @ LUMA) / (shifted @ LUMA)
+    return '#%02X%02X%02X' % color(shifted)
 
 
-CONTRAST = {'Reboco': 1.5, 'RebocoSujo': 1.2, 'Madeira': 1.8, 'MadeiraClara': 1.8, 'Tronco': 1.4,
-            'Porta': 1.5, 'PortaEscura': 1.5, 'Pedra': 2.2, 'PedraEscura': 2.2, 'Telhado': 1.9,
-            'Rejunte': 1.8, 'Terra': 1.6}
+for _name in VARIANT_NAMES:
+    for _variant in ('B', 'C'):
+        SPECS[f'{_name}_{_variant}'] = (*SPECS[_name][:2], shifted_base(_name, _variant))
+
+# Contraste nasce dos degraus HSV, nunca de multiplicacao da imagem pronta.
+VALUE_STEP = {
+    'Reboco': .042, 'RebocoSujo': .029,
+    'Madeira': .038, 'MadeiraClara': .038, 'MadeiraQueimada': .038,
+    'Porta': .038, 'PortaEscura': .038, 'Tronco': .034,
+    'Pedra': .046, 'PedraEscura': .046, 'Telhado': .043,
+    'Rejunte': .045, 'Terra': .045,
+    'Musgo': .045, 'Folha': .045, 'Folha2': .045,
+    'Lona': .025, 'Latao': .02, 'Cobre': .02, 'Ferro': .02,
+}
+STD_RANGE = {
+    **dict.fromkeys(('Reboco', 'RebocoSujo'), (7, 12)),
+    **dict.fromkeys(('Madeira', 'MadeiraClara', 'MadeiraQueimada', 'Porta', 'PortaEscura', 'Tronco'), (9, 16)),
+    'Pedra': (10, 18), 'PedraEscura': (10, 18), 'Telhado': (9, 16),
+    **dict.fromkeys(('Rejunte', 'Terra', 'Musgo', 'Folha', 'Folha2'), (8, 14)),
+    'Lona': (5, 9), 'Latao': (6, 12), 'Cobre': (6, 12), 'Ferro': (6, 12),
+}
+VALUE_STEP.update(dict.fromkeys(NEW_SPECS, .035))
+VALUE_STEP.update({'PedraEntalhe': .028, 'Estandarte': .025, 'Domo': .015, 'Cera': .025})
+STD_RANGE.update({**dict.fromkeys(('Basalto', 'BasaltoMedio', 'BasaltoClaro'), (8, 14)),
+                  'PedraEntalhe': (6, 11), 'Estandarte': (5, 9), 'Domo': (4, 8),
+                  'Cera': (4, 8),
+                  **dict.fromkeys(('BronzeVelho','FerroPortao','Ferrugem','Patina'), (6,12))})
+# Medias HSV dos 20 PNG antes desta repintura (arredondadas para baixo).
+# Variantes usam este teto proporcional ao deslocamento da propria base.
+SATURATION_LIMIT = {
+    'Reboco': .18742, 'RebocoSujo': .12300, 'Madeira': .42869,
+    'MadeiraClara': .41272, 'MadeiraQueimada': .20541,
+    'Porta': .51103, 'PortaEscura': .53180, 'Tronco': .34720,
+    'Pedra': .12496, 'PedraEscura': .05575, 'Telhado': .31826,
+    'Rejunte': .13507, 'Terra': .23916, 'Musgo': .39637,
+    'Lona': .09202, 'Folha': .40028, 'Folha2': .41036,
+    'Latao': .42053, 'Cobre': .44141, 'Ferro': .07499,
+}
+
+
+def saturation_limit(name):
+    kind = name.split('_')[0]
+    base_s = colorsys.rgb_to_hsv(*(rgb(SPECS[kind][2])/255))[1]
+    variant_s = colorsys.rgb_to_hsv(*(rgb(SPECS[name][2])/255))[1]
+    return SATURATION_LIMIT.get(kind, min(1., base_s+.06))*variant_s/base_s
+
+
+class Brush:
+    """Camadas do mesmo material: base chapada + Canvas recortado por mascara.
+
+    scatter conta a area real de cada mascara e os inicios sao amostrados
+    dentro dela. Coordenadas de imagem (y para baixo) viram metros de Canvas
+    (y para cima). Cores especiais, como lavender, continuam sendo RGB exato.
+    """
+    def __init__(self, name, rng):
+        self.name, self.rng = name, rng
+        self.kind = name.split('_')[0]
+        self.n, self.m, hex_color = SPECS[name]
+        self.base = color(rgb(hex_color))
+        self.palette = family(self.base, value_step=VALUE_STEP[self.kind],
+                              hue_step=5 if self.kind in ('Musgo', 'Folha', 'Folha2') else 3)
+        self.im = Image.new('RGB', (self.n, self.n), self.base)
+        self.layer = 0
+        self.count = 0
+        self.height = np.zeros((self.n, self.n), np.float32)
+        self.depressed = np.zeros((self.n, self.n), bool)
+
+    def strokes(self, coverage, angle, jitter, length, width, mask=None,
+                base_index=3, cross_frac=0, indices=None):
+        fraction = 1 if mask is None else float(mask.mean())
+        strokes = scatter(self.rng, self.m, self.palette, base_index,
+                          coverage * fraction, angle, jitter, length, width,
+                          cross_frac=cross_frac)
+        if mask is not None:
+            ys, xs = np.nonzero(mask)
+            for i, st in enumerate(strokes):
+                k = self.rng.randrange(len(xs))
+                strokes[i] = st._replace(x_m=(xs[k]+.5)*self.m/self.n,
+                                        y_m=(self.n-ys[k]-.5)*self.m/self.n)
+        if indices is not None:
+            strokes = [st._replace(color=self.rng.choice(indices)) for st in strokes]
+        return strokes
+
+    def paint(self, strokes, mask=None, base_index=3):
+        if mask is not None and not mask.any():
+            return
+        c = Canvas(self.n, self.m, self.palette[base_index], supersample=SS,
+                   seed=f'brass-souls:cerdas:{self.name}:{self.layer}', palette=self.palette)
+        c.paint(strokes, mask=mask)
+        h = c.height()
+        if mask is None:
+            self.height = h
+        else:
+            self.height[mask] = h[mask]
+        self.layer += 1
+        self.count += len(strokes)
+        self.im.paste(c.image(), (0, 0), None if mask is None else Image.fromarray(mask))
+
+    def joints(self, mask, index=1, amount=.20):
+        # Preenchimento chapado da estrutura, fora das mascaras de superficie.
+        self.depressed |= mask
+        self.im.paste(lavender(self.palette[index], amount), (0, 0, self.n, self.n),
+                      Image.fromarray(mask))
+
+    def accents(self, strokes, mask=None):
+        # Cores da family usam indices; lavender usa RGB sem requantizacao.
+        indexed = all(isinstance(st[5], int) for st in strokes)
+        c = Canvas(self.n, self.m, self.base, supersample=SS,
+                   seed=f'brass-souls:detalhes:{self.name}:{self.layer}',
+                   palette=self.palette if indexed else None)
+        # A base desta camada e a pintura existente: composicao binaria pela
+        # espessura, sem alpha/blur e sem alterar a API somente leitura do motor.
+        c.paint(strokes, mask=mask)
+        h = c.height()
+        selected = h > 0
+        self.height += h
+        self.im.paste(c.image(), (0, 0), Image.fromarray(selected))
+        self.layer += 1
+        self.count += len(strokes)
+
+
+
+def sketch(name):
+    """Variantes usam o mesmo desenho da A, com o deslocamento HSV da receita."""
+    kind, _, variant = name.partition('_')
+    im = antigo.esboco(kind)
+    if not variant:
+        return im
+    a = np.asarray(im, float) / 255
+    # Aplicar a todo o esboco a mesma transformacao de shifted_base.
+    hsv = np.array([colorsys.rgb_to_hsv(*c) for c in a.reshape(-1, 3)])
+    if kind == 'Telhado':
+        hsv[:, 0] += (10 if variant == 'B' else -12) / 360
+    elif variant == 'B':
+        hsv[:, 0] -= 4 / 360
+        hsv[:, 1] *= 1.04
+    else:
+        hsv[:, 1] *= .95
+        hsv[:, 2] *= 1.03
+    hsv[:, 0] %= 1
+    hsv[:, 1:] = np.minimum(hsv[:, 1:], 1)
+    shifted = np.array([colorsys.hsv_to_rgb(*c) for c in hsv]).reshape(a.shape)*255
+    base = rgb(SPECS[kind][2])
+    h, sat, v = colorsys.rgb_to_hsv(*(base/255))
+    if kind == 'Telhado':
+        h += (10 if variant == 'B' else -12)/360
+    elif variant == 'B':
+        h -= 4/360
+        sat *= 1.04
+    else:
+        sat *= .95
+        v *= 1.03
+    shifted_base_rgb = np.array(colorsys.hsv_to_rgb(h % 1, min(sat, 1), min(v, 1)))*255
+    shifted *= (base @ LUMA)/(shifted_base_rgb @ LUMA)
+    return to_image(shifted)
+
+
+def local_difference(guide, radius=4):
+    """Media toroidal apenas para detectar linhas; nunca e usada como albedo."""
+    a = guide.astype(float)
+    local = sum(np.roll(a, i, 0) for i in range(-radius, radius+1))/(2*radius+1)
+    local = sum(np.roll(local, i, 1) for i in range(-radius, radius+1))/(2*radius+1)
+    return a-local
+
+
+class GuidedBrush(Brush):
+    """Base chapada e pinceladas opacas: o esboco so escolhe cores/mascaras."""
+    def __init__(self, name):
+        # Mesmo layout e mesmas cerdas nas variantes; so a cor muda.
+        kind = name.split('_')[0]
+        super().__init__(name, random.Random('brass-souls:esboco:'+kind))
+        self.guide = np.array(sketch(name))
+        self.original = np.array(antigo.esboco(kind))
+        # Carga dos pigmentos, antes de pintar: manter os recortes antigos sem
+        # exceder a faixa de Y' do material. Nao multiplicar a imagem pronta.
+        self.pigment_contrast = {
+            'Reboco': .57, 'RebocoSujo': .44, 'Tronco': .69,
+            'MadeiraQueimada': .83, 'Latao': .65, 'Cobre': .68,
+        }.get(kind, 1.)
+        self.pigment_center = self.guide.mean(axis=(0, 1))
+        seed = 'vila-esboco:'+kind+(':2' if kind in ('Madeira','Ferro') else '')
+        self.c = Canvas(self.n, self.m, self.base, seed=seed,
+                        supersample=SS, value_step=VALUE_STEP[kind])
+
+    def families(self, mask=None, count=1, step=None):
+        """Uma familia por cor importante, amostrada da propria regiao antiga."""
+        pixels = self.guide.reshape(-1, 3) if mask is None else self.guide[mask]
+        if not len(pixels):
+            return []
+        order = np.argsort(pixels.astype(float) @ LUMA, kind='stable')
+        groups = np.array_split(pixels[order], count)
+        return [family(color(np.median(g, axis=0)),
+                       value_step=VALUE_STEP[self.kind] if step is None else step)
+                for g in groups if len(g)]
+
+    def marks(self, mask, families, angle, jitter, length, width, coverage=3.,
+              weights=(.25, .5, .25)):
+        if not mask.any():
+            return
+        strokes = scatter(self.rng, self.m, families[0], 3,
+                          coverage*float(mask.mean()), angle, jitter,
+                          length, width, cross_frac=0)
+        # Centro da pincelada dentro da mascara: recolor amostra este ponto.
+        ys, xs = np.nonzero(mask)
+        centered = []
+        for st in strokes:
+            k = self.rng.randrange(len(xs))
+            a = math.radians(st.angle_deg)
+            centered.append(st._replace(
+                x_m=(xs[k]+.5)*self.m/self.n-.5*st.length_m*math.cos(a),
+                y_m=(self.n-ys[k]-.5)*self.m/self.n-.5*st.length_m*math.sin(a)))
+        colored = recolor(centered, self.guide, self.m, families, self.rng,
+                          weights=weights)
+        if self.pigment_contrast != 1:
+            colored = [st._replace(color=color(self.pigment_center +
+                       (np.array(st.color)-self.pigment_center)*self.pigment_contrast))
+                       for st in colored]
+        self.c.paint(colored, mask)
+        self.count += len(centered)
+        self.im = self.c.image()
+        self.height = self.c.height()
+
+
+def plaster(b, dirty=False):
+    a = b.original.astype(float)
+    base = antigo.rgb(antigo.SPECS[b.kind][2])
+    # Cores discretas de tijolos/argamassa do HEAD recuperam o recorte exato.
+    brick_colors = [np.array((151,126,115) if dirty else (174,139,126))+d+offset
+                    for d in (-7,0,6) for offset in (np.zeros(3), np.array((12,10,6)))]
+    brick = np.any([np.all(a == c, axis=2) for c in brick_colors], axis=0)
+    mortar = np.all(a == antigo.tone(base, -42), axis=2)
+    edge = np.all(a == antigo.tone(base, -60), axis=2)
+    solid = ~(brick | mortar | edge)
+    families = b.families(solid, count=3, step=.018 if dirty else .023)
+    b.marks(solid, families, 38, 5, (.25,.6), (.07,.16), 3.)
+    if dirty:
+        # Escorridas: residuo escuro em relacao a massa local, fora do tijolo.
+        runs = solid & ((local_difference(b.original, 12) @ LUMA) < -7)
+        b.marks(runs, b.families(runs, count=3, step=.012),
+                90, 2, (.04,.16), (.008,.018), 5., weights=(0,1,0))
+    # Pequenas pinceladas por tijolo, recortadas pela malha antiga de 32x16 px.
+    y, x = np.mgrid[:b.n,:b.n]
+    labels = (y//16)*16+((x-(y//16 % 2)*16) % b.n)//32
+    for label in np.unique(labels[brick]):
+        mask = brick & (labels == label)
+        b.marks(mask, b.families(mask, step=.015), 0, 2,
+                (.045,.12), (.012,.028), 5.)
+    b.marks(mortar, b.families(mortar, step=.012), 0, 2,
+            (.025,.07), (.008,.015), 5.)
+    b.marks(edge, b.families(edge, step=.01), 0, 5,
+            (.025,.06), (.008,.015), 5.)
+    b.depressed |= mortar | edge
+    return {'tijolo_pct': 100*float((brick | mortar).mean())}
+
+
+def wood(b, bark=False, door=False, burnt=False):
+    a = b.original.astype(float)
+    residual = local_difference(b.original)
+    detail = np.linalg.norm(residual, axis=2) > (9 if door else 12)
+    flakes = (a[:,:,0] > a[:,:,2]+15) if door else np.zeros((b.n,b.n),bool)
+    solid = ~flakes
+    # As tabuas/fibras sao as do esboco, verticais na imagem (eixo V).
+    surface = solid & ~detail
+    families = b.families(surface, count=2, step=.038)
+    b.marks(solid, families, 90, 2, (.3,.9), (.02,.05) if bark else (.015,.04), 3.)
+    if flakes.any():
+        b.marks(flakes, b.families(flakes, step=.025), 90, 2,
+                (.04,.12), (.01,.025), 5.)
+    # Linhas e aneis recebem pincel fino somente no residuo do esboco.
+    # Cores exatas mais frequentes incluem luz do veio, sombra e centro do no.
+    colors, counts = np.unique(b.guide[detail & solid], axis=0, return_counts=True)
+    important = colors[np.argsort(counts)[-10:]]
+    fine = [family(c, value_step=.012) for c in important]
+    b.marks(detail & solid, fine, 90, 2, (.018,.055), (.008,.015),
+            7., weights=(0,1,0))
+    b.depressed |= detail & ((residual @ LUMA) < -5)
+    return {'madeira_exposta_pct': 100*float(flakes.mean()),
+            'veio_no_pct': 100*float(detail.mean())}
+
+
+def charred(b):
+    # A malha carbonizada e as faixas intactas sao do mesmo esboco vertical.
+    a = b.original.astype(float)
+    cracks = (a @ LUMA) < 64
+    intact = ~cracks
+    b.marks(intact, b.families(intact, count=4, step=.025), 90, 2,
+            (.12,.35), (.015,.035), 3.)
+    b.marks(cracks, b.families(cracks, count=2, step=.01), 90, 2,
+            (.02,.06), (.008,.015), 6., weights=(0,1,0))
+    detail = np.linalg.norm(local_difference(b.original), axis=2) > 10
+    b.marks(detail & intact, b.families(detail & intact, count=5, step=.012),
+            90, 2, (.018,.055), (.008,.015), 6., weights=(0,1,0))
+    b.depressed |= cracks
+    return {'carvao_pct': 100*float(cracks.mean())}
+
+
+def stone(b, dark=False):
+    rng = random.Random('brass-souls:tex01:v1:'+b.kind)
+    labels, _, centers = antigo.voronoi(b.n, rng, 4, 3)
+    base = antigo.rgb(antigo.SPECS[b.kind][2])
+    if dark:
+        base += (-6,0,9)
+    a = b.original.astype(float)
+    joints = np.all(a == antigo.tone(base,-34), axis=2)
+    lichen = (a[:,:,1] > a[:,:,0]+4) & (a[:,:,1] > a[:,:,2]+10)
+    for i in range(len(centers)):
+        mask = (labels == i) & ~joints & ~lichen
+        b.marks(mask, b.families(mask, step=.046), rng.uniform(0,180), 5,
+                (.06,.2), (.02,.05), 3.)
+    joint_family = [family(lavender(np.median(b.guide[joints],axis=0),.18), value_step=.012)]
+    b.marks(joints, joint_family, 90, 10, (.02,.06), (.008,.015), 6.)
+    b.marks(lichen, b.families(lichen, count=2, step=.02), 20, 15,
+            (.012,.025), (.008,.015), 5.)
+    b.depressed |= joints
+    return {}
+
+
+def roof(b):
+    n, rng = b.n, b.rng
+    y, x = np.mgrid[:n, :n]
+    joints = np.zeros((n, n), bool)
+    borders = np.zeros((n, n), bool)
+    for row in range(4):
+        top = row*n//4
+        widths = [rng.uniform(.88, 1.12) for _ in range(6)]
+        edges = np.concatenate(([0], np.cumsum(widths)/sum(widths)*n))
+        edges += (row % 2)*n/12
+        local_y = (y-top) % n
+        row_mask = local_y < n/4
+        for i in range(6):
+            left, right = round(edges[i]), round(edges[i+1])
+            local_x = (x-left) % n
+            mask = row_mask & (local_x < right-left)
+            seam = mask & (local_x < 1)
+            joints |= seam
+            mask &= ~seam
+            index = rng.choice((2, 3, 4))
+            b.paint(b.strokes(2., 90, 4, (.1, .3), (.02, .05), mask, base_index=index), mask, index)
+        borders |= row_mask & (local_y >= n/4-3)
+    b.depressed |= borders
+    b.joints(joints, amount=.15)
+    strokes = b.strokes(2., 0, 2, (.08, .22), (.015, .025), borders, indices=(1,))
+    b.accents([(*st[:5], lavender(b.palette[1], .15)) for st in strokes], borders)
+    return {}
+
+
+def ground(b, earth=False):
+    a = b.original.astype(float)
+    pebble = (a[:,:,2] >= a[:,:,0]) if earth else np.zeros((b.n,b.n),bool)
+    leaves = (a[:,:,1] > a[:,:,0]+5) if earth else np.zeros_like(pebble)
+    solid = ~(pebble | leaves)
+    b.marks(solid, b.families(solid, step=.045), 10, 15,
+            (.06,.2), (.025,.06), 3.)
+    for mask in (pebble, leaves):
+        b.marks(mask, b.families(mask, count=2, step=.018), 10, 15,
+                (.012,.035), (.008,.018), 6., weights=(0,1,0))
+    return {'pedrinhas_pct': 100*float(pebble.mean())}
+
+
+def greenery(b, moss=False):
+    strokes = b.strokes(2.4, 90, 60, (.04, .12), (.02, .04))
+    # Mesma distribuicao estratificada do layout antigo, agora de pinceladas.
+    count = math.ceil(math.sqrt(len(strokes)))
+    cells = [(i, j) for j in range(count) for i in range(count)]
+    b.rng.shuffle(cells)
+    strokes = [st._replace(x_m=(i+b.rng.random())*b.m/count,
+                           y_m=(j+b.rng.random())*b.m/count)
+               for st, (i, j) in zip(strokes, cells)]
+    b.paint(strokes)
+    return {}
+
+
+def canvas(b):
+    strokes = b.strokes(1.2, 0, 2, (.2, .5), (.01, .02))
+    strokes += b.strokes(1.2, 90, 2, (.2, .5), (.01, .02))
+    b.paint(strokes)
+    # Costura antiga no meio do tile, tambem executada pelo pincel.
+    stitches = [(x*b.m/b.n, b.m*.51, 0, b.m*.012, b.m*.004, 1)
+                for x in range(0, b.n, 8)]
+    b.accents(stitches)
+    return {}
+
+
+def metal(b):
+    a = b.original.astype(float)
+    if b.kind == 'Ferro':
+        patina = (a[:,:,0] > a[:,:,1]+20)
+    else:
+        patina = a[:,:,1] > a[:,:,0]
+    solid = ~patina
+    # Escada discreta de reflexos do esboco, com familias independentes da patina.
+    families = b.families(solid, count=5, step=.02)
+    b.marks(solid, families, 90, 5, (.15,.35), (.03,.06), 4.)
+    b.marks(patina, b.families(patina, count=2, step=.02), 90, 5,
+            (.15,.35), (.03,.06), 6., weights=(0,1,0))
+    return {'patina_pct': 100*float(patina.mean())}
+
+
+def periodic_origin(im, height=None):
+    """Escolhe um corte representativo no toro, longe das juntas de fileira.
+
+    Apenas translacao inteira: nenhum pixel ou contraste e modificado.
+    O salto da emenda deve ser comparavel ao de uma linha interna tipica.
+    """
+    a = np.asarray(im)
+    shifts = []
+    for axis in (0, 1):
+        jumps = np.abs(a.astype(float)-np.roll(a.astype(float), 1, axis=axis))
+        line_mean = jumps.mean(axis=tuple(i for i in range(3) if i != axis))
+        typical = np.abs(np.diff(a.astype(float), axis=axis)).mean()
+        candidates = np.flatnonzero(line_mean <= 1.3*typical)
+        cut = min(candidates, key=lambda i: (min(abs(int(i)), len(line_mean)-int(i)), int(i)))
+        shifts.append(-int(cut))
+    result = Image.fromarray(np.roll(a, shifts, axis=(0, 1)))
+    return result if height is None else (result, np.roll(height, shifts, axis=(0, 1)))
+
+
+def recipe(b):
+    """Marcos: direct brush recipes, no sketch or image-derived height."""
+    kind = b.kind
+    if kind.startswith('Basalto'):
+        labels, _, centers = voronoi(b.n, b.rng, 4, 4)  # ~0.3 m radius
+        for label in range(len(centers)):
+            mask = labels == label
+            b.paint(b.strokes(2.2, b.rng.uniform(0, 180), 12,
+                             (.08,.25), (.03,.07), mask), mask)
+    elif kind == 'PedraEntalhe':
+        b.paint(b.strokes(2.4, 0, 8, (.08,.25), (.01,.025)))
+    elif kind == 'Estandarte':
+        canvas(b)
+    elif kind == 'Cera':
+        b.paint(b.strokes(2.4, 90, 4, (.04,.12), (.015,.035)))
+    else:
+        # Same vertical metal strokes as metal(); pigment bands replace the sketch.
+        b.paint(b.strokes(4., 90, 5, (.15,.35), (.03,.06)))
+        if kind == 'BronzeVelho':
+            y, x = np.mgrid[:b.n,:b.n]
+            for _ in range(b.rng.randint(2,4)):
+                cx, cy = b.rng.randrange(b.n), b.rng.randrange(b.n)
+                dx, dy = (x-cx+b.n/2)%b.n-b.n/2, (y-cy+b.n/2)%b.n-b.n/2
+                mask = dx*dx+dy*dy < (b.n*.10)**2
+                strokes = b.strokes(3., 90, 12, (.02,.06), (.01,.025), mask)
+                patina = family((124,173,162), value_step=.02)
+                b.accents([st._replace(color=patina[st.color]) for st in strokes], mask)
+    return {}
+
+
+def fit_recipe(b):
+    """Choose pigment contrast before calibration to meet the requested Y' interval."""
+    target = rgb(SPECS[b.name][2])
+    a = np.asarray(b.im, float)
+    center = a.mean(axis=(0,1))
+    lo, hi = .05, 4.
+    expected = sum(STD_RANGE[b.kind])/2
+    for _ in range(22):
+        factor = (lo+hi)/2
+        im = calibrate(to_image(target+(a-center)*factor), target, saturation_limit(b.name))
+        if (np.asarray(im, float) @ LUMA).std() < expected:
+            lo = factor
+        else:
+            hi = factor
+    return im
+
+
+def normal_limits(name):
+    kind = name.split('_')[0]
+    rough = ('Madeira','MadeiraClara','MadeiraQueimada','Porta','PortaEscura',
+             'Tronco','Pedra','PedraEscura','Telhado','Rejunte','Terra',
+             'Basalto','BasaltoMedio','BasaltoClaro','PedraEntalhe')
+    return (.10,.25) if kind in rough else (.06,.15)
+
+
+def normal_sheet():
+    """All generated albedos paired with their normal, including bark and props."""
+    paths = sorted(OUT.glob('*_Normal.png'))
+    bark = ROOT / 'Assets/Art/Environment/Trees/Arvore_Casca_Normal.png'
+    if bark.exists():
+        paths.append(bark)
+    pairs = [(p.with_name(p.name.replace('_Normal','')), p) for p in paths]
+    pairs = [(a,n) for a,n in pairs if a.exists()]
+    sheet = Image.new('RGB', (4*410, math.ceil(len(pairs)/4)*234), (34,40,47))
+    d = ImageDraw.Draw(sheet)
+    for i,(albedo,normal) in enumerate(pairs):
+        x,y = (i%4)*410+5,(i//4)*234+5
+        d.text((x,y), albedo.stem, fill='white')
+        for j,p in enumerate((albedo,normal)):
+            with Image.open(p) as im:
+                sheet.paste(im.resize((200,200), NEAREST),(x+j*200,y+24))
+    dest = ROOT/'.boss/pincel/normais.png'
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    sheet.save(dest)
+
+
+def generate(name, with_height=False):
+    is_new = name in NEW_SPECS
+    approved = name.split('_')[0] in ('Folha', 'Folha2', 'Musgo', 'Lona', 'Telhado')
+    b = (Brush(name, random.Random('brass-souls:tex01:v1:'+name))
+         if approved or is_new else GuidedBrush(name))
+    kind = b.kind
+    if is_new:
+        measures = recipe(b)
+    elif kind in ('Reboco', 'RebocoSujo'):
+        measures = plaster(b, kind == 'RebocoSujo')
+    elif kind in ('Madeira', 'MadeiraClara', 'Tronco', 'Porta', 'PortaEscura'):
+        measures = wood(b, kind == 'Tronco', kind.startswith('Porta'))
+    elif kind == 'MadeiraQueimada':
+        measures = charred(b)
+    elif kind.startswith('Pedra'):
+        measures = stone(b, kind == 'PedraEscura')
+    elif kind == 'Telhado':
+        measures = roof(b)
+    elif kind in ('Rejunte', 'Terra'):
+        measures = ground(b, kind == 'Terra')
+    elif kind in ('Musgo', 'Folha', 'Folha2'):
+        measures = greenery(b, kind == 'Musgo')
+    elif kind == 'Lona':
+        measures = canvas(b)
+    else:
+        measures = metal(b)
+    measures['pinceladas'] = b.count
+    im = fit_recipe(b) if is_new else calibrate(b.im, rgb(SPECS[name][2]), saturation_limit(name))
+    height = b.height - b.depressed.astype(np.float32)
+    if approved or is_new:
+        im, height = periodic_origin(im, height)
+    return (im, measures, height) if with_height else (im, measures)
 
 
 def validate(name, im):
     n, _, hex_color = SPECS[name]
+    kind = name.split('_')[0]
     assert im.mode == 'RGB' and im.size == (n, n), (name, im.mode, im.size)
     a = np.asarray(im).astype(float)
     mean = a.mean(axis=(0, 1))
     delta = ((mean @ LUMA)/(rgb(hex_color) @ LUMA)-1)*100
-    below = float(np.mean(a @ LUMA < 255*.15)*100)
-    assert abs(delta) <= 5, (name, delta)
-    assert below == 0, (name, below)
-    # Continuidade de gradientes: valor de borda nao precisa ser duplicado.
+    luminance = a @ LUMA
+    below = float(np.mean(luminance < 255*.15)*100)
+    deviation = float(luminance.std())
+    assert abs(delta) <= 5, (name, 'media', delta)
+    assert below == 0, (name, 'piso', below)
+    lo, hi = STD_RANGE[kind]
+    assert lo <= deviation <= hi, (name, 'desvio_Y', deviation, (lo, hi))
     seam_x = float(np.abs(a[:, 0]-a[:, -1]).mean())
     seam_y = float(np.abs(a[0]-a[-1]).mean())
     interior_x = float(np.abs(np.diff(a, axis=1)).mean())
     interior_y = float(np.abs(np.diff(a, axis=0)).mean())
+    assert seam_x <= 1.5*interior_x, (name, 'emenda_U', seam_x, interior_x)
+    assert seam_y <= 1.5*interior_y, (name, 'emenda_V', seam_y, interior_y)
+    maximum = a.max(axis=2)
+    saturation = np.divide(maximum-a.min(axis=2), maximum,
+                           out=np.zeros_like(maximum), where=maximum > 0).mean()
+    assert saturation <= saturation_limit(name), (name, 'saturacao', saturation)
+    if name != kind:
+        delta_a = ((mean @ LUMA)/(rgb(SPECS[kind][2]) @ LUMA)-1)*100
+        assert abs(delta_a) <= 3, (name, 'media_vs_A', delta_a)
     return {'material': name, 'px': n,
             'media_sRGB': ', '.join(f'{v:.2f}' for v in mean),
             'delta_Y_pct': f'{delta:+.3f}', 'abaixo_15_pct': f'{below:.3f}',
+            'desvio_Y': f'{deviation:.3f}',
             'borda_U': f'{seam_x:.3f}', 'interior_U': f'{interior_x:.3f}',
             'borda_V': f'{seam_y:.3f}', 'interior_V': f'{interior_y:.3f}'}
 
@@ -682,7 +779,7 @@ def sheets(images):
     small = ImageFont.load_default(size=14)
     # 256 px por tile, 2x2, sem linhas sobre as emendas.
     for scale in (False, True):
-        sheet = Image.new('RGB', (4*536, 5*574+66), (34, 40, 47))
+        sheet = Image.new('RGB', (4*536, math.ceil(len(images)/4)*574+66), (34, 40, 47))
         d = ImageDraw.Draw(sheet)
         title = ('ESCALA: cada janela = 2 x 2 m; 256 px de exibicao / m. Telhado: escala somente U.'
                  if scale else 'TILE: 2 x 2 repeticoes por material; 256 px por tile; filtro NEAREST.')
@@ -694,13 +791,13 @@ def sheets(images):
             d.text((x, y), name, font=font, fill=(241, 239, 223))
             if scale:
                 size = round(meters*256)
-                th = 256 if name == 'Telhado' else size
+                th = 256 if name.split('_')[0] == 'Telhado' else size
                 tile = im.resize((size, th), NEAREST)
-                text = (f'U = 1.8 m; V = 4 fileiras (altura nao definida)' if name == 'Telhado'
+                text = (f'U = 1.8 m; V = 4 fileiras (altura nao definida)' if name.split('_')[0] == 'Telhado'
                         else f'{n/meters:.1f} px/m | tile {meters:g} m | janela 2 m')
             else:
                 tile = im.resize((256, 256), NEAREST)
-                text = f'{n} x {n} RGB | '+('4 fileiras x 6 telhas' if name == 'Telhado' else f'tile {meters:g} m')
+                text = f'{n} x {n} RGB | '+('4 fileiras x 6 telhas' if name.split('_')[0] == 'Telhado' else f'tile {meters:g} m')
             d.text((x, y+24), text, font=small, fill=(182, 199, 205))
             sheet.paste(repeat(tile, 512, 512), (x, y+46))
         sheet.save(REVIEW / ('contato_escala.png' if scale else 'contato_tile.png'))
@@ -715,9 +812,29 @@ def sheets(images):
             tile = images[name].resize((256, 256), NEAREST)
             group.paste(repeat(tile, 512, 512), (x, y+32))
         group.save(REVIEW / f'detalhe_{start//4+1:02d}.png')
+    # Comparacao de todos os materiais: 200 px por amostra, sem iluminacao.
+    comparison = Image.new('RGB', (3*424, math.ceil(len(images)/3)*250+40), (34,40,47))
+    d = ImageDraw.Draw(comparison)
+    d.text((12,10), 'Esboco HEAD (antes de calibrate/CONTRAST) | Nova pintura',
+           font=font, fill=(241,239,223))
+    for i, (name, im) in enumerate(images.items()):
+        x, y = (i % 3)*424+12, (i//3)*250+48
+        d.text((x,y), name, font=font, fill=(241,239,223))
+        d.text((x,y+23), 'Esboco' + (' HSV da A' if '_' in name else ' HEAD'),
+               font=small, fill=(182,199,205))
+        d.text((x+200,y+23), 'Novo', font=small, fill=(182,199,205))
+        if name not in NEW_SPECS:
+            comparison.paste(sketch(name).resize((200,200), NEAREST), (x,y+42))
+        else:
+            d.text((x,y+80), 'Receita direta (sem esboco)', font=small, fill='white')
+        comparison.paste(im.resize((200,200), NEAREST), (x+200,y+42))
+    comparison_path = ROOT / '.boss' / 'pincel' / 'vila_ab.png'
+    comparison_path.parent.mkdir(parents=True, exist_ok=True)
+    comparison.save(comparison_path)
 
 
 def main():
+    started = time.perf_counter()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('materiais', nargs='*', help='Nomes da tabela, ex.: Reboco Telhado')
     args = parser.parse_args()
@@ -730,12 +847,21 @@ def main():
     REVIEW.mkdir(parents=True, exist_ok=True)
     measures = {}
     for name in selected:
-        im, measures[name] = generate(name)
+        im, measures[name], height = generate(name, with_height=True)
+        path = OUT / f'Vil_{name}.png'
+        if path.exists():
+            with Image.open(path) as source:
+                im = source.copy()
+        else:
+            validate(name, im)
+            im.save(path)
         validate(name, im)
-        im.save(OUT / f'Vil_{name}.png')
+        normal, strength, slope = pincel.calibrated_normal(height, normal_limits(name))
+        normal.save(OUT / f'Vil_{name}_Normal.png')
+        measures[name].update(normal_strength=strength, normal_abs_xy=slope)
     images, rows = {}, []
     print("Luminancia de pintura Y' Rec.709 em sRGB; delta relativo ao alvo.")
-    print('Material | tamanho RGB | media sRGB | delta Y (%) | abaixo 15% (%)')
+    print('Material | tamanho RGB | media sRGB | delta Y (%) | abaixo 15% (%) | desvio_Y')
     for name in SPECS:
         path = OUT / f'Vil_{name}.png'
         if not path.exists():
@@ -744,16 +870,28 @@ def main():
             images[name] = source.copy()
         row = validate(name, images[name])
         rows.append(row)
-        print(f"{name:17} | {row['px']} x {row['px']} | {row['media_sRGB']} | {row['delta_Y_pct']} | {row['abaixo_15_pct']}")
+        print(f"{name:17} | {row['px']} x {row['px']} | {row['media_sRGB']} | {row['delta_Y_pct']} | {row['abaixo_15_pct']} | {row['desvio_Y']}")
+    for name, im in images.items():
+        kind = name.split('_')[0]
+        if kind != name and kind in images:
+            a_y = float((np.asarray(images[kind], float) @ LUMA).mean())
+            variant_y = float((np.asarray(im, float) @ LUMA).mean())
+            assert abs(variant_y/a_y-1) <= .03, (name, 'media_vs_PNG_A', variant_y, a_y)
     with (REVIEW / 'checagem.csv').open('w', encoding='utf-8', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
     for name, stats in measures.items():
         if stats:
-            print(name, ' | '.join(f'{k}={v:.3f}%' for k, v in stats.items()))
+            print(name, ' | '.join(f'{k}={v:.3f}' for k, v in stats.items()))
     sheets(images)
+    normal_sheet()
+    with (REVIEW / 'normais_vila.json').open('w', encoding='utf-8') as f:
+        json.dump(measures, f, indent=2)
     print('Revisao:', REVIEW)
+    elapsed = time.perf_counter() - started
+    assert elapsed < 240, ('tempo total excedido', elapsed)
+    print(f'OK: {len(selected)} normais geradas; albedos existentes preservados; {len(rows)} validados; SS={SS}; tempo total {elapsed:.2f} s (< 240 s).')
 
 
 if __name__ == '__main__':

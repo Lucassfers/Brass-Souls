@@ -5,6 +5,9 @@ Shader "BrassSouls/Environment/Anime Foliage"
         _BaseMap ("Textura de folhas", 2D) = "white" {}
         _Cutoff ("Recorte alpha", Range(0, 1)) = 0.5
         [Toggle(_LEAF_CARDS)] _LeafCards ("Folhas por cartao", Float) = 0
+        [Toggle(_BARK_MAP)] _BarkMap ("Casca: usar textura e relevo", Float) = 0
+        _BumpMap ("Relevo da casca", 2D) = "bump" {}
+        _BumpScale ("Força do relevo", Range(0,2)) = 1
         [Enum(UnityEngine.Rendering.CullMode)] _Cull ("Cull", Float) = 2
         _VertexOcclusion ("Oclusao das folhas", Range(0, 1)) = 0.6
         _ReceivedShadowStrength ("Sombra recebida nas folhas", Range(0, 1)) = 0.6
@@ -33,6 +36,10 @@ Shader "BrassSouls/Environment/Anime Foliage"
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
         TEXTURE2D(_BaseMap);
         SAMPLER(sampler_BaseMap);
+        #if defined(_BARK_MAP) && !defined(_LEAF_CARDS)
+            TEXTURE2D(_BumpMap);
+            SAMPLER(sampler_BumpMap);
+        #endif
         CBUFFER_START(UnityPerMaterial)
             float4 _BaseMap_ST;
             half _Cutoff, _LeafCards, _Cull, _VertexOcclusion, _ReceivedShadowStrength;
@@ -42,12 +49,17 @@ Shader "BrassSouls/Environment/Anime Foliage"
             half _SubsurfaceStrength, _SubsurfacePower;
             half _PointLightStrength;
             float _WindStrength, _WindSpeed;
+            float4 _BumpMap_ST;
+            half _BarkMap, _BumpScale;
         CBUFFER_END
         float _BrassFoliageNight;
         struct Attributes
         {
             float4 positionOS : POSITION;
             float3 normalOS : NORMAL;
+            #if defined(_BARK_MAP) && !defined(_LEAF_CARDS)
+                float4 tangentOS : TANGENT;
+            #endif
             half4 color : COLOR;
             float2 uv : TEXCOORD0;
             UNITY_VERTEX_INPUT_INSTANCE_ID
@@ -61,6 +73,10 @@ Shader "BrassSouls/Environment/Anime Foliage"
             half2 tintAO : TEXCOORD3;
             float4 shadowCoord : TEXCOORD4;
             float2 uv : TEXCOORD5;
+            #if defined(_BARK_MAP) && !defined(_LEAF_CARDS)
+                half4 tangentWS : TEXCOORD6;
+                float2 bumpUV : TEXCOORD7;
+            #endif
             UNITY_VERTEX_INPUT_INSTANCE_ID
             UNITY_VERTEX_OUTPUT_STEREO
         };
@@ -74,6 +90,15 @@ Shader "BrassSouls/Environment/Anime Foliage"
                 return half4(1,1,1,1);
             #endif
         }
+        #if defined(_BARK_MAP) && !defined(_LEAF_CARDS)
+            half3 BarkNormal(Varyings input, half3 n)
+            {
+                half3 normalTS = UnpackNormalScale(SAMPLE_TEXTURE2D(_BumpMap, sampler_BumpMap, input.bumpUV), _BumpScale);
+                half3 tangent = normalize(input.tangentWS.xyz - n * dot(n, input.tangentWS.xyz));
+                half3 bitangent = cross(n, tangent) * input.tangentWS.w;
+                return normalize(normalTS.x * tangent + normalTS.y * bitangent + normalTS.z * n);
+            }
+        #endif
         // All four passes share exactly the same displacement. Roots stay fixed.
         float3 WindPosition(float3 p)
         {
@@ -97,6 +122,10 @@ Shader "BrassSouls/Environment/Anime Foliage"
             output.tintAO = half2(saturate((input.positionOS.y - _CrownBase) / max(_CrownHeight,0.01)),input.color.r);
             output.shadowCoord = GetShadowCoord(v);
             output.uv = TRANSFORM_TEX(input.uv, _BaseMap);
+            #if defined(_BARK_MAP) && !defined(_LEAF_CARDS)
+                output.tangentWS = half4(TransformObjectToWorldDir(input.tangentOS.xyz), input.tangentOS.w * GetOddNegativeScale());
+                output.bumpUV = TRANSFORM_TEX(input.uv, _BumpMap);
+            #endif
             return output;
         }
         ENDHLSL
@@ -109,6 +138,7 @@ Shader "BrassSouls/Environment/Anime Foliage"
             #pragma vertex Vert
             #pragma fragment Frag
             #pragma shader_feature_local _ _LEAF_CARDS
+            #pragma shader_feature_local _ _BARK_MAP
             #pragma multi_compile_instancing
             #pragma multi_compile_fog
             #pragma multi_compile _ _ADDITIONAL_LIGHTS
@@ -121,6 +151,9 @@ Shader "BrassSouls/Environment/Anime Foliage"
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input);
                 half4 leafTexel = LeafTexture(input.uv);
                 half3 n = normalize(input.normalWS);
+                #if defined(_BARK_MAP) && !defined(_LEAF_CARDS)
+                    n = BarkNormal(input, n);
+                #endif
                 #if defined(_MAIN_LIGHT_SHADOWS_SCREEN)
                     float4 sc = input.shadowCoord;
                 #else
@@ -137,6 +170,9 @@ Shader "BrassSouls/Environment/Anime Foliage"
                 half crownGradient = smoothstep(0,1,input.tintAO.x);
                 half3 albedo = lerp(_BaseColor.rgb,_TopColor.rgb,crownGradient);
                 albedo *= leafTexel.rgb;
+                #if defined(_BARK_MAP) && !defined(_LEAF_CARDS)
+                    albedo *= SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv).rgb;
+                #endif
                 // Mix a cool pigment into shade instead of multiplying green down to black.
                 half3 coolShade = _ShadowColor.rgb * lerp(0.45,0.85,crownGradient);
                 half3 shadeAlbedo = lerp(albedo * _ShadowColor.rgb,coolShade,0.55);
@@ -251,6 +287,7 @@ Shader "BrassSouls/Environment/Anime Foliage"
             #pragma vertex Vert
             #pragma fragment NormalsFrag
             #pragma shader_feature_local _ _LEAF_CARDS
+            #pragma shader_feature_local _ _BARK_MAP
             #pragma multi_compile_instancing
             #pragma multi_compile_fragment _ _GBUFFER_NORMALS_OCT
             half4 NormalsFrag(Varyings input) : SV_Target
@@ -259,6 +296,9 @@ Shader "BrassSouls/Environment/Anime Foliage"
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input);
                 LeafTexture(input.uv);
                 half3 n = NormalizeNormalPerPixel(input.normalWS);
+                #if defined(_BARK_MAP) && !defined(_LEAF_CARDS)
+                    n = BarkNormal(input, n);
+                #endif
                 #if defined(_GBUFFER_NORMALS_OCT)
                     float2 oct = PackNormalOctQuadEncode(n);
                     return half4(PackFloat2To888(saturate(oct * 0.5 + 0.5)),0);

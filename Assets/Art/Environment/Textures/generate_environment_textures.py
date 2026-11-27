@@ -9,15 +9,25 @@ Contra a repetição visível: cada textura cobre uma área grande (8 a 16 m) e 
 manchas mais largas que ~1,5 m. Assim nenhum trecho "marca" o ponto em que ela repete.
 A variação larga do terreno vem de ruído em escala de mundo, no shader e nas camadas.
 
-Uso:  python Assets/Art/Environment/Textures/generate_environment_textures.py
+Pedras: pintura por laje com Pincel, normais da espessura da tinta.
+Uso:  python Assets/Art/Environment/Textures/generate_environment_textures.py Stone_Wall Stone_Floor
+Sem argumentos, gera somente essas duas pedras. Os outros nomes exigem selecao explicita.
 Requer Python 3 com numpy e Pillow. Edite este script, nunca os PNGs.
 """
 from pathlib import Path
+import argparse
+import sys
+import random
 
 import numpy as np
 from PIL import Image
 
-OUT = Path(__file__).parent
+ROOT = Path(__file__).resolve().parents[4]
+sys.path.insert(0, str(ROOT / 'ArtSource' / 'Pincel'))
+from pincel import Canvas, family, lavender, scatter, recolor
+from generate_anime_textures import REFERENCE, NORMAL_BEFORE, LUMA, calibrate, report, detail_pass
+
+OUT = Path(__file__).resolve().parent
 WORK_PPM = 128  # pixels por metro durante a geração; a saída tem metade disso
 SIZE = 1024     # lado da textura em trabalho; definido por set_tile()
 
@@ -162,7 +172,7 @@ def raster_slabs(rects, gap, radius, seed):
     return dist, tone
 
 
-def build_stone(name, meters, row_heights, min_width, max_width, gap, radius, seed, wall):
+def esboco_stone(name, meters, row_heights, min_width, max_width, gap, radius, seed, wall):
     """Pedra clara em blocos, com aresta pintada e musgo vivo subindo das juntas."""
     set_tile(meters)
     stone_tones = [rgb(150, 156, 162), rgb(172, 174, 170), rgb(190, 184, 166), rgb(204, 198, 180)]
@@ -200,7 +210,65 @@ def build_stone(name, meters, row_heights, min_width, max_width, gap, radius, se
 
     joints = np.where((band_noise(1.6, seed + 5) > 0.58)[..., None], joint_moss[None, None, :], joint[None, None, :])
     albedo = np.where(mask[..., None] > 0.5, stone, joints)
-    save(name, albedo, mask * (0.6 + 0.4 * slab_tone), 2.5)
+    image = Image.fromarray(np.round(np.clip(albedo, 0., 1.) * 255).astype(np.uint8))
+    return np.array(image.resize((SIZE//2, SIZE//2), Image.Resampling.BOX))
+
+
+def esboco_stone_floor():
+    return esboco_stone("Stone_Floor", 16, floor_rows(16, 11), 100, 230, 8, 5, 20, False)
+
+
+def esboco_stone_wall():
+    return esboco_stone("Stone_Wall", 8, [64]*16, 125, 260, 9, 3, 40, True)
+
+
+def build_stone(name, meters, row_heights, min_width, max_width, gap, radius, seed, wall):
+    """Mantem as fiadas/lajes originais; superficie feita de tinta toroidal."""
+    set_tile(meters)
+    rects = slab_layout(row_heights, min_width, max_width, seed)
+    guide = esboco_stone_floor() if name == 'Stone_Floor' else esboco_stone_wall()
+    dist, _ = raster_slabs(rects, gap, radius, seed)
+    dist += (tile_noise(1.8, seed+2)-.5)*7.
+    n = SIZE // 2
+    solid = dist[::2, ::2] > 0
+    base = tuple(round(v) for v in REFERENCE[name])
+    # Cores da receita antiga, com contraste limitado para o alvo 10-18 Y'.
+    colors = [(150,156,162), (172,174,170), (190,184,166), (204,198,180)]
+    families = [family(tuple(round(b*.65+c*.35) for b,c in zip(base, color)),
+                       value_step=.018) for color in colors]
+    families += [family((142,157,135), value_step=.018),
+                 family(lavender((146,148,143), .18), value_step=.02)]
+    palette = families[1]
+    canvas = Canvas(n, meters, base, seed=name)
+    rng = random.Random(seed)
+    yy, xx = np.mgrid[:n, :n] * 2
+    for x0, y0, x1, y1 in rects:
+        w, h = (x1-x0)/WORK_PPM, (y1-y0)/WORK_PPM
+        mask = solid & ((xx-x0) % SIZE < x1-x0) & ((yy-y0) % SIZE < y1-y0)
+        angle = rng.uniform(0, 180)
+        strokes = scatter(rng, meters, palette, rng.choice((2, 3)), 2.0, angle, 12,
+                          (.08, .25), (.03, .07), cross_frac=0, region=(0, 0, w, h))
+        translated = []
+        for stroke in strokes:
+            index = rng.choice((4, 5)) if stroke.y_m < h/3 else stroke.color
+            translated.append(stroke._replace(x_m=x0/WORK_PPM+stroke.x_m,
+                              y_m=meters-y0/WORK_PPM-stroke.y_m, color=index))
+        canvas.paint(recolor(translated, guide, meters, families, rng), mask=mask)
+
+    # Juntas e musgo recebem tinta apenas fora das lajes.
+    joints = scatter(rng, meters, palette, 3, 4., 0, 25,
+                     (.04,.12), (.025,.05), cross_frac=0)
+    canvas.paint(recolor(joints, guide, meters, families[-2:], rng), mask=~solid)
+    detail_pass(canvas, guide, families, rng, mask=solid,
+                length=(.03,.07), width=(.015,.03), coverage=.6)
+    # Origem periodica dentro da laje, para nao concentrar a curvatura da
+    # normal na borda do tile. O mesmo deslocamento preserva o alinhamento.
+    phase = round(.25 * WORK_PPM / 2)
+    albedo = calibrate(Image.fromarray(np.roll(np.array(canvas.image()), phase, axis=0)), REFERENCE[name])
+    height = np.roll(canvas.height(), phase, axis=0)
+    normal = Image.fromarray(normal_from_height(height, 2.5))
+    report(OUT / f'{name}_Albedo.png', albedo, np.array(REFERENCE[name]) @ LUMA, (10, 18))
+    report(OUT / f'{name}_Normal.png', normal, NORMAL_BEFORE[name])
 
 
 def floor_rows(meters, seed):
@@ -214,27 +282,26 @@ def floor_rows(meters, seed):
 
 
 def main():
-    print("Gerando texturas em", OUT)
-
-    # Piso: lajes de tamanhos variados, 16 m sem repetir.
-    build_stone("Stone_Floor", 16, floor_rows(16, seed=11), 100, 230, gap=8, radius=5, seed=20, wall=False)
-
-    # Parede: silhares em fiadas de 0,5 m, 8 m sem repetir. O musgo da base fica só junto ao chão.
-    build_stone("Stone_Wall", 8, [64] * 16, 125, 260, gap=9, radius=3, seed=40, wall=True)
-
-    # Grama e terra, 8 m cada, em duas variantes que o ruído de mundo alterna.
-    build_ground("Grass_Ground", 8,
-                 [rgb(66, 132, 62), rgb(88, 154, 66), rgb(112, 172, 70), rgb(146, 190, 82)],
-                 seed=80, speck=rgb(236, 226, 140))
-    build_ground("Grass_Ground_B", 8,
-                 [rgb(96, 148, 58), rgb(122, 168, 62), rgb(150, 186, 70), rgb(180, 202, 92)],
-                 seed=90, speck=rgb(240, 240, 226))
-    build_ground("Soil", 8,
-                 [rgb(150, 118, 84), rgb(178, 142, 98), rgb(200, 166, 116), rgb(220, 192, 142)],
-                 seed=60, speck=rgb(206, 200, 186))
-    build_ground("Soil_B", 8,
-                 [rgb(126, 96, 72), rgb(150, 116, 84), rgb(174, 138, 98), rgb(196, 162, 118)],
-                 seed=70, speck=rgb(190, 184, 172))
+    parser = argparse.ArgumentParser(description=__doc__)
+    names = ('Stone_Floor', 'Stone_Wall', 'Grass_Ground', 'Grass_Ground_B', 'Soil', 'Soil_B')
+    parser.add_argument('names', nargs='*', help='Nomes exatos; padrao: somente Stone_Floor Stone_Wall')
+    args = parser.parse_args()
+    if any(name not in names for name in args.names):
+        parser.error('Nomes validos: ' + ', '.join(names))
+    selected = set(args.names or names[:2])
+    print('Gerando somente: ' + ', '.join(name for name in names if name in selected), flush=True)
+    if 'Stone_Floor' in selected:
+        build_stone("Stone_Floor", 16, floor_rows(16, seed=11), 100, 230, gap=8, radius=5, seed=20, wall=False)
+    if 'Stone_Wall' in selected:
+        build_stone("Stone_Wall", 8, [64] * 16, 125, 260, gap=9, radius=3, seed=40, wall=True)
+    if 'Grass_Ground' in selected:
+        build_ground("Grass_Ground", 8, [rgb(66,132,62), rgb(88,154,66), rgb(112,172,70), rgb(146,190,82)], seed=80, speck=rgb(236,226,140))
+    if 'Grass_Ground_B' in selected:
+        build_ground("Grass_Ground_B", 8, [rgb(96,148,58), rgb(122,168,62), rgb(150,186,70), rgb(180,202,92)], seed=90, speck=rgb(240,240,226))
+    if 'Soil' in selected:
+        build_ground("Soil", 8, [rgb(150,118,84), rgb(178,142,98), rgb(200,166,116), rgb(220,192,142)], seed=60, speck=rgb(206,200,186))
+    if 'Soil_B' in selected:
+        build_ground("Soil_B", 8, [rgb(126,96,72), rgb(150,116,84), rgb(174,138,98), rgb(196,162,118)], seed=70, speck=rgb(190,184,172))
 
 
 if __name__ == "__main__":

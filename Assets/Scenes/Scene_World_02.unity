@@ -19187,6 +19187,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: b9384194a835eae4d87473b2d28df7a3, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6fae198f06ef0ff4eb4ae8feff0f39cb, type: 2}
+    - target: {fileID: -7511558181221131132, guid: b9384194a835eae4d87473b2d28df7a3, type: 3}
+      propertyPath: 'm_Materials.Array.data[6]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 7f61ada7e7176a5448017503cf2b286a, type: 2}
     - target: {fileID: 919132149155446097, guid: b9384194a835eae4d87473b2d28df7a3, type: 3}
       propertyPath: m_Name
       value: SM_Casa_Pequena
@@ -20134,6 +20142,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 96eba83d51a063d4c93198961b336214, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 90df0b1024fbd21409e30cc65e626e75, type: 2}
+    - target: {fileID: -7511558181221131132, guid: 96eba83d51a063d4c93198961b336214, type: 3}
+      propertyPath: 'm_Materials.Array.data[3]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 40d00d09b29056544b734601151966c4, type: 2}
+    - target: {fileID: -7511558181221131132, guid: 96eba83d51a063d4c93198961b336214, type: 3}
+      propertyPath: 'm_Materials.Array.data[6]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 05fe13629884d9649b2b282ffae7f7fe, type: 2}
     - target: {fileID: 919132149155446097, guid: 96eba83d51a063d4c93198961b336214, type: 3}
       propertyPath: m_Name
       value: SM_Casa_Grande
@@ -24639,6 +24659,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: cb15b627130068f4c804cdeec90af5de, type: 3}
+      propertyPath: 'm_Materials.Array.data[4]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 40d00d09b29056544b734601151966c4, type: 2}
+    - target: {fileID: -7511558181221131132, guid: cb15b627130068f4c804cdeec90af5de, type: 3}
+      propertyPath: 'm_Materials.Array.data[7]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 05fe13629884d9649b2b282ffae7f7fe, type: 2}
     - target: {fileID: 919132149155446097, guid: cb15b627130068f4c804cdeec90af5de, type: 3}
       propertyPath: m_Name
       value: SM_Casa_Pequena_Destruida
@@ -50917,6 +50945,14 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 87
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 18aef05511b5888408c957e5e526ecaf, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6fae198f06ef0ff4eb4ae8feff0f39cb, type: 2}
+    - target: {fileID: -7511558181221131132, guid: 18aef05511b5888408c957e5e526ecaf, type: 3}
+      propertyPath: 'm_Materials.Array.data[6]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 7f61ada7e7176a5448017503cf2b286a, type: 2}
     - target: {fileID: -7087805924471751699, guid: 18aef05511b5888408c957e5e526ecaf, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 87
@@ -53279,6 +53315,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: cb15b627130068f4c804cdeec90af5de, type: 3}
+      propertyPath: 'm_Materials.Array.data[3]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 340732cea87340341a69497bf0fc132e, type: 2}
+    - target: {fileID: -7511558181221131132, guid: cb15b627130068f4c804cdeec90af5de, type: 3}
+      propertyPath: 'm_Materials.Array.data[4]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 44c570116d23d4c4faf3138ecf1a36b0, type: 2}
     - target: {fileID: 919132149155446097, guid: cb15b627130068f4c804cdeec90af5de, type: 3}
       propertyPath: m_Name
       value: SM_Casa_Pequena_Destruida
@@ -75655,6 +75699,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 96eba83d51a063d4c93198961b336214, type: 3}
+      propertyPath: 'm_Materials.Array.data[3]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 40d00d09b29056544b734601151966c4, type: 2}
+    - target: {fileID: -7511558181221131132, guid: 96eba83d51a063d4c93198961b336214, type: 3}
+      propertyPath: 'm_Materials.Array.data[6]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 05fe13629884d9649b2b282ffae7f7fe, type: 2}
     - target: {fileID: 919132149155446097, guid: 96eba83d51a063d4c93198961b336214, type: 3}
       propertyPath: m_Name
       value: SM_Casa_Grande
@@ -120127,6 +120179,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: a923c0602f60ad047b1e67f454cc8be0, type: 3}
+      propertyPath: 'm_Materials.Array.data[3]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2cb97e7069e314743bd2c80319eded69, type: 2}
+    - target: {fileID: -7511558181221131132, guid: a923c0602f60ad047b1e67f454cc8be0, type: 3}
+      propertyPath: 'm_Materials.Array.data[4]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 44c570116d23d4c4faf3138ecf1a36b0, type: 2}
     - target: {fileID: 919132149155446097, guid: a923c0602f60ad047b1e67f454cc8be0, type: 3}
       propertyPath: m_Name
       value: SM_Casa_Roda_Dagua_Destruida
@@ -126833,6 +126893,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: b9384194a835eae4d87473b2d28df7a3, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 90df0b1024fbd21409e30cc65e626e75, type: 2}
+    - target: {fileID: -7511558181221131132, guid: b9384194a835eae4d87473b2d28df7a3, type: 3}
+      propertyPath: 'm_Materials.Array.data[3]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 44c570116d23d4c4faf3138ecf1a36b0, type: 2}
     - target: {fileID: 919132149155446097, guid: b9384194a835eae4d87473b2d28df7a3, type: 3}
       propertyPath: m_Name
       value: SM_Casa_Pequena
@@ -129837,6 +129905,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 2f2ba768755100c4f934a5743c326af3, type: 3}
+      propertyPath: 'm_Materials.Array.data[3]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2cb97e7069e314743bd2c80319eded69, type: 2}
+    - target: {fileID: -7511558181221131132, guid: 2f2ba768755100c4f934a5743c326af3, type: 3}
+      propertyPath: 'm_Materials.Array.data[7]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 7f61ada7e7176a5448017503cf2b286a, type: 2}
     - target: {fileID: 919132149155446097, guid: 2f2ba768755100c4f934a5743c326af3, type: 3}
       propertyPath: m_Name
       value: SM_Casa_Grande_Destruida
@@ -183772,6 +183848,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: b9384194a835eae4d87473b2d28df7a3, type: 3}
+      propertyPath: 'm_Materials.Array.data[3]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 40d00d09b29056544b734601151966c4, type: 2}
+    - target: {fileID: -7511558181221131132, guid: b9384194a835eae4d87473b2d28df7a3, type: 3}
+      propertyPath: 'm_Materials.Array.data[6]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 05fe13629884d9649b2b282ffae7f7fe, type: 2}
     - target: {fileID: 919132149155446097, guid: b9384194a835eae4d87473b2d28df7a3, type: 3}
       propertyPath: m_Name
       value: SM_Casa_Pequena
