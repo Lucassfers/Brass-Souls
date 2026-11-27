@@ -1,0 +1,1711 @@
+{
+  "startedAt": "2026-11-27T04:41:08.145Z",
+  "branch": "feat/texturas-pinceladas",
+  "unityTool": "unityMCP.execute_code",
+  "playModeEntered": false,
+  "notes": [
+    "Ferrugem: smoothness 0.20 do portao (primeira ocorrencia); relicario embutido usa 0.15. Um unico M_Marco_Ferrugem compartilhado conforme solicitado."
+  ],
+  "imports": [
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_Basalto.png",
+      "type": "Default",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_Pedra.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_BasaltoMedio.png",
+      "type": "Default",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_Pedra.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_BasaltoClaro.png",
+      "type": "Default",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_Pedra.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_PedraEntalhe.png",
+      "type": "Default",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_Pedra.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_BronzeVelho.png",
+      "type": "Default",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_Pedra.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_FerroPortao.png",
+      "type": "Default",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_Pedra.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_Ferrugem.png",
+      "type": "Default",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_Pedra.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_Patina.png",
+      "type": "Default",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_Pedra.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_Estandarte.png",
+      "type": "Default",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_Pedra.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_Domo.png",
+      "type": "Default",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_Pedra.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_Cera.png",
+      "type": "Default",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_Pedra.png"
+    },
+    {
+      "path": "Assets/Art/Environment/Trees/Arvore_Casca.png",
+      "type": "Default",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_Pedra.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Cortina_Tecido_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 2048,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Cortina_Tecido.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Pedra_Tanque_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 2048,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Pedra_Tanque.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vaso_Madeira_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 2048,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vaso_Madeira.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vaso_Terra_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 2048,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vaso_Terra.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_BasaltoClaro_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_BasaltoClaro.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_BasaltoMedio_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_BasaltoMedio.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_Basalto_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_Basalto.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_BronzeVelho_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_BronzeVelho.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_Cera_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_Cera.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_Cobre_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 128,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_Cobre.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_Domo_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_Domo.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_Estandarte_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_Estandarte.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_FerroPortao_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_FerroPortao.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_Ferro_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 128,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_Ferro.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_Ferrugem_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_Ferrugem.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_Folha2_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_Folha2.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_Folha_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_Folha.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_Latao_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 128,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_Latao.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_Lona_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_Lona.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_MadeiraClara_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_MadeiraClara.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_MadeiraQueimada_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_MadeiraQueimada.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_Madeira_B_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_Madeira_B.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_Madeira_C_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_Madeira_C.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_Madeira_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_Madeira.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_Musgo_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_Musgo.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_Patina_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_Patina.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_PedraEntalhe_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_PedraEntalhe.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_PedraEscura_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_PedraEscura.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_Pedra_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_Pedra.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_PortaEscura_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_PortaEscura.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_Porta_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_Porta.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_RebocoSujo_B_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 512,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_RebocoSujo_B.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_RebocoSujo_C_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 512,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_RebocoSujo_C.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_RebocoSujo_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 512,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_RebocoSujo.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_Reboco_B_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 512,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_Reboco_B.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_Reboco_C_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 512,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_Reboco_C.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_Reboco_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 512,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_Reboco.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_Rejunte_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_Rejunte.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_Telhado_B_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_Telhado_B.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_Telhado_C_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_Telhado_C.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_Telhado_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_Telhado.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_Terra_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_Terra.png"
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Vil_Tronco_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Models/Vilarejo/Materiais/Vil_Tronco.png"
+    },
+    {
+      "path": "Assets/Art/Environment/Trees/Arvore_Casca_Normal.png",
+      "type": "NormalMap",
+      "filter": "Point",
+      "mipmaps": true,
+      "maxSize": 256,
+      "copyFrom": "Assets/Art/Environment/Trees/Arvore_Casca.png"
+    }
+  ],
+  "normalMaterials": [
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Cobre.mat",
+      "normal": "Assets/Art/Models/Vilarejo/Materiais/Vil_Cobre_Normal.png",
+      "bumpScale": 0.6,
+      "keyword": true
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Cortina.mat",
+      "normal": "Assets/Art/Models/Vilarejo/Materiais/Cortina_Tecido_Normal.png",
+      "bumpScale": 0.6,
+      "keyword": true
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/M_Vil_CortinaAzul.mat",
+      "normal": "Assets/Art/Models/Vilarejo/Materiais/Cortina_Tecido_Normal.png",
+      "bumpScale": 0.6,
+      "keyword": true
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/M_Vil_CortinaVerde.mat",
+      "normal": "Assets/Art/Models/Vilarejo/Materiais/Cortina_Tecido_Normal.png",
+      "bumpScale": 0.6,
+      "keyword": true
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Ferro.mat",
+      "normal": "Assets/Art/Models/Vilarejo/Materiais/Vil_Ferro_Normal.png",
+      "bumpScale": 0.6,
+      "keyword": true
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Folha.mat",
+      "normal": "Assets/Art/Models/Vilarejo/Materiais/Vil_Folha_Normal.png",
+      "bumpScale": 0.6,
+      "keyword": true
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Folha2.mat",
+      "normal": "Assets/Art/Models/Vilarejo/Materiais/Vil_Folha2_Normal.png",
+      "bumpScale": 0.6,
+      "keyword": true
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Latao.mat",
+      "normal": "Assets/Art/Models/Vilarejo/Materiais/Vil_Latao_Normal.png",
+      "bumpScale": 0.6,
+      "keyword": true
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Lona.mat",
+      "normal": "Assets/Art/Models/Vilarejo/Materiais/Vil_Lona_Normal.png",
+      "bumpScale": 0.6,
+      "keyword": true
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Madeira.mat",
+      "normal": "Assets/Art/Models/Vilarejo/Materiais/Vil_Madeira_Normal.png",
+      "bumpScale": 0.6,
+      "keyword": true
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Madeira_B.mat",
+      "normal": "Assets/Art/Models/Vilarejo/Materiais/Vil_Madeira_B_Normal.png",
+      "bumpScale": 0.6,
+      "keyword": true
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Madeira_C.mat",
+      "normal": "Assets/Art/Models/Vilarejo/Materiais/Vil_Madeira_C_Normal.png",
+      "bumpScale": 0.6,
+      "keyword": true
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/M_Vil_MadeiraClara.mat",
+      "normal": "Assets/Art/Models/Vilarejo/Materiais/Vil_MadeiraClara_Normal.png",
+      "bumpScale": 0.6,
+      "keyword": true
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/M_Vil_MadeiraQueimada.mat",
+      "normal": "Assets/Art/Models/Vilarejo/Materiais/Vil_MadeiraQueimada_Normal.png",
+      "bumpScale": 0.6,
+      "keyword": true
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/M_Vil_MadeiraVaso.mat",
+      "normal": "Assets/Art/Models/Vilarejo/Materiais/Vaso_Madeira_Normal.png",
+      "bumpScale": 0.6,
+      "keyword": true
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Musgo.mat",
+      "normal": "Assets/Art/Models/Vilarejo/Materiais/Vil_Musgo_Normal.png",
+      "bumpScale": 0.6,
+      "keyword": true
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Pedra.mat",
+      "normal": "Assets/Art/Models/Vilarejo/Materiais/Vil_Pedra_Normal.png",
+      "bumpScale": 0.6,
+      "keyword": true
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/M_Vil_PedraEscura.mat",
+      "normal": "Assets/Art/Models/Vilarejo/Materiais/Vil_PedraEscura_Normal.png",
+      "bumpScale": 0.6,
+      "keyword": true
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/M_Vil_PedraTanque.mat",
+      "normal": "Assets/Art/Models/Vilarejo/Materiais/Pedra_Tanque_Normal.png",
+      "bumpScale": 0.6,
+      "keyword": true
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Porta.mat",
+      "normal": "Assets/Art/Models/Vilarejo/Materiais/Vil_Porta_Normal.png",
+      "bumpScale": 0.6,
+      "keyword": true
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/M_Vil_PortaEscura.mat",
+      "normal": "Assets/Art/Models/Vilarejo/Materiais/Vil_PortaEscura_Normal.png",
+      "bumpScale": 0.6,
+      "keyword": true
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Reboco.mat",
+      "normal": "Assets/Art/Models/Vilarejo/Materiais/Vil_Reboco_Normal.png",
+      "bumpScale": 0.6,
+      "keyword": true
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Reboco_B.mat",
+      "normal": "Assets/Art/Models/Vilarejo/Materiais/Vil_Reboco_B_Normal.png",
+      "bumpScale": 0.6,
+      "keyword": true
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Reboco_C.mat",
+      "normal": "Assets/Art/Models/Vilarejo/Materiais/Vil_Reboco_C_Normal.png",
+      "bumpScale": 0.6,
+      "keyword": true
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/M_Vil_RebocoSujo.mat",
+      "normal": "Assets/Art/Models/Vilarejo/Materiais/Vil_RebocoSujo_Normal.png",
+      "bumpScale": 0.6,
+      "keyword": true
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/M_Vil_RebocoSujo_B.mat",
+      "normal": "Assets/Art/Models/Vilarejo/Materiais/Vil_RebocoSujo_B_Normal.png",
+      "bumpScale": 0.6,
+      "keyword": true
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/M_Vil_RebocoSujo_C.mat",
+      "normal": "Assets/Art/Models/Vilarejo/Materiais/Vil_RebocoSujo_C_Normal.png",
+      "bumpScale": 0.6,
+      "keyword": true
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Rejunte.mat",
+      "normal": "Assets/Art/Models/Vilarejo/Materiais/Vil_Rejunte_Normal.png",
+      "bumpScale": 0.6,
+      "keyword": true
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Telhado.mat",
+      "normal": "Assets/Art/Models/Vilarejo/Materiais/Vil_Telhado_Normal.png",
+      "bumpScale": 0.6,
+      "keyword": true
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Telhado_B.mat",
+      "normal": "Assets/Art/Models/Vilarejo/Materiais/Vil_Telhado_B_Normal.png",
+      "bumpScale": 0.6,
+      "keyword": true
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Telhado_C.mat",
+      "normal": "Assets/Art/Models/Vilarejo/Materiais/Vil_Telhado_C_Normal.png",
+      "bumpScale": 0.6,
+      "keyword": true
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Terra.mat",
+      "normal": "Assets/Art/Models/Vilarejo/Materiais/Vil_Terra_Normal.png",
+      "bumpScale": 0.6,
+      "keyword": true
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/M_Vil_TerraVaso.mat",
+      "normal": "Assets/Art/Models/Vilarejo/Materiais/Vaso_Terra_Normal.png",
+      "bumpScale": 0.6,
+      "keyword": true
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Tronco.mat",
+      "normal": "Assets/Art/Models/Vilarejo/Materiais/Vil_Tronco_Normal.png",
+      "bumpScale": 0.6,
+      "keyword": true
+    }
+  ],
+  "marcoMaterialsCreated": [
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Pedra.mat",
+      "sourceFbx": "Assets/Art/Models/Vilarejo/Marcos/SM_Cidadela_Ordem.fbx",
+      "sourceMaterial": "M_Vil_Pedra",
+      "tile": 1,
+      "smoothness": 0.199999988,
+      "metallic": 0
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_PedraEscura.mat",
+      "sourceFbx": "Assets/Art/Models/Vilarejo/Marcos/SM_Cidadela_Ordem.fbx",
+      "sourceMaterial": "M_Vil_PedraEscura",
+      "tile": 1,
+      "smoothness": 0.199999988,
+      "metallic": 0
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Folha.mat",
+      "sourceFbx": "Assets/Art/Models/Vilarejo/Marcos/SM_Cidadela_Ordem.fbx",
+      "sourceMaterial": "M_Vil_Folha",
+      "tile": 1,
+      "smoothness": 0.199999988,
+      "metallic": 0
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Folha2.mat",
+      "sourceFbx": "Assets/Art/Models/Vilarejo/Marcos/SM_Cidadela_Ordem.fbx",
+      "sourceMaterial": "M_Vil_Folha2",
+      "tile": 1,
+      "smoothness": 0.199999988,
+      "metallic": 0
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Musgo.mat",
+      "sourceFbx": "Assets/Art/Models/Vilarejo/Marcos/SM_Cidadela_Ordem.fbx",
+      "sourceMaterial": "M_Vil_Musgo",
+      "tile": 1,
+      "smoothness": 0.199999988,
+      "metallic": 0
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Latao.mat",
+      "sourceFbx": "Assets/Art/Models/Vilarejo/Marcos/SM_Cidadela_Ordem.fbx",
+      "sourceMaterial": "M_Vil_Latao",
+      "tile": 0.5,
+      "smoothness": 0.7,
+      "metallic": 0
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Telhado.mat",
+      "sourceFbx": "Assets/Art/Models/Vilarejo/Marcos/SM_Cidadela_Ordem.fbx",
+      "sourceMaterial": "M_Vil_Telhado",
+      "tile": 1.8,
+      "smoothness": 0.399999976,
+      "metallic": 0
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Madeira.mat",
+      "sourceFbx": "Assets/Art/Models/Vilarejo/Marcos/SM_Cidadela_Ordem.fbx",
+      "sourceMaterial": "M_Vil_Madeira",
+      "tile": 1,
+      "smoothness": 0.199999988,
+      "metallic": 0
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Reboco.mat",
+      "sourceFbx": "Assets/Art/Models/Vilarejo/Marcos/SM_Cidadela_Ordem.fbx",
+      "sourceMaterial": "M_Vil_Reboco",
+      "tile": 3,
+      "smoothness": 0.199999988,
+      "metallic": 0
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Lona.mat",
+      "sourceFbx": "Assets/Art/Models/Vilarejo/Marcos/SM_Cidadela_Ordem.fbx",
+      "sourceMaterial": "M_Vil_Lona",
+      "tile": 1,
+      "smoothness": 0.199999988,
+      "metallic": 0
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Ferro.mat",
+      "sourceFbx": "Assets/Art/Models/Vilarejo/Marcos/SM_Cidadela_Ordem.fbx",
+      "sourceMaterial": "M_Vil_Ferro",
+      "tile": 0.5,
+      "smoothness": 0.5,
+      "metallic": 0
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Domo.mat",
+      "sourceFbx": "Assets/Art/Models/Vilarejo/Marcos/SM_Cidadela_Ordem.fbx",
+      "sourceMaterial": "M_Vil_Domo",
+      "tile": 1,
+      "smoothness": 0.75,
+      "metallic": 0
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Cobre.mat",
+      "sourceFbx": "Assets/Art/Models/Vilarejo/Marcos/SM_Cidadela_Ordem.fbx",
+      "sourceMaterial": "M_Vil_Cobre",
+      "tile": 0.5,
+      "smoothness": 0.65,
+      "metallic": 0
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Basalto.mat",
+      "sourceFbx": "Assets/Art/Models/Vilarejo/Marcos/SM_Arena_Portao_Grande.fbx",
+      "sourceMaterial": "M_Vil_Basalto",
+      "tile": 2,
+      "smoothness": 0.100000024,
+      "metallic": 0
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_BasaltoMedio.mat",
+      "sourceFbx": "Assets/Art/Models/Vilarejo/Marcos/SM_Arena_Portao_Grande.fbx",
+      "sourceMaterial": "M_Vil_BasaltoMedio",
+      "tile": 2,
+      "smoothness": 0.100000024,
+      "metallic": 0
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_BasaltoClaro.mat",
+      "sourceFbx": "Assets/Art/Models/Vilarejo/Marcos/SM_Arena_Portao_Grande.fbx",
+      "sourceMaterial": "M_Vil_BasaltoClaro",
+      "tile": 2,
+      "smoothness": 0.100000024,
+      "metallic": 0
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_PedraEntalhe.mat",
+      "sourceFbx": "Assets/Art/Models/Vilarejo/Marcos/SM_Arena_Portao_Grande.fbx",
+      "sourceMaterial": "M_Vil_PedraEntalhe",
+      "tile": 1,
+      "smoothness": 0.149999976,
+      "metallic": 0
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_BronzeVelho.mat",
+      "sourceFbx": "Assets/Art/Models/Vilarejo/Marcos/SM_Arena_Portao_Grande.fbx",
+      "sourceMaterial": "M_Vil_BronzeVelho",
+      "tile": 0.5,
+      "smoothness": 0.599999964,
+      "metallic": 0
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_FerroPortao.mat",
+      "sourceFbx": "Assets/Art/Models/Vilarejo/Marcos/SM_Arena_Portao_Grande.fbx",
+      "sourceMaterial": "M_Vil_FerroPortao",
+      "tile": 0.5,
+      "smoothness": 0.5,
+      "metallic": 0
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Estandarte.mat",
+      "sourceFbx": "Assets/Art/Models/Vilarejo/Marcos/SM_Arena_Portao_Grande.fbx",
+      "sourceMaterial": "M_Vil_Estandarte",
+      "tile": 1,
+      "smoothness": 0.100000024,
+      "metallic": 0
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Ferrugem.mat",
+      "sourceFbx": "Assets/Art/Models/Vilarejo/Marcos/SM_Arena_Portao_Grande.fbx",
+      "sourceMaterial": "M_Vil_Ferrugem",
+      "tile": 0.5,
+      "smoothness": 0.199999988,
+      "metallic": 0
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Patina.mat",
+      "sourceFbx": "Assets/Art/Models/Vilarejo/Marcos/SM_Arena_Portao_Grande.fbx",
+      "sourceMaterial": "M_Vil_Patina",
+      "tile": 0.5,
+      "smoothness": 0.149999976,
+      "metallic": 0
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_MadeiraQueimada.mat",
+      "sourceFbx": "Assets/Art/Models/Vilarejo/Marcos/SM_Arena_Guardiao.fbx",
+      "sourceMaterial": "M_Vil_MadeiraQueimada",
+      "tile": 1,
+      "smoothness": 0.0500000119,
+      "metallic": 0
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Tronco.mat",
+      "sourceFbx": "Assets/Art/Models/Vilarejo/Marcos/SM_Arena_Guardiao.fbx",
+      "sourceMaterial": "M_Vil_Tronco",
+      "tile": 1,
+      "smoothness": 0.199999988,
+      "metallic": 0
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Cera.mat",
+      "sourceFbx": "Assets/Art/Models/Vilarejo/Marcos/SM_Relicario_Macabro.fbx",
+      "sourceMaterial": "M_Vil_Cera",
+      "tile": 0.5,
+      "smoothness": 0.399999976,
+      "metallic": 0
+    }
+  ],
+  "fbxs": [
+    {
+      "path": "Assets/Art/Models/Vilarejo/Marcos/SM_Cidadela_Ordem.fbx",
+      "existingRemaps": [
+        {
+          "name": "M_Vil_Feixe",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Feixe_Cidadela.mat"
+        }
+      ],
+      "newRemaps": [
+        {
+          "name": "M_Vil_Pedra",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Pedra.mat"
+        },
+        {
+          "name": "M_Vil_PedraEscura",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_PedraEscura.mat"
+        },
+        {
+          "name": "M_Vil_Folha",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Folha.mat"
+        },
+        {
+          "name": "M_Vil_Folha2",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Folha2.mat"
+        },
+        {
+          "name": "M_Vil_Musgo",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Musgo.mat"
+        },
+        {
+          "name": "M_Vil_Latao",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Latao.mat"
+        },
+        {
+          "name": "M_Vil_Telhado",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Telhado.mat"
+        },
+        {
+          "name": "M_Vil_Madeira",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Madeira.mat"
+        },
+        {
+          "name": "M_Vil_Reboco",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Reboco.mat"
+        },
+        {
+          "name": "M_Vil_Lona",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Lona.mat"
+        },
+        {
+          "name": "M_Vil_Ferro",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Ferro.mat"
+        },
+        {
+          "name": "M_Vil_Domo",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Domo.mat"
+        },
+        {
+          "name": "M_Vil_Cobre",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Cobre.mat"
+        }
+      ],
+      "finalRemaps": [
+        {
+          "name": "M_Vil_Cobre",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Cobre.mat"
+        },
+        {
+          "name": "M_Vil_Domo",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Domo.mat"
+        },
+        {
+          "name": "M_Vil_Feixe",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Feixe_Cidadela.mat"
+        },
+        {
+          "name": "M_Vil_Ferro",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Ferro.mat"
+        },
+        {
+          "name": "M_Vil_Folha",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Folha.mat"
+        },
+        {
+          "name": "M_Vil_Folha2",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Folha2.mat"
+        },
+        {
+          "name": "M_Vil_Latao",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Latao.mat"
+        },
+        {
+          "name": "M_Vil_Lona",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Lona.mat"
+        },
+        {
+          "name": "M_Vil_Madeira",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Madeira.mat"
+        },
+        {
+          "name": "M_Vil_Musgo",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Musgo.mat"
+        },
+        {
+          "name": "M_Vil_Pedra",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Pedra.mat"
+        },
+        {
+          "name": "M_Vil_PedraEscura",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_PedraEscura.mat"
+        },
+        {
+          "name": "M_Vil_Reboco",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Reboco.mat"
+        },
+        {
+          "name": "M_Vil_Telhado",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Telhado.mat"
+        }
+      ]
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Marcos/SM_Arena_Portao_Grande.fbx",
+      "existingRemaps": [
+        {
+          "name": "M_Vil_Brasa",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/M_Arena_Brasa.mat"
+        },
+        {
+          "name": "M_Vil_Osso",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/M_Arena_Osso.mat"
+        }
+      ],
+      "newRemaps": [
+        {
+          "name": "M_Vil_Basalto",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Basalto.mat"
+        },
+        {
+          "name": "M_Vil_BasaltoMedio",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_BasaltoMedio.mat"
+        },
+        {
+          "name": "M_Vil_BasaltoClaro",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_BasaltoClaro.mat"
+        },
+        {
+          "name": "M_Vil_PedraEntalhe",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_PedraEntalhe.mat"
+        },
+        {
+          "name": "M_Vil_BronzeVelho",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_BronzeVelho.mat"
+        },
+        {
+          "name": "M_Vil_FerroPortao",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_FerroPortao.mat"
+        },
+        {
+          "name": "M_Vil_Ferro",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Ferro.mat"
+        },
+        {
+          "name": "M_Vil_Latao",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Latao.mat"
+        },
+        {
+          "name": "M_Vil_Estandarte",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Estandarte.mat"
+        },
+        {
+          "name": "M_Vil_Ferrugem",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Ferrugem.mat"
+        },
+        {
+          "name": "M_Vil_PedraEscura",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_PedraEscura.mat"
+        },
+        {
+          "name": "M_Vil_Patina",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Patina.mat"
+        },
+        {
+          "name": "M_Vil_Folha2",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Folha2.mat"
+        },
+        {
+          "name": "M_Vil_Folha",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Folha.mat"
+        }
+      ],
+      "finalRemaps": [
+        {
+          "name": "M_Vil_Basalto",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Basalto.mat"
+        },
+        {
+          "name": "M_Vil_BasaltoClaro",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_BasaltoClaro.mat"
+        },
+        {
+          "name": "M_Vil_BasaltoMedio",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_BasaltoMedio.mat"
+        },
+        {
+          "name": "M_Vil_Brasa",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/M_Arena_Brasa.mat"
+        },
+        {
+          "name": "M_Vil_BronzeVelho",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_BronzeVelho.mat"
+        },
+        {
+          "name": "M_Vil_Estandarte",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Estandarte.mat"
+        },
+        {
+          "name": "M_Vil_Ferro",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Ferro.mat"
+        },
+        {
+          "name": "M_Vil_FerroPortao",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_FerroPortao.mat"
+        },
+        {
+          "name": "M_Vil_Ferrugem",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Ferrugem.mat"
+        },
+        {
+          "name": "M_Vil_Folha",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Folha.mat"
+        },
+        {
+          "name": "M_Vil_Folha2",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Folha2.mat"
+        },
+        {
+          "name": "M_Vil_Latao",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Latao.mat"
+        },
+        {
+          "name": "M_Vil_Osso",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/M_Arena_Osso.mat"
+        },
+        {
+          "name": "M_Vil_Patina",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Patina.mat"
+        },
+        {
+          "name": "M_Vil_PedraEntalhe",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_PedraEntalhe.mat"
+        },
+        {
+          "name": "M_Vil_PedraEscura",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_PedraEscura.mat"
+        }
+      ]
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Marcos/SM_Arena_Guardiao.fbx",
+      "existingRemaps": [
+        {
+          "name": "M_Vil_Brasa",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/M_Arena_Brasa.mat"
+        },
+        {
+          "name": "M_Vil_Osso",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/M_Arena_Osso.mat"
+        }
+      ],
+      "newRemaps": [
+        {
+          "name": "M_Vil_Basalto",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Basalto.mat"
+        },
+        {
+          "name": "M_Vil_BasaltoClaro",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_BasaltoClaro.mat"
+        },
+        {
+          "name": "M_Vil_PedraEscura",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_PedraEscura.mat"
+        },
+        {
+          "name": "M_Vil_Ferro",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Ferro.mat"
+        },
+        {
+          "name": "M_Vil_Madeira",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Madeira.mat"
+        },
+        {
+          "name": "M_Vil_MadeiraQueimada",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_MadeiraQueimada.mat"
+        },
+        {
+          "name": "M_Vil_Ferrugem",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Ferrugem.mat"
+        },
+        {
+          "name": "M_Vil_Latao",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Latao.mat"
+        },
+        {
+          "name": "M_Vil_Estandarte",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Estandarte.mat"
+        },
+        {
+          "name": "M_Vil_Tronco",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Tronco.mat"
+        }
+      ],
+      "finalRemaps": [
+        {
+          "name": "M_Vil_Basalto",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Basalto.mat"
+        },
+        {
+          "name": "M_Vil_BasaltoClaro",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_BasaltoClaro.mat"
+        },
+        {
+          "name": "M_Vil_Brasa",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/M_Arena_Brasa.mat"
+        },
+        {
+          "name": "M_Vil_Estandarte",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Estandarte.mat"
+        },
+        {
+          "name": "M_Vil_Ferro",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Ferro.mat"
+        },
+        {
+          "name": "M_Vil_Ferrugem",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Ferrugem.mat"
+        },
+        {
+          "name": "M_Vil_Latao",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Latao.mat"
+        },
+        {
+          "name": "M_Vil_Madeira",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Madeira.mat"
+        },
+        {
+          "name": "M_Vil_MadeiraQueimada",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_MadeiraQueimada.mat"
+        },
+        {
+          "name": "M_Vil_Osso",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/M_Arena_Osso.mat"
+        },
+        {
+          "name": "M_Vil_PedraEscura",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_PedraEscura.mat"
+        },
+        {
+          "name": "M_Vil_Tronco",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Tronco.mat"
+        }
+      ]
+    },
+    {
+      "path": "Assets/Art/Models/Vilarejo/Marcos/SM_Relicario_Macabro.fbx",
+      "existingRemaps": [
+        {
+          "name": "M_Vil_Osso",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/M_Arena_Osso.mat"
+        }
+      ],
+      "newRemaps": [
+        {
+          "name": "M_Vil_Ferrugem",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Ferrugem.mat"
+        },
+        {
+          "name": "M_Vil_Ferro",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Ferro.mat"
+        },
+        {
+          "name": "M_Vil_Cera",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Cera.mat"
+        }
+      ],
+      "finalRemaps": [
+        {
+          "name": "M_Vil_Cera",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Cera.mat"
+        },
+        {
+          "name": "M_Vil_Ferro",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Ferro.mat"
+        },
+        {
+          "name": "M_Vil_Ferrugem",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Ferrugem.mat"
+        },
+        {
+          "name": "M_Vil_Osso",
+          "path": "Assets/Art/Models/Vilarejo/Materiais/M_Arena_Osso.mat"
+        }
+      ]
+    }
+  ],
+  "sceneInspection": {
+    "scene": "Assets/Scenes/Scene_World_02.unity",
+    "sceneDirty": false,
+    "renderersInspected": 15,
+    "meshFiltersInspected": 15,
+    "objectsWithOverrides": [
+      {
+        "hierarchy": "Mapa Novo/Vila Steampunk/Fundo/SM_Cidadela_Ordem/SM_Cidadela_Ordem_Agua",
+        "sourceFbx": "Assets/Art/Models/Vilarejo/Marcos/SM_Cidadela_Ordem.fbx",
+        "prefabConnected": true,
+        "overrides": [
+          {
+            "component": "MeshRenderer",
+            "property": "m_Materials",
+            "value": ""
+          },
+          {
+            "component": "MeshRenderer",
+            "property": "m_Materials.Array",
+            "value": ""
+          },
+          {
+            "component": "MeshRenderer",
+            "property": "m_Materials.Array.data[0]",
+            "value": "Assets/Art/Models/Vilarejo/Materiais/Agua_Calha_Roda.mat"
+          }
+        ]
+      }
+    ]
+  },
+  "trunk": {
+    "path": "Assets/Art/Environment/Trees/Arvore Genshin Tronco.mat",
+    "baseMap": "Assets/Art/Environment/Trees/Arvore_Casca.png",
+    "normal": "Assets/Art/Environment/Trees/Arvore_Casca_Normal.png",
+    "tiling": [
+      1.96349537,
+      3.18264055
+    ],
+    "bumpScale": 0.8,
+    "barkMap": 1,
+    "barkKeyword": true,
+    "leafCards": 0,
+    "leafCardsKeyword": false,
+    "baseColor": [
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "unityValidation": {
+    "errors": [],
+    "marcoCount": 25,
+    "normalCount": 44,
+    "trunk": {
+      "path": "Assets/Art/Environment/Trees/Arvore Genshin Tronco.mat",
+      "baseMap": "Assets/Art/Environment/Trees/Arvore_Casca.png",
+      "normal": "Assets/Art/Environment/Trees/Arvore_Casca_Normal.png",
+      "tiling": [
+        1.96349537,
+        3.18264055
+      ],
+      "bumpScale": 0.8,
+      "barkMap": 1,
+      "barkKeyword": true,
+      "leafCards": 0,
+      "leafCardsKeyword": false,
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "fileValidation": {
+    "baselineFiles": 720,
+    "filesChangedSinceStart": [
+      "Assets/Art/Environment/Trees/Arvore_Casca.png.meta",
+      "Assets/Art/Environment/Trees/Arvore_Casca_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Cortina_Tecido_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Madeira_B.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Madeira_C.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/M_Vil_RebocoSujo_B.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/M_Vil_RebocoSujo_C.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Reboco_B.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Reboco_C.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Telhado_B.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Telhado_C.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Basalto.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Basalto.mat.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_BasaltoClaro.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_BasaltoClaro.mat.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_BasaltoMedio.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_BasaltoMedio.mat.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_BronzeVelho.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_BronzeVelho.mat.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Cera.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Cera.mat.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Cobre.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Cobre.mat.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Domo.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Domo.mat.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Estandarte.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Estandarte.mat.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Ferro.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Ferro.mat.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_FerroPortao.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_FerroPortao.mat.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Ferrugem.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Ferrugem.mat.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Folha.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Folha.mat.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Folha2.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Folha2.mat.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Latao.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Latao.mat.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Lona.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Lona.mat.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Madeira.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Madeira.mat.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_MadeiraQueimada.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_MadeiraQueimada.mat.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Musgo.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Musgo.mat.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Patina.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Patina.mat.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Pedra.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Pedra.mat.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_PedraEntalhe.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_PedraEntalhe.mat.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_PedraEscura.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_PedraEscura.mat.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Reboco.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Reboco.mat.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Telhado.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Telhado.mat.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Tronco.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Tronco.mat.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Pedra_Tanque_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vaso_Madeira_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vaso_Terra_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_Basalto.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_BasaltoClaro.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_BasaltoClaro_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_BasaltoMedio.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_BasaltoMedio_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_Basalto_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_BronzeVelho.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_BronzeVelho_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_Cera.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_Cera_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_Cobre_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_Domo.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_Domo_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_Estandarte.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_Estandarte_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_FerroPortao.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_FerroPortao_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_Ferro_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_Ferrugem.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_Ferrugem_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_Folha2_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_Folha_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_Latao_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_Lona_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_MadeiraClara_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_MadeiraQueimada_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_Madeira_B_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_Madeira_C_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_Madeira_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_Musgo_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_Patina.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_Patina_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_PedraEntalhe.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_PedraEntalhe_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_PedraEscura_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_Pedra_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_PortaEscura_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_Porta_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_RebocoSujo_B_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_RebocoSujo_C_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_RebocoSujo_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_Reboco_B_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_Reboco_C_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_Reboco_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_Rejunte_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_Telhado_B_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_Telhado_C_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_Telhado_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_Terra_Normal.png.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/Vil_Tronco_Normal.png.meta",
+      "Assets/Art/Environment/Trees/Arvore Genshin Tronco.mat",
+      "Assets/Art/Models/Vilarejo/Marcos/SM_Arena_Guardiao.fbx.meta",
+      "Assets/Art/Models/Vilarejo/Marcos/SM_Arena_Portao_Grande.fbx.meta",
+      "Assets/Art/Models/Vilarejo/Marcos/SM_Cidadela_Ordem.fbx.meta",
+      "Assets/Art/Models/Vilarejo/Marcos/SM_Relicario_Macabro.fbx.meta",
+      "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Cobre.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Cortina.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/M_Vil_CortinaAzul.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/M_Vil_CortinaVerde.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Ferro.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Folha.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Folha2.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Latao.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Lona.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Madeira.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/M_Vil_MadeiraClara.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/M_Vil_MadeiraQueimada.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/M_Vil_MadeiraVaso.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Musgo.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Pedra.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/M_Vil_PedraEscura.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/M_Vil_PedraTanque.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Porta.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/M_Vil_PortaEscura.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Reboco.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/M_Vil_RebocoSujo.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Rejunte.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Telhado.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Terra.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/M_Vil_TerraVaso.mat",
+      "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Tronco.mat",
+      ".boss/pincel/aplicar.json"
+    ],
+    "outsideAllowedFiles": [],
+    "preexistingUnrelatedChangesPreserved": true,
+    "materialProperties": {
+      "checked": 34,
+      "unexpectedChanges": []
+    },
+    "newMaterialMetadata": "Marcos.meta e .mat.meta criados automaticamente pela Unity para a pasta e os materiais autorizados.",
+    "gitStatusShortFiltered": [
+      " M \"Assets/Art/Environment/Trees/Arvore Genshin Tronco.mat\"",
+      " M Assets/Art/Models/Vilarejo/Marcos/SM_Arena_Guardiao.fbx.meta",
+      " M Assets/Art/Models/Vilarejo/Marcos/SM_Arena_Portao_Grande.fbx.meta",
+      " M Assets/Art/Models/Vilarejo/Marcos/SM_Cidadela_Ordem.fbx.meta",
+      " M Assets/Art/Models/Vilarejo/Marcos/SM_Relicario_Macabro.fbx.meta",
+      " M Assets/Art/Models/Vilarejo/Materiais/M_Vil_Cobre.mat",
+      " M Assets/Art/Models/Vilarejo/Materiais/M_Vil_Cortina.mat",
+      " M Assets/Art/Models/Vilarejo/Materiais/M_Vil_CortinaAzul.mat",
+      " M Assets/Art/Models/Vilarejo/Materiais/M_Vil_CortinaVerde.mat",
+      " M Assets/Art/Models/Vilarejo/Materiais/M_Vil_Ferro.mat",
+      " M Assets/Art/Models/Vilarejo/Materiais/M_Vil_Folha.mat",
+      " M Assets/Art/Models/Vilarejo/Materiais/M_Vil_Folha2.mat",
+      " M Assets/Art/Models/Vilarejo/Materiais/M_Vil_Latao.mat",
+      " M Assets/Art/Models/Vilarejo/Materiais/M_Vil_Lona.mat",
+      " M Assets/Art/Models/Vilarejo/Materiais/M_Vil_Madeira.mat",
+      " M Assets/Art/Models/Vilarejo/Materiais/M_Vil_MadeiraClara.mat",
+      " M Assets/Art/Models/Vilarejo/Materiais/M_Vil_MadeiraQueimada.mat",
+      " M Assets/Art/Models/Vilarejo/Materiais/M_Vil_MadeiraVaso.mat",
+      " M Assets/Art/Models/Vilarejo/Materiais/M_Vil_Musgo.mat",
+      " M Assets/Art/Models/Vilarejo/Materiais/M_Vil_Pedra.mat",
+      " M Assets/Art/Models/Vilarejo/Materiais/M_Vil_PedraEscura.mat",
+      " M Assets/Art/Models/Vilarejo/Materiais/M_Vil_PedraTanque.mat",
+      " M Assets/Art/Models/Vilarejo/Materiais/M_Vil_Porta.mat",
+      " M Assets/Art/Models/Vilarejo/Materiais/M_Vil_PortaEscura.mat",
+      " M Assets/Art/Models/Vilarejo/Materiais/M_Vil_Reboco.mat",
+      " M Assets/Art/Models/Vilarejo/Materiais/M_Vil_RebocoSujo.mat",
+      " M Assets/Art/Models/Vilarejo/Materiais/M_Vil_Rejunte.mat",
+      " M Assets/Art/Models/Vilarejo/Materiais/M_Vil_Telhado.mat",
+      " M Assets/Art/Models/Vilarejo/Materiais/M_Vil_Terra.mat",
+      " M Assets/Art/Models/Vilarejo/Materiais/M_Vil_TerraVaso.mat",
+      " M Assets/Art/Models/Vilarejo/Materiais/M_Vil_Tronco.mat",
+      "?? Assets/Art/Environment/Trees/Arvore_Casca.png.meta",
+      "?? Assets/Art/Environment/Trees/Arvore_Casca_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Cortina_Tecido_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/M_Vil_Madeira_B.mat",
+      "?? Assets/Art/Models/Vilarejo/Materiais/M_Vil_Madeira_C.mat",
+      "?? Assets/Art/Models/Vilarejo/Materiais/M_Vil_RebocoSujo_B.mat",
+      "?? Assets/Art/Models/Vilarejo/Materiais/M_Vil_RebocoSujo_C.mat",
+      "?? Assets/Art/Models/Vilarejo/Materiais/M_Vil_Reboco_B.mat",
+      "?? Assets/Art/Models/Vilarejo/Materiais/M_Vil_Reboco_C.mat",
+      "?? Assets/Art/Models/Vilarejo/Materiais/M_Vil_Telhado_B.mat",
+      "?? Assets/Art/Models/Vilarejo/Materiais/M_Vil_Telhado_C.mat",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Basalto.mat",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Basalto.mat.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_BasaltoClaro.mat",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_BasaltoClaro.mat.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_BasaltoMedio.mat",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_BasaltoMedio.mat.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_BronzeVelho.mat",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_BronzeVelho.mat.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Cera.mat",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Cera.mat.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Cobre.mat",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Cobre.mat.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Domo.mat",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Domo.mat.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Estandarte.mat",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Estandarte.mat.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Ferro.mat",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Ferro.mat.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_FerroPortao.mat",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_FerroPortao.mat.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Ferrugem.mat",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Ferrugem.mat.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Folha.mat",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Folha.mat.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Folha2.mat",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Folha2.mat.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Latao.mat",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Latao.mat.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Lona.mat",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Lona.mat.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Madeira.mat",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Madeira.mat.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_MadeiraQueimada.mat",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_MadeiraQueimada.mat.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Musgo.mat",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Musgo.mat.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Patina.mat",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Patina.mat.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Pedra.mat",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Pedra.mat.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_PedraEntalhe.mat",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_PedraEntalhe.mat.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_PedraEscura.mat",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_PedraEscura.mat.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Reboco.mat",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Reboco.mat.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Telhado.mat",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Telhado.mat.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Tronco.mat",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Marcos/M_Marco_Tronco.mat.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Pedra_Tanque_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vaso_Madeira_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vaso_Terra_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_Basalto.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_BasaltoClaro.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_BasaltoClaro_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_BasaltoMedio.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_BasaltoMedio_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_Basalto_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_BronzeVelho.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_BronzeVelho_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_Cera.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_Cera_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_Cobre_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_Domo.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_Domo_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_Estandarte.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_Estandarte_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_FerroPortao.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_FerroPortao_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_Ferro_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_Ferrugem.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_Ferrugem_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_Folha2_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_Folha_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_Latao_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_Lona_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_MadeiraClara_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_MadeiraQueimada_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_Madeira_B_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_Madeira_C_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_Madeira_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_Musgo_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_Patina.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_Patina_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_PedraEntalhe.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_PedraEntalhe_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_PedraEscura_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_Pedra_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_PortaEscura_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_Porta_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_RebocoSujo_B_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_RebocoSujo_C_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_RebocoSujo_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_Reboco_B_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_Reboco_C_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_Reboco_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_Rejunte_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_Telhado_B_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_Telhado_C_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_Telhado_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_Terra_Normal.png.meta",
+      "?? Assets/Art/Models/Vilarejo/Materiais/Vil_Tronco_Normal.png.meta",
+      "?? .boss/pincel/aplicar.json"
+    ]
+  },
+  "console": {
+    "before": [
+      {
+        "message": "<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [StartupConfigRewrite] refreshed 4 client config(s).",
+        "mode": 8406016
+      },
+      {
+        "message": "<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: Starting local HTTP server… (first run may take a minute while dependencies install)",
+        "mode": 8406016
+      },
+      {
+        "message": "<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: Server ready on http://127.0.0.1:8080",
+        "mode": 8406016
+      },
+      {
+        "message": "<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: Session connected",
+        "mode": 8406016
+      },
+      {
+        "message": "Loaded 1 ExamplePackConfig assets",
+        "mode": 8406016
+      }
+    ],
+    "after": [
+      {
+        "message": "<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [StartupConfigRewrite] refreshed 4 client config(s).",
+        "mode": 8406016
+      },
+      {
+        "message": "<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: Starting local HTTP server… (first run may take a minute while dependencies install)",
+        "mode": 8406016
+      },
+      {
+        "message": "<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: Server ready on http://127.0.0.1:8080",
+        "mode": 8406016
+      },
+      {
+        "message": "<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: Session connected",
+        "mode": 8406016
+      },
+      {
+        "message": "Loaded 1 ExamplePackConfig assets",
+        "mode": 8406016
+      }
+    ],
+    "newEntries": [],
+    "newErrors": [],
+    "newWarnings": [],
+    "isCompiling": false,
+    "isPlaying": false
+  },
+  "completedAt": "2026-11-27T04:44:37.857Z",
+  "result": "aplicado e validado em Edit Mode",
+  "commitCreated": false,
+  "howToTest": "Na Scene_World_02, conferir cidadela, portao grande, guardiao, relicario e troncos pela Scene View, sem entrar em Play; conferir os materiais e os remaps na aba Materials dos 4 FBX. O override de agua da cidadela foi preservado."
+}
