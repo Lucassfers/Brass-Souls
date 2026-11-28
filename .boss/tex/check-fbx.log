@@ -1,0 +1,91 @@
+FBX version: 7400
+FBX version: 7400
+CHECK SM_Barril.fbx OK
+FBX version: 7400
+FBX version: 7400
+CHECK SM_Casa_Grande.fbx OK
+FBX version: 7400
+FBX version: 7400
+CHECK SM_Casa_Grande_Destruida.fbx [{"object": "SM_Casa_Grande_Destruida", "check": "bbox", "before": [[-7.416594505310059, -5.7901153564453125, -0.1902185082435608], [3.66314435005188, 3.9100005626678467, 9.359999656677246]], "after": [[-7.416594505310059, -6.250551223754883, -0.1902185082435608], [3.66314435005188, 3.9100005626678467, 9.359999656677246]]}, {"object": "SM_Casa_Grande_Destruida", "check": "points"}]
+FBX version: 7400
+FBX version: 7400
+CHECK SM_Casa_Pequena.fbx OK
+FBX version: 7400
+FBX version: 7400
+CHECK SM_Casa_Pequena_Destruida.fbx [{"object": "SM_Casa_Pequena_Destruida", "check": "bbox", "before": [[-4.507254600524902, -4.49252462387085, -0.15371721982955933], [4.149078369140625, 3.4100003242492676, 6.074999809265137]], "after": [[-4.678068161010742, -4.49252462387085, -0.15371721982955933], [4.149078369140625, 3.4100003242492676, 6.074999809265137]]}, {"object": "SM_Casa_Pequena_Destruida", "check": "points"}]
+FBX version: 7400
+FBX version: 7400
+CHECK SM_Casa_Roda_Dagua.fbx OK
+FBX version: 7400
+FBX version: 7400
+CHECK SM_Casa_Roda_Dagua_Destruida.fbx [{"object": "SM_Casa_Roda_Dagua_Destruida", "check": "bbox", "before": [[-6.230000019073486, -4.525654315948486, -0.21827395260334015], [5.007254600524902, 5.900000095367432, 7.0799994468688965]], "after": [[-6.230000019073486, -4.525654315948486, -0.21827395260334015], [5.178068161010742, 5.900000095367432, 7.0799994468688965]]}, {"object": "SM_Casa_Roda_Dagua_Destruida", "check": "points"}]
+FBX version: 7400
+FBX version: 7400
+CHECK SM_Cerca_Madeira.fbx OK
+FBX version: 7400
+FBX version: 7400
+CHECK SM_Floreira.fbx OK
+FBX version: 7400
+FBX version: 7400
+CHECK SM_Lampiao_Cristal.fbx OK
+FBX version: 7400
+FBX version: 7400
+CHECK SM_Moinho_Vento.fbx [{"object": "SM_Moinho_Vento", "check": "topology"}]
+FBX version: 7400
+FBX version: 7400
+CHECK SM_Pedras.fbx OK
+FBX version: 7400
+FBX version: 7400
+CHECK SM_Poco.fbx OK
+FBX version: 7400
+FBX version: 7400
+CHECK SM_Ponte_Pedra.fbx OK
+FBX version: 7400
+FBX version: 7400
+CHECK SM_Tanque_Cristal.fbx OK
+FBX version: 7400
+FBX version: 7400
+CHECK Estrada\SM_Caminho_Pedras.fbx OK
+FBX version: 7400
+FBX version: 7400
+CHECK Estrada\SM_Caminho_Pedras_Destruido.fbx OK
+FBX version: 7400
+FBX version: 7400
+CHECK Estrada\SM_Estrada_Curva45.fbx OK
+FBX version: 7400
+FBX version: 7400
+CHECK Estrada\SM_Estrada_Curva45_Cobre.fbx OK
+FBX version: 7400
+FBX version: 7400
+CHECK Estrada\SM_Estrada_Curva45_Cobre_Destruida.fbx OK
+FBX version: 7400
+FBX version: 7400
+CHECK Estrada\SM_Estrada_Curva45_Destruida.fbx OK
+FBX version: 7400
+FBX version: 7400
+CHECK Estrada\SM_Estrada_Fim.fbx OK
+FBX version: 7400
+FBX version: 7400
+CHECK Estrada\SM_Estrada_Fim_Destruida.fbx OK
+FBX version: 7400
+FBX version: 7400
+CHECK Estrada\SM_Estrada_Praca.fbx OK
+FBX version: 7400
+FBX version: 7400
+CHECK Estrada\SM_Estrada_Praca_Destruida.fbx OK
+FBX version: 7400
+FBX version: 7400
+CHECK Estrada\SM_Estrada_Reta.fbx OK
+FBX version: 7400
+FBX version: 7400
+CHECK Estrada\SM_Estrada_Reta_Cobre.fbx OK
+FBX version: 7400
+FBX version: 7400
+CHECK Estrada\SM_Estrada_Reta_Cobre_Destruida.fbx OK
+FBX version: 7400
+FBX version: 7400
+CHECK Estrada\SM_Estrada_Reta_Destruida.fbx OK
+TOTAL 29 APROVADOS 25
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

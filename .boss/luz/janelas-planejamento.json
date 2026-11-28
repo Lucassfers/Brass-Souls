@@ -1,0 +1,218 @@
+[
+  {
+    "house": "SM_Casa_Grande",
+    "houseId": -326494,
+    "face": "X-",
+    "position": [
+      -12.3249989,
+      2.42248678,
+      20.0867214
+    ],
+    "skipDoor": false,
+    "parts": 2
+  },
+  {
+    "house": "SM_Casa_Grande",
+    "houseId": -326494,
+    "face": "X+",
+    "position": [
+      -13.875,
+      2.27248669,
+      9.791727
+    ],
+    "skipDoor": false,
+    "parts": 2
+  },
+  {
+    "house": "SM_Casa_Grande",
+    "houseId": -326494,
+    "face": "Z+",
+    "position": [
+      -9.715,
+      2.02248669,
+      10.8767242
+    ],
+    "skipDoor": false,
+    "parts": 2
+  },
+  {
+    "house": "SM_Casa_Grande",
+    "houseId": -326440,
+    "face": "X-",
+    "position": [
+      14.8250008,
+      2.42248678,
+      51.9132767
+    ],
+    "skipDoor": false,
+    "parts": 2
+  },
+  {
+    "house": "SM_Casa_Grande",
+    "houseId": -326440,
+    "face": "X+",
+    "position": [
+      16.375,
+      2.27248669,
+      62.2082748
+    ],
+    "skipDoor": false,
+    "parts": 2
+  },
+  {
+    "house": "SM_Casa_Grande",
+    "houseId": -326440,
+    "face": "Z+",
+    "position": [
+      12.2149982,
+      2.02248669,
+      61.1232758
+    ],
+    "skipDoor": false,
+    "parts": 2
+  },
+  {
+    "house": "SM_Casa_Pequena",
+    "houseId": -335284,
+    "face": "Z+",
+    "position": [
+      -6.198705,
+      2.12248659,
+      33.20044
+    ],
+    "skipDoor": false,
+    "parts": 2
+  },
+  {
+    "house": "SM_Casa_Pequena",
+    "houseId": -335284,
+    "face": "X-",
+    "position": [
+      -10.1587067,
+      2.32248664,
+      36.66044
+    ],
+    "skipDoor": false,
+    "parts": 2
+  },
+  {
+    "house": "SM_Casa_Pequena",
+    "houseId": -335284,
+    "face": "X+",
+    "position": [
+      -10.1587067,
+      2.32248664,
+      29.7404423
+    ],
+    "skipDoor": true,
+    "parts": 1
+  },
+  {
+    "house": "SM_Casa_Pequena",
+    "houseId": -327634,
+    "face": "Z+",
+    "position": [
+      -8.198706,
+      2.12248659,
+      58.20044
+    ],
+    "skipDoor": false,
+    "parts": 2
+  },
+  {
+    "house": "SM_Casa_Pequena",
+    "houseId": -327634,
+    "face": "X-",
+    "position": [
+      -12.1587057,
+      2.32248664,
+      61.66044
+    ],
+    "skipDoor": false,
+    "parts": 2
+  },
+  {
+    "house": "SM_Casa_Pequena",
+    "houseId": -327634,
+    "face": "X+",
+    "position": [
+      -12.1587057,
+      2.32248664,
+      54.74044
+    ],
+    "skipDoor": true,
+    "parts": 1
+  },
+  {
+    "house": "SM_Casa_Pequena",
+    "houseId": -329814,
+    "face": "Z+",
+    "position": [
+      6.198705,
+      2.12248659,
+      32.79956
+    ],
+    "skipDoor": false,
+    "parts": 2
+  },
+  {
+    "house": "SM_Casa_Pequena",
+    "houseId": -329814,
+    "face": "X-",
+    "position": [
+      10.1587067,
+      2.32248664,
+      29.3395634
+    ],
+    "skipDoor": false,
+    "parts": 2
+  },
+  {
+    "house": "SM_Casa_Pequena",
+    "houseId": -329814,
+    "face": "X+",
+    "position": [
+      10.1587067,
+      2.32248664,
+      36.25956
+    ],
+    "skipDoor": true,
+    "parts": 1
+  },
+  {
+    "house": "SM_Casa_Roda_Dagua",
+    "houseId": -329850,
+    "face": "Z+",
+    "position": [
+      8.308901,
+      2.42248678,
+      11.7560577
+    ],
+    "skipDoor": false,
+    "parts": 2
+  },
+  {
+    "house": "SM_Casa_Roda_Dagua",
+    "houseId": -329850,
+    "face": "X-",
+    "position": [
+      12.2689018,
+      2.52248669,
+      7.79606
+    ],
+    "skipDoor": true,
+    "parts": 1
+  },
+  {
+    "house": "SM_Moinho_Vento",
+    "houseId": -326430,
+    "face": "Z+",
+    "position": [
+      21.6614285,
+      5.399231,
+      34.0
+    ],
+    "skipDoor": false,
+    "parts": 1
+  }
+]

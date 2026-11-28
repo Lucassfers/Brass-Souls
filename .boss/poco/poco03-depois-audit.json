@@ -1,0 +1,43 @@
+{
+  "objects": [
+    {
+      "name": "SM_Poco",
+      "mesh": "SM_Poco",
+      "parent": null,
+      "materials": [
+        "M_Vil_Pedra",
+        "M_Vil_PedraEscura",
+        "M_Vil_Madeira",
+        "M_Vil_Telhado",
+        "M_Vil_Musgo",
+        "M_Vil_Corda",
+        "M_Vil_Ferro",
+        "M_Vil_MadeiraClara"
+      ],
+      "tris": 8870
+    },
+    {
+      "name": "SM_Poco_Agua",
+      "mesh": "SM_Poco_Agua",
+      "parent": "SM_Poco",
+      "materials": [
+        "M_Vil_Agua"
+      ],
+      "tris": 60
+    }
+  ],
+  "materials": [
+    "M_Vil_Agua",
+    "M_Vil_Corda",
+    "M_Vil_Ferro",
+    "M_Vil_Madeira",
+    "M_Vil_MadeiraClara",
+    "M_Vil_Musgo",
+    "M_Vil_Pedra",
+    "M_Vil_PedraEscura",
+    "M_Vil_Telhado"
+  ],
+  "tris": 8930,
+  "stone_blockers": [],
+  "min_stone_radius_above_water": 0.8499998949029801
+}

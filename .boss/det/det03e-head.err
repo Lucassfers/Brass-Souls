@@ -1,0 +1,4 @@
+D:\Programacao\BrassSouls\.boss\det\det03e_head.py:18: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+D:\Programacao\BrassSouls\.boss\det\det03e_head.py:1228: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world = bpy.data.worlds.new("W"); scene.world = world; world.use_nodes = True

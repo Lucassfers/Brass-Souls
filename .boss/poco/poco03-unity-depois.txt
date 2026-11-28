@@ -1,0 +1,5 @@
+REPOINT SM_Poco MeshCollider m_Mesh
+MeshFilter: Assets/Art/Models/Vilarejo/SM_Poco.fbx / SM_Poco
+MeshFilter override: False
+Other references changed: 1
+Play: False; scene dirty: False

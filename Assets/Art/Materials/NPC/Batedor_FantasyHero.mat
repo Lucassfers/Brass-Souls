@@ -21,7 +21,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Batedor_FantasyHero
-  m_Shader: {fileID: -6465566751694194690, guid: 6c499405698148e498511b93b440a589, type: 3}
+  m_Shader: {fileID: -6465566751694194690, guid: 1e7e153451a42904dbcccd6d51a8f98d, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -37,6 +37,10 @@ Material:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
+    - _PincelTex:
+        m_Texture: {fileID: 2800000, guid: d9d585d4d665d3c47ae296671609357c, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _SampleTexture2D_2aa8b3596abf42fda3e2c88159cc7ced_Texture_1_Texture2D:
         m_Texture: {fileID: 2800000, guid: 24b7fe3ac6774f445a118f057e3eaaae, type: 3}
         m_Scale: {x: 1, y: 1}
@@ -81,6 +85,8 @@ Material:
     - _Body_Art_Amount: 0
     - _Emission: 0
     - _Metallic: 0
+    - _PincelForca: 0.8
+    - _PincelTile: 0.0033333334
     - _QueueControl: 0
     - _QueueOffset: 0
     - _Smoothness: 0.05

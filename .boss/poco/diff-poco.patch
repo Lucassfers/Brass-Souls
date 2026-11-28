@@ -1,0 +1,111 @@
+--- gerador-antes.py
++++ gerar_vilarejo.py
+@@ -1730,13 +1730,103 @@
+     box((0.18, 0.18, 2.3), (s * 0.95, 0, 0.9 + 1.15), "Madeira")
+ gable_roof(1.9, 1.6, 3.0, 0.9, oh=0.25, t=0.1, moss=True)
+ cyl(0.08, 2.1, (0, 0, 2.3), "Madeira", rot=(0, math.pi / 2, 0), verts=8)
+-cyl(0.16, 0.6, (0, 0, 2.3), "Corda", rot=(0, math.pi / 2, 0), verts=10)
++# Voltas individuais: só este RNG local, sem consumir o sorteio do vilarejo.
++poco_rng = random.Random("poco:corda")
++for i in range(12):
++    roll_x = -0.27 + i * 0.54 / 11 + poco_rng.uniform(-0.0007, 0.0007)
++    roll_y = poco_rng.uniform(-0.001, 0.001)
++    roll_z = 2.3 + poco_rng.uniform(-0.0015, 0.0015)
++    roll_r = 0.1035 + poco_rng.uniform(-0.001, 0.001)
++    torus(roll_r, 0.025, (roll_x, roll_y, roll_z), "Corda",
++          rot=(0, math.pi / 2, 0), seg=24)
+ box((0.06, 0.06, 0.45), (1.15, 0, 2.1), "Ferro")
+ box((0.25, 0.06, 0.06), (1.25, 0, 1.9), "Ferro")
+-cyl(0.02, 0.9, (0, -0.1, 1.75), "Corda", verts=6)
+-cyl(0.22, 0.32, (0, -0.1, 1.15), "MadeiraClara", verts=10, r2=0.26)
+-torus(0.25, 0.025, (0, -0.1, 1.25), "Ferro", seg=12)
+-torus(0.25, 0.015, (0, -0.1, 1.4), "Ferro", rot=(math.pi / 2, 0, 0), seg=12)
++
++def poco_tube(name, points, radius, material, sides=6):
++    """Tubo facetado contínuo; transporte do referencial evita juntas/esferas."""
++    points = [Vector(p) for p in points]
++    verts, faces, normal = [], [], None
++    for i, p in enumerate(points):
++        tangent = (points[min(i + 1, len(points) - 1)] - points[max(i - 1, 0)]).normalized()
++        if normal is None:
++            normal = min((Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1))),
++                         key=lambda axis: abs(axis.dot(tangent)))
++        normal = (normal - tangent * normal.dot(tangent)).normalized()
++        bitangent = tangent.cross(normal)
++        for j in range(sides):
++            a = j * 2 * math.pi / sides
++            verts.append(tuple(p + radius * (normal * math.cos(a) + bitangent * math.sin(a))))
++        if i:
++            for j in range(sides):
++                k = (j + 1) % sides
++                faces.append(((i - 1) * sides + j, (i - 1) * sides + k, i * sides + k, i * sides + j))
++    faces += [tuple(reversed(range(sides))), tuple((len(points) - 1) * sides + j for j in range(sides))]
++    return mesh_obj(name, verts, faces, material)
++
++# Tangente frontal da última volta: centro do balde, alça e corda no mesmo prumo.
++bucket_x, bucket_y = roll_x, roll_y - roll_r
++bucket_base, bucket_rim, handle_rise = 1.0, 1.32, 0.22
++handle_top = bucket_rim + handle_rise
++# Três fios de 6 lados, passo 7 cm e diâmetro total 4,5 cm.
++rope_bottom = handle_top + 0.028
++rope_length = roll_z - rope_bottom
++rope_steps = math.ceil(rope_length / 0.07 * 8)
++for strand in range(3):
++    points = []
++    for j in range(rope_steps + 1):
++        z = roll_z - rope_length * j / rope_steps
++        a = strand * 2 * math.pi / 3 + (roll_z - z) * 2 * math.pi / 0.07
++        points.append((bucket_x + 0.011 * math.cos(a), bucket_y + 0.011 * math.sin(a), z))
++    poco_tube("Poco_Fio", points, 0.0115, "Corda")
++
++# Doze aduelas fechadas individualmente, com 3 cm de parede e topo aberto.
++for i in range(12):
++    a0 = i * 2 * math.pi / 12 + 0.0025
++    a1 = (i + 1) * 2 * math.pi / 12 - 0.0025
++    verts = [(bucket_x + r * math.cos(a), bucket_y + r * math.sin(a), z)
++             for z, outer in ((bucket_base, 0.22), (bucket_rim, 0.26))
++             for r in (outer, outer - 0.03) for a in (a0, a1)]
++    mesh_obj("Poco_Aduela", verts,
++             [(0, 1, 5, 4), (2, 6, 7, 3), (0, 4, 6, 2),
++              (1, 3, 7, 5), (0, 2, 3, 1), (4, 5, 7, 6)], "MadeiraClara")
++
++# Fundo interno em cinco tábuas recortadas ao dodecágono; superfície a z=1,04.
++floor_profile = [(0.196 * math.cos(i * 2 * math.pi / 12),
++                  0.196 * math.sin(i * 2 * math.pi / 12)) for i in range(12)]
++for i in range(5):
++    poly = list(floor_profile)
++    for bound, sign in ((-0.20 + i * 0.08 + 0.0005, 1), (-0.20 + (i + 1) * 0.08 - 0.0005, -1)):
++        clipped = []
++        for p, q in zip(poly, poly[1:] + poly[:1]):
++            pin, qin = sign * (p[1] - bound) >= 0, sign * (q[1] - bound) >= 0
++            if pin:
++                clipped.append(p)
++            if pin != qin:
++                t = (bound - p[1]) / (q[1] - p[1])
++                clipped.append((p[0] + t * (q[0] - p[0]), bound))
++        poly = clipped
++    n = len(poly)
++    verts = [(bucket_x + x, bucket_y + y, z) for z in (1.02, 1.04) for x, y in poly]
++    faces = [tuple(reversed(range(n))), tuple(range(n, n * 2))]
++    faces += [(j, (j + 1) % n, (j + 1) % n + n, j + n) for j in range(n)]
++    mesh_obj("Poco_Fundo_Tabua", verts, faces, "Madeira")
++
++for z in (1.07, 1.26):
++    r = 0.22 + (z - bucket_base) / (bucket_rim - bucket_base) * 0.04
++    torus(r + 0.003, 0.013, (bucket_x, bucket_y, z), "Ferro", seg=24)
++# Orelhas no plano XZ, eixo dos pinos em Y, alça semicircular sem a metade enterrada.
++for side in (-1, 1):
++    x = bucket_x + side * 0.252
++    box((0.032, 0.044, 0.065), (x, bucket_y, 1.2975), "Ferro", bevel=0.004)
++    cyl(0.022, 0.055, (x, bucket_y, bucket_rim), "Ferro",
++        rot=(math.pi / 2, 0, 0), verts=8)
++poco_tube("Poco_Alca", [(bucket_x + 0.252 * math.cos(j * math.pi / 20), bucket_y,
++                         bucket_rim + handle_rise * math.sin(j * math.pi / 20)) for j in range(21)],
++          0.015, "Ferro")
++# Olhal de corda abraça a tangente horizontal da alça; nó recebe os três fios.
++torus(0.024, 0.010, (bucket_x, bucket_y, handle_top), "Corda",
++      rot=(0, math.pi / 2, 0), seg=12)
++torus(0.014, 0.013, (bucket_x, bucket_y, rope_bottom), "Corda", seg=10)
+ finish_model("Poco")
+ 
+ # 6) Ponte de pedra em arco

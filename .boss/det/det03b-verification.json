@@ -1,0 +1,1581 @@
+{
+  "passed": true,
+  "preserved": [
+    "ivy",
+    "_open",
+    "opening boxes"
+  ],
+  "models": {
+    "SM_Casa_Pequena": {
+      "before": {
+        "tris": 10450,
+        "objects": {
+          "SM_Casa_Pequena_Flores": {
+            "tris": 60,
+            "custom_normals": true,
+            "colors": [
+              "LumpOcclusion"
+            ],
+            "materials": [
+              "M_Vil_Flores"
+            ]
+          },
+          "SM_Casa_Pequena_Hera": {
+            "tris": 760,
+            "custom_normals": true,
+            "colors": [
+              "LumpOcclusion"
+            ],
+            "materials": [
+              "M_Vil_HeraFolhas"
+            ]
+          },
+          "SM_Casa_Pequena_Vegetacao": {
+            "tris": 718,
+            "custom_normals": true,
+            "colors": [
+              "colorSet1"
+            ],
+            "materials": [
+              "M_Vil_Folha2",
+              "M_Vil_FlorRosa",
+              "M_Vil_Tronco",
+              "M_Vil_FlorAzul",
+              "M_Vil_Folha",
+              "M_Vil_FlorLilas"
+            ]
+          },
+          "SM_Casa_Pequena": {
+            "tris": 8912,
+            "custom_normals": true,
+            "colors": [],
+            "materials": [
+              "M_Vil_Pedra",
+              "M_Vil_PedraEscura",
+              "M_Vil_Reboco",
+              "M_Vil_Madeira",
+              "M_Vil_Latao",
+              "M_Vil_Ferro",
+              "M_Vil_Telhado",
+              "M_Vil_Musgo",
+              "M_Vil_Cobre",
+              "M_Vil_Janela",
+              "M_Vil_Cortina",
+              "M_Vil_MadeiraClara",
+              "M_Vil_TerraVaso",
+              "M_Vil_Escuro",
+              "M_Vil_Porta",
+              "M_Vil_PortaEscura"
+            ]
+          }
+        },
+        "materials": [
+          "M_Vil_Cobre",
+          "M_Vil_Cortina",
+          "M_Vil_Escuro",
+          "M_Vil_Ferro",
+          "M_Vil_FlorAzul",
+          "M_Vil_FlorLilas",
+          "M_Vil_FlorRosa",
+          "M_Vil_Flores",
+          "M_Vil_Folha",
+          "M_Vil_Folha2",
+          "M_Vil_HeraFolhas",
+          "M_Vil_Janela",
+          "M_Vil_Latao",
+          "M_Vil_Madeira",
+          "M_Vil_MadeiraClara",
+          "M_Vil_Musgo",
+          "M_Vil_Pedra",
+          "M_Vil_PedraEscura",
+          "M_Vil_Porta",
+          "M_Vil_PortaEscura",
+          "M_Vil_Reboco",
+          "M_Vil_Telhado",
+          "M_Vil_TerraVaso",
+          "M_Vil_Tronco"
+        ]
+      },
+      "after": {
+        "tris": 13704,
+        "objects": {
+          "SM_Casa_Pequena_Flores": {
+            "tris": 56,
+            "custom_normals": true,
+            "colors": [
+              "LumpOcclusion"
+            ],
+            "materials": [
+              "M_Vil_Flores"
+            ]
+          },
+          "SM_Casa_Pequena_FolhasVaso": {
+            "tris": 740,
+            "custom_normals": true,
+            "colors": [
+              "LumpOcclusion"
+            ],
+            "materials": [
+              "M_Vil_FolhasVaso"
+            ],
+            "occlusion_range": [
+              0.5840786099433899,
+              1.0
+            ],
+            "custom_shaded_corners": 553
+          },
+          "SM_Casa_Pequena_Hera": {
+            "tris": 514,
+            "custom_normals": true,
+            "colors": [
+              "LumpOcclusion"
+            ],
+            "materials": [
+              "M_Vil_HeraFolhas"
+            ]
+          },
+          "SM_Casa_Pequena_Vegetacao": {
+            "tris": 718,
+            "custom_normals": true,
+            "colors": [
+              "colorSet1"
+            ],
+            "materials": [
+              "M_Vil_Folha2",
+              "M_Vil_FlorRosa",
+              "M_Vil_Tronco",
+              "M_Vil_FlorAzul",
+              "M_Vil_Folha",
+              "M_Vil_FlorLilas"
+            ]
+          },
+          "SM_Casa_Pequena": {
+            "tris": 11676,
+            "custom_normals": true,
+            "colors": [],
+            "materials": [
+              "M_Vil_Pedra",
+              "M_Vil_PedraEscura",
+              "M_Vil_Reboco",
+              "M_Vil_Madeira",
+              "M_Vil_Latao",
+              "M_Vil_Ferro",
+              "M_Vil_Telhado",
+              "M_Vil_Musgo",
+              "M_Vil_Cobre",
+              "M_Vil_Janela",
+              "M_Vil_Cortina",
+              "M_Vil_MadeiraVaso",
+              "M_Vil_TerraVaso",
+              "M_Vil_Escuro",
+              "M_Vil_Porta",
+              "M_Vil_PortaEscura"
+            ]
+          }
+        },
+        "materials": [
+          "M_Vil_Cobre",
+          "M_Vil_Cortina",
+          "M_Vil_Escuro",
+          "M_Vil_Ferro",
+          "M_Vil_FlorAzul",
+          "M_Vil_FlorLilas",
+          "M_Vil_FlorRosa",
+          "M_Vil_Flores",
+          "M_Vil_Folha",
+          "M_Vil_Folha2",
+          "M_Vil_FolhasVaso",
+          "M_Vil_HeraFolhas",
+          "M_Vil_Janela",
+          "M_Vil_Latao",
+          "M_Vil_Madeira",
+          "M_Vil_MadeiraVaso",
+          "M_Vil_Musgo",
+          "M_Vil_Pedra",
+          "M_Vil_PedraEscura",
+          "M_Vil_Porta",
+          "M_Vil_PortaEscura",
+          "M_Vil_Reboco",
+          "M_Vil_Telhado",
+          "M_Vil_TerraVaso",
+          "M_Vil_Tronco"
+        ],
+        "metric_uv": {
+          "wood_edges": 480,
+          "wood_good": 480,
+          "soil_edges": 128,
+          "soil_good": 128
+        }
+      }
+    },
+    "SM_Casa_Pequena_Destruida": {
+      "before": {
+        "tris": 13254,
+        "objects": {
+          "SM_Casa_Pequena_Destruida_Flores": {
+            "tris": 18,
+            "custom_normals": true,
+            "colors": [
+              "LumpOcclusion"
+            ],
+            "materials": [
+              "M_Vil_Flores"
+            ]
+          },
+          "SM_Casa_Pequena_Destruida_Hera": {
+            "tris": 2068,
+            "custom_normals": true,
+            "colors": [
+              "LumpOcclusion"
+            ],
+            "materials": [
+              "M_Vil_HeraFolhas"
+            ]
+          },
+          "SM_Casa_Pequena_Destruida_Vegetacao": {
+            "tris": 2032,
+            "custom_normals": true,
+            "colors": [
+              "red"
+            ],
+            "materials": [
+              "M_Vil_Folha2",
+              "M_Vil_FlorAzul",
+              "M_Vil_Tronco",
+              "M_Vil_FlorLilas",
+              "M_Vil_Folha",
+              "M_Vil_FlorRosa",
+              "M_Vil_Musgo"
+            ]
+          },
+          "SM_Casa_Pequena_Destruida": {
+            "tris": 9136,
+            "custom_normals": true,
+            "colors": [],
+            "materials": [
+              "M_Vil_Pedra",
+              "M_Vil_MadeiraQueimada",
+              "M_Vil_PedraEscura",
+              "M_Vil_RebocoSujo",
+              "M_Vil_Madeira",
+              "M_Vil_Latao",
+              "M_Vil_Ferro",
+              "M_Vil_Telhado",
+              "M_Vil_Musgo",
+              "M_Vil_JanelaApagada",
+              "M_Vil_MadeiraClara",
+              "M_Vil_TerraVaso",
+              "M_Vil_Porta"
+            ]
+          }
+        },
+        "materials": [
+          "M_Vil_Ferro",
+          "M_Vil_FlorAzul",
+          "M_Vil_FlorLilas",
+          "M_Vil_FlorRosa",
+          "M_Vil_Flores",
+          "M_Vil_Folha",
+          "M_Vil_Folha2",
+          "M_Vil_HeraFolhas",
+          "M_Vil_JanelaApagada",
+          "M_Vil_Latao",
+          "M_Vil_Madeira",
+          "M_Vil_MadeiraClara",
+          "M_Vil_MadeiraQueimada",
+          "M_Vil_Musgo",
+          "M_Vil_Pedra",
+          "M_Vil_PedraEscura",
+          "M_Vil_Porta",
+          "M_Vil_RebocoSujo",
+          "M_Vil_Telhado",
+          "M_Vil_TerraVaso",
+          "M_Vil_Tronco"
+        ]
+      },
+      "after": {
+        "tris": 14520,
+        "objects": {
+          "SM_Casa_Pequena_Destruida_Flores": {
+            "tris": 6,
+            "custom_normals": true,
+            "colors": [
+              "LumpOcclusion"
+            ],
+            "materials": [
+              "M_Vil_Flores"
+            ]
+          },
+          "SM_Casa_Pequena_Destruida_FolhasVaso": {
+            "tris": 218,
+            "custom_normals": true,
+            "colors": [
+              "LumpOcclusion"
+            ],
+            "materials": [
+              "M_Vil_FolhasVaso"
+            ],
+            "occlusion_range": [
+              0.5906190276145935,
+              1.0
+            ],
+            "custom_shaded_corners": 275
+          },
+          "SM_Casa_Pequena_Destruida_Hera": {
+            "tris": 1920,
+            "custom_normals": true,
+            "colors": [
+              "LumpOcclusion"
+            ],
+            "materials": [
+              "M_Vil_HeraFolhas"
+            ]
+          },
+          "SM_Casa_Pequena_Destruida_Vegetacao": {
+            "tris": 2032,
+            "custom_normals": true,
+            "colors": [
+              "red"
+            ],
+            "materials": [
+              "M_Vil_Folha2",
+              "M_Vil_FlorAzul",
+              "M_Vil_Tronco",
+              "M_Vil_FlorLilas",
+              "M_Vil_Folha",
+              "M_Vil_FlorRosa",
+              "M_Vil_Musgo"
+            ]
+          },
+          "SM_Casa_Pequena_Destruida": {
+            "tris": 10344,
+            "custom_normals": true,
+            "colors": [],
+            "materials": [
+              "M_Vil_Pedra",
+              "M_Vil_MadeiraQueimada",
+              "M_Vil_PedraEscura",
+              "M_Vil_RebocoSujo",
+              "M_Vil_Madeira",
+              "M_Vil_Latao",
+              "M_Vil_Ferro",
+              "M_Vil_Telhado",
+              "M_Vil_Musgo",
+              "M_Vil_JanelaApagada",
+              "M_Vil_MadeiraVaso",
+              "M_Vil_TerraVaso",
+              "M_Vil_MadeiraClara",
+              "M_Vil_Porta"
+            ]
+          }
+        },
+        "materials": [
+          "M_Vil_Ferro",
+          "M_Vil_FlorAzul",
+          "M_Vil_FlorLilas",
+          "M_Vil_FlorRosa",
+          "M_Vil_Flores",
+          "M_Vil_Folha",
+          "M_Vil_Folha2",
+          "M_Vil_FolhasVaso",
+          "M_Vil_HeraFolhas",
+          "M_Vil_JanelaApagada",
+          "M_Vil_Latao",
+          "M_Vil_Madeira",
+          "M_Vil_MadeiraClara",
+          "M_Vil_MadeiraQueimada",
+          "M_Vil_MadeiraVaso",
+          "M_Vil_Musgo",
+          "M_Vil_Pedra",
+          "M_Vil_PedraEscura",
+          "M_Vil_Porta",
+          "M_Vil_RebocoSujo",
+          "M_Vil_Telhado",
+          "M_Vil_TerraVaso",
+          "M_Vil_Tronco"
+        ],
+        "metric_uv": {
+          "wood_edges": 456,
+          "wood_good": 456,
+          "soil_edges": 128,
+          "soil_good": 128
+        }
+      }
+    },
+    "SM_Casa_Grande": {
+      "before": {
+        "tris": 20372,
+        "objects": {
+          "SM_Casa_Grande_Flores": {
+            "tris": 180,
+            "custom_normals": true,
+            "colors": [
+              "LumpOcclusion"
+            ],
+            "materials": [
+              "M_Vil_Flores"
+            ]
+          },
+          "SM_Casa_Grande_Hera": {
+            "tris": 2008,
+            "custom_normals": true,
+            "colors": [
+              "LumpOcclusion"
+            ],
+            "materials": [
+              "M_Vil_HeraFolhas"
+            ]
+          },
+          "SM_Casa_Grande_Vegetacao": {
+            "tris": 980,
+            "custom_normals": true,
+            "colors": [
+              "colorSet1"
+            ],
+            "materials": [
+              "M_Vil_Musgo",
+              "M_Vil_FlorLilas",
+              "M_Vil_Tronco",
+              "M_Vil_Folha2",
+              "M_Vil_FlorAzul",
+              "M_Vil_FlorRosa"
+            ]
+          },
+          "SM_Casa_Grande": {
+            "tris": 17204,
+            "custom_normals": true,
+            "colors": [],
+            "materials": [
+              "M_Vil_Pedra",
+              "M_Vil_PedraEscura",
+              "M_Vil_Reboco",
+              "M_Vil_Madeira",
+              "M_Vil_Latao",
+              "M_Vil_Ferro",
+              "M_Vil_Telhado",
+              "M_Vil_Musgo",
+              "M_Vil_Cobre",
+              "M_Vil_Janela",
+              "M_Vil_CortinaAzul",
+              "M_Vil_MadeiraClara",
+              "M_Vil_TerraVaso",
+              "M_Vil_Escuro",
+              "M_Vil_Porta",
+              "M_Vil_PortaEscura",
+              "M_Vil_CortinaVerde"
+            ]
+          }
+        },
+        "materials": [
+          "M_Vil_Cobre",
+          "M_Vil_CortinaAzul",
+          "M_Vil_CortinaVerde",
+          "M_Vil_Escuro",
+          "M_Vil_Ferro",
+          "M_Vil_FlorAzul",
+          "M_Vil_FlorLilas",
+          "M_Vil_FlorRosa",
+          "M_Vil_Flores",
+          "M_Vil_Folha2",
+          "M_Vil_HeraFolhas",
+          "M_Vil_Janela",
+          "M_Vil_Latao",
+          "M_Vil_Madeira",
+          "M_Vil_MadeiraClara",
+          "M_Vil_Musgo",
+          "M_Vil_Pedra",
+          "M_Vil_PedraEscura",
+          "M_Vil_Porta",
+          "M_Vil_PortaEscura",
+          "M_Vil_Reboco",
+          "M_Vil_Telhado",
+          "M_Vil_TerraVaso",
+          "M_Vil_Tronco"
+        ]
+      },
+      "after": {
+        "tris": 29080,
+        "objects": {
+          "SM_Casa_Grande_Flores": {
+            "tris": 198,
+            "custom_normals": true,
+            "colors": [
+              "LumpOcclusion"
+            ],
+            "materials": [
+              "M_Vil_Flores"
+            ]
+          },
+          "SM_Casa_Grande_FolhasVaso": {
+            "tris": 2492,
+            "custom_normals": true,
+            "colors": [
+              "LumpOcclusion"
+            ],
+            "materials": [
+              "M_Vil_FolhasVaso"
+            ],
+            "occlusion_range": [
+              0.5840786099433899,
+              1.0
+            ],
+            "custom_shaded_corners": 1612
+          },
+          "SM_Casa_Grande_Hera": {
+            "tris": 1174,
+            "custom_normals": true,
+            "colors": [
+              "LumpOcclusion"
+            ],
+            "materials": [
+              "M_Vil_HeraFolhas"
+            ]
+          },
+          "SM_Casa_Grande_Vegetacao": {
+            "tris": 980,
+            "custom_normals": true,
+            "colors": [
+              "colorSet1"
+            ],
+            "materials": [
+              "M_Vil_Musgo",
+              "M_Vil_FlorLilas",
+              "M_Vil_Tronco",
+              "M_Vil_Folha2",
+              "M_Vil_FlorAzul",
+              "M_Vil_FlorRosa"
+            ]
+          },
+          "SM_Casa_Grande": {
+            "tris": 24236,
+            "custom_normals": true,
+            "colors": [],
+            "materials": [
+              "M_Vil_Pedra",
+              "M_Vil_PedraEscura",
+              "M_Vil_Reboco",
+              "M_Vil_Madeira",
+              "M_Vil_Latao",
+              "M_Vil_Ferro",
+              "M_Vil_Telhado",
+              "M_Vil_Musgo",
+              "M_Vil_Cobre",
+              "M_Vil_Janela",
+              "M_Vil_CortinaAzul",
+              "M_Vil_MadeiraVaso",
+              "M_Vil_TerraVaso",
+              "M_Vil_Escuro",
+              "M_Vil_Porta",
+              "M_Vil_PortaEscura",
+              "M_Vil_CortinaVerde"
+            ]
+          }
+        },
+        "materials": [
+          "M_Vil_Cobre",
+          "M_Vil_CortinaAzul",
+          "M_Vil_CortinaVerde",
+          "M_Vil_Escuro",
+          "M_Vil_Ferro",
+          "M_Vil_FlorAzul",
+          "M_Vil_FlorLilas",
+          "M_Vil_FlorRosa",
+          "M_Vil_Flores",
+          "M_Vil_Folha2",
+          "M_Vil_FolhasVaso",
+          "M_Vil_HeraFolhas",
+          "M_Vil_Janela",
+          "M_Vil_Latao",
+          "M_Vil_Madeira",
+          "M_Vil_MadeiraVaso",
+          "M_Vil_Musgo",
+          "M_Vil_Pedra",
+          "M_Vil_PedraEscura",
+          "M_Vil_Porta",
+          "M_Vil_PortaEscura",
+          "M_Vil_Reboco",
+          "M_Vil_Telhado",
+          "M_Vil_TerraVaso",
+          "M_Vil_Tronco"
+        ],
+        "metric_uv": {
+          "wood_edges": 1440,
+          "wood_good": 1440,
+          "soil_edges": 384,
+          "soil_good": 384
+        }
+      }
+    },
+    "SM_Casa_Grande_Destruida": {
+      "before": {
+        "tris": 24554,
+        "objects": {
+          "SM_Casa_Grande_Destruida_Flores": {
+            "tris": 54,
+            "custom_normals": true,
+            "colors": [
+              "LumpOcclusion"
+            ],
+            "materials": [
+              "M_Vil_Flores"
+            ]
+          },
+          "SM_Casa_Grande_Destruida_Hera": {
+            "tris": 3288,
+            "custom_normals": true,
+            "colors": [
+              "LumpOcclusion"
+            ],
+            "materials": [
+              "M_Vil_HeraFolhas"
+            ]
+          },
+          "SM_Casa_Grande_Destruida_Vegetacao": {
+            "tris": 3956,
+            "custom_normals": true,
+            "colors": [
+              "red"
+            ],
+            "materials": [
+              "M_Vil_Folha2",
+              "M_Vil_FlorLilas",
+              "M_Vil_Tronco",
+              "M_Vil_Folha",
+              "M_Vil_FlorAzul",
+              "M_Vil_Musgo",
+              "M_Vil_FlorRosa"
+            ]
+          },
+          "SM_Casa_Grande_Destruida": {
+            "tris": 17256,
+            "custom_normals": true,
+            "colors": [],
+            "materials": [
+              "M_Vil_Pedra",
+              "M_Vil_MadeiraQueimada",
+              "M_Vil_PedraEscura",
+              "M_Vil_RebocoSujo",
+              "M_Vil_Madeira",
+              "M_Vil_Latao",
+              "M_Vil_Ferro",
+              "M_Vil_Telhado",
+              "M_Vil_Musgo",
+              "M_Vil_JanelaApagada",
+              "M_Vil_MadeiraClara",
+              "M_Vil_TerraVaso",
+              "M_Vil_Porta"
+            ]
+          }
+        },
+        "materials": [
+          "M_Vil_Ferro",
+          "M_Vil_FlorAzul",
+          "M_Vil_FlorLilas",
+          "M_Vil_FlorRosa",
+          "M_Vil_Flores",
+          "M_Vil_Folha",
+          "M_Vil_Folha2",
+          "M_Vil_HeraFolhas",
+          "M_Vil_JanelaApagada",
+          "M_Vil_Latao",
+          "M_Vil_Madeira",
+          "M_Vil_MadeiraClara",
+          "M_Vil_MadeiraQueimada",
+          "M_Vil_Musgo",
+          "M_Vil_Pedra",
+          "M_Vil_PedraEscura",
+          "M_Vil_Porta",
+          "M_Vil_RebocoSujo",
+          "M_Vil_Telhado",
+          "M_Vil_TerraVaso",
+          "M_Vil_Tronco"
+        ]
+      },
+      "after": {
+        "tris": 28398,
+        "objects": {
+          "SM_Casa_Grande_Destruida_Flores": {
+            "tris": 18,
+            "custom_normals": true,
+            "colors": [
+              "LumpOcclusion"
+            ],
+            "materials": [
+              "M_Vil_Flores"
+            ]
+          },
+          "SM_Casa_Grande_Destruida_FolhasVaso": {
+            "tris": 678,
+            "custom_normals": true,
+            "colors": [
+              "LumpOcclusion"
+            ],
+            "materials": [
+              "M_Vil_FolhasVaso"
+            ],
+            "occlusion_range": [
+              0.5906190276145935,
+              1.0
+            ],
+            "custom_shaded_corners": 866
+          },
+          "SM_Casa_Grande_Destruida_Hera": {
+            "tris": 2866,
+            "custom_normals": true,
+            "colors": [
+              "LumpOcclusion"
+            ],
+            "materials": [
+              "M_Vil_HeraFolhas"
+            ]
+          },
+          "SM_Casa_Grande_Destruida_Vegetacao": {
+            "tris": 3956,
+            "custom_normals": true,
+            "colors": [
+              "red"
+            ],
+            "materials": [
+              "M_Vil_Folha2",
+              "M_Vil_FlorLilas",
+              "M_Vil_Tronco",
+              "M_Vil_Folha",
+              "M_Vil_FlorAzul",
+              "M_Vil_Musgo",
+              "M_Vil_FlorRosa"
+            ]
+          },
+          "SM_Casa_Grande_Destruida": {
+            "tris": 20880,
+            "custom_normals": true,
+            "colors": [],
+            "materials": [
+              "M_Vil_Pedra",
+              "M_Vil_MadeiraQueimada",
+              "M_Vil_PedraEscura",
+              "M_Vil_RebocoSujo",
+              "M_Vil_Madeira",
+              "M_Vil_Latao",
+              "M_Vil_Ferro",
+              "M_Vil_Telhado",
+              "M_Vil_Musgo",
+              "M_Vil_JanelaApagada",
+              "M_Vil_MadeiraVaso",
+              "M_Vil_TerraVaso",
+              "M_Vil_MadeiraClara",
+              "M_Vil_Porta"
+            ]
+          }
+        },
+        "materials": [
+          "M_Vil_Ferro",
+          "M_Vil_FlorAzul",
+          "M_Vil_FlorLilas",
+          "M_Vil_FlorRosa",
+          "M_Vil_Flores",
+          "M_Vil_Folha",
+          "M_Vil_Folha2",
+          "M_Vil_FolhasVaso",
+          "M_Vil_HeraFolhas",
+          "M_Vil_JanelaApagada",
+          "M_Vil_Latao",
+          "M_Vil_Madeira",
+          "M_Vil_MadeiraClara",
+          "M_Vil_MadeiraQueimada",
+          "M_Vil_MadeiraVaso",
+          "M_Vil_Musgo",
+          "M_Vil_Pedra",
+          "M_Vil_PedraEscura",
+          "M_Vil_Porta",
+          "M_Vil_RebocoSujo",
+          "M_Vil_Telhado",
+          "M_Vil_TerraVaso",
+          "M_Vil_Tronco"
+        ],
+        "metric_uv": {
+          "wood_edges": 1368,
+          "wood_good": 1368,
+          "soil_edges": 384,
+          "soil_good": 384
+        }
+      }
+    },
+    "SM_Casa_Roda_Dagua": {
+      "before": {
+        "tris": 12082,
+        "objects": {
+          "SM_Casa_Roda_Dagua_Agua": {
+            "tris": 36,
+            "custom_normals": true,
+            "colors": [],
+            "materials": [
+              "M_Vil_Agua"
+            ]
+          },
+          "SM_Casa_Roda_Dagua_Flores": {
+            "tris": 330,
+            "custom_normals": true,
+            "colors": [
+              "LumpOcclusion"
+            ],
+            "materials": [
+              "M_Vil_Flores"
+            ]
+          },
+          "SM_Casa_Roda_Dagua_Giratorio": {
+            "tris": 1388,
+            "custom_normals": true,
+            "colors": [],
+            "materials": [
+              "M_Vil_MadeiraClara",
+              "M_Vil_Latao"
+            ]
+          },
+          "SM_Casa_Roda_Dagua_Hera": {
+            "tris": 1280,
+            "custom_normals": true,
+            "colors": [
+              "LumpOcclusion"
+            ],
+            "materials": [
+              "M_Vil_HeraFolhas"
+            ]
+          },
+          "SM_Casa_Roda_Dagua_Vegetacao": {
+            "tris": 448,
+            "custom_normals": true,
+            "colors": [
+              "colorSet1"
+            ],
+            "materials": [
+              "M_Vil_Folha",
+              "M_Vil_FlorLilas",
+              "M_Vil_Tronco"
+            ]
+          },
+          "SM_Casa_Roda_Dagua": {
+            "tris": 8600,
+            "custom_normals": true,
+            "colors": [],
+            "materials": [
+              "M_Vil_Pedra",
+              "M_Vil_PedraEscura",
+              "M_Vil_Reboco",
+              "M_Vil_Madeira",
+              "M_Vil_Latao",
+              "M_Vil_Ferro",
+              "M_Vil_Telhado",
+              "M_Vil_Musgo",
+              "M_Vil_Cobre",
+              "M_Vil_Janela",
+              "M_Vil_CortinaAzul",
+              "M_Vil_MadeiraClara",
+              "M_Vil_TerraVaso",
+              "M_Vil_Escuro",
+              "M_Vil_Porta",
+              "M_Vil_PortaEscura",
+              "M_Vil_Cristal"
+            ]
+          }
+        },
+        "materials": [
+          "M_Vil_Agua",
+          "M_Vil_Cobre",
+          "M_Vil_CortinaAzul",
+          "M_Vil_Cristal",
+          "M_Vil_Escuro",
+          "M_Vil_Ferro",
+          "M_Vil_FlorLilas",
+          "M_Vil_Flores",
+          "M_Vil_Folha",
+          "M_Vil_HeraFolhas",
+          "M_Vil_Janela",
+          "M_Vil_Latao",
+          "M_Vil_Madeira",
+          "M_Vil_MadeiraClara",
+          "M_Vil_Musgo",
+          "M_Vil_Pedra",
+          "M_Vil_PedraEscura",
+          "M_Vil_Porta",
+          "M_Vil_PortaEscura",
+          "M_Vil_Reboco",
+          "M_Vil_Telhado",
+          "M_Vil_TerraVaso",
+          "M_Vil_Tronco"
+        ]
+      },
+      "after": {
+        "tris": 17666,
+        "objects": {
+          "SM_Casa_Roda_Dagua_Agua": {
+            "tris": 36,
+            "custom_normals": true,
+            "colors": [],
+            "materials": [
+              "M_Vil_Agua"
+            ]
+          },
+          "SM_Casa_Roda_Dagua_Flores": {
+            "tris": 222,
+            "custom_normals": true,
+            "colors": [
+              "LumpOcclusion"
+            ],
+            "materials": [
+              "M_Vil_Flores"
+            ]
+          },
+          "SM_Casa_Roda_Dagua_FolhasVaso": {
+            "tris": 2460,
+            "custom_normals": true,
+            "colors": [
+              "LumpOcclusion"
+            ],
+            "materials": [
+              "M_Vil_FolhasVaso"
+            ],
+            "occlusion_range": [
+              0.5840786099433899,
+              1.0
+            ],
+            "custom_shaded_corners": 2104
+          },
+          "SM_Casa_Roda_Dagua_Giratorio": {
+            "tris": 1388,
+            "custom_normals": true,
+            "colors": [],
+            "materials": [
+              "M_Vil_MadeiraClara",
+              "M_Vil_Latao"
+            ]
+          },
+          "SM_Casa_Roda_Dagua_Vegetacao": {
+            "tris": 448,
+            "custom_normals": true,
+            "colors": [
+              "colorSet1"
+            ],
+            "materials": [
+              "M_Vil_Folha",
+              "M_Vil_FlorLilas",
+              "M_Vil_Tronco"
+            ]
+          },
+          "SM_Casa_Roda_Dagua": {
+            "tris": 13112,
+            "custom_normals": true,
+            "colors": [],
+            "materials": [
+              "M_Vil_Pedra",
+              "M_Vil_PedraEscura",
+              "M_Vil_Reboco",
+              "M_Vil_Madeira",
+              "M_Vil_Latao",
+              "M_Vil_Ferro",
+              "M_Vil_Telhado",
+              "M_Vil_Musgo",
+              "M_Vil_Cobre",
+              "M_Vil_Janela",
+              "M_Vil_CortinaAzul",
+              "M_Vil_MadeiraVaso",
+              "M_Vil_TerraVaso",
+              "M_Vil_Escuro",
+              "M_Vil_Porta",
+              "M_Vil_PortaEscura",
+              "M_Vil_Cristal",
+              "M_Vil_MadeiraClara"
+            ]
+          }
+        },
+        "materials": [
+          "M_Vil_Agua",
+          "M_Vil_Cobre",
+          "M_Vil_CortinaAzul",
+          "M_Vil_Cristal",
+          "M_Vil_Escuro",
+          "M_Vil_Ferro",
+          "M_Vil_FlorLilas",
+          "M_Vil_Flores",
+          "M_Vil_Folha",
+          "M_Vil_FolhasVaso",
+          "M_Vil_Janela",
+          "M_Vil_Latao",
+          "M_Vil_Madeira",
+          "M_Vil_MadeiraClara",
+          "M_Vil_MadeiraVaso",
+          "M_Vil_Musgo",
+          "M_Vil_Pedra",
+          "M_Vil_PedraEscura",
+          "M_Vil_Porta",
+          "M_Vil_PortaEscura",
+          "M_Vil_Reboco",
+          "M_Vil_Telhado",
+          "M_Vil_TerraVaso",
+          "M_Vil_Tronco"
+        ],
+        "metric_uv": {
+          "wood_edges": 1440,
+          "wood_good": 1440,
+          "soil_edges": 384,
+          "soil_good": 384
+        }
+      }
+    },
+    "SM_Casa_Roda_Dagua_Destruida": {
+      "before": {
+        "tris": 14920,
+        "objects": {
+          "SM_Casa_Roda_Dagua_Destruida_Agua": {
+            "tris": 12,
+            "custom_normals": true,
+            "colors": [],
+            "materials": [
+              "M_Vil_Agua"
+            ]
+          },
+          "SM_Casa_Roda_Dagua_Destruida_Flores": {
+            "tris": 100,
+            "custom_normals": true,
+            "colors": [
+              "LumpOcclusion"
+            ],
+            "materials": [
+              "M_Vil_Flores"
+            ]
+          },
+          "SM_Casa_Roda_Dagua_Destruida_Giratorio": {
+            "tris": 1268,
+            "custom_normals": true,
+            "colors": [],
+            "materials": [
+              "M_Vil_MadeiraClara",
+              "M_Vil_Latao"
+            ]
+          },
+          "SM_Casa_Roda_Dagua_Destruida_Hera": {
+            "tris": 1406,
+            "custom_normals": true,
+            "colors": [
+              "LumpOcclusion"
+            ],
+            "materials": [
+              "M_Vil_HeraFolhas"
+            ]
+          },
+          "SM_Casa_Roda_Dagua_Destruida_Vegetacao": {
+            "tris": 3544,
+            "custom_normals": true,
+            "colors": [
+              "colorSet1",
+              "red"
+            ],
+            "materials": [
+              "M_Vil_Musgo",
+              "M_Vil_FlorLilas",
+              "M_Vil_Tronco",
+              "M_Vil_Folha",
+              "M_Vil_FlorRosa",
+              "M_Vil_FlorAzul"
+            ]
+          },
+          "SM_Casa_Roda_Dagua_Destruida": {
+            "tris": 8590,
+            "custom_normals": true,
+            "colors": [],
+            "materials": [
+              "M_Vil_Pedra",
+              "M_Vil_MadeiraQueimada",
+              "M_Vil_PedraEscura",
+              "M_Vil_RebocoSujo",
+              "M_Vil_Madeira",
+              "M_Vil_Latao",
+              "M_Vil_Ferro",
+              "M_Vil_Telhado",
+              "M_Vil_Musgo",
+              "M_Vil_JanelaApagada",
+              "M_Vil_MadeiraClara",
+              "M_Vil_TerraVaso",
+              "M_Vil_Porta",
+              "M_Vil_Cobre",
+              "M_Vil_CristalRachado"
+            ]
+          }
+        },
+        "materials": [
+          "M_Vil_Agua",
+          "M_Vil_Cobre",
+          "M_Vil_CristalRachado",
+          "M_Vil_Ferro",
+          "M_Vil_FlorAzul",
+          "M_Vil_FlorLilas",
+          "M_Vil_FlorRosa",
+          "M_Vil_Flores",
+          "M_Vil_Folha",
+          "M_Vil_HeraFolhas",
+          "M_Vil_JanelaApagada",
+          "M_Vil_Latao",
+          "M_Vil_Madeira",
+          "M_Vil_MadeiraClara",
+          "M_Vil_MadeiraQueimada",
+          "M_Vil_Musgo",
+          "M_Vil_Pedra",
+          "M_Vil_PedraEscura",
+          "M_Vil_Porta",
+          "M_Vil_RebocoSujo",
+          "M_Vil_Telhado",
+          "M_Vil_TerraVaso",
+          "M_Vil_Tronco"
+        ]
+      },
+      "after": {
+        "tris": 18548,
+        "objects": {
+          "SM_Casa_Roda_Dagua_Destruida_Agua": {
+            "tris": 12,
+            "custom_normals": true,
+            "colors": [],
+            "materials": [
+              "M_Vil_Agua"
+            ]
+          },
+          "SM_Casa_Roda_Dagua_Destruida_Flores": {
+            "tris": 18,
+            "custom_normals": true,
+            "colors": [
+              "LumpOcclusion"
+            ],
+            "materials": [
+              "M_Vil_Flores"
+            ]
+          },
+          "SM_Casa_Roda_Dagua_Destruida_FolhasVaso": {
+            "tris": 762,
+            "custom_normals": true,
+            "colors": [
+              "LumpOcclusion"
+            ],
+            "materials": [
+              "M_Vil_FolhasVaso"
+            ],
+            "occlusion_range": [
+              0.5906190276145935,
+              1.0
+            ],
+            "custom_shaded_corners": 1035
+          },
+          "SM_Casa_Roda_Dagua_Destruida_Giratorio": {
+            "tris": 1268,
+            "custom_normals": true,
+            "colors": [],
+            "materials": [
+              "M_Vil_MadeiraClara",
+              "M_Vil_Latao"
+            ]
+          },
+          "SM_Casa_Roda_Dagua_Destruida_Hera": {
+            "tris": 730,
+            "custom_normals": true,
+            "colors": [
+              "LumpOcclusion"
+            ],
+            "materials": [
+              "M_Vil_HeraFolhas"
+            ]
+          },
+          "SM_Casa_Roda_Dagua_Destruida_Vegetacao": {
+            "tris": 3544,
+            "custom_normals": true,
+            "colors": [
+              "colorSet1",
+              "red"
+            ],
+            "materials": [
+              "M_Vil_Musgo",
+              "M_Vil_FlorLilas",
+              "M_Vil_Tronco",
+              "M_Vil_Folha",
+              "M_Vil_FlorRosa",
+              "M_Vil_FlorAzul"
+            ]
+          },
+          "SM_Casa_Roda_Dagua_Destruida": {
+            "tris": 12214,
+            "custom_normals": true,
+            "colors": [],
+            "materials": [
+              "M_Vil_Pedra",
+              "M_Vil_MadeiraQueimada",
+              "M_Vil_PedraEscura",
+              "M_Vil_RebocoSujo",
+              "M_Vil_Madeira",
+              "M_Vil_Latao",
+              "M_Vil_Ferro",
+              "M_Vil_Telhado",
+              "M_Vil_Musgo",
+              "M_Vil_JanelaApagada",
+              "M_Vil_MadeiraVaso",
+              "M_Vil_TerraVaso",
+              "M_Vil_MadeiraClara",
+              "M_Vil_Porta",
+              "M_Vil_Cobre",
+              "M_Vil_CristalRachado"
+            ]
+          }
+        },
+        "materials": [
+          "M_Vil_Agua",
+          "M_Vil_Cobre",
+          "M_Vil_CristalRachado",
+          "M_Vil_Ferro",
+          "M_Vil_FlorAzul",
+          "M_Vil_FlorLilas",
+          "M_Vil_FlorRosa",
+          "M_Vil_Flores",
+          "M_Vil_Folha",
+          "M_Vil_FolhasVaso",
+          "M_Vil_HeraFolhas",
+          "M_Vil_JanelaApagada",
+          "M_Vil_Latao",
+          "M_Vil_Madeira",
+          "M_Vil_MadeiraClara",
+          "M_Vil_MadeiraQueimada",
+          "M_Vil_MadeiraVaso",
+          "M_Vil_Musgo",
+          "M_Vil_Pedra",
+          "M_Vil_PedraEscura",
+          "M_Vil_Porta",
+          "M_Vil_RebocoSujo",
+          "M_Vil_Telhado",
+          "M_Vil_TerraVaso",
+          "M_Vil_Tronco"
+        ],
+        "metric_uv": {
+          "wood_edges": 1368,
+          "wood_good": 1368,
+          "soil_edges": 384,
+          "soil_good": 384
+        }
+      }
+    },
+    "SM_Floreira": {
+      "before": {
+        "tris": 950,
+        "objects": {
+          "SM_Floreira_Flores": {
+            "tris": 90,
+            "custom_normals": true,
+            "colors": [
+              "LumpOcclusion"
+            ],
+            "materials": [
+              "M_Vil_Flores"
+            ]
+          },
+          "SM_Floreira_Hera": {
+            "tris": 732,
+            "custom_normals": true,
+            "colors": [
+              "LumpOcclusion"
+            ],
+            "materials": [
+              "M_Vil_HeraFolhas"
+            ]
+          },
+          "SM_Floreira": {
+            "tris": 128,
+            "custom_normals": true,
+            "colors": [],
+            "materials": [
+              "M_Vil_MadeiraClara",
+              "M_Vil_TerraVaso",
+              "M_Vil_Madeira",
+              "M_Vil_Latao"
+            ]
+          }
+        },
+        "materials": [
+          "M_Vil_Flores",
+          "M_Vil_HeraFolhas",
+          "M_Vil_Latao",
+          "M_Vil_Madeira",
+          "M_Vil_MadeiraClara",
+          "M_Vil_TerraVaso"
+        ]
+      },
+      "after": {
+        "tris": 2260,
+        "objects": {
+          "SM_Floreira_Flores": {
+            "tris": 82,
+            "custom_normals": true,
+            "colors": [
+              "LumpOcclusion"
+            ],
+            "materials": [
+              "M_Vil_Flores"
+            ]
+          },
+          "SM_Floreira_FolhasVaso": {
+            "tris": 742,
+            "custom_normals": true,
+            "colors": [
+              "LumpOcclusion"
+            ],
+            "materials": [
+              "M_Vil_FolhasVaso"
+            ],
+            "occlusion_range": [
+              0.5840786099433899,
+              1.0
+            ],
+            "custom_shaded_corners": 637
+          },
+          "SM_Floreira": {
+            "tris": 1436,
+            "custom_normals": true,
+            "colors": [],
+            "materials": [
+              "M_Vil_MadeiraVaso",
+              "M_Vil_Ferro",
+              "M_Vil_Latao",
+              "M_Vil_TerraVaso"
+            ]
+          }
+        },
+        "materials": [
+          "M_Vil_Ferro",
+          "M_Vil_Flores",
+          "M_Vil_FolhasVaso",
+          "M_Vil_Latao",
+          "M_Vil_MadeiraVaso",
+          "M_Vil_TerraVaso"
+        ],
+        "metric_uv": {
+          "wood_edges": 544,
+          "wood_good": 544,
+          "soil_edges": 128,
+          "soil_good": 128
+        }
+      }
+    }
+  },
+  "helper_uv_checks": [
+    {
+      "material": "M_Vil_MadeiraVaso",
+      "tile_m": 0.5,
+      "faces": 6
+    },
+    {
+      "material": "M_Vil_MadeiraVaso",
+      "tile_m": 0.5,
+      "faces": 6
+    },
+    {
+      "material": "M_Vil_MadeiraVaso",
+      "tile_m": 0.5,
+      "faces": 6
+    },
+    {
+      "material": "M_Vil_MadeiraVaso",
+      "tile_m": 0.5,
+      "faces": 6
+    },
+    {
+      "material": "M_Vil_MadeiraVaso",
+      "tile_m": 0.5,
+      "faces": 6
+    },
+    {
+      "material": "M_Vil_MadeiraVaso",
+      "tile_m": 0.5,
+      "faces": 6
+    },
+    {
+      "material": "M_Vil_MadeiraVaso",
+      "tile_m": 0.5,
+      "faces": 6
+    },
+    {
+      "material": "M_Vil_MadeiraVaso",
+      "tile_m": 0.5,
+      "faces": 6
+    },
+    {
+      "material": "M_Vil_MadeiraVaso",
+      "tile_m": 0.5,
+      "faces": 6
+    },
+    {
+      "material": "M_Vil_MadeiraVaso",
+      "tile_m": 0.5,
+      "faces": 6
+    },
+    {
+      "material": "M_Vil_MadeiraVaso",
+      "tile_m": 0.5,
+      "faces": 6
+    },
+    {
+      "material": "M_Vil_MadeiraVaso",
+      "tile_m": 0.5,
+      "faces": 6
+    },
+    {
+      "material": "M_Vil_MadeiraVaso",
+      "tile_m": 0.5,
+      "faces": 6
+    },
+    {
+      "material": "M_Vil_MadeiraVaso",
+      "tile_m": 0.5,
+      "faces": 6
+    },
+    {
+      "material": "M_Vil_MadeiraVaso",
+      "tile_m": 0.5,
+      "faces": 6
+    },
+    {
+      "material": "M_Vil_MadeiraVaso",
+      "tile_m": 0.5,
+      "faces": 6
+    },
+    {
+      "material": "M_Vil_MadeiraVaso",
+      "tile_m": 0.5,
+      "faces": 6
+    },
+    {
+      "material": "M_Vil_MadeiraVaso",
+      "tile_m": 0.5,
+      "faces": 6
+    },
+    {
+      "material": "M_Vil_MadeiraVaso",
+      "tile_m": 0.5,
+      "faces": 6
+    },
+    {
+      "material": "M_Vil_MadeiraVaso",
+      "tile_m": 0.5,
+      "faces": 6
+    },
+    {
+      "material": "M_Vil_MadeiraVaso",
+      "tile_m": 0.5,
+      "faces": 6
+    },
+    {
+      "material": "M_Vil_TerraVaso",
+      "tile_m": 0.4,
+      "faces": 32
+    }
+  ],
+  "blend_foliage": {
+    "SM_Casa_Pequena": {
+      "tris": 740,
+      "custom_normals": true,
+      "colors": [
+        "LumpOcclusion"
+      ],
+      "materials": [
+        "M_Vil_FolhasVaso"
+      ],
+      "occlusion_range": [
+        0.5853400826454163,
+        1.0
+      ],
+      "custom_shaded_corners": 553
+    },
+    "SM_Casa_Pequena_Destruida": {
+      "tris": 218,
+      "custom_normals": true,
+      "colors": [
+        "LumpOcclusion"
+      ],
+      "materials": [
+        "M_Vil_FolhasVaso"
+      ],
+      "occlusion_range": [
+        0.5918129086494446,
+        1.0
+      ],
+      "custom_shaded_corners": 275
+    },
+    "SM_Casa_Grande": {
+      "tris": 2492,
+      "custom_normals": true,
+      "colors": [
+        "LumpOcclusion"
+      ],
+      "materials": [
+        "M_Vil_FolhasVaso"
+      ],
+      "occlusion_range": [
+        0.5853400826454163,
+        1.0
+      ],
+      "custom_shaded_corners": 1612
+    },
+    "SM_Casa_Grande_Destruida": {
+      "tris": 678,
+      "custom_normals": true,
+      "colors": [
+        "LumpOcclusion"
+      ],
+      "materials": [
+        "M_Vil_FolhasVaso"
+      ],
+      "occlusion_range": [
+        0.5918129086494446,
+        1.0
+      ],
+      "custom_shaded_corners": 866
+    },
+    "SM_Casa_Roda_Dagua": {
+      "tris": 2460,
+      "custom_normals": true,
+      "colors": [
+        "LumpOcclusion"
+      ],
+      "materials": [
+        "M_Vil_FolhasVaso"
+      ],
+      "occlusion_range": [
+        0.5853400826454163,
+        1.0
+      ],
+      "custom_shaded_corners": 2104
+    },
+    "SM_Casa_Roda_Dagua_Destruida": {
+      "tris": 762,
+      "custom_normals": true,
+      "colors": [
+        "LumpOcclusion"
+      ],
+      "materials": [
+        "M_Vil_FolhasVaso"
+      ],
+      "occlusion_range": [
+        0.5918129086494446,
+        1.0
+      ],
+      "custom_shaded_corners": 1035
+    },
+    "SM_Floreira": {
+      "tris": 742,
+      "custom_normals": true,
+      "colors": [
+        "LumpOcclusion"
+      ],
+      "materials": [
+        "M_Vil_FolhasVaso"
+      ],
+      "occlusion_range": [
+        0.5853400826454163,
+        1.0
+      ],
+      "custom_shaded_corners": 637
+    }
+  }
+}

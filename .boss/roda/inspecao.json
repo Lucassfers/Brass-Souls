@@ -1,0 +1,243 @@
+{
+  "SM_Casa_Roda_Dagua": {
+    "before": {
+      "tris": 26734,
+      "meshes": {
+        "SM_Casa_Roda_Dagua_Agua": 36,
+        "SM_Casa_Roda_Dagua_Flores": 758,
+        "SM_Casa_Roda_Dagua_FolhasVaso": 11024,
+        "SM_Casa_Roda_Dagua_Giratorio": 1388,
+        "SM_Casa_Roda_Dagua_Vegetacao": 448,
+        "SM_Casa_Roda_Dagua": 13080
+      },
+      "children": [
+        "SM_Casa_Roda_Dagua_Agua",
+        "SM_Casa_Roda_Dagua_Flores",
+        "SM_Casa_Roda_Dagua_FolhasVaso",
+        "SM_Casa_Roda_Dagua_Giratorio",
+        "SM_Casa_Roda_Dagua_Vegetacao",
+        "Socket_Cascata_01"
+      ],
+      "water": {
+        "SM_Casa_Roda_Dagua_Agua": {
+          "vertices": 24,
+          "faces": 18,
+          "z": [
+            0.57,
+            0.65,
+            0.67,
+            4.55,
+            4.65,
+            4.71
+          ],
+          "materials": [
+            "M_Vil_Agua"
+          ],
+          "uv_layers": 1
+        }
+      },
+      "pivots": {
+        "SM_Casa_Roda_Dagua_Giratorio": [
+          -4.800000190734863,
+          0.9000001549720764,
+          2.200000047683716
+        ]
+      },
+      "preserved": {
+        "SM_Casa_Roda_Dagua_Flores": "eecc88af0f078791be6c98f744366934c2ea1e1d9cde5ddeb1d8696c0a2771bf",
+        "SM_Casa_Roda_Dagua_FolhasVaso": "3f0d185c1e6b8d5445b387617c3f73422c09f6f87e9901eb35246343e7273f6e",
+        "SM_Casa_Roda_Dagua_Vegetacao": "7ac5536d43ea0e4f47d2f382edf4c094e21ec57be5dd80c36e894b86cd794354"
+      }
+    },
+    "after": {
+      "tris": 41716,
+      "meshes": {
+        "SM_Casa_Roda_Dagua_Agua": 76,
+        "SM_Casa_Roda_Dagua_AguaTanque": 318,
+        "SM_Casa_Roda_Dagua_Bomba": 444,
+        "SM_Casa_Roda_Dagua_Flores": 758,
+        "SM_Casa_Roda_Dagua_FolhasVaso": 11024,
+        "SM_Casa_Roda_Dagua_Giratorio": 4268,
+        "SM_Casa_Roda_Dagua_Vegetacao": 448,
+        "SM_Casa_Roda_Dagua": 24380
+      },
+      "children": [
+        "SM_Casa_Roda_Dagua_Agua",
+        "SM_Casa_Roda_Dagua_AguaTanque",
+        "SM_Casa_Roda_Dagua_Bomba",
+        "SM_Casa_Roda_Dagua_Flores",
+        "SM_Casa_Roda_Dagua_FolhasVaso",
+        "SM_Casa_Roda_Dagua_Giratorio",
+        "SM_Casa_Roda_Dagua_Vegetacao",
+        "Socket_Bica_01",
+        "Socket_Cascata_01"
+      ],
+      "water": {
+        "SM_Casa_Roda_Dagua_Agua": {
+          "vertices": 60,
+          "faces": 38,
+          "z": [
+            4.8577,
+            4.9235,
+            4.933,
+            4.9363,
+            4.9396,
+            4.9429,
+            4.9462,
+            4.9496,
+            4.9529,
+            4.9562,
+            4.9595,
+            4.9628,
+            4.9661,
+            4.9694,
+            4.9728,
+            4.9761,
+            4.9794,
+            4.9827,
+            4.986,
+            4.9893
+          ],
+          "materials": [
+            "M_Vil_Agua"
+          ],
+          "uv_layers": 1
+        },
+        "SM_Casa_Roda_Dagua_AguaTanque": {
+          "vertices": 208,
+          "faces": 159,
+          "z": [
+            0.62
+          ],
+          "materials": [
+            "M_Vil_AguaTanque"
+          ],
+          "uv_layers": 1
+        }
+      },
+      "pivots": {
+        "SM_Casa_Roda_Dagua_Bomba": [
+          -3.450000047683716,
+          4.070000171661377,
+          0.6999996900558472
+        ],
+        "SM_Casa_Roda_Dagua_Giratorio": [
+          -4.800000190734863,
+          0.9000001549720764,
+          2.4000000953674316
+        ]
+      },
+      "preserved": {
+        "SM_Casa_Roda_Dagua_Flores": "eecc88af0f078791be6c98f744366934c2ea1e1d9cde5ddeb1d8696c0a2771bf",
+        "SM_Casa_Roda_Dagua_FolhasVaso": "3f0d185c1e6b8d5445b387617c3f73422c09f6f87e9901eb35246343e7273f6e",
+        "SM_Casa_Roda_Dagua_Vegetacao": "7ac5536d43ea0e4f47d2f382edf4c094e21ec57be5dd80c36e894b86cd794354"
+      }
+    }
+  },
+  "SM_Casa_Roda_Dagua_Destruida": {
+    "before": {
+      "tris": 21132,
+      "meshes": {
+        "SM_Casa_Roda_Dagua_Destruida_Agua": 12,
+        "SM_Casa_Roda_Dagua_Destruida_Flores": 76,
+        "SM_Casa_Roda_Dagua_Destruida_FolhasVaso": 2748,
+        "SM_Casa_Roda_Dagua_Destruida_Giratorio": 1268,
+        "SM_Casa_Roda_Dagua_Destruida_Hera": 730,
+        "SM_Casa_Roda_Dagua_Destruida_Vegetacao": 3544,
+        "SM_Casa_Roda_Dagua_Destruida": 12754
+      },
+      "children": [
+        "SM_Casa_Roda_Dagua_Destruida_Agua",
+        "SM_Casa_Roda_Dagua_Destruida_Flores",
+        "SM_Casa_Roda_Dagua_Destruida_FolhasVaso",
+        "SM_Casa_Roda_Dagua_Destruida_Giratorio",
+        "SM_Casa_Roda_Dagua_Destruida_Hera",
+        "SM_Casa_Roda_Dagua_Destruida_Vegetacao"
+      ],
+      "water": {
+        "SM_Casa_Roda_Dagua_Destruida_Agua": {
+          "vertices": 8,
+          "faces": 6,
+          "z": [
+            0.4,
+            0.5
+          ],
+          "materials": [
+            "M_Vil_Agua"
+          ],
+          "uv_layers": 1
+        }
+      },
+      "pivots": {
+        "SM_Casa_Roda_Dagua_Destruida_Giratorio": [
+          -4.800000190734863,
+          0.9000001549720764,
+          2.200000047683716
+        ]
+      },
+      "preserved": {
+        "SM_Casa_Roda_Dagua_Destruida_Flores": "8f1fcb5bdbac03dc04e1c825c4d8234373a434c69d787f15fe453ee0c160bcbb",
+        "SM_Casa_Roda_Dagua_Destruida_FolhasVaso": "d5574284c2c099ce824b65dbb1525d216d18b3601788ae33e9fae012b21d7d84",
+        "SM_Casa_Roda_Dagua_Destruida_Hera": "c2fe3159c0ebe535f288447401f0a3e51d77d9bcc3370e1790c79935b2e2a561",
+        "SM_Casa_Roda_Dagua_Destruida_Vegetacao": "b15c36e771ec64483eaabd37856d1f22cfdea321bb7abb9a82e598d9f8cbf21c"
+      }
+    },
+    "after": {
+      "tris": 35904,
+      "meshes": {
+        "SM_Casa_Roda_Dagua_Destruida_AguaTanque": 318,
+        "SM_Casa_Roda_Dagua_Destruida_Bomba": 444,
+        "SM_Casa_Roda_Dagua_Destruida_Flores": 76,
+        "SM_Casa_Roda_Dagua_Destruida_FolhasVaso": 2748,
+        "SM_Casa_Roda_Dagua_Destruida_Giratorio": 3520,
+        "SM_Casa_Roda_Dagua_Destruida_Hera": 730,
+        "SM_Casa_Roda_Dagua_Destruida_Vegetacao": 3544,
+        "SM_Casa_Roda_Dagua_Destruida": 24524
+      },
+      "children": [
+        "SM_Casa_Roda_Dagua_Destruida_AguaTanque",
+        "SM_Casa_Roda_Dagua_Destruida_Bomba",
+        "SM_Casa_Roda_Dagua_Destruida_Flores",
+        "SM_Casa_Roda_Dagua_Destruida_FolhasVaso",
+        "SM_Casa_Roda_Dagua_Destruida_Giratorio",
+        "SM_Casa_Roda_Dagua_Destruida_Hera",
+        "SM_Casa_Roda_Dagua_Destruida_Vegetacao"
+      ],
+      "water": {
+        "SM_Casa_Roda_Dagua_Destruida_AguaTanque": {
+          "vertices": 208,
+          "faces": 159,
+          "z": [
+            0.4
+          ],
+          "materials": [
+            "M_Vil_AguaTanque"
+          ],
+          "uv_layers": 1
+        }
+      },
+      "pivots": {
+        "SM_Casa_Roda_Dagua_Destruida_Bomba": [
+          -3.450000047683716,
+          4.070000171661377,
+          0.6999996900558472
+        ],
+        "SM_Casa_Roda_Dagua_Destruida_Giratorio": [
+          -4.800000190734863,
+          0.9000001549720764,
+          2.4000000953674316
+        ]
+      },
+      "preserved": {
+        "SM_Casa_Roda_Dagua_Destruida_Flores": "8f1fcb5bdbac03dc04e1c825c4d8234373a434c69d787f15fe453ee0c160bcbb",
+        "SM_Casa_Roda_Dagua_Destruida_FolhasVaso": "d5574284c2c099ce824b65dbb1525d216d18b3601788ae33e9fae012b21d7d84",
+        "SM_Casa_Roda_Dagua_Destruida_Hera": "c2fe3159c0ebe535f288447401f0a3e51d77d9bcc3370e1790c79935b2e2a561",
+        "SM_Casa_Roda_Dagua_Destruida_Vegetacao": "b15c36e771ec64483eaabd37856d1f22cfdea321bb7abb9a82e598d9f8cbf21c"
+      }
+    }
+  },
+  "changed_functions": [
+    "finish_model",
+    "build_casa_roda"
+  ]
+}

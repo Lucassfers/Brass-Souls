@@ -1,0 +1,33 @@
+00:01.578  blend            | Read blend: "D:\Programacao\BrassSouls\Assets\Art\Models\Vilarejo\Fonte~\_det_build\Fonte~\Vilarejo_Steampunk.blend"
+FBX version: 7400
+before SM_Casa_Pequena 10450
+FBX version: 7400
+before SM_Casa_Pequena_Destruida 13254
+FBX version: 7400
+before SM_Casa_Grande 20372
+FBX version: 7400
+before SM_Casa_Grande_Destruida 24554
+FBX version: 7400
+before SM_Casa_Roda_Dagua 12082
+FBX version: 7400
+before SM_Casa_Roda_Dagua_Destruida 14920
+FBX version: 7400
+before SM_Floreira 950
+FBX version: 7400
+after SM_Casa_Pequena 13704
+FBX version: 7400
+after SM_Casa_Pequena_Destruida 14520
+FBX version: 7400
+after SM_Casa_Grande 29080
+FBX version: 7400
+after SM_Casa_Grande_Destruida 28398
+FBX version: 7400
+after SM_Casa_Roda_Dagua 17666
+FBX version: 7400
+after SM_Casa_Roda_Dagua_Destruida 18548
+FBX version: 7400
+after SM_Floreira 2260
+VERIFICATION PASSED
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

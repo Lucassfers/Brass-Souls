@@ -1,0 +1,43 @@
+dirty=False
+adicionados=39 de 39
+salvo=True
+ok  SM_Estrada_Fim @(0.0, 0.0, -4.0) hit=SM_Estrada_Fim rel=0.060
+ok  SM_Estrada_Reta @(0.0, 0.0, -4.0) hit=SM_Estrada_Reta rel=0.060
+ok  SM_Estrada_Reta_Cobre @(0.0, 0.0, 0.0) hit=SM_Estrada_Reta_Cobre rel=0.060
+ok  SM_Estrada_Reta @(0.0, 0.0, 4.0) hit=SM_Estrada_Reta rel=0.060
+ok  SM_Estrada_Reta @(0.0, 0.0, 8.0) hit=SM_Estrada_Reta rel=0.060
+ok  SM_Estrada_Reta_Cobre @(0.0, 0.0, 12.0) hit=SM_Estrada_Reta_Cobre rel=0.060
+ok  SM_Estrada_Reta @(0.0, 0.0, 16.0) hit=SM_Estrada_Reta rel=0.060
+ok  SM_Estrada_Reta @(0.0, 0.0, 20.0) hit=SM_Estrada_Reta rel=0.060
+ok  SM_Estrada_Reta_Cobre @(0.0, 0.0, 24.0) hit=SM_Estrada_Reta_Cobre rel=0.060
+ok  SM_Estrada_Reta @(0.0, 0.0, 28.0) hit=SM_Estrada_Reta rel=0.060
+ok  SM_Estrada_Reta @(0.0, 0.0, 32.0) hit=SM_Estrada_Reta rel=0.060
+ok  SM_Estrada_Reta_Cobre @(0.0, 0.0, 36.0) hit=SM_Estrada_Reta_Cobre rel=0.060
+ok  SM_Estrada_Reta @(0.0, 0.0, 40.0) hit=SM_Estrada_Reta rel=0.060
+ok  SM_Estrada_Reta @(0.0, 0.0, 44.0) hit=SM_Estrada_Reta rel=0.060
+ok  SM_Estrada_Praca @(0.0, 0.0, 52.0) hit=SM_Estrada_Praca rel=0.100
+ok  SM_Estrada_Fim @(4.0, 0.0, 52.0) hit=SM_Estrada_Fim rel=0.060
+ok  SM_Estrada_Fim @(-4.0, 0.0, 52.0) hit=SM_Estrada_Fim rel=0.060
+ok  SM_Estrada_Reta @(0.0, 0.0, 56.0) hit=SM_Estrada_Reta rel=0.060
+ok  SM_Estrada_Reta_Cobre @(0.0, 0.0, 60.0) hit=SM_Estrada_Reta_Cobre rel=0.060
+ok  SM_Estrada_Reta_Cobre_Destruida @(0.0, 0.0, 80.0) hit=SM_Estrada_Reta_Cobre_Destruida rel=0.060
+ok  SM_Estrada_Reta_Destruida @(0.0, 0.0, 84.0) hit=SM_Estrada_Reta_Destruida rel=0.060
+ok  SM_Estrada_Reta_Cobre_Destruida @(0.0, 0.0, 88.0) hit=SM_Estrada_Reta_Cobre_Destruida rel=0.060
+ok  SM_Estrada_Praca_Destruida @(0.0, 0.0, 96.0) hit=SM_Estrada_Praca_Destruida rel=0.110
+ok  SM_Estrada_Reta_Destruida @(-4.0, 0.0, 96.0) hit=SM_Estrada_Reta_Destruida rel=0.060
+ok  SM_Estrada_Fim_Destruida @(-8.0, 0.0, 96.0) hit=SM_Estrada_Fim_Destruida rel=0.060
+ok  SM_Estrada_Reta_Cobre_Destruida @(4.0, 0.0, 96.0) hit=SM_Estrada_Reta_Cobre_Destruida rel=0.060
+ok  SM_Estrada_Fim_Destruida @(8.0, 0.0, 96.0) hit=SM_Estrada_Fim_Destruida rel=0.060
+ok  SM_Estrada_Reta_Cobre_Destruida @(0.0, 0.0, 100.0) hit=SM_Estrada_Reta_Cobre_Destruida rel=0.060
+ok  SM_Estrada_Reta_Destruida @(0.0, 0.0, 104.0) hit=SM_Estrada_Reta_Destruida rel=0.060
+ok  SM_Estrada_Curva45_Cobre_Destruida @(0.0, 0.0, 108.0) hit=SM_Estrada_Curva45_Cobre_Destruida rel=0.130
+ok  SM_Estrada_Reta_Destruida @(-1.8, 0.0, 112.2) hit=SM_Estrada_Reta_Destruida rel=0.060
+ok  SM_Estrada_Reta_Cobre_Destruida @(-4.6, 0.0, 115.1) hit=SM_Estrada_Reta_Cobre_Destruida rel=0.060
+ok  SM_Estrada_Reta_Destruida @(-7.4, 0.0, 117.9) hit=SM_Estrada_Reta_Destruida rel=0.060
+ok  SM_Estrada_Reta_Cobre_Destruida @(-10.2, 0.0, 120.7) hit=SM_Estrada_Reta_Cobre_Destruida rel=0.060
+ok  SM_Estrada_Reta_Destruida @(-13.1, 0.0, 123.6) hit=SM_Estrada_Reta_Destruida rel=0.060
+ok  SM_Estrada_Reta_Cobre_Destruida @(-15.9, 0.0, 126.4) hit=SM_Estrada_Reta_Cobre_Destruida rel=0.060
+ok  SM_Estrada_Reta_Destruida @(-18.7, 0.0, 129.2) hit=SM_Estrada_Reta_Destruida rel=0.060
+ok  SM_Estrada_Reta_Cobre_Destruida @(-21.6, 0.0, 132.0) hit=SM_Estrada_Reta_Cobre_Destruida rel=0.060
+ok  SM_Estrada_Curva45_Destruida @(-26.1, 0.0, 139.1) hit=SM_Estrada_Curva45_Destruida rel=0.126
+fora do esperado=0

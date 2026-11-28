@@ -1,0 +1,21 @@
+tex-01b: concluido, sem commit e sem Unity Editor.
+Alterados: gerar_texturas_vila.py e os sete Vil_<material>.png abaixo; revisoes em .boss/tex.
+20 PNG RGB validados; 13 aprovados com SHA-256 identico. O brief cita 14, mas 20 - 7 = 13.
+Reproducibilidade: os 20 materiais gerados em memoria coincidem byte a byte com os pixels salvos.
+Luminancia: Y' Rec.709 sobre sRGB, diferenca relativa ao alvo.
+Material | px | media sRGB | delta Y (%) | abaixo de 15% (%)
+Reboco | 512 | 239.27, 229.21, 203.39 | +0.104 | 0.000
+RebocoSujo | 512 | 203.09, 195.58, 178.89 | -0.148 | 0.000
+MadeiraQueimada | 256 | 100.53, 88.67, 79.50 | -0.406 | 0.000
+Porta | 256 | 96.87, 183.60, 183.93 | -0.195 | 0.000
+PortaEscura | 256 | 85.33, 166.30, 167.55 | +0.168 | 0.000
+Latao | 128 | 236.63, 202.73, 137.30 | -0.121 | 0.000
+Cobre | 128 | 229.09, 172.55, 128.73 | -0.178 | 0.000
+Reboco: quatro descascados distintos, 1.065% de tijolo; cinco trincas e manchas amplas.
+RebocoSujo: contornos unicos de 25-90 px, grupos perto da base/cantos, 13.739% de tijolo e escorridos visiveis.
+Portas: oito lascas por tile em tres regioes, aproximadamente 4% de madeira exposta.
+Carvao: celulas verticais desencontradas e 22.546% de faixas sem celulas.
+Cobre: duas manchas proximas de verdete, 4.791%. Latao: uma mancha, 1.202%.
+Inspecao visual: folhas 2x2 e escala conferidas contra vila_hub, Vaso_Madeira e quatro capturas anteriores.
+Ponto mais fraco: a malha de carvao ainda tem leitura geometrica de perto; o teste nas vigas depende da integracao tex-03.
+Teste futuro na Unity: apos tex-03, conferir paredes e vigas de perto/longe, repeticao nas UVs e cobre sob luz neutra e noturna.

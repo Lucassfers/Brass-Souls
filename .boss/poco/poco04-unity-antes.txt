@@ -1,0 +1,2 @@
+mesh=Assets/Art/Models/Vilarejo/SM_Poco.fbx; tris=8870; pos=(-5.00, -0.04, 24.00); active=True
+errors=0 warnings=1 Play=False

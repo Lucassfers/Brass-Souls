@@ -1,4 +1,5 @@
 using UnityEngine;
+using Unity.Netcode;
 
 [CreateAssetMenu(menuName = "Character Effects/Instant Effects/Take Damage")]
 public class TakeDamageEffect : InstantCharacterEffect
@@ -88,10 +89,22 @@ public class TakeDamageEffect : InstantCharacterEffect
             finalDamageDealt = 1; 
         }
 
-        Debug.Log("Final Damage Dealt: " + finalDamageDealt);
         character.characterNetworkManager.currentHealth.Value -= finalDamageDealt;
 
         // CALCULA O DANO DE POISE PARA DETERMINAR SE O PERSONAGEM SERÁ ATORDOADO
+
+        character.characterStatsManager.totalPoiseDamage -= poiseDamage;
+
+        float remainingPoise = character.characterStatsManager.basePoiseDefense + character.characterStatsManager.offensivePoiseBonus + character.characterStatsManager.totalPoiseDamage;
+
+        if (remainingPoise <= 0)
+        {
+            poiseIsBroken = true;
+            // zera o acumulado ao quebrar, senão todo golpe seguinte atordoa até o reset de 8 s (stunlock)
+            character.characterStatsManager.totalPoiseDamage = 0;
+        }
+
+        character.characterStatsManager.poiseResetTimer = character.characterStatsManager.defaultPoiseResetTime; 
     }
 
     // NOVO - GAME FEEL (2026-11-16): roda em todos os clientes, porque o dano chega a todos por ClientRpc.
@@ -134,40 +147,75 @@ public class TakeDamageEffect : InstantCharacterEffect
         if (character.isDead.Value)
             return;
 
-        // ANTES - POISE (2026-11-16): todo golpe quebrava a poise; o boss era interrompido a cada acerto.
-        // poiseIsBroken = true;
-        // NOVO - POISE (2026-11-16): so atordoa a cada hitsToStagger golpes (padrao 1 = igual a antes).
-        poiseIsBroken = character.characterCombatManager.TryBreakPoise();
-
-        if (angleHitFrom >= 145 && angleHitFrom <= 180)
-        {
-            damageAnimation = character.characterAnimatorManager.GetRandomAnimationFromList(character.characterAnimatorManager.forward_Medium_Damage);
-        }
-        else if (angleHitFrom <= -145 && angleHitFrom >= -180)
-        {
-            damageAnimation = character.characterAnimatorManager.GetRandomAnimationFromList(character.characterAnimatorManager.forward_Medium_Damage);
-        }
-        else if (angleHitFrom >= -45 && angleHitFrom <= -145)
-        {
-            damageAnimation = character.characterAnimatorManager.GetRandomAnimationFromList(character.characterAnimatorManager.backward_Medium_Damage);
-        }
-        else if (angleHitFrom >= -144 && angleHitFrom <= -45)
-        {
-            damageAnimation = character.characterAnimatorManager.GetRandomAnimationFromList(character.characterAnimatorManager.left_Medium_Damage);
-        }
-        else if (angleHitFrom >= 45 && angleHitFrom <= 144)
-        {
-            damageAnimation = character.characterAnimatorManager.GetRandomAnimationFromList(character.characterAnimatorManager.right_Medium_Damage);
-        }
-        else // else temporario
-        {
-            damageAnimation = character.characterAnimatorManager.GetRandomAnimationFromList(character.characterAnimatorManager.forward_Medium_Damage); //teste do wall of pain 
-        }
-    
         if (poiseIsBroken)
         {
-            character.characterAnimatorManager.lastDamageAnimationPlayed = damageAnimation;
+            if (angleHitFrom >= 145 && angleHitFrom <= 180)
+            {
+                damageAnimation = character.characterAnimatorManager.GetRandomAnimationFromList(character.characterAnimatorManager.forward_Medium_Damage);
+            }
+            else if (angleHitFrom <= -145 && angleHitFrom >= -180)
+            {
+                damageAnimation = character.characterAnimatorManager.GetRandomAnimationFromList(character.characterAnimatorManager.forward_Medium_Damage);
+            }
+            else if (angleHitFrom >= -45 && angleHitFrom <= -145)
+            {
+                damageAnimation = character.characterAnimatorManager.GetRandomAnimationFromList(character.characterAnimatorManager.backward_Medium_Damage);
+            }
+            else if (angleHitFrom >= -144 && angleHitFrom <= -45)
+            {
+                damageAnimation = character.characterAnimatorManager.GetRandomAnimationFromList(character.characterAnimatorManager.left_Medium_Damage);
+            }
+            else if (angleHitFrom >= 45 && angleHitFrom <= 144)
+            {
+                damageAnimation = character.characterAnimatorManager.GetRandomAnimationFromList(character.characterAnimatorManager.right_Medium_Damage);
+            }
+            else // else temporario
+            {
+                damageAnimation = character.characterAnimatorManager.GetRandomAnimationFromList(character.characterAnimatorManager.forward_Medium_Damage); //teste do wall of pain 
+            }
+            
+        }
+        else
+        {
+            if (angleHitFrom >= 145 && angleHitFrom <= 180)
+            {
+                damageAnimation = character.characterAnimatorManager.GetRandomAnimationFromList(character.characterAnimatorManager.forward_Ping_Damage);
+            }
+            else if (angleHitFrom <= -145 && angleHitFrom >= -180)
+            {
+                damageAnimation = character.characterAnimatorManager.GetRandomAnimationFromList(character.characterAnimatorManager.forward_Ping_Damage);
+            }
+            else if (angleHitFrom >= -45 && angleHitFrom <= -145)
+            {
+                damageAnimation = character.characterAnimatorManager.GetRandomAnimationFromList(character.characterAnimatorManager.backward_Ping_Damage);
+            }
+            else if (angleHitFrom >= -144 && angleHitFrom <= -45)
+            {
+                damageAnimation = character.characterAnimatorManager.GetRandomAnimationFromList(character.characterAnimatorManager.left_Ping_Damage);
+            }
+            else if (angleHitFrom >= 45 && angleHitFrom <= 144)
+            {
+                damageAnimation = character.characterAnimatorManager.GetRandomAnimationFromList(character.characterAnimatorManager.right_Ping_Damage);
+            }
+            else // else temporario
+            {
+                damageAnimation = character.characterAnimatorManager.GetRandomAnimationFromList(character.characterAnimatorManager.forward_Ping_Damage); //teste do wall of pain 
+            }
+            
+        }
+
+        character.characterAnimatorManager.lastDamageAnimationPlayed = damageAnimation;
+
+        if (poiseIsBroken)
+        {
+            // STUNADO
             character.characterAnimatorManager.PlayTargetActionAnimation(damageAnimation, true);
+        }
+        else
+        {
+            // NÃO STUNADO: só o tranco na layer Ping (cabeça/peito); não mexe nos flags para não cancelar o ataque em andamento
+            character.animator.CrossFade(damageAnimation, 0.2f);
+            character.characterNetworkManager.NotifyTheServerOFActionAnimationServerRpc(NetworkManager.Singleton.LocalClientId, damageAnimation, character.characterAnimatorManager.applyRootMotion);
         }
     }
 }

@@ -1,0 +1,17 @@
+D:/Programacao/BrassSouls/Assets/Art/Models/Vilarejo/Fonte~/gerar_vilarejo.py:17: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+Timeout (0:02:00)!
+Thread 0x00002b64 (most recent call first):
+  File "D:/Programacao/BrassSouls/Assets/Art/Models/Vilarejo/Fonte~/gerar_vilarejo.py", line 143 in cyl
+  File "D:/Programacao/BrassSouls/Assets/Art/Models/Vilarejo/Fonte~/gerar_vilarejo.py", line 531 in stem
+  File "D:/Programacao/BrassSouls/Assets/Art/Models/Vilarejo/Fonte~/gerar_vilarejo.py", line 599 in planter
+  File "D:/Programacao/BrassSouls/Assets/Art/Models/Vilarejo/Fonte~/gerar_vilarejo.py", line 450 in flower_box
+  File "D:/Programacao/BrassSouls/Assets/Art/Models/Vilarejo/Fonte~/gerar_vilarejo.py", line 390 in window
+  File "D:/Programacao/BrassSouls/Assets/Art/Models/Vilarejo/Fonte~/gerar_vilarejo.py", line 1018 in house
+  File "D:/Programacao/BrassSouls/Assets/Art/Models/Vilarejo/Fonte~/gerar_vilarejo.py", line 1314 in build_casa_grande
+  File "D:/Programacao/BrassSouls/Assets/Art/Models/Vilarejo/Fonte~/gerar_vilarejo.py", line 1400 in <module>
+  File "<frozen runpy>", line 88 in _run_code
+  File "<frozen runpy>", line 98 in _run_module_code
+  File "<frozen runpy>", line 287 in run_path
+  File "D:\Programacao\BrassSouls\.boss\det\dbg_hang.py", line 3 in <module>
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)

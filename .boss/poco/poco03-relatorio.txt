@@ -1,0 +1,44 @@
+POCO-03 - boca aberta e instancia usando FBX
+
+Arquivos de producao: gerar_vilarejo.py (somente secao do poco), SM_Poco.fbx,
+Scene_World_02.unity (somente override de m_Mesh removido + MeshCollider atualizado).
+Evidencias e scripts: .boss/poco/poco03-*; capturas: UIReview/Visual/poco/depois_0.png e depois_1.png.
+
+Tubo aberto com 16 lados: exterior r=1.1, base z=0, topo z=0.9, Pedra.
+Interior PedraEscura: base z=0.01, topo z=0.9, raio livre nas faces (apotema) 0.85;
+raio dos vertices 0.85/cos(pi/16) = 0.86665 para nao invadir o disco r<0.84.
+Anel superior Pedra z=0.9 e fundo interno PedraEscura z=0.05.
+Normais verificadas: 32 tris externos para fora e 32 internos para dentro.
+O helper mesh_obj recalcula para fora: orientacao interna explicitamente corrigida
+no gerador. A mesma correcao foi aplicada ao build ja em curso, com transforms
+aplicados antes de reexportar, como no export original. Auditoria feita no FBX final.
+Nenhuma nova chamada random; 25 pedras, agua, balde/corda, telhado e estrutura preservados.
+Comparacao geometrica com tolerancia de 0.000021 m para quantizacao/transform FBX.
+Somente os 120 tris dos cilindros antigos removidos, 110 tris do tubo adicionados.
+
+RANDSTATE: 8/8 iguais a .boss/det/head-randstate.txt; SM_Poco=f0adcd2ea5dc.
+Tris FBX: 8940 -> 8930. Raiz: 8880 -> 8870. Filho agua: 60 -> 60.
+Objetos/meshes/filhos: SM_Poco e SM_Poco_Agua, nomes e hierarquia preservados.
+Materiais e ordem dos slots preservados, nenhum material novo; .meta intacto.
+Prova geometrica: zero triangulos de pedra acima de z=0.6 cobrindo r<0.84;
+menor raio projetado 0.849999895. Todas as demais pecas correspondem ao FBX anterior.
+Auditoria completa: poco03-audit.log; dados: poco03-validado.json.
+
+Unity execute_code / C#6: importacao sincrona do FBX; RevertPropertyOverride m_Mesh.
+MeshFilter e MeshCollider: Assets/Art/Models/Vilarejo/SM_Poco.fbx / SM_Poco.
+Override do MeshFilter: False. Referencias ao GUID antigo no .unity: 0.
+Diff da cena validado exatamente: nenhuma alteracao adicional.
+SM_Poco_SemTampa.asset mantido, agora sem referencias nesta cena.
+
+Capturas revisadas: agua visivel, balde aberto, alca e corda.
+depois_0: (-2.2,2.6,21.8) -> (-5.0,1.2,24.0).
+depois_1: (-4.0,2.4,22.6) -> (-5.0,1.3,24.0).
+Camera temporaria, renderPostProcessing=true, FOV 50, near 0.05, RT 1280x720, PNG.
+targetTexture=null e rt.Release antes de destruir; cameras temporarias removidas.
+Console final: 0 erros, sem erros novos. Editor fora do Play; cena salva e dirty=False.
+
+OUT temporario removido; somente SM_Poco.fbx copiado para producao.
+RUIN/door_at, hera, demais FBX, .blend original e trabalhos existentes preservados.
+Sem pacotes, commit ou push.
+Teste na Unity: abrir Scene_World_02 e conferir poco por cima/em 3/4;
+MeshFilter e MeshCollider devem apontar ao SM_Poco do FBX, agua e balde visiveis.

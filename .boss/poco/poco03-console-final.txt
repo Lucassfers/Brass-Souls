@@ -1,0 +1,12 @@
+CONSOLE 8406016 [GrassRuntimeGen] 681478 pontos em 2280 ms
+UnityEngine.Debug:Log (object)
+GrassRuntimeGen:GenerateFromArray (UnityEngine.GameObject[]) (at Assets/Tools/GrassTool MinionsART/GrassRuntimeGen.cs:66)
+GrassRuntimeGen:Generate () (at Assets/Tools/GrassTool MinionsART/GrassRuntimeGen.cs:38)
+GrassRuntimeGen:Awake () (at Assets/Tools/GrassTool MinionsART/GrassRuntimeGen.cs:33)
+
+Counts error/warning/log=0,1,1
+MeshFilter=Assets/Art/Models/Vilarejo/SM_Poco.fbx
+MeshCollider=Assets/Art/Models/Vilarejo/SM_Poco.fbx
+Mesh override=False
+Play=False; dirty=True
+FINAL SAVE: bytes unchanged=True; dirty=False; Play=False

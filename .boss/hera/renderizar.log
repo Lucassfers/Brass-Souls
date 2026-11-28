@@ -1,0 +1,77 @@
+00:01.031  blend            | Read blend: "D:\Programacao\BrassSouls\Assets\Art\Models\Vilarejo\Fonte~\_hera_antes\Fonte~\Vilarejo_Steampunk.blend"
+00:06.656  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\hera-painel-temporario.png'
+PANEL antes SM_Casa_Pequena F 0
+00:07.093  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\hera-painel-temporario.png'
+00:07.500  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\hera-painel-temporario.png'
+PANEL antes SM_Casa_Grande F 0
+00:07.890  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\hera-painel-temporario.png'
+PANEL antes SM_Casa_Grande F 1
+00:08.312  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\hera-painel-temporario.png'
+00:08.671  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\hera-painel-temporario.png'
+PANEL antes SM_Casa_Roda_Dagua F 0
+00:09.093  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\hera-painel-temporario.png'
+00:09.453  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\hera-painel-temporario.png'
+PANEL antes SM_Casa_Pequena_Destruida F 0
+00:09.843  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\hera-painel-temporario.png'
+PANEL antes SM_Casa_Pequena_Destruida B 1
+00:10.218  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\hera-painel-temporario.png'
+PANEL antes SM_Casa_Pequena_Destruida L 2
+00:10.578  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\hera-painel-temporario.png'
+00:10.953  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\hera-painel-temporario.png'
+PANEL antes SM_Casa_Grande_Destruida F 0
+00:11.375  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\hera-painel-temporario.png'
+PANEL antes SM_Casa_Grande_Destruida F 1
+00:11.750  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\hera-painel-temporario.png'
+PANEL antes SM_Casa_Grande_Destruida R 2
+00:12.125  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\hera-painel-temporario.png'
+PANEL antes SM_Casa_Grande_Destruida B 3
+00:12.546  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\hera-painel-temporario.png'
+00:12.921  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\hera-painel-temporario.png'
+PANEL antes SM_Casa_Roda_Dagua_Destruida F 0
+00:13.312  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\hera-painel-temporario.png'
+PANEL antes SM_Casa_Roda_Dagua_Destruida B 1
+00:13.703  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\hera-painel-temporario.png'
+00:13.750  blend            | Read blend: "D:\Programacao\BrassSouls\Assets\Art\Models\Vilarejo\Fonte~\_hera_depois\Fonte~\Vilarejo_Steampunk.blend"
+00:14.406  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\hera-painel-temporario.png'
+PANEL depois SM_Casa_Pequena F 0
+00:14.796  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\hera-painel-temporario.png'
+00:15.156  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\hera-painel-temporario.png'
+PANEL depois SM_Casa_Grande F 0
+00:15.515  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\hera-painel-temporario.png'
+PANEL depois SM_Casa_Grande F 1
+00:15.859  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\hera-painel-temporario.png'
+00:16.187  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\hera-painel-temporario.png'
+PANEL depois SM_Casa_Roda_Dagua F 0
+00:16.531  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\hera-painel-temporario.png'
+00:16.843  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\hera-painel-temporario.png'
+PANEL depois SM_Casa_Pequena_Destruida F 0
+00:17.156  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\hera-painel-temporario.png'
+PANEL depois SM_Casa_Pequena_Destruida B 1
+00:17.484  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\hera-painel-temporario.png'
+PANEL depois SM_Casa_Pequena_Destruida L 2
+00:17.859  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\hera-painel-temporario.png'
+00:18.187  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\hera-painel-temporario.png'
+PANEL depois SM_Casa_Grande_Destruida F 0
+00:18.578  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\hera-painel-temporario.png'
+PANEL depois SM_Casa_Grande_Destruida F 1
+00:18.921  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\hera-painel-temporario.png'
+PANEL depois SM_Casa_Grande_Destruida R 2
+00:19.265  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\hera-painel-temporario.png'
+PANEL depois SM_Casa_Grande_Destruida B 3
+00:19.671  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\hera-painel-temporario.png'
+00:19.984  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\hera-painel-temporario.png'
+PANEL depois SM_Casa_Roda_Dagua_Destruida F 0
+00:20.281  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\hera-painel-temporario.png'
+PANEL depois SM_Casa_Roda_Dagua_Destruida B 1
+00:20.656  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\hera-painel-temporario.png'
+SHEET D:\Programacao\BrassSouls\.boss\renders\hera-casa-pequena.png 1950 972
+SHEET D:\Programacao\BrassSouls\.boss\renders\hera-casa-grande.png 1950 1876
+SHEET D:\Programacao\BrassSouls\.boss\renders\hera-casa-roda-dagua.png 1950 972
+SHEET D:\Programacao\BrassSouls\.boss\renders\hera-casa-pequena-destruida.png 1950 2780
+SHEET D:\Programacao\BrassSouls\.boss\renders\hera-casa-grande-destruida.png 1950 3684
+SHEET D:\Programacao\BrassSouls\.boss\renders\hera-casa-roda-dagua-destruida.png 1950 1876
+SHEET D:\Programacao\BrassSouls\.boss\renders\hera-geral.png 2950 1064
+RENDER ALL DONE
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

@@ -1,0 +1,1261 @@
+import hashlib
+import bpy, bmesh, math, random, os, sys
+import numpy as np
+from mathutils import Vector, Matrix, Euler
+
+random.seed(7)
+OUT = sys.argv[sys.argv.index("--") + 1]
+BLEND_DIR = os.path.join(OUT, "Fonte~")
+os.makedirs(BLEND_DIR, exist_ok=True)
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+scene = bpy.context.scene
+
+# ---------------------------------------------------------------- materiais
+MATS = {}
+def mat(name, color, rough=0.8, metal=0.0, emit=None, strength=0.0):
+    m = bpy.data.materials.new("M_Vil_" + name)
+    m.use_nodes = True
+    b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+    b.inputs["Base Color"].default_value = (*color, 1)
+    b.inputs["Roughness"].default_value = rough
+    b.inputs["Metallic"].default_value = metal
+    if emit:
+        b.inputs["Emission Color"].default_value = (*emit, 1)
+        b.inputs["Emission Strength"].default_value = strength
+    m.diffuse_color = (*color, 1)
+    MATS[name] = m
+    return m
+
+mat("Pedra", (0.62, 0.56, 0.46))
+mat("PedraEscura", (0.42, 0.40, 0.37))
+mat("Reboco", (0.86, 0.78, 0.60))
+mat("Madeira", (0.30, 0.18, 0.09))
+mat("MadeiraClara", (0.55, 0.35, 0.17))
+mat("Telhado", (0.20, 0.30, 0.46), rough=0.6)
+mat("Musgo", (0.33, 0.52, 0.17))
+mat("Janela", (1.0, 0.72, 0.25), emit=(1.0, 0.65, 0.2), strength=1.2)
+mat("Porta", (0.12, 0.48, 0.48), rough=0.6)
+mat("PortaEscura", (0.09, 0.38, 0.39), rough=0.65)
+mat("Latao", (0.85, 0.60, 0.25), rough=0.3, metal=1.0)
+mat("Cobre", (0.78, 0.42, 0.22), rough=0.35, metal=1.0)
+mat("Cristal", (0.35, 0.75, 1.0), rough=0.1, emit=(0.3, 0.7, 1.0), strength=1.5)
+mat("Domo", (0.10, 0.45, 0.42), rough=0.25, metal=0.4)
+mat("Lona", (0.92, 0.87, 0.74))
+mat("Folha", (0.28, 0.55, 0.18))
+mat("Folha2", (0.48, 0.70, 0.22))
+mat("Tronco", (0.33, 0.22, 0.13))
+mat("FlorAzul", (0.30, 0.45, 0.95), emit=(0.2, 0.3, 0.8), strength=0.3)
+mat("FlorRosa", (0.95, 0.45, 0.65))
+mat("FlorLilas", (0.60, 0.45, 0.90))
+mat("Agua", (0.30, 0.65, 0.90), rough=0.05, emit=(0.2, 0.5, 0.8), strength=0.4)
+mat("Ferro", (0.18, 0.18, 0.20), rough=0.5, metal=0.8)
+mat("Corda", (0.70, 0.58, 0.38))
+mat("Rejunte", (0.33, 0.29, 0.24), rough=0.95)
+mat("RebocoSujo", (0.60, 0.55, 0.45))
+mat("MadeiraQueimada", (0.13, 0.10, 0.08), rough=0.95)
+mat("JanelaApagada", (0.07, 0.08, 0.09), rough=0.3)
+mat("CristalRachado", (0.25, 0.45, 0.55), rough=0.2, emit=(0.2, 0.5, 0.7), strength=0.25)
+mat("Terra", (0.45, 0.36, 0.25), rough=1.0)
+mat("Escuro", (0.04, 0.04, 0.04), rough=1.0)
+
+RUIN = False
+SWAP = {"Reboco": "RebocoSujo", "Janela": "JanelaApagada", "Cristal": "CristalRachado", "Rejunte": "Terra"}
+CUTTERS = []
+HOUSE_FP = []
+VEG = []
+SYN = OUT.replace("\\", "/").split("/Assets/")[0] + "/Assets/Synty/PolygonGeneric/"
+
+SOCK = []  # pontos de encaixe (empties) do modelo atual
+FACE_ROT = {"F": 0.0, "R": 90.0, "B": 180.0, "L": -90.0}
+def socket(kind, loc, rotz_deg=0.0, scale=(1, 1, 1), asset=""):
+    """Empty exportado no FBX: posição/rotação/escala de um asset do projeto (local -Y = para fora da parede)."""
+    o = bpy.data.objects.new("Socket_%s_%02d" % (kind, len([x for x in SOCK if x["kind"] == kind]) + 1), None)
+    o.empty_display_type = "ARROWS"; o.empty_display_size = 0.4
+    o.location = loc; o.rotation_euler = (0, 0, math.radians(rotz_deg)); o.scale = scale
+    o["kind"] = kind; o["asset"] = asset
+    bpy.context.collection.objects.link(o)
+    SOCK.append(o)
+    return o
+
+# ---------------------------------------------------------------- helpers
+CUR = []  # objetos do modelo atual
+
+def _finish(o, m, rot):
+    if rot:
+        o.rotation_euler = Euler(rot)
+    if m:
+        if RUIN:
+            m = SWAP.get(m, m)
+            if m == "Madeira" and random.random() < 0.35:
+                m = "MadeiraQueimada"
+        o.data.materials.append(MATS[m])
+    CUR.append(o)
+    return o
+
+def box(size, loc, m, rot=None, bevel=0.0):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=loc)
+    o = bpy.context.active_object
+    o.data.transform(Matrix.Diagonal((*size, 1)))
+    if bevel > 0:
+        md = o.modifiers.new("b", "BEVEL"); md.width = bevel; md.segments = 1
+    return _finish(o, m, rot)
+
+def cyl(r, depth, loc, m, rot=None, verts=12, r2=None):
+    if r2 is None:
+        bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=depth, location=loc, vertices=verts)
+    else:
+        bpy.ops.mesh.primitive_cone_add(radius1=r, radius2=r2, depth=depth, location=loc, vertices=verts)
+    return _finish(bpy.context.active_object, m, rot)
+
+def sphere(r, loc, m, sub=1, scale=(1, 1, 1), jitter=0.0):
+    bpy.ops.mesh.primitive_ico_sphere_add(radius=r, subdivisions=sub, location=loc)
+    o = bpy.context.active_object
+    if jitter:
+        for v in o.data.vertices:
+            v.co += Vector([random.uniform(-jitter, jitter) for _ in range(3)])
+    o.data.transform(Matrix.Diagonal((*scale, 1)))
+    return _finish(o, m, None)
+
+def torus(R, r, loc, m, rot=None, seg=16):
+    bpy.ops.mesh.primitive_torus_add(major_radius=R, minor_radius=r, location=loc,
+                                     major_segments=seg, minor_segments=6)
+    return _finish(bpy.context.active_object, m, rot)
+
+def mesh_obj(name, verts, faces, m):
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(verts, [], faces)
+    bm = bmesh.new(); bm.from_mesh(me)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me); bm.free()
+    me.update()
+    o = bpy.data.objects.new(name, me)
+    bpy.context.collection.objects.link(o)
+    return _finish(o, m, None)
+
+def prism(profile, y0, y1, m):
+    """Extruda um perfil 2D (x,z) no eixo Y."""
+    n = len(profile)
+    v = [(x, y0, z) for x, z in profile] + [(x, y1, z) for x, z in profile]
+    f = [list(range(n))[::-1], list(range(n, 2 * n))]
+    for i in range(n):
+        j = (i + 1) % n
+        f.append([i, j, n + j, n + i])
+    return mesh_obj("prism", v, f, m)
+
+# ---- telhado de duas águas (cumeeira no eixo Y)
+def gable_roof(w, d, z0, h, oh=0.35, t=0.18, cx=0, cy=0, moss=True):
+    a = math.atan2(h, w / 2)
+    run = w / 2 + oh
+    rise = run * math.tan(a)
+    L = run / math.cos(a)
+    for s in (1, -1):
+        box((L, d + 2 * oh, t),
+            (cx + s * run / 2, cy, z0 + h - rise / 2 + t / 2 / math.cos(a)),
+            "Telhado", rot=(0, s * a, 0))
+        if RUIN:
+            nb = int((d + 2 * oh) / 0.6)
+            for i in range(nb + 1):
+                yy = cy - (d / 2 + oh) + i * (d + 2 * oh) / nb
+                if random.random() < 0.2: continue
+                frac = random.choice([1, 1, 1, 0.6, 0.4])
+                k = frac / 2
+                o = box((L * frac, 0.12, 0.16), (cx + s * run * k, yy, z0 + h - rise * k - 0.12), "MadeiraQueimada", rot=(0, s * a, 0))
+                o["nocut"] = 1
+        # fileiras de telhas (relevo)
+        rows = int(L / 0.45)
+        for i in range(1, rows):
+            k = i / rows
+            box((0.06, d + 2 * oh, 0.05),
+                (cx + s * run * k, cy, z0 + h - rise * k + t / math.cos(a) + 0.01),
+                "Telhado", rot=(0, s * a, 0))
+        if moss:
+            for _ in range(3):
+                k = random.uniform(0.2, 0.8)
+                sphere(random.uniform(0.25, 0.45),
+                       (cx + s * run * k, cy + random.uniform(-d / 2, d / 2) * 0.8,
+                        z0 + h - rise * k + t), "Musgo", sub=1, scale=(1, 1.4, 0.25), jitter=0.05)
+    cyl(0.12, d + 2 * oh + 0.1, (cx, cy, z0 + h + 0.12), "Madeira", rot=(math.pi / 2, 0, 0), verts=8)
+
+# ---- empena triangular
+def gable_wall(w, z0, h, y0, y1, cx=0, m="Reboco"):
+    prism([(cx - w / 2, z0), (cx + w / 2, z0), (cx, z0 + h)], y0, y1, m)
+
+# ---- janela numa face (face: 'F' frente -Y, 'B', 'R' +X, 'L' -X)
+def face_pt(face, hw, hd, u, z, e, cx=0, cy=0):
+    if face == "F": return (cx + u, cy - hd - e, z)
+    if face == "B": return (cx - u, cy + hd + e, z)
+    if face == "R": return (cx + hw + e, cy + u, z)
+    return (cx - hw - e, cy - u, z)
+
+def face_size(face, along, thick, height):
+    return (along, thick, height) if face in "FB" else (thick, along, height)
+
+def window(face, hw, hd, u, z, w=0.8, h=1.1, arched=True, flowers=False, cx=0, cy=0):
+    rot_cyl = (math.pi / 2, 0, 0) if face in "FB" else (math.pi / 2, 0, math.pi / 2)
+    box(face_size(face, w + 0.22, 0.12, h + 0.22), face_pt(face, hw, hd, u, z, 0.02, cx, cy), "Madeira")
+    box(face_size(face, w, 0.1, h), face_pt(face, hw, hd, u, z, 0.06, cx, cy), "Janela")
+    if arched:
+        cyl(w / 2 + 0.11, 0.11, face_pt(face, hw, hd, u, z + h / 2, 0.015, cx, cy), "Madeira", rot=rot_cyl, verts=12)
+        cyl(w / 2, 0.09, face_pt(face, hw, hd, u, z + h / 2, 0.055, cx, cy), "Janela", rot=rot_cyl, verts=12)
+    # caixilhos
+    box(face_size(face, 0.06, 0.14, h + (w / 2 if arched else 0)), face_pt(face, hw, hd, u, z + (w / 4 if arched else 0), 0.08, cx, cy), "Madeira")
+    box(face_size(face, w, 0.14, 0.06), face_pt(face, hw, hd, u, z, 0.08, cx, cy), "Madeira")
+    # peitoril
+    box(face_size(face, w + 0.35, 0.25, 0.08), face_pt(face, hw, hd, u, z - h / 2 - 0.12, 0.1, cx, cy), "Pedra")
+    if RUIN and random.random() < 0.4:
+        for sg in (1, -1):
+            o = box(face_size(face, w + 0.3, 0.05, 0.14), face_pt(face, hw, hd, u, z, 0.17, cx, cy), "MadeiraClara")
+            o.rotation_euler = (0, sg * 0.6, 0) if face in "FB" else (sg * 0.6, 0, 0)
+            o["nocut"] = 1
+    if flowers:
+        flower_box(face, hw, hd, u, z - h / 2 - 0.35, w + 0.4, cx, cy)
+
+ATLAS = []
+def _atlas():
+    if not ATLAS:
+        im = bpy.data.images.load(SYN + "Textures/Alts/Generic_01_A.png"); im.scale(512, 512)
+        px = np.empty(512 * 512 * 4, np.float32); im.pixels.foreach_get(px)
+        ATLAS.append(px.reshape(512, 512, 4)); bpy.data.images.remove(im)
+    return ATLAS[0]
+
+VCACHE = {}
+def veg_src(asset, anchor):
+    """Importa o modelo da Synty uma vez; classifica cada face pela cor do atlas (0 folha, 1 flor, 2 caule)."""
+    key = (asset, anchor)
+    if key in VCACHE: return VCACHE[key]
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.fbx(filepath=SYN + "Models/SM_Gen_Env_%s.fbx" % asset)
+    new = list(set(bpy.data.objects) - before)
+    src = next(x for x in new if x.type == "MESH")
+    bpy.context.view_layer.update()
+    me = src.data.copy(); me.name = "SRC_" + asset
+    me.transform(src.matrix_world)
+    A = _atlas(); uv = me.uv_layers.active.data
+    cls = []
+    for p in me.polygons:
+        u = sum(uv[i].uv.x for i in p.loop_indices) / p.loop_total
+        v = sum(uv[i].uv.y for i in p.loop_indices) / p.loop_total
+        r, g, b = A[min(511, max(0, int(v * 512))), min(511, max(0, int(u * 512))), :3]
+        if g >= r * 0.95 and g > b * 1.1: cls.append(0)
+        elif r >= g >= b and r - b < 0.25: cls.append(2)
+        else: cls.append(1)
+    co = [vv.co for vv in me.vertices]
+    mn = Vector([min(c[i] for c in co) for i in range(3)]); mx = Vector([max(c[i] for c in co) for i in range(3)])
+    z = mn.z if anchor == "base" else (mx.z if anchor == "top" else (mn.z + mx.z) / 2)
+    me.transform(Matrix.Translation(-Vector(((mn.x + mx.x) / 2, (mn.y + mx.y) / 2, z))))
+    for x in new: bpy.data.objects.remove(x)
+    VCACHE[key] = (me, cls)
+    return VCACHE[key]
+
+def veg(asset, loc, rotz=0.0, scale=(1, 1, 1), anchor="base", leaf=None, flower=None):
+    me, cls = veg_src(asset, anchor)
+    m2 = me.copy(); m2.materials.clear()
+    for mm in (leaf or random.choice(["Folha", "Folha2", "Folha", "Musgo"]),
+               flower or random.choice(["FlorAzul", "FlorRosa", "FlorLilas"]), "Tronco"):
+        m2.materials.append(MATS[mm])
+    m2.polygons.foreach_set("material_index", cls)
+    o = bpy.data.objects.new("veg_" + asset, m2); bpy.context.collection.objects.link(o)
+    if isinstance(scale, (int, float)): scale = (scale, scale, scale)
+    o.matrix_world = Matrix.Translation(loc) @ Matrix.Rotation(math.radians(rotz), 4, "Z") @ Matrix.Diagonal((*scale, 1))
+    VEG.append(o)
+    return o
+
+def flower_box(face, hw, hd, u, z, w, cx=0, cy=0):
+    box(face_size(face, w, 0.35, 0.28), face_pt(face, hw, hd, u, z, 0.2, cx, cy), "MadeiraClara")
+    box(face_size(face, w - 0.08, 0.27, 0.04), face_pt(face, hw, hd, u, z + 0.13, 0.2, cx, cy), "Rejunte")
+    n = max(2, int(w / 0.3)); fl = random.choice(["FlorAzul", "FlorAzul", "FlorRosa", "FlorLilas"])
+    for i in range(n):
+        uu = u - w / 2 + (i + 0.5) * w / n
+        veg(random.choice(["Flowers_02", "Flowers_03"]), face_pt(face, hw, hd, uu, z + 0.14, 0.2, cx, cy),
+            FACE_ROT[face] + random.uniform(0, 360), random.uniform(0.45, 0.6), leaf="Folha2",
+            flower=fl if random.random() < 0.7 else None)
+
+def ivy(face, hw, hd, u, z0, z1, cx=0, cy=0):
+    """Hera subindo pela parede: folhagens da Synty achatadas contra a parede (como a versão anterior)."""
+    z = z0
+    while z < z1:
+        if random.random() < 0.5:
+            a, sc = "Shrub_01", random.uniform(0.8, 1.05)
+        else:
+            a, sc = "Bush_Part_04", random.uniform(0.42, 0.55)
+        veg(a, face_pt(face, hw, hd, u + random.uniform(-0.22, 0.22), z, 0.06, cx, cy),
+            FACE_ROT[face] + random.uniform(-25, 25), (sc, sc * 0.45, sc), anchor="center")
+        z += 0.3
+
+def base_plants(face, hw, hd, span, cx, cy, prob):
+    for u in (-span + 0.45, span - 0.45):
+        if random.random() < prob:
+            a = random.choice(["Bush_Part_01", "Bush_Part_03", "Fern_01"])
+            sc = random.uniform(0.6, 0.8) if a == "Fern_01" else random.uniform(0.42, 0.58)
+            veg(a, face_pt(face, hw, hd, u, 0, 0.35, cx, cy), FACE_ROT[face] + random.uniform(-40, 40), sc)
+
+# ---- dano (ruína): cortadores booleanos + entulho
+def cutter_sphere(loc, r):
+    bpy.ops.mesh.primitive_ico_sphere_add(radius=r, subdivisions=2, location=loc)
+    o = bpy.context.active_object
+    for v in o.data.vertices:
+        v.co *= random.uniform(0.78, 1.12)
+    o.name = "CUTTER"; o.display_type = "WIRE"; o.hide_render = True
+    o["sphere"] = (loc[0], loc[1], loc[2], r)
+    CUTTERS.append(o)
+    return o
+
+def cutter_box(loc, size):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=loc)
+    o = bpy.context.active_object
+    o.data.transform(Matrix.Diagonal((*size, 1)))
+    o.name = "CUTTER"; o.display_type = "WIRE"; o.hide_render = True
+    CUTTERS.append(o)
+    return o
+
+SOLVER = [i.identifier for i in bpy.types.BooleanModifier.bl_rna.properties["solver"].enum_items]
+SOLVER = "EXACT" if "EXACT" in SOLVER else SOLVER[0]
+
+def _bb(o):
+    cs = [o.matrix_world @ Vector(c) for c in o.bound_box]
+    return Vector([min(c[i] for c in cs) for i in range(3)]), Vector([max(c[i] for c in cs) for i in range(3)])
+
+def ground_z(x, y):
+    for (cx, cy, hw, hd, bh) in HOUSE_FP:
+        if abs(x - cx) < hw - 0.35 and abs(y - cy) < hd - 0.35:
+            return bh
+    return 0.0
+
+def rubble(x, y, r, n=None):
+    n = n or int(16 * r)
+    for _ in range(n):
+        a = random.uniform(0, 2 * math.pi); dd = r * math.sqrt(random.random())
+        px, py = x + math.cos(a) * dd, y + math.sin(a) * dd
+        z0 = ground_z(px, py); k = random.random()
+        if k < 0.5:
+            sz = random.uniform(0.15, 0.45)
+            o = box((sz, sz * random.uniform(0.6, 1), sz * random.uniform(0.4, 0.8)), (px, py, z0 + sz * 0.25),
+                    random.choice(["Pedra", "PedraEscura", "Reboco"]), bevel=0.02)
+        elif k < 0.75:
+            o = box((random.uniform(0.7, 1.6), 0.12, 0.08), (px, py, z0 + 0.06), "MadeiraQueimada")
+        else:
+            o = box((0.45, 0.3, 0.04), (px, py, z0 + 0.03), "Telhado")
+        o.rotation_euler = (random.uniform(-0.3, 0.3), random.uniform(-0.3, 0.3), random.uniform(0, math.pi))
+        o["nocut"] = 1
+    # duas vigas caídas encostadas
+    for _ in range(2):
+        a = random.uniform(0, 2 * math.pi)
+        o = box((random.uniform(1.8, 2.6), 0.16, 0.16), (x + math.cos(a) * r * 0.5, y + math.sin(a) * r * 0.5, ground_z(x, y) + 0.5),
+                "MadeiraQueimada", rot=(random.uniform(-0.2, 0.2), random.uniform(0.35, 0.6), random.uniform(0, math.pi)))
+        o["nocut"] = 1
+
+def apply_damage(exclude=()):
+    bpy.context.view_layer.update()
+    cbb = [(c, _bb(c)) for c in CUTTERS]
+    for o in CUR:
+        if o.get("nocut") or o in exclude or o.type != "MESH": continue
+        mn, mx = _bb(o)
+        for c, (cmn, cmx) in cbb:
+            if all(mn[i] <= cmx[i] and mx[i] >= cmn[i] for i in range(3)):
+                md = o.modifiers.new("dano", "BOOLEAN"); md.operation = "DIFFERENCE"; md.object = c
+                try: md.solver = SOLVER
+                except Exception: pass
+    for c in CUTTERS:
+        if "sphere" in c:
+            x, y, z, r = c["sphere"]
+            rubble(x, y, r * 0.95)
+
+def cleanup_cutters():
+    for c in CUTTERS:
+        bpy.data.objects.remove(c)
+    CUTTERS.clear()
+
+def walls_hollow(w, d, z0, z1, m, t, cx, cy):
+    h = z1 - z0; zc = z0 + h / 2
+    for sg in (1, -1):
+        box((w, t, h), (cx, cy + sg * (d / 2 - t / 2), zc), m)
+        box((t, d - 2 * t, h), (cx + sg * (w / 2 - t / 2), cy, zc), m)
+
+# ---- casa enxaimel genérica
+def house(w, d, base_h, wall_h, roof_h, cx=0, cy=0, front_windows=(), side_windows=(),
+          gable_window=True, chimney=None, door=None, timber=True):
+    hw, hd = w / 2, d / 2
+    HOUSE_FP.append((cx, cy, hw, hd, base_h))
+    # base de pedra + pedras salientes
+    if RUIN:
+        walls_hollow(w + 0.1, d + 0.1, 0, base_h, "Pedra", 0.35, cx, cy)
+        box((w - 0.6, d - 0.6, 0.1), (cx, cy, base_h - 0.05), "MadeiraQueimada")
+    else:
+        box((w + 0.1, d + 0.1, base_h), (cx, cy, base_h / 2), "Pedra", bevel=0.03)
+    for _ in range(int(w * d * 0.8)):
+        face = random.choice("FBRL")
+        u = random.uniform(-(hw if face in "FB" else hd) + 0.3, (hw if face in "FB" else hd) - 0.3)
+        z = random.uniform(0.15, base_h - 0.15)
+        box(face_size(face, random.uniform(0.3, 0.6), 0.08, random.uniform(0.18, 0.3)),
+            face_pt(face, hw + 0.05, hd + 0.05, u, z, 0.0, cx, cy), random.choice(["Pedra", "PedraEscura"]))
+    # parede de reboco
+    if RUIN:
+        walls_hollow(w, d, base_h, wall_h, "Reboco", 0.25, cx, cy)
+        gable_wall(w, wall_h, roof_h, cy - hd, cy - hd + 0.25, cx)
+        gable_wall(w, wall_h, roof_h, cy + hd - 0.25, cy + hd, cx)
+    else:
+        box((w, d, wall_h - base_h), (cx, cy, base_h + (wall_h - base_h) / 2), "Reboco")
+        gable_wall(w, wall_h, roof_h, cy - hd, cy + hd, cx)
+    if timber:
+        tz = (base_h, wall_h)
+        for face in "FBRL":
+            span = hw if face in "FB" else hd
+            for u in (-span, span, 0) if face in "RL" else (-span, span):
+                box(face_size(face, 0.18, 0.1, tz[1] - tz[0]), face_pt(face, hw, hd, u, (tz[0] + tz[1]) / 2, 0.03, cx, cy), "Madeira")
+            box(face_size(face, 2 * span + 0.1, 0.12, 0.18), face_pt(face, hw, hd, 0, base_h + 0.05, 0.04, cx, cy), "Madeira")
+            box(face_size(face, 2 * span + 0.1, 0.12, 0.2), face_pt(face, hw, hd, 0, wall_h, 0.04, cx, cy), "Madeira")
+        # madeiramento da empena (frente e fundo)
+        for face in "FB":
+            ang = math.atan2(roof_h, hw)
+            L = math.hypot(hw, roof_h)
+            for s in (1, -1):
+                o = box(face_size(face, L, 0.12, 0.18), face_pt(face, hw, hd, s * hw / 2, wall_h + roof_h / 2, 0.05, cx, cy), "Madeira")
+                o.rotation_euler = (0, s * ang if face == "F" else -s * ang, 0)
+            box(face_size(face, 0.16, 0.12, roof_h * 0.9), face_pt(face, hw, hd, 0, wall_h + roof_h * 0.45, 0.05, cx, cy), "Madeira")
+            for s in (1, -1):
+                o = box(face_size(face, 0.14, 0.11, roof_h * 0.7), face_pt(face, hw, hd, s * hw * 0.45, wall_h + roof_h * 0.3, 0.05, cx, cy), "Madeira")
+                o.rotation_euler = (0, -s * 0.5 if face == "F" else s * 0.5, 0)
+    gable_roof(w, d, wall_h, roof_h, cx=cx, cy=cy)
+    for (u, z, fl) in front_windows:
+        window("F", hw, hd, u, z, flowers=fl, cx=cx, cy=cy)
+    for (face, u, z) in side_windows:
+        window(face, hw, hd, u, z, cx=cx, cy=cy)
+    if gable_window:
+        window("F", hw, hd, 0, wall_h + roof_h * 0.35, w=0.6, h=0.7, cx=cx, cy=cy)
+    if chimney:
+        x, y, hgt = chimney
+        box((0.8, 0.8, hgt), (cx + x, cy + y, wall_h + hgt / 2), "Pedra", bevel=0.03)
+        box((0.95, 0.95, 0.15), (cx + x, cy + y, wall_h + hgt), "PedraEscura")
+        cyl(0.22, 0.45, (cx + x, cy + y, wall_h + hgt + 0.3), "Latao", verts=10)
+        cyl(0.3, 0.08, (cx + x, cy + y, wall_h + hgt + 0.52), "Latao", verts=10)
+    if door:
+        u, dw, dh = door
+        door_at("F", hw, hd, u, dw, dh, cx, cy)
+    for face in "FRL":
+        base_plants(face, hw, hd, hw if face in "FB" else hd, cx, cy, 0.85 if RUIN else 0.4)
+    if RUIN:
+        for face in random.sample("FBRL", 2):
+            span = hw if face in "FB" else hd
+            veg(random.choice(["Vines_04", "Vines_05"]), face_pt(face, hw, hd, random.uniform(-span + 0.6, span - 0.6), wall_h, 0.12, cx, cy),
+                FACE_ROT[face], random.uniform(0.8, 1.0), anchor="top")
+
+def door_at(face, hw, hd, u, dw, dh, cx=0, cy=0):
+    rot_cyl = (math.pi / 2, 0, 0) if face in "FB" else (math.pi / 2, 0, math.pi / 2)
+    zc = (dh - dw / 2) / 2 + 0.25
+    if RUIN:
+        box(face_size(face, dw + 0.4, 0.16, dh - dw / 2 + 0.05), face_pt(face, hw, hd, u, zc, 0.02, cx, cy), "PedraEscura")
+        cyl(dw / 2 + 0.2, 0.15, face_pt(face, hw, hd, u, dh - dw / 2 + 0.25, 0.015, cx, cy), "PedraEscura", rot=rot_cyl, verts=16)
+        cutter_box(face_pt(face, hw, hd, u, zc + 0.05, -0.1, cx, cy), face_size(face, dw, 1.0, dh - dw / 2 + 0.35))
+        o = box(face_size(face, dw, 0.08, dh - 0.3), face_pt(face, hw, hd, u + 0.25, 0.32, 0.95, cx, cy), "Porta")
+        o.rotation_euler = (-1.4, 0, 0.35) if face in "FB" else (0, 1.4, 0.35)
+        o["nocut"] = 1
+        box(face_size(face, dw + 0.8, 0.5, 0.12), face_pt(face, hw, hd, u, 0.06, 0.25, cx, cy), "Pedra")
+        return
+    n0 = len(CUR)
+    R = dw / 2; zb = 0.25; rect = dh - R; zt = zb + rect
+    # vão escuro atrás das tábuas
+    box((dw + 0.04, 0.04, rect + R), (0, 0.0, zb + (rect + R) / 2), "Escuro")
+    # tábuas verticais acompanhando o arco
+    NP = 5; pw = dw / NP
+    for i in range(NP):
+        xc = -R + (i + 0.5) * pw
+        top = zt + math.sqrt(max(R * R - xc * xc, 0.0)) * 0.98
+        box((pw - 0.02, 0.08, top - zb), (xc, -0.03, zb + (top - zb) / 2), "Porta" if i % 2 == 0 else "PortaEscura")
+    # faixas de ferro rebitadas + dobradiças
+    for zz in (zb + 0.45, zt - 0.12):
+        box((dw - 0.06, 0.03, 0.09), (0, -0.085, zz), "Ferro")
+        for i in range(NP):
+            sphere(0.022, (-R + (i + 0.5) * pw, -0.105, zz), "Latao", sub=1)
+        box((0.22, 0.03, 0.05), (-R + 0.09, -0.09, zz + 0.07), "Ferro")
+        sphere(0.03, (-R + 0.2, -0.1, zz + 0.1), "Ferro", sub=1)
+    # argola de latão
+    cyl(0.055, 0.03, (R * 0.5, -0.09, zb + rect * 0.55), "Ferro", rot=(math.pi / 2, 0, 0), verts=8)
+    torus(0.075, 0.016, (R * 0.5, -0.11, zb + rect * 0.55 - 0.08), "Latao", rot=(math.pi / 2, 0, 0), seg=12)
+    # ombreiras de pedra intercaladas
+    for s_ in (-1, 1):
+        z = zb - 0.05; k = 0
+        while z < zt - 0.05:
+            hgt = min(0.42 if k % 2 == 0 else 0.32, zt - z)
+            wdt = 0.36 if k % 2 == 0 else 0.26
+            box((wdt, 0.22, hgt - 0.02), (s_ * (R + wdt / 2), -0.04, z + hgt / 2), "PedraEscura" if k % 2 == 0 else "Pedra", bevel=0.02)
+            z += hgt; k += 1
+    # aduelas do arco + chave
+    NV = 9
+    for i in range(NV):
+        a = math.pi - (i + 0.5) * math.pi / NV
+        rr = R + 0.15
+        o = box((0.3 if i != NV // 2 else 0.38, 0.22 if i != NV // 2 else 0.26, R * math.pi / NV + 0.03), (math.cos(a) * rr, -0.04, zt + math.sin(a) * rr), "PedraEscura" if i % 2 else "Pedra", bevel=0.02)
+        o.rotation_euler = (0, -(a - math.pi / 2) + math.pi / 2, 0)
+    # degraus
+    box((dw + 0.8, 0.5, 0.12), (0, -0.25, 0.06), "Pedra", bevel=0.02)
+    box((dw + 0.5, 0.3, 0.12), (0, -0.12, 0.18), "Pedra", bevel=0.02)
+    bpy.context.view_layer.update()
+    base = Vector(face_pt(face, hw, hd, u, 0, 0, cx, cy))
+    M = Matrix.Translation(base) @ Matrix.Rotation(math.radians(FACE_ROT[face]), 4, "Z")
+    for o in CUR[n0:]:
+        o.matrix_world = M @ o.matrix_world
+
+def lantern_wall(face, hw, hd, u, z, cx=0, cy=0):
+    box(face_size(face, 0.05, 0.4, 0.05), face_pt(face, hw, hd, u, z + 0.3, 0.2, cx, cy), "Ferro")
+    box(face_size(face, 0.22, 0.22, 0.32), face_pt(face, hw, hd, u, z, 0.38, cx, cy), "Janela")
+    cyl(0.17, 0.12, face_pt(face, hw, hd, u, z + 0.22, 0.38, cx, cy), "Latao", verts=4, r2=0.02)
+
+def gear(loc, r, m="Latao", rot=(math.pi / 2, 0, 0), teeth=10, thick=0.1):
+    """Engrenagem decorativa (anel + dentes + raios) centrada em loc, plano XZ por padrão."""
+    objs = []
+    objs.append(torus(r, r * 0.12, loc, m, rot=rot, seg=20))
+    objs.append(cyl(r * 0.25, thick * 1.3, loc, m, rot=rot, verts=10))
+    for i in range(teeth):
+        a = 2 * math.pi * i / teeth
+        o = box((r * 0.22, thick, r * 0.22), (0, 0, 0), m)
+        o["_m"] = (math.cos(a) * r * 1.12, math.sin(a) * r * 1.12, -a)
+        objs.append(o)
+    for i in range(6):
+        a = 2 * math.pi * i / 6
+        o = box((r * 0.9, thick * 0.8, r * 0.08), (0, 0, 0), m)
+        o["_m"] = (math.cos(a) * r * 0.5, math.sin(a) * r * 0.5, -a)
+        objs.append(o)
+    # orientar os dentes/raios conforme rot
+    R = Euler(rot).to_matrix().to_4x4() @ Euler((-math.pi / 2, 0, 0)).to_matrix().to_4x4()
+    for o in objs[2:]:
+        x, z, ay = o["_m"]; del o["_m"]
+        o.rotation_euler = (0, 0, 0)
+        o.matrix_world = Matrix.Translation(loc) @ R @ Matrix.Translation((x, 0, z)) @ Euler((0, ay, 0)).to_matrix().to_4x4()
+    return objs
+
+def crystal_tank(loc, h=1.6, r=0.38):
+    x, y, z = loc
+    cyl(r + 0.1, 0.25, (x, y, z + 0.125), "Latao", verts=12)
+    cyl(r + 0.05, 0.1, (x, y, z + 0.3), "Cobre", verts=12)
+    cyl(r, h, (x, y, z + 0.3 + h / 2), "Cristal", verts=12)
+    for i in range(4):
+        a = i * math.pi / 2 + math.pi / 4
+        cyl(0.04, h, (x + math.cos(a) * (r + 0.03), y + math.sin(a) * (r + 0.03), z + 0.3 + h / 2), "Latao", verts=6)
+    cyl(r + 0.08, 0.15, (x, y, z + 0.3 + h + 0.07), "Latao", verts=12)
+    cyl(r + 0.08, 0.35, (x, y, z + 0.3 + h + 0.3), "Latao", verts=12, r2=0.12)
+    cyl(0.06, 0.3, (x, y, z + 0.3 + h + 0.6), "Latao", verts=8)
+    sphere(0.09, (x, y, z + 0.3 + h + 0.8), "Latao", sub=1)
+
+def pipe(points, r=0.12, m="Cobre"):
+    """Cano de cobre por segmentos retos com juntas esféricas."""
+    for a, b in zip(points, points[1:]):
+        a, b = Vector(a), Vector(b)
+        v = b - a
+        o = cyl(r, v.length, (a + b) / 2, m, verts=10)
+        o.rotation_euler = v.to_track_quat("Z", "Y").to_euler()
+    for p in points:
+        sphere(r * 1.35, p, "Latao", sub=1)
+
+# ---------------------------------------------------------------- empacotar modelo
+MODELS = []
+EXPORT_SUB = {}
+def _join(objs, name):
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in objs:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = objs[0]
+    bpy.ops.object.join()
+    j = bpy.context.active_object
+    j.name = j.data.name = name
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    bpy.ops.object.origin_set(type="ORIGIN_CURSOR")
+    return j
+
+def finish_model(name, moving=None, pivot=None, sub=""):
+    """Junta as peças estáticas em um mesh; 'moving' (lista) vira filho separado (ex.: pás/roda);
+    peças de água viram o filho _Agua (para trocar pelo material do Stylized Water 3); sockets viram filhos."""
+    global CUR, SOCK
+    print("RANDSTATE", "SM_" + name, hashlib.sha1(repr(random.getstate()).encode()).hexdigest()[:12])
+    moving = moving or []
+    for o in CUR:
+        for md in list(o.modifiers):
+            bpy.context.view_layer.objects.active = o
+            bpy.ops.object.modifier_apply(modifier=md.name)
+    water = [o for o in CUR if o not in moving and o.data.materials and o.data.materials[0].name == "M_Vil_Agua"]
+    static = [o for o in CUR if o not in moving and o not in water]
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in static:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = static[0]
+    for o in static:
+        for md in list(o.modifiers):
+            bpy.context.view_layer.objects.active = o
+            bpy.ops.object.modifier_apply(modifier=md.name)
+    bpy.context.view_layer.objects.active = static[0]
+    bpy.ops.object.join()
+    root = bpy.context.active_object
+    root.name = root.data.name = "SM_" + name
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    bpy.ops.object.origin_set(type="ORIGIN_CURSOR")  # cursor em 0,0,0 => base no chão
+    if moving:
+        bpy.ops.object.select_all(action="DESELECT")
+        for o in moving:
+            o.select_set(True)
+        bpy.context.view_layer.objects.active = moving[0]
+        bpy.ops.object.join()
+        mv = bpy.context.active_object
+        mv.name = mv.data.name = "SM_" + name + "_Giratorio"
+        bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+        scene.cursor.location = pivot
+        bpy.ops.object.origin_set(type="ORIGIN_CURSOR")
+        scene.cursor.location = (0, 0, 0)
+        mv.parent = root
+        mv.matrix_parent_inverse = root.matrix_world.inverted()
+    for o in [root] + list(root.children):
+        bpy.context.view_layer.objects.active = o
+        bpy.ops.object.select_all(action="DESELECT"); o.select_set(True)
+        bpy.ops.object.shade_flat() if hasattr(bpy.ops.object, "shade_flat") else None
+    if water:
+        w = _join(water, "SM_" + name + "_Agua")
+        w.parent = root
+    if VEG:
+        vg = _join(list(VEG), "SM_" + name + "_Vegetacao")
+        vg.parent = root
+        VEG.clear()
+    HOUSE_FP.clear()
+    for so in SOCK:
+        so.parent = root
+    MODELS.append(root)
+    EXPORT_SUB[root.name] = sub
+    CUR = []
+    SOCK = []
+    return root
+
+# ================================================================= MODELOS
+def build_casa_pequena(ruin):
+    global RUIN
+    RUIN = ruin
+    house(5, 6, 1.2, 3.4, 2.4,
+          front_windows=[(-1.3, 1.9, True), (1.3, 1.9, False)],
+          side_windows=[("R", -1.2, 2.1), ("R", 1.2, 2.1), ("L", 0, 2.1)],
+          chimney=(1.4, 1.6, 2.6), door=None)
+    door_at("L", 2.5, 3, 1.5, 1.0, 2.2)
+    if not ruin:
+        ivy("F", 2.5, 3, 2.35, 0.3, 3.2)
+    else:
+        ivy("F", 2.5, 3, -2.3, 0.3, 3.2)
+        ivy("B", 2.5, 3, 0.8, 0.3, 3.0)
+        ivy("L", 2.5, 3, -2.4, 0.3, 2.9)
+        cutter_sphere((1.6, 0.4, 5.0), 1.5)
+        cutter_sphere((2.6, -3.0, 2.6), 1.3)
+        cutter_sphere((1.4, 1.6, 6.6), 0.8)
+        cutter_sphere((-1.7, -3.3, 4.1), 1.25)
+        apply_damage()
+    finish_model("Casa_Pequena" + ("_Destruida" if ruin else ""))
+    cleanup_cutters(); RUIN = False
+
+def build_casa_grande(ruin):
+    global RUIN
+    RUIN = ruin
+    house(6.5, 7, 1.4, 5.2, 3.2,
+          front_windows=[(-2.0, 4.1, True), (2.0, 4.1, True)],
+          side_windows=[("R", -2, 2.2), ("R", 1.5, 2.2), ("R", -2, 4.2), ("R", 1.5, 4.2), ("L", 0, 4.2), ("L", -2, 2.2)],
+          chimney=(-1.8, 2.0, 3.6), door=(0, 1.3, 2.7))
+    lantern_wall("F", 3.25, 3.5, 1.2, 2.4)
+    ivy("F", 3.25, 3.5, -1.0, 0.2, 4.6)
+    ivy("F", 3.25, 3.5, -3.1, 0.2, 2.8 if ruin else 3.5)
+    # ala lateral baixa (esquerda) com a frente recuada
+    house(4.0, 5.0, 1.2, 3.2, 2.2, cx=-5.0, cy=0.6,
+          front_windows=[(-0.9, 1.8, True), (0.9, 1.8, False)],
+          side_windows=[("L", 0, 1.9)], chimney=(-1.0, 1.0, 2.4))
+    # lucarna (dormer) virada para o lado, saindo da água do telhado
+    n0 = len(CUR)
+    box((1.4, 2.4, 1.5), (0, 0, 6.75), "Reboco")
+    gable_wall(1.4, 7.5, 0.7, -1.2, 1.2)
+    gable_roof(1.4, 2.4, 7.5, 0.7, oh=0.15, t=0.12, moss=False)
+    window("F", 0.7, 1.2, 0, 6.85, w=0.55, h=0.5, arched=False)
+    for u in (-0.7, 0.7):
+        box((0.12, 0.1, 1.2), (u, -1.23, 6.9), "Madeira")
+    box((1.5, 0.12, 0.14), (0, -1.24, 7.5), "Madeira")
+    bpy.context.view_layer.update()
+    M = Matrix.Translation((1.2, -1.2, 0)) @ Matrix.Rotation(math.radians(90), 4, "Z")
+    for o in CUR[n0:]:
+        o.matrix_world = M @ o.matrix_world
+    if ruin:
+        ivy("R", 3.25, 3.5, -2.8, 0.2, 4.0)
+        ivy("B", 3.25, 3.5, 1.0, 0.2, 4.4)
+        cutter_sphere((1.8, 1.8, 6.6), 1.6)
+        cutter_sphere((-5.6, 1.5, 4.0), 1.2)
+        cutter_sphere((-3.25, -3.5, 4.4), 1.1)
+        cutter_sphere((2.3, -3.6, 6.4), 1.3)
+        apply_damage()
+    finish_model("Casa_Grande" + ("_Destruida" if ruin else ""))
+    cleanup_cutters(); RUIN = False
+
+def build_casa_roda(ruin):
+    global RUIN
+    RUIN = ruin
+    house(6, 6, 1.6, 3.6, 2.8,
+          front_windows=[(-1.4, 2.2, True), (1.4, 2.2, True)],
+          side_windows=[("R", 0, 2.3)], chimney=(1.6, 1.2, 2.8), gable_window=False)
+    flower_box("F", 3, 3, 0, 1.15, 4.2)
+    gear((0, -3.12, 3.6 + 1.0), 0.55)
+    door_at("R", 3, 3, 1.6, 1.0, 2.2)
+    crystal_tank((-3.6, -2.0, 2.4), h=1.6)
+    box((1.3, 1.3, 2.4), (-3.6, -2.0, 1.2), "Pedra", bevel=0.04)
+    pipe([(-3.6, -2.0, 5.3), (-3.6, -2.0, 5.8), (-2.2, -2.0, 5.8), (-2.2, -2.0, 4.3)])
+    pipe([(-3.15, -2.0, 2.0), (-3.15, -3.4, 2.0), (-3.15, -3.4, 0.2)])
+    WX, WY, WZ, WR = -4.8, 0.9, 2.2, 2.0
+    # calha de madeira sobre a roda + cascata
+    box((0.8, 5.8, 0.3), (WX, 1.1, 4.55), "MadeiraClara")
+    for yy in (3.8, -1.6):
+        box((0.2, 0.2, 4.5), (WX + 0.45, yy, 2.25), "Madeira")
+    if not ruin:
+        box((0.6, 5.8, 0.06), (WX, 1.1, 4.68), "Agua")
+        box((0.6, 0.12, 3.9), (WX, -1.85, 2.6), "Agua")
+        socket("Cascata", (WX, -1.85, 4.6), 0, (0.6 / 5.0, 1, 4.0 / 20.0), asset="Waterfall_5x20")
+    # canal de pedra
+    box((2.8, 5.6, 0.6), (WX, WY, 0.3), "Pedra", bevel=0.04)
+    box((2.2, 5.0, 0.1), (WX, WY, 0.62 if not ruin else 0.45), "Agua")
+    cyl(0.18, 2.4, (-4.2, WY, WZ), "Ferro", rot=(0, math.pi / 2, 0), verts=10)
+    wheel = []
+    for side in (-0.35, 0.35):
+        wheel.append(torus(WR, 0.1, (WX + side, WY, WZ), "MadeiraClara", rot=(0, math.pi / 2, 0), seg=24))
+        wheel.append(torus(WR * 0.45, 0.06, (WX + side, WY, WZ), "Latao", rot=(0, math.pi / 2, 0), seg=16))
+    wheel.append(cyl(0.35, 0.9, (WX, WY, WZ), "Latao", rot=(0, math.pi / 2, 0), verts=12))
+    for i in range(8):
+        a = i * math.pi / 4
+        for side in (-0.35, 0.35):
+            if ruin and random.random() < 0.3: continue
+            o = box((0.08, 0.12, WR * 2), (WX + side, WY, WZ), "MadeiraClara"); o.rotation_euler = (a, 0, 0); wheel.append(o)
+    for i in range(16):
+        a = i * math.pi / 8
+        if ruin and random.random() < 0.4: continue
+        o = box((0.85, 0.08, 0.5), (WX, WY + math.cos(a) * WR, WZ + math.sin(a) * WR), "MadeiraClara")
+        o.rotation_euler = (a, 0, 0); wheel.append(o)
+    if ruin:
+        bpy.context.view_layer.update()
+        P = Vector((WX, WY, WZ))
+        Mt = Matrix.Translation(P) @ Matrix.Rotation(math.radians(9), 4, "Z") @ Matrix.Translation(-P)
+        for o in wheel:
+            o.matrix_world = Mt @ o.matrix_world
+            o["nocut"] = 1
+        ivy("F", 3, 3, -2.5, 1.7, 3.4)
+        ivy("B", 3, 3, 0.0, 0.3, 3.4)
+        cutter_sphere((-1.6, -0.8, 5.4), 1.5)
+        cutter_sphere((3.0, 3.0, 1.8), 1.4)
+        cutter_sphere((1.9, -3.1, 4.9), 1.25)
+        apply_damage(exclude=wheel)
+    finish_model("Casa_Roda_Dagua" + ("_Destruida" if ruin else ""), moving=wheel, pivot=(WX, WY, WZ))
+    cleanup_cutters(); RUIN = False
+
+for _ruin in (False, True):
+    build_casa_pequena(_ruin)
+    build_casa_grande(_ruin)
+    build_casa_roda(_ruin)
+
+# 4) Moinho de vento steampunk
+cyl(2.5, 7.0, (0, 0, 3.5), "Pedra", verts=16, r2=2.1)
+for _ in range(60):
+    a = random.uniform(0, 2 * math.pi); z = random.uniform(0.3, 6.6)
+    rr = 2.5 - 0.4 * z / 7 + 0.02
+    o = box((0.5, 0.1, 0.28), (math.cos(a) * rr, math.sin(a) * rr, z), random.choice(["Pedra", "PedraEscura"]))
+    o.rotation_euler = (0, 0, a + math.pi / 2)
+torus(2.15, 0.15, (0, 0, 7.0), "Latao", seg=24)
+bpy.ops.mesh.primitive_uv_sphere_add(radius=2.15, location=(0, 0, 7.0), segments=16, ring_count=8)
+dome = bpy.context.active_object
+bm = bmesh.new(); bm.from_mesh(dome.data)
+bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < -0.01], context="VERTS")
+bm.to_mesh(dome.data); bm.free()
+dome.data.transform(Matrix.Diagonal((1, 1, 0.75, 1)))
+_finish(dome, "Domo", None)
+for i in range(8):
+    a = i * math.pi / 4
+    pts = [(math.cos(a) * 2.18 * math.cos(t), math.sin(a) * 2.18 * math.cos(t), 7.0 + 0.75 * 2.18 * math.sin(t))
+           for t in [k * math.pi / 2 / 4 for k in range(5)]]
+    for p, q in zip(pts, pts[1:]):
+        p, q = Vector(p), Vector(q); v = q - p
+        o = cyl(0.05, v.length, (p + q) / 2, "Latao", verts=6); o.rotation_euler = v.to_track_quat("Z", "Y").to_euler()
+cyl(0.25, 0.6, (0, 0, 8.9), "Latao", verts=10)
+sphere(0.2, (0, 0, 9.3), "Latao", sub=1)
+cyl(0.05, 0.6, (0, 0, 9.6), "Latao", verts=6)
+# janelas arqueadas e porta
+for (a, z) in [(math.radians(-90), 3.0), (math.radians(-90), 5.4), (math.radians(0), 4.2), (math.radians(180), 4.2)]:
+    rr = 2.5 - 0.4 * z / 7 + 0.05
+    x, y = math.cos(a) * rr, math.sin(a) * rr
+    face = "F" if abs(a + math.pi / 2) < 0.1 else ("R" if abs(a) < 0.1 else "L")
+    window(face, abs(x) if face != "F" else 0, abs(y) if face == "F" else 0, 0, z, w=0.8, h=1.0)
+door_at("F", 0, 2.5, 1.1, 1.0, 2.1)
+gear((1.2, -2.25, 2.6), 0.45, rot=(math.pi / 2, 0, -0.45))
+# casa de máquinas + tanque
+crystal_tank((2.6, 0.9, 0.0), h=2.4, r=0.45)
+pipe([(2.6, 0.9, 3.6), (2.6, 0.9, 4.3), (2.0, 0.9, 4.3)])
+pipe([(-2.0, -1.1, 6.2), (-2.6, -1.1, 6.2), (-2.6, -1.1, 3.0), (-2.75, -1.1, 2.6), (-2.75, -1.1, 0.2)], r=0.13)
+# eixo e pás (giratório)
+cyl(0.22, 1.6, (0, -2.4, 7.6), "Latao", rot=(math.pi / 2, 0, 0), verts=12)
+HUB = (0, -3.3, 7.6)
+sails = []
+sails.append(cyl(0.45, 0.4, HUB, "Latao", rot=(math.pi / 2, 0, 0), verts=12))
+sails.append(sphere(0.3, (HUB[0], HUB[1] - 0.3, HUB[2]), "Latao", sub=1))
+sails += gear((HUB[0], HUB[1] + 0.05, HUB[2]), 0.75)
+for i in range(4):
+    a = i * math.pi / 2 + math.radians(20)
+    def P(r, off=0.0):
+        return Vector((HUB[0] + math.cos(a) * r - math.sin(a) * off, HUB[1] - 0.1, HUB[2] + math.sin(a) * r + math.cos(a) * off))
+    # vara principal
+    p, q = P(0.3), P(5.2); v = q - p
+    o = cyl(0.08, v.length, (p + q) / 2, "Latao", verts=8); o.rotation_euler = v.to_track_quat("Z", "Y").to_euler(); sails.append(o)
+    # lona (quad) + moldura
+    c = [P(1.4, 0.15), P(5.0, 0.15), P(5.0, 1.35), P(1.4, 1.05)]
+    o = mesh_obj("lona", [tuple(x) for x in c], [[0, 1, 2, 3]], "Lona"); sails.append(o)
+    sol = o.modifiers.new("s", "SOLIDIFY"); sol.thickness = 0.04
+    for p, q in zip(c, c[1:] + c[:1]):
+        v = q - p
+        o = cyl(0.04, v.length, (p + q) / 2, "Latao", verts=6); o.rotation_euler = v.to_track_quat("Z", "Y").to_euler(); sails.append(o)
+    for k in (2.6, 3.8):
+        p, q = P(k, 0.15), P(k, 0.15 + 1.2 * (k - 1.4) / 3.6 * 0.25 + 0.9 + (k - 1.4) * 0.08)
+        v = q - p
+        o = cyl(0.03, v.length, (p + q) / 2, "Latao", verts=6); o.rotation_euler = v.to_track_quat("Z", "Y").to_euler(); sails.append(o)
+for o in sails:
+    for md in list(o.modifiers):
+        bpy.context.view_layer.objects.active = o; bpy.ops.object.modifier_apply(modifier=md.name)
+finish_model("Moinho_Vento", moving=sails, pivot=HUB)
+
+# 5) Poço
+cyl(1.1, 0.9, (0, 0, 0.45), "Pedra", verts=16)
+cyl(0.85, 0.92, (0, 0, 0.47), "PedraEscura", verts=16)
+cyl(0.8, 0.05, (0, 0, 0.6), "Agua", verts=16)
+torus(1.05, 0.12, (0, 0, 0.92), "Pedra", seg=16)
+for _ in range(25):
+    a = random.uniform(0, 2 * math.pi); z = random.uniform(0.1, 0.8)
+    o = box((0.35, 0.08, 0.2), (math.cos(a) * 1.1, math.sin(a) * 1.1, z), random.choice(["Pedra", "PedraEscura"]))
+    o.rotation_euler = (0, 0, a + math.pi / 2)
+for s in (1, -1):
+    box((0.18, 0.18, 2.3), (s * 0.95, 0, 0.9 + 1.15), "Madeira")
+gable_roof(1.9, 1.6, 3.0, 0.9, oh=0.25, t=0.1, moss=True)
+cyl(0.08, 2.1, (0, 0, 2.3), "Madeira", rot=(0, math.pi / 2, 0), verts=8)
+cyl(0.16, 0.6, (0, 0, 2.3), "Corda", rot=(0, math.pi / 2, 0), verts=10)
+box((0.06, 0.06, 0.45), (1.15, 0, 2.1), "Ferro")
+box((0.25, 0.06, 0.06), (1.25, 0, 1.9), "Ferro")
+cyl(0.02, 0.9, (0, -0.1, 1.75), "Corda", verts=6)
+cyl(0.22, 0.32, (0, -0.1, 1.15), "MadeiraClara", verts=10, r2=0.26)
+torus(0.25, 0.025, (0, -0.1, 1.25), "Ferro", seg=12)
+torus(0.25, 0.015, (0, -0.1, 1.4), "Ferro", rot=(math.pi / 2, 0, 0), seg=12)
+finish_model("Poco")
+
+# 6) Ponte de pedra em arco
+L, H, R, W = 7.0, 1.9, 2.1, 2.4
+prof = [(-L / 2, 0), (-R, 0)]
+for k in range(1, 12):
+    t = math.pi - k * math.pi / 12
+    prof.append((math.cos(t) * R, math.sin(t) * R * 0.75))
+prof += [(R, 0), (L / 2, 0), (L / 2, H - 0.3)]
+for k in range(1, 8):
+    x = L / 2 - k * L / 8
+    prof.append((x, H - 0.3 + 0.35 * math.cos(x / (L / 2) * math.pi / 2)))
+prof.append((-L / 2, H - 0.3))
+prism(prof, -W / 2, W / 2, "Pedra")
+# parapeitos
+for s in (1, -1):
+    top = []
+    for k in range(9):
+        x = -L / 2 + k * L / 8
+        top.append((x, H - 0.3 + 0.35 * math.cos(x / (L / 2) * math.pi / 2)))
+    p = [(x, z - 0.05) for x, z in top] + [(x, z + 0.55) for x, z in reversed(top)]
+    prism(p, s * W / 2 - (0.3 if s > 0 else 0), s * W / 2 + (0 if s > 0 else 0.3), "PedraEscura")
+# aduelas do arco
+for k in range(13):
+    t = math.pi - k * math.pi / 12
+    o = box((0.28, 0.1, 0.45), (math.cos(t) * (R + 0.2), -W / 2 - 0.03, math.sin(t) * (R + 0.2) * 0.75), "PedraEscura")
+    o.rotation_euler = (0, -(t - math.pi / 2), 0)
+    o2 = box((0.28, 0.1, 0.45), (math.cos(t) * (R + 0.2), W / 2 + 0.03, math.sin(t) * (R + 0.2) * 0.75), "PedraEscura")
+    o2.rotation_euler = (0, -(t - math.pi / 2), 0)
+for _ in range(40):
+    x = random.uniform(-L / 2 + 0.2, L / 2 - 0.2); z = random.uniform(0.1, H - 0.4)
+    if (x / R) ** 2 + (z / (R * 0.75 + 0.5)) ** 2 < 1: continue
+    for s in (1, -1):
+        box((random.uniform(0.3, 0.55), 0.08, 0.22), (x, s * (W / 2 + 0.03), z), random.choice(["Pedra", "PedraEscura"]))
+for x in (-L / 2 + 0.2, L / 2 - 0.2):
+    for s in (1, -1):
+        box((0.6, 0.6, 1.2), (x, s * (W / 2 - 0.1), H + 0.3), "Pedra", bevel=0.03)
+for x, sg in ((-1.4, 1), (1.6, 1), (0.2, -1)):
+    veg("Vines_01", (x, sg * -(W / 2 + 0.12), H + 0.25), 0 if sg > 0 else 180, (0.6, 0.6, 0.6), anchor="top")
+finish_model("Ponte_Pedra")
+
+# 7) Lampião de cristal
+cyl(0.35, 0.2, (0, 0, 0.1), "Pedra", verts=8)
+cyl(0.22, 0.15, (0, 0, 0.27), "Latao", verts=10)
+cyl(0.07, 1.4, (0, 0, 1.05), "Latao", verts=8)
+torus(0.1, 0.03, (0, 0, 0.6), "Latao", seg=10)
+cyl(0.25, 0.25, (0, 0, 1.85), "Latao", verts=10, r2=0.12)
+cyl(0.26, 0.05, (0, 0, 1.98), "Latao", verts=10)
+sphere(0.2, (0, 0, 2.15), "Cristal", sub=1, scale=(1, 1, 1.1))
+cyl(0.2, 0.5, (0, 0, 2.45), "Cristal", verts=8, r2=0.0)
+for i in range(3):
+    a = i * 2 * math.pi / 3
+    o = cyl(0.025, 0.65, (math.cos(a) * 0.22, math.sin(a) * 0.22, 2.25), "Latao", verts=6)
+    o.rotation_euler = (math.sin(a) * -0.25, math.cos(a) * 0.25, 0)
+finish_model("Lampiao_Cristal")
+
+# 8) Cerca de madeira (segmento de 3 m)
+for x in (-1.5, 1.5):
+    box((0.16, 0.16, 1.2), (x, 0, 0.6), "MadeiraClara", bevel=0.02)
+    cyl(0.1, 0.08, (x, 0, 1.24), "MadeiraClara", verts=4, r2=0.0)
+for z in (0.45, 0.9):
+    box((3.2, 0.08, 0.14), (0, 0.1, z), "MadeiraClara", rot=(0, random.uniform(-0.02, 0.02), 0))
+finish_model("Cerca_Madeira")
+
+# 9) Barril
+bpy.ops.mesh.primitive_cylinder_add(radius=0.4, depth=1.0, location=(0, 0, 0.5), vertices=14)
+b = bpy.context.active_object
+bm = bmesh.new(); bm.from_mesh(b.data)
+bmesh.ops.subdivide_edges(bm, edges=[e for e in bm.edges if abs(e.verts[0].co.z - e.verts[1].co.z) > 0.5], cuts=3)
+for v in bm.verts:
+    v.co.x *= 1 + 0.18 * (1 - (v.co.z * 2) ** 2) if abs(v.co.z) < 0.5 else 1
+    v.co.y *= 1 + 0.18 * (1 - (v.co.z * 2) ** 2) if abs(v.co.z) < 0.5 else 1
+bm.to_mesh(b.data); bm.free()
+_finish(b, "MadeiraClara", None)
+for z, rr in ((0.12, 0.45), (0.88, 0.45), (0.35, 0.49), (0.65, 0.49)):
+    torus(rr, 0.03, (0, 0, z), "Latao", seg=14)
+cyl(0.36, 0.02, (0, 0, 1.0), "Madeira", verts=14)
+finish_model("Barril")
+
+# 10) Floreira (flores vêm da Synty pelo socket)
+box((1.2, 0.5, 0.4), (0, 0, 0.2), "MadeiraClara", bevel=0.02)
+box((1.12, 0.42, 0.04), (0, 0, 0.39), "Rejunte")
+for x in (-0.38, 0.0, 0.38):
+    veg(random.choice(["Flowers_02", "Flowers_03"]), (x, 0, 0.41), random.uniform(0, 360), 0.6, leaf="Folha2")
+finish_model("Floreira")
+
+# 12) Pedras
+for i in range(5):
+    sphere(random.uniform(0.35, 0.8), (random.uniform(-1.2, 1.2), random.uniform(-0.8, 0.8), 0.2),
+           random.choice(["Pedra", "PedraEscura"]), sub=1, scale=(1.2, 1, 0.65), jitter=0.12)
+for i in range(3):
+    sphere(0.25, (random.uniform(-1, 1), random.uniform(-0.8, 0.8), 0.25), "Musgo", sub=1, scale=(1.4, 1.2, 0.3), jitter=0.05)
+finish_model("Pedras")
+
+# 13) Tanque de cristal avulso
+crystal_tank((0, 0, 0), h=1.8, r=0.42)
+pipe([(0.45, 0, 1.0), (1.0, 0, 1.0), (1.0, 0, 0.1)], r=0.1)
+finish_model("Tanque_Cristal")
+
+
+# ================================================================= ESTRADA DE PEDRA STEAMPUNK (modular)
+RW = 3.0          # largura total (meio-fio a meio-fio)
+CURB = 0.28       # largura do meio-fio
+
+def tilt_objs(objs, center, rx, ry):
+    bpy.context.view_layer.update()
+    c = Vector(center)
+    Mt = Matrix.Translation(c) @ Euler((rx, ry, 0)).to_matrix().to_4x4() @ Matrix.Translation(-c)
+    for o in objs:
+        o.matrix_world = Mt @ o.matrix_world
+
+def cobble(size, loc, rotz=0.0):
+    """Paralelepípedo; na ruína alguns somem e outros ficam tortos/levantados."""
+    if RUIN and random.random() < 0.18:
+        return None
+    o = box(size, loc, random.choice(["Pedra", "Pedra", "PedraEscura"]), bevel=0.025)
+    o.rotation_euler = (0, 0, rotz)
+    if RUIN and random.random() < 0.3:
+        o.rotation_euler = (random.uniform(-0.25, 0.25), random.uniform(-0.25, 0.25), rotz + random.uniform(-0.3, 0.3))
+        o.location.z += random.uniform(0.0, 0.04)
+    return o
+
+def cobble_field(x0, x1, y0, y1, keep=None, avoid=None, row=0.34, gap=0.035):
+    rows = max(1, round((y1 - y0) / row)); rh = (y1 - y0) / rows
+    for i in range(rows):
+        yc = y0 + (i + 0.5) * rh
+        cuts = [x0]
+        x = x0 + (random.uniform(0.12, 0.3) if i % 2 else random.uniform(0.3, 0.5))
+        while x < x1 - 0.2:
+            cuts.append(x); x += random.uniform(0.28, 0.5)
+        cuts.append(x1)
+        for a, b in zip(cuts, cuts[1:]):
+            xc = (a + b) / 2
+            if keep and random.random() > keep(yc):
+                continue
+            if avoid and avoid(xc, yc):
+                continue
+            hgt = 0.12 + random.uniform(0, 0.025)
+            cobble((b - a - gap, rh - gap, hgt), (xc, yc, hgt / 2))
+
+def seg_box(size_xz, x, z, y0, y1, m, step=0.5, broken=False):
+    """Caixa longa no eixo Y quebrada em segmentos (para poder curvar)."""
+    n = max(1, round((y1 - y0) / step)); L = (y1 - y0) / n
+    for i in range(n):
+        if broken and random.random() < 0.3: continue
+        o = box((size_xz[0], L, size_xz[1]), (x, y0 + (i + 0.5) * L, z), m)
+        if broken and random.random() < 0.5:
+            o.rotation_euler = (random.uniform(-0.15, 0.15), 0, random.uniform(-0.12, 0.12)); o.location.z += 0.02
+
+def curbs(L, y_end=None):
+    y_end = L if y_end is None else y_end
+    for s in (-1, 1):
+        y = 0.0
+        while y < y_end - 0.05:
+            l = min(random.uniform(0.55, 0.85), y_end - y)
+            if y_end - y - l < 0.25: l = y_end - y
+            if not (RUIN and random.random() < 0.15):
+                o = box((CURB, l - 0.03, 0.24), (s * (RW / 2 - CURB / 2), y + l / 2, 0.12), "PedraEscura", bevel=0.03)
+                if RUIN and random.random() < 0.3:
+                    o.rotation_euler = (random.uniform(-0.1, 0.1), random.uniform(-0.2, 0.2), random.uniform(-0.15, 0.15)); o.location.z -= 0.04
+            y += l
+
+def manhole(x, y):
+    cyl(0.42, 0.06, (x, y, 0.1), "PedraEscura", verts=20)
+    if RUIN:
+        cyl(0.34, 0.02, (x, y, 0.135), "Escuro", verts=20)
+        n0 = len(CUR)
+        cyl(0.36, 0.05, (x + 0.38, y + 0.2, 0.2), "Cobre", verts=20)
+        gear((x + 0.38, y + 0.2, 0.23), 0.24, m="Latao", rot=(0, 0, 0), teeth=12, thick=0.03)
+        tilt_objs(CUR[n0:], (x + 0.38, y + 0.2, 0.2), 0.3, -0.25)
+        return
+    cyl(0.36, 0.05, (x, y, 0.13), "Cobre", verts=20)
+    gear((x, y, 0.16), 0.24, m="Latao", rot=(0, 0, 0), teeth=12, thick=0.03)
+    for i in range(8):
+        a = i * math.pi / 4
+        sphere(0.025, (x + math.cos(a) * 0.32, y + math.sin(a) * 0.32, 0.16), "Latao", sub=1)
+
+def grate(x, y):
+    o = box((0.62, 0.42, 0.06), (x, y, 0.1), "Latao")
+    if RUIN:
+        box((0.5, 0.3, 0.02), (x, y, 0.125), "Escuro")
+    for k in range(6):
+        if RUIN and random.random() < 0.5: continue
+        b_ = box((0.06, 0.34, 0.03), (x - 0.25 + k * 0.1, y, 0.14), "Ferro")
+        if RUIN: b_.rotation_euler = (random.uniform(-0.3, 0.3), 0, random.uniform(-0.2, 0.2))
+
+def weeds(x0, x1, y0, y1, n):
+    for _ in range(n):
+        a = random.choice(["Fern_01", "Fern_01", "Bush_Part_03", "Shrub_01"])
+        sc = random.uniform(0.3, 0.45) if a != "Shrub_01" else random.uniform(0.5, 0.7)
+        veg(a, (random.uniform(x0, x1), random.uniform(y0, y1), 0.04), random.uniform(0, 360), sc)
+
+def road_piece(L, copper=True, keep=None, end=None):
+    seg_box((RW, 0.06), 0, 0.03, 0, L, "Rejunte")
+    curbs(L, end)
+    holes = []
+    if copper:
+        holes = [(0.45, L * 0.62, 0.45), ("g", -0.05, L * 0.2)]
+    def avoid(xc, yc):
+        if copper and -0.66 < xc < -0.44:
+            return True
+        for h in holes:
+            if h[0] == "g":
+                if abs(xc - h[1]) < 0.36 and abs(yc - h[2]) < 0.26: return True
+            elif math.hypot(xc - h[0], yc - h[1]) < h[2]: return True
+        return False
+    cobble_field(-RW / 2 + CURB + 0.02, RW / 2 - CURB - 0.02, 0, L, keep=keep, avoid=avoid)
+    if copper:
+        ystop = L if end is None else end
+        # trilho de cobre rebitado
+        seg_box((0.14, 0.03), -0.55, 0.125, 0, ystop, "Cobre", broken=RUIN)
+        n = int(ystop / 0.4)
+        for i in range(n):
+            for dx in (-0.05, 0.05):
+                if RUIN and random.random() < 0.5: continue
+                sphere(0.022, (-0.55 + dx, 0.2 + i * 0.4, 0.145), "Latao", sub=1)
+        # cano de cobre ao lado do meio-fio, com luvas nas pontas e registro no meio
+        xp = RW / 2 + 0.13
+        k = max(1, round(ystop / 0.5)); sl = ystop / k
+        brk = k // 2 if RUIN else -99
+        for i in range(k):
+            if i == brk: continue
+            o = cyl(0.075, sl, (xp, (i + 0.5) * sl, 0.15), "Cobre", rot=(math.pi / 2, 0, 0), verts=10)
+            if i == brk - 1:
+                o.rotation_euler = (math.pi / 2 + 0.3, 0, 0.25); o.location.z -= 0.03
+        for yy in ((0.04, ystop - 0.04) if end is None else (0.04,)):
+            cyl(0.11, 0.08, (xp, yy, 0.15), "Latao", rot=(math.pi / 2, 0, 0), verts=10)
+        for yy in [y + 0.5 for y in range(int(ystop))]:
+            box((0.2, 0.06, 0.18), (xp, yy, 0.09), "Ferro")
+        yv = ystop / 2 + (0.6 if RUIN else 0)
+        cyl(0.11, 0.24, (xp, yv, 0.15), "Latao", rot=(math.pi / 2, 0, 0), verts=10)
+        cyl(0.035, 0.22, (xp, yv, 0.3), "Latao", verts=8)
+        torus(0.11, 0.02, (xp, yv, 0.41), "Cobre", seg=12)
+        if end is not None:
+            sphere(0.1, (xp, ystop, 0.15), "Latao", sub=1)
+        manhole(0.45, L * 0.62)
+        grate(-0.05, L * 0.2)
+    if RUIN:
+        weeds(-RW / 2 + 0.2, RW / 2 - 0.2, 0.2, (L if end is None else end) - 0.1, int(2 * L))
+        for _ in range(4):  # pedras soltas fora da estrada
+            sd = random.choice((-1, 1))
+            o = box((0.3, 0.25, 0.12), (sd * random.uniform(RW / 2 + 0.25, RW / 2 + 0.8), random.uniform(0.3, L - 0.3), 0.05), "Pedra", bevel=0.02)
+            o.rotation_euler = (random.uniform(-0.4, 0.4), random.uniform(-0.4, 0.4), random.uniform(0, 3))
+
+def bend(obj_list, R):
+    """Curva a peça reta (eixo +Y) em arco para a esquerda com raio R no eixo central."""
+    for o in obj_list:
+        if o.type != "MESH": continue
+        for v in o.data.vertices:
+            r = R + v.co.x; t = v.co.y / R
+            v.co.x = -R + r * math.cos(t); v.co.y = r * math.sin(t)
+
+def in_entry(x, y, rmin=3.0):
+    for ang in range(4):
+        t = ang * math.pi / 2
+        rad = x * math.cos(t) + y * math.sin(t); lat = -x * math.sin(t) + y * math.cos(t)
+        if abs(lat) < RW / 2 and rad > rmin: return True
+    return False
+
+def build_praca():
+    PR = 4.0
+    cyl(PR, 0.06, (0, 0, 0.03), "Rejunte", verts=40)
+    cyl(1.55, 0.1, (0, 0, 0.05), "PedraEscura", verts=32)
+    torus(1.62, 0.05, (0, 0, 0.11), "Cobre", seg=40)
+    for i in range(16):
+        if RUIN and random.random() < 0.5: continue
+        a = i * math.pi / 8
+        sphere(0.03, (math.cos(a) * 1.62, math.sin(a) * 1.62, 0.16), "Latao", sub=1)
+    if RUIN:  # rachaduras no centro
+        for _ in range(6):
+            a = random.uniform(0, 2 * math.pi); ln = random.uniform(0.5, 1.2)
+            o = box((ln, 0.035, 0.012), (math.cos(a) * ln / 2, math.sin(a) * ln / 2, 0.104), "Escuro"); o.rotation_euler = (0, 0, a)
+    rr_ = 1.75
+    while rr_ < 3.6:
+        rc = rr_ + 0.16
+        n = max(6, int(2 * math.pi * rc / 0.42))
+        off = random.uniform(0, 1)
+        for i in range(n):
+            a = (i + off) * 2 * math.pi / n
+            x, y = math.cos(a) * rc, math.sin(a) * rc
+            if in_entry(x, y): continue
+            if any(abs(((a - (k * math.pi / 2 + math.pi / 4)) + math.pi) % (2 * math.pi) - math.pi) * rc < 0.12 for k in range(4)): continue
+            hgt = 0.12 + random.uniform(0, 0.025)
+            cobble((0.3, 2 * math.pi * rc / n - 0.04, hgt), (x, y, hgt / 2), a)
+        rr_ += 0.34
+    n = 44
+    for i in range(n):
+        a = i * 2 * math.pi / n
+        x, y = math.cos(a) * (3.6 + CURB / 2), math.sin(a) * (3.6 + CURB / 2)
+        if in_entry(x, y, 2.5): continue
+        if RUIN and random.random() < 0.15: continue
+        o = box((CURB, 2 * math.pi * 3.75 / n - 0.04, 0.24), (x, y, 0.12), "PedraEscura", bevel=0.03)
+        o.rotation_euler = (0, 0, a)
+        if RUIN and random.random() < 0.3:
+            o.rotation_euler = (random.uniform(-0.15, 0.15), random.uniform(-0.15, 0.15), a); o.location.z -= 0.04
+    for k in range(4):
+        a = k * math.pi / 2 + math.pi / 4
+        for j in range(4):
+            if RUIN and random.random() < 0.4: continue
+            rr = 1.85 + j * 0.45
+            o = box((0.44, 0.12, 0.03), (math.cos(a) * rr, math.sin(a) * rr, 0.125), "Cobre"); o.rotation_euler = (0, 0, a)
+            if RUIN and random.random() < 0.4:
+                o.rotation_euler = (random.uniform(-0.15, 0.15), random.uniform(-0.15, 0.15), a + random.uniform(-0.2, 0.2)); o.location.z += 0.02
+    for ang in range(4):
+        t = ang * math.pi / 2
+        n0 = len(CUR); v0 = len(VEG)
+        cobble_field(-RW / 2 + CURB + 0.02, RW / 2 - CURB - 0.02, 3.0, PR)
+        for s_ in (-1, 1):
+            box((CURB, PR - 3.3, 0.24), (s_ * (RW / 2 - CURB / 2), 3.3 + (PR - 3.3) / 2, 0.12), "PedraEscura", bevel=0.03)
+        bpy.context.view_layer.update()
+        Mr = Matrix.Rotation(t - math.pi / 2, 4, "Z")
+        for o in CUR[n0:]:
+            o.matrix_world = Mr @ o.matrix_world
+    if RUIN:
+        for _ in range(12):
+            a = random.uniform(0, 2 * math.pi); rr = random.uniform(1.8, 3.8)
+            veg(random.choice(["Fern_01", "Bush_Part_03", "Shrub_01"]), (math.cos(a) * rr, math.sin(a) * rr, 0.04), random.uniform(0, 360), random.uniform(0.35, 0.5))
+
+def build_estradas(ruin):
+    global RUIN
+    RUIN = ruin
+    suf = "_Destruida" if ruin else ""
+    road_piece(4.0, copper=False)
+    finish_model("Estrada_Reta" + suf, sub="Estrada")
+    road_piece(4.0, copper=True)
+    finish_model("Estrada_Reta_Cobre" + suf, sub="Estrada")
+    RC = 6.0
+    for cu in (False, True):
+        road_piece(RC * math.pi / 4, copper=cu)
+        r_ = finish_model("Estrada_Curva45" + ("_Cobre" if cu else "") + suf, sub="Estrada")
+        bend([r_] + list(r_.children), RC)
+    road_piece(2.0, copper=True, keep=lambda y: max(0.0, 1.0 - (y / 2.0) ** 1.4), end=1.2)
+    for s_ in (-1, 1):
+        o = cyl(0.2, 0.5, (s_ * (RW / 2 - CURB / 2), 1.35, 0.25), "PedraEscura", verts=8)
+        if ruin and s_ > 0:
+            o.rotation_euler = (0.5, 0.3, 0); o.location.z -= 0.08
+        else:
+            sphere(0.12, (s_ * (RW / 2 - CURB / 2), 1.35, 0.55), "Latao", sub=1)
+    finish_model("Estrada_Fim" + suf, sub="Estrada")
+    build_praca()
+    finish_model("Estrada_Praca" + suf, sub="Estrada")
+    RUIN = False
+
+build_estradas(False)
+build_estradas(True)
+
+# ---------------------------------------------------------------- organizar, salvar e exportar
+for o in MODELS:
+    for c in o.children:
+        pass
+
+# exportar cada modelo na origem
+fbx_dir = OUT
+for o in MODELS:
+    bpy.ops.object.select_all(action="DESELECT")
+    o.location = (0, 0, 0)
+    o.select_set(True)
+    for c in o.children:
+        c.select_set(True)
+    bpy.context.view_layer.objects.active = o
+    d = os.path.join(fbx_dir, EXPORT_SUB.get(o.name, ""))
+    os.makedirs(d, exist_ok=True)
+    path = os.path.join(d, o.name + ".fbx")
+    bpy.ops.export_scene.fbx(filepath=path, use_selection=True, apply_unit_scale=True,
+                             apply_scale_options="FBX_SCALE_ALL", axis_forward="-Z", axis_up="Y",
+                             bake_space_transform=True, object_types={"MESH", "EMPTY"}, use_custom_props=True, mesh_smooth_type="FACE",
+                             use_mesh_modifiers=True, add_leaf_bones=False)
+    print("FBX", path)
+
+# vitrine: lado a lado no .blend
+layout = {
+    "SM_Casa_Pequena": (-22, 0), "SM_Casa_Grande": (-9, 0), "SM_Casa_Roda_Dagua": (6, 0),
+    "SM_Moinho_Vento": (20, 4), "SM_Poco": (-14, -12), "SM_Ponte_Pedra": (-3, -13),
+    "SM_Lampiao_Cristal": (5, -12), "SM_Cerca_Madeira": (10, -12), "SM_Barril": (14, -12),
+    "SM_Floreira": (16.5, -12), "SM_Pedras": (21, -12), "SM_Tanque_Cristal": (25, -12),
+    "SM_Estrada_Reta": (-24, -26), "SM_Estrada_Reta_Cobre": (-24, -22), "SM_Estrada_Curva45": (-14, -26),
+    "SM_Estrada_Curva45_Cobre": (-6, -26), "SM_Estrada_Fim": (-24, -18), "SM_Estrada_Praca": (6, -24),
+    "SM_Casa_Pequena_Destruida": (-22, -46), "SM_Casa_Grande_Destruida": (-9, -46), "SM_Casa_Roda_Dagua_Destruida": (6, -46),
+    "SM_Estrada_Reta_Destruida": (-24, -66), "SM_Estrada_Reta_Cobre_Destruida": (-24, -62), "SM_Estrada_Fim_Destruida": (-24, -58),
+    "SM_Estrada_Curva45_Destruida": (-14, -66), "SM_Estrada_Curva45_Cobre_Destruida": (-6, -66), "SM_Estrada_Praca_Destruida": (6, -63),
+}
+for o in MODELS:
+    x, y = layout.get(o.name, (0, 0))
+    o.location = (x, y, 0)
+
+
+# chão, luz e câmera para pré-visualização
+bpy.ops.mesh.primitive_plane_add(size=220, location=(0, 0, -0.01))
+g = bpy.context.active_object; g.name = "Preview_Chao"
+gm = mat("Grama", (0.32, 0.5, 0.2)); g.data.materials.append(gm)
+bpy.ops.object.light_add(type="SUN", location=(0, 0, 30))
+sun = bpy.context.active_object; sun.name = "Preview_Sol"
+sun.data.energy = 3.5; sun.rotation_euler = (math.radians(50), 0, math.radians(-35))
+world = bpy.data.worlds.new("W"); scene.world = world; world.use_nodes = True
+bg = next(n for n in world.node_tree.nodes if n.type == "BACKGROUND")
+bg.inputs[0].default_value = (0.55, 0.7, 0.9, 1); bg.inputs[1].default_value = 0.8
+bpy.ops.object.camera_add(location=(2, -55, 24))
+cam = bpy.context.active_object; cam.name = "Preview_Camera"
+cam.location = (-2, -100, 48)
+cam.rotation_euler = (math.radians(68), 0, 0); cam.data.lens = 35
+scene.camera = cam
+
+bpy.ops.wm.save_as_mainfile(filepath=os.path.join(BLEND_DIR, "Vilarejo_Steampunk.blend"))
+print("SALVO")
+
+if "--render" in sys.argv:
+    try:
+        scene.view_settings.view_transform = "Standard"
+    except TypeError as e:
+        print("vt", e)
+    try:
+        scene.render.engine = "BLENDER_EEVEE"
+    except TypeError as e:
+        print("engine", e)
+    scene.render.resolution_x, scene.render.resolution_y = 1600, 800
+    scene.render.filepath = os.path.join(sys.argv[sys.argv.index("--render") + 1], "preview_all.png")
+    bpy.ops.render.render(write_still=True)
+    # close-ups
+    shots = {"casas": ((-12, -24, 10), (72, 0, 0)), "moinho": ((22, -20, 9), (78, 0, 8)), "props": ((8, -26, 5), (78, 0, 0)), "roda": ((-10, -6, 5), (80, 0, -58)),
+             "estrada": ((-12, -38, 8), (58, 0, 0)), "lucarna": ((1, -17, 12), (62, 0, 25)), "praca": ((6, -33, 8), (52, 0, 0)),
+             "ruinas": ((-8, -70, 11), (76, 0, 0)), "ruina_perto": ((-17, -58, 9), (70, 0, -20)),
+             "estrada_ruina": ((-10, -80, 9), (55, 0, 0))}
+    for nm, (loc, rot) in shots.items():
+        cam.location = loc; cam.rotation_euler = [math.radians(r) for r in rot]
+        scene.render.filepath = os.path.join(sys.argv[sys.argv.index("--render") + 1], f"preview_{nm}.png")
+        bpy.ops.render.render(write_still=True)
+    print("RENDER OK")

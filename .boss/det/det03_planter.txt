@@ -1,0 +1,192 @@
+def planter(center, w, depth, height, rotz=0.0, wall=False):
+    """Tábuas, terra aparente e touceiras independentes; exclusivamente RNG local."""
+    rng = random.Random("floreira-det03|" + "|".join("%.4f" % v for v in (*center, w, depth, height, rotz)))
+    transform = Matrix.Translation(center) @ Matrix.Rotation(math.radians(rotz), 4, "Z")
+    n0 = len(CUR)
+    bottom = -height/2 + (0 if wall else .055)
+    top = height/2
+    body_h = top-bottom
+
+    def plank(size, loc, angle=0, tilt=0):
+        o = box(size, loc, "MadeiraVaso", bevel=.005)
+        uv_box(o, .5)
+        offset = Vector((rng.random(), rng.randrange(4)*.25+.125))
+        for lp in o.data.uv_layers.active.data:
+            lp.uv += offset
+        o.rotation_euler = (0, tilt, angle)
+        o["nocut"] = 1
+        return o
+
+    # Fundo recuado e quatro paredes feitas de três tábuas, não uma caixa maciça.
+    plank((w-.04, depth-.04, .035), (0, 0, bottom+.0175))
+    missing = rng.randrange(3) if RUIN else -1
+    for row in range(3):
+        t = (row+.5)/3
+        zz = bottom+t*body_h
+        flare = .015*t
+        for side in (-1, 1):
+            size = (w-.03+2*flare+rng.uniform(-.01,.01), .035, body_h/3-.006)
+            if RUIN and side == -1 and row == missing:
+                continue
+            plank(size, (0, side*(depth/2-.0325+flare), zz), tilt=math.radians(rng.uniform(-1,1)))
+        for side in (-1, 1):
+            plank((depth-.065+2*flare+rng.uniform(-.01,.01), .035, body_h/3-.006),
+                  (side*(w/2-.0325+flare), 0, zz), math.pi/2, math.radians(rng.uniform(-1,1)))
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            plank((.05,.05,body_h+.045), (sx*(w/2-.025), sy*(depth/2-.025), (bottom+top)/2+.012))
+    for side in (-1,1):
+        plank((w+.03,.055,.035), (0,side*(depth/2-.0125),top+.005))
+        plank((depth-.08,.055,.035), (side*(w/2-.0125),0,top+.005),math.pi/2)
+        if not wall:
+            plank((.095,depth-.045,.065), (side*w*.31,0,-height/2+.0325))
+    # Cinta e cantoneiras funcionais, com rebites grossos de seis lados.
+    box((w-.07,.014,.028), (0,-depth/2-.007,bottom+body_h*.50), "Ferro", bevel=.003)
+    for x in (-w*.35,0,w*.35):
+        cyl(.012,.008,(x,-depth/2-.018,bottom+body_h*.50),"Latao",rot=(math.pi/2,0,0),verts=6)
+    for s in (-1, 1):
+        xx = s*(w/2-.035)
+        box((.065,.019,body_h+.01),(xx,-depth/2-.016,(bottom+top)/2),"Latao",bevel=.004)
+        box((.019,.085,body_h+.01),(s*(w/2+.009),-depth/2+.025,(bottom+top)/2),"Latao",bevel=.004)
+        for zz in (bottom+.035,top-.03):
+            cyl(.011,.009,(xx,-depth/2-.029,zz),"Ferro",rot=(math.pi/2,0,0),verts=6)
+        if wall:
+            p = Vector((s*w*.32,depth/2-.02,-height/2-.08))
+            q = Vector((p.x,-depth/2+.02,-height/2-.025))
+            o = box((.045,.045,(q-p).length),(p+q)/2,"Ferro")
+            o.rotation_euler = (q-p).to_track_quat("Z","Y").to_euler()
+            box((.055,depth-.04,.035),(p.x,0,-height/2-.02),"Ferro")
+
+    # Grade 8 x 4 de células: montinhos suaves abaixo do aro, com terra entre touceiras.
+    soil_z = top-.03
+    phase = rng.uniform(0,math.tau)
+    verts = []
+    for j in range(5):
+        for i in range(9):
+            x,y = (i/8-.5)*(w-.10),(j/4-.5)*(depth-.10)
+            mound = .02+.03*(.5+.5*math.sin(i*.9+phase)*math.cos(j*1.1+phase))
+            verts.append((x,y,soil_z-.035+mound))
+    soil = mesh_obj("vaso_terra_grade",verts,[(j*9+i,j*9+i+1,(j+1)*9+i+1,(j+1)*9+i) for j in range(4) for i in range(8)],"TerraVaso")
+    uv_box(soil,.4)
+    soil["nocut"] = 1
+
+    buffers = {kind:([],[],[],[],[]) for kind in ("folhas","flores")}
+    up = Vector((0,0,1))
+
+    def stem(p,q,r=.004):
+        p,q = Vector(p),Vector(q)
+        o = cyl(r,(q-p).length,(p+q)/2,"FolhasVaso",verts=6)
+        o.rotation_euler = (q-p).to_track_quat("Z","Y").to_euler()
+        # Haste sólida: UV preso a um texel opaco do atlas.
+        uv = o.data.uv_layers.active or o.data.uv_layers.new(name="UVMap")
+        for lp in uv.data:
+            lp.uv = (.25,.28)
+        o["nocut"] = 1
+        CUR.remove(o)
+        FOLHAS_VASO.append(o)
+
+    def card(kind,p,size,quadrant,N,ao,origin,axis=None):
+        verts,normals,colors,uvs,faces = buffers[kind]
+        N = Vector(N).normalized()
+        if axis is None:
+            axis = N.cross(Vector((1,0,0)))
+            if axis.length < .01:
+                axis = N.cross(up)
+            axis.normalize()
+            axis = Matrix.Rotation(rng.uniform(-math.pi,math.pi),3,N) @ axis
+        else:
+            axis = (axis-N*axis.dot(N)).normalized()
+        across = axis.cross(N).normalized()
+        start = len(verts)
+        ou,ov = (quadrant%2)*.5,(quadrant//2)*.5
+        for x,y,uu,vv in ((-.5,-.5,0,0),(.5,-.5,1,0),(.5,.5,1,1),(-.5,.5,0,1)):
+            v = p+(across*x+axis*y)*size
+            verts.append(tuple(transform@v))
+            local = v-origin
+            normal = (local.normalized()*.55+up*.65).normalized()
+            normals.append(tuple(transform.to_3x3()@normal))
+            colors.append(ao**2.2)
+            uvs.append((ou+uu*.5,ov+vv*.5))
+        faces.append(tuple(range(start,start+4)))
+
+    dominant = rng.choice((0,2,3))  # roxo, amarelo ou rosa forte, mais um grupo branco
+    clumps = max(3,min(5,round(w/.32)))
+    for k in range(clumps):
+        x = (k/(clumps-1)-.5)*(w-.30)
+        y = rng.uniform(-1,1)*(depth-.18)*.22
+        origin = Vector((x,y,soil_z))
+        peak = rng.uniform(.18,.35)
+        spread = min(.23,w/clumps*.63)
+        count = 28 if not RUIN else 14
+        for i in range(count):
+            a = i*2.39996323+rng.uniform(-.25,.25)
+            t = (i+.5)/count
+            radius = spread*math.sqrt(1-t)*rng.uniform(.75,1.1)
+            p = origin+Vector((math.cos(a)*radius,math.sin(a)*min(radius,depth*.36),peak*t))
+            N = Vector((math.cos(a)*.55,math.sin(a)*.55,.55+t))
+            size = rng.uniform(.14,.22)
+            card("folhas",p,size,rng.randrange(3),N,.78+.22*t,origin)
+        # Inflorescência compacta de 3–7 flores da mesma cor, numa haste comum.
+        if not RUIN or k == 0:
+            color = 1 if k == clumps-1 else dominant
+            flower_top = origin+Vector((0,0,peak+rng.uniform(.05,.12)))
+            stem(origin,flower_top)
+            count = rng.randint(3,7) if not RUIN else 3
+            for i in range(count):
+                a = i*math.tau/count
+                p = flower_top+Vector((math.cos(a)*.048,math.sin(a)*.048,rng.uniform(-.02,.02)))
+                stem(flower_top-Vector((0,0,.045)),p,.0025)
+                card("flores",p,rng.uniform(.085,.115),color,Vector((math.cos(a)*.35,math.sin(a)*.35,1)),1,origin)
+
+    # Pendentes saem pela frente, a >40 cm da parede: não invadem a hera aderida.
+    # Na solta, o comprimento é limitado pelo chão para não enterrar folhas.
+    for side in ((-1,) if wall else (-1,1)):
+        branches = max(1,round(w*rng.uniform(5,9)))
+        for b in range(branches):
+            x0 = -w*.41+w*.82*(b+.5)/branches
+            length = rng.uniform(.2,.6)
+            length = min(length,center[2]+soil_z-.055) if not wall else length
+            phase = rng.uniform(0,math.tau)
+            steps = max(2,math.ceil(length/.15))
+            for j in range(steps):
+                f = (j+.5)/steps
+                p = Vector((x0+.025*math.sin(phase+f*4),side*(depth/2+.10+.03*math.sin(f*math.pi)),soil_z-f*length))
+                if not RUIN or (b+j)%2 == 0:
+                    card("folhas",p,.19,3,Vector((0,side,.1)),.95,Vector((x0,0,soil_z)),Vector((.1,0,-1)))
+                if j == steps-1 and b%3 == 0 and not RUIN:
+                    for i in range(3):
+                        q = p+Vector(((i-1)*.035,side*.025,.02*math.sin(i*2)))
+                        card("flores",q,.075,dominant,Vector((0,side,.55)),1,Vector((x0,0,soil_z)))
+
+    bpy.context.view_layer.update()
+    for o in CUR[n0:]:
+        o.matrix_world = transform@o.matrix_world
+    # As hastes desta chamada ainda estão no espaço local.
+    for o in FOLHAS_VASO:
+        if not o.get("vaso_world"):
+            o.matrix_world = transform@o.matrix_world
+            o["vaso_world"] = 1
+
+    for kind,material,dest in (("folhas","FolhasVaso",FOLHAS_VASO),("flores","Flores",FLORES)):
+        verts,normals,colors,uvs,faces = buffers[kind]
+        if not faces:
+            continue
+        me = bpy.data.meshes.new("floreira_"+kind)
+        me.from_pydata(verts,[],faces)
+        me.materials.append(MATS[material])
+        uv = me.uv_layers.new(name="UVMap")
+        col = me.color_attributes.new(name="LumpOcclusion",type="FLOAT_COLOR",domain="CORNER")
+        me.color_attributes.active_color = col
+        for p in me.polygons:
+            p.use_smooth = True
+        for lp in me.loops:
+            uv.data[lp.index].uv = uvs[lp.vertex_index]
+            ao = colors[lp.vertex_index]
+            col.data[lp.index].color = (ao,ao,ao,1)
+        me.normals_split_custom_set([normals[lp.vertex_index] for lp in me.loops])
+        me.update()
+        obj = bpy.data.objects.new(me.name,me)
+        bpy.context.collection.objects.link(obj)
+        obj["vaso_world"] = 1
+        dest.append(obj)
+

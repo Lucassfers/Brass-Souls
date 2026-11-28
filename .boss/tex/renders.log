@@ -1,0 +1,25 @@
+D:\Programacao\BrassSouls\.boss\tex\render_uv.py:40: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if not mat.use_nodes:
+D:\Programacao\BrassSouls\.boss\tex\render_uv.py:85: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  scene.world.use_nodes = True
+00:09.391  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\tex02-casa-grande.png'
+FBX version: 7400
+RENDER D:\Programacao\BrassSouls\.boss\renders\tex02-casa-grande.png
+00:10.219  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\tex02-casa-pequena-destruida.png'
+FBX version: 7400
+RENDER D:\Programacao\BrassSouls\.boss\renders\tex02-casa-pequena-destruida.png
+00:11.172  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\tex02-casa-roda-dagua.png'
+FBX version: 7400
+RENDER D:\Programacao\BrassSouls\.boss\renders\tex02-casa-roda-dagua.png
+00:12.703  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\tex02-moinho-vento.png'
+FBX version: 7400
+RENDER D:\Programacao\BrassSouls\.boss\renders\tex02-moinho-vento.png
+00:13.391  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\tex02-estrada-reta-cobre.png'
+FBX version: 7400
+RENDER D:\Programacao\BrassSouls\.boss\renders\tex02-estrada-reta-cobre.png
+00:14.094  render           | Saved: 'D:\Programacao\BrassSouls\.boss\renders\tex02-poco.png'
+FBX version: 7400
+RENDER D:\Programacao\BrassSouls\.boss\renders\tex02-poco.png
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

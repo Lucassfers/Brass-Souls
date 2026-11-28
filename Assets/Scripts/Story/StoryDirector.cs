@@ -75,6 +75,8 @@ public class StoryDirector : MonoBehaviour
         yield return new WaitForSecondsRealtime(Mathf.Max(0, releaseToCardDelay));
         while (!StoryUI.instance) yield return null;
         StoryUI.instance.PlayCard(endingLines, endingFooter);
+        // Os créditos entram pretos por baixo do cartão e começam quando ele termina; no fim voltam ao menu.
+        TelaDeCreditos.Tocar();
     }
 
     void SetObjects(GameObject[] objects, bool active)

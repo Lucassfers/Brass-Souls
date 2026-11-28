@@ -1,0 +1,60 @@
+{
+  "before_tris": 8930,
+  "after_tris": 9326,
+  "strand_tris": [
+    2300,
+    2300,
+    2300
+  ],
+  "wound_tris": 6254,
+  "whole_rope_tris": 6900,
+  "randstate": [
+    [
+      "SM_Casa_Pequena",
+      "dfb392dda22d"
+    ],
+    [
+      "SM_Casa_Grande",
+      "f9a47157c6d8"
+    ],
+    [
+      "SM_Casa_Roda_Dagua",
+      "4c7780920bbc"
+    ],
+    [
+      "SM_Casa_Pequena_Destruida",
+      "ab83a52eb024"
+    ],
+    [
+      "SM_Casa_Grande_Destruida",
+      "5e6b18724faf"
+    ],
+    [
+      "SM_Casa_Roda_Dagua_Destruida",
+      "f52de8fd7f60"
+    ],
+    [
+      "SM_Moinho_Vento",
+      "37679996548d"
+    ],
+    [
+      "SM_Poco",
+      "f0adcd2ea5dc"
+    ]
+  ],
+  "axis_radius_min": 0.10249988117077788,
+  "axis_radius_max": 0.10250011253966217,
+  "adjacent_turn_min": 0.04508515321162533,
+  "adjacent_turn_max": 0.04600029983509191,
+  "seam_gap_m": 0.0,
+  "seam_angle_degrees": 3.3773061365364567,
+  "seam_phase_gap": 0.0,
+  "bucket_shift": [
+    -0.02923687733709812,
+    0.0015987633960321546,
+    0.0
+  ],
+  "protected_tris": 2162,
+  "protected_max_error": 6.419616707723741e-07,
+  "fbx_sha256": "9544fcd4dc402d04461e3e65277b1f1edffc2636a6c01afdf7e07ce46f65f339"
+}
