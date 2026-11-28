@@ -1,0 +1,106 @@
+--- antes/gerar_vilarejo.py
++++ depois/gerar_vilarejo.py
+@@ -1750,18 +1750,6 @@
+     box((0.18, 0.18, 2.3), (s * 0.95, 0, 0.9 + 1.15), "Madeira")
+ gable_roof(1.9, 1.6, 3.0, 0.9, oh=0.25, t=0.1, moss=True)
+ cyl(0.08, 2.1, (0, 0, 2.3), "Madeira", rot=(0, math.pi / 2, 0), verts=8)
+-# Voltas individuais: só este RNG local, sem consumir o sorteio do vilarejo.
+-poco_rng = random.Random("poco:corda")
+-for i in range(12):
+-    roll_x = -0.27 + i * 0.54 / 11 + poco_rng.uniform(-0.0007, 0.0007)
+-    roll_y = poco_rng.uniform(-0.001, 0.001)
+-    roll_z = 2.3 + poco_rng.uniform(-0.0015, 0.0015)
+-    roll_r = 0.1035 + poco_rng.uniform(-0.001, 0.001)
+-    torus(roll_r, 0.025, (roll_x, roll_y, roll_z), "Corda",
+-          rot=(0, math.pi / 2, 0), seg=24)
+-box((0.06, 0.06, 0.45), (1.15, 0, 2.1), "Ferro")
+-box((0.25, 0.06, 0.06), (1.25, 0, 1.9), "Ferro")
+-
+ def poco_tube(name, points, radius, material, sides=6):
+     """Tubo facetado contínuo; transporte do referencial evita juntas/esferas."""
+     points = [Vector(p) for p in points]
+@@ -1783,21 +1771,74 @@
+     faces += [tuple(reversed(range(sides))), tuple((len(points) - 1) * sides + j for j in range(sides))]
+     return mesh_obj(name, verts, faces, material)
+ 
+-# Tangente frontal da última volta: centro do balde, alça e corda no mesmo prumo.
+-bucket_x, bucket_y = roll_x, roll_y - roll_r
++# Uma unica corda: 10 voltas completas mais meia volta traseira de entrada.
++# O ultimo quarto de radiano alivia o avanço axial, chegando vertical ao prumo.
++rope_radius, rope_pitch, rope_twist = 0.0225, 0.046, 0.07
++roll_r, roll_z = 0.08 + rope_radius, 2.3
++roll_angle, roll_ease = 21 * math.pi, 0.25
++roll_advance = rope_pitch / (2 * math.pi)
++roll_width = roll_advance * (roll_angle - roll_ease / 2)
++roll_length = math.hypot(roll_r, roll_advance) * roll_angle
++roll_steps = math.ceil(roll_length / rope_twist * 6)
++rope_centers = []
++for j in range(roll_steps + 1):
++    q = roll_angle * j / roll_steps
++    ease = max(0.0, q - (roll_angle - roll_ease))
++    x = -roll_width / 2 + roll_advance * (q - ease * ease / (2 * roll_ease))
++    a = q - roll_angle
++    rope_centers.append(Vector((x, -roll_r * math.cos(a), roll_z - roll_r * math.sin(a))))
++# Ponta inicial escondida na madeira, atras da primeira volta.
++rope_centers.insert(0, Vector((-roll_width / 2, 0.078, roll_z + 0.025)))
++roll_end = len(rope_centers) - 1
++bucket_x, bucket_y = rope_centers[-1].x, rope_centers[-1].y
+ bucket_base, bucket_rim, handle_rise = 1.0, 1.32, 0.22
+ handle_top = bucket_rim + handle_rise
+-# Três fios de 6 lados, passo 7 cm e diâmetro total 4,5 cm.
++# Fios e fase continuam sem emenda ate a alca. Mesma bitola/passo no rolo e no prumo.
+ rope_bottom = handle_top + 0.028
+ rope_length = roll_z - rope_bottom
+-rope_steps = math.ceil(rope_length / 0.07 * 8)
++rope_steps = math.ceil(rope_length / rope_twist * 6)
++rope_centers += [Vector((bucket_x, bucket_y, roll_z - rope_length * j / rope_steps))
++                 for j in range(1, rope_steps + 1)]
++rope_frames, normal, distance = [], None, 0.0
++for j, p in enumerate(rope_centers):
++    tangent = (rope_centers[min(j + 1, len(rope_centers) - 1)] -
++               rope_centers[max(j - 1, 0)]).normalized()
++    if normal is None:
++        normal = Vector((1, 0, 0))
++    normal = (normal - tangent * normal.dot(tangent)).normalized()
++    if j:
++        distance += (p - rope_centers[j - 1]).length
++    rope_frames.append((normal.copy(), tangent.cross(normal), distance))
+ for strand in range(3):
+-    points = []
+-    for j in range(rope_steps + 1):
+-        z = roll_z - rope_length * j / rope_steps
+-        a = strand * 2 * math.pi / 3 + (roll_z - z) * 2 * math.pi / 0.07
+-        points.append((bucket_x + 0.011 * math.cos(a), bucket_y + 0.011 * math.sin(a), z))
+-    poco_tube("Poco_Fio", points, 0.0115, "Corda")
++    points = [p + 0.011 * (n * math.cos(strand * 2 * math.pi / 3 + s * 2 * math.pi / rope_twist) +
++                           b * math.sin(strand * 2 * math.pi / 3 + s * 2 * math.pi / rope_twist))
++              for p, (n, b, s) in zip(rope_centers, rope_frames)]
++    fio = poco_tube("Poco_Fio", points, rope_radius - 0.011, "Corda", sides=5)
++    # Colapsos preservam a superficie continua. Orçamento conservador inclui o prumo:
++    # 3 x 2300 tris, abaixo de 7000 mesmo contando a ponta escondida.
++    fio.data.calc_loop_triangles()
++    simplify = fio.modifiers.new("Poco_Orcamento_Corda", "DECIMATE")
++    simplify.ratio = min(1.0, 2300 / len(fio.data.loop_triangles))
++    bpy.context.view_layer.objects.active = fio
++    bpy.ops.object.modifier_apply(modifier=simplify.name)
++    # Normais da superficie dos fios, sem destacar as diagonais da simplificacao.
++    # Normais customizadas sobrevivem ao shade_flat de finish_model e ao FBX.
++    from mathutils.kdtree import KDTree
++    tree = KDTree(len(points))
++    for idx, point in enumerate(points):
++        tree.insert(point, idx)
++    tree.balance()
++    normals = []
++    for vertex in fio.data.vertices:
++        _, idx, _ = tree.find(vertex.co)
++        tangent = (points[min(len(points) - 1, idx + 1)] - points[max(0, idx - 1)]).normalized()
++        radial = vertex.co - points[idx]
++        normals.append((radial - tangent * radial.dot(tangent)).normalized())
++    fio.data.normals_split_custom_set_from_vertices(normals)
++
++# Manivela preservada; criada depois da corda para manter a ordem dos materiais.
++box((0.06, 0.06, 0.45), (1.15, 0, 2.1), "Ferro")
++box((0.25, 0.06, 0.06), (1.25, 0, 1.9), "Ferro")
+ 
+ # Doze aduelas fechadas individualmente, com 3 cm de parede e topo aberto.
+ for i in range(12):

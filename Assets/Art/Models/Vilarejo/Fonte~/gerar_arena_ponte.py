@@ -36,6 +36,45 @@ def bone(p, q, r, m="Osso"):
     sphere(r * 1.25, tuple(p), m, sub=1)
     return o
 
+def lampiao_ponte(x, y, t):
+    """Lampião de Éter sobre o pilar (topo em z=t): gaiola sextavada com o cristal flutuando dentro."""
+    box((0.6, 0.6, 0.1), (x, y, t + 0.05), "PedraEscura", bevel=0.02)
+    cyl(0.2, 0.12, (x, y, t + 0.16), "Latao", verts=8, r2=0.13)
+    cyl(0.045, 0.5, (x, y, t + 0.47), "Ferro", verts=8)
+    for z in (0.3, 0.62):
+        torus(0.06, 0.018, (x, y, t + z), "Latao", seg=10)
+    z0 = t + 0.78  # fundo da gaiola
+    cyl(0.12, 0.08, (x, y, z0 - 0.06), "Latao", verts=6, r2=0.2)
+    cyl(0.21, 0.035, (x, y, z0), "Latao", verts=6)
+    for k in range(6):
+        a = math.radians(30 + 60 * k)
+        cyl(0.016, 0.44, (x + math.cos(a) * 0.19, y + math.sin(a) * 0.19, z0 + 0.22), "Ferro", verts=4)
+    for k in range(3):  # mãos-francesas do poste até o fundo da gaiola
+        a = math.radians(90 + 120 * k)
+        p = Vector((x + math.cos(a) * 0.04, y + math.sin(a) * 0.04, t + 0.5))
+        q = Vector((x + math.cos(a) * 0.17, y + math.sin(a) * 0.17, z0 - 0.02))
+        o = cyl(0.014, (q - p).length, (p + q) / 2, "Ferro", verts=5)
+        o.rotation_euler = (q - p).to_track_quat("Z", "Y").to_euler()
+        sphere(0.022, tuple(q), "Latao", sub=1)
+    cyl(0.21, 0.035, (x, y, z0 + 0.44), "Latao", verts=6)
+    # cacho de Éter crescendo de um copinho de latão
+    cyl(0.07, 0.05, (x, y, z0 + 0.04), "Latao", verts=6, r2=0.1)
+    cyl(0.055, 0.16, (x, y, z0 + 0.14), "Cristal", verts=6)
+    cyl(0.055, 0.1, (x, y, z0 + 0.27), "Cristal", verts=6, r2=0.0)
+    for k in range(3):
+        a = math.radians(40 + 120 * k)
+        h = (0.13, 0.11, 0.09)[k]
+        c = Vector((x + math.cos(a) * 0.055, y + math.sin(a) * 0.055, z0 + 0.06 + h / 2))
+        tilt = Vector((math.cos(a) * 0.45, math.sin(a) * 0.45, 1)).normalized()
+        for depth, r2, off in ((h, None, 0.), (h * 0.55, 0.0, h * 0.5 + h * 0.275)):
+            o = cyl(0.03, depth, tuple(c + tilt * off), "Cristal", verts=5, r2=r2)
+            o.rotation_euler = tilt.to_track_quat("Z", "Y").to_euler()
+    cyl(0.27, 0.025, (x, y, z0 + 0.475), "Cobre", verts=6)
+    cyl(0.25, 0.2, (x, y, z0 + 0.59), "Cobre", verts=6, r2=0.05)
+    cyl(0.045, 0.07, (x, y, z0 + 0.72), "Latao", verts=6)
+    torus(0.05, 0.012, (x, y, z0 + 0.8), "Ferro", rot=(math.pi / 2, 0, 0), seg=10)
+
+
 # ================================================================= 1) PONTE DA ESTRADA
 L = 16.0; HUMP = 1.3
 def hump(y):
@@ -56,8 +95,7 @@ for s in (-1, 1):
     for yy in (0.3, L - 0.3):  # pilares das pontas com lampião de cristal
         box((0.75, 0.75, 1.5), (s * (RW / 2 + 0.25), yy, 0.75), "Pedra", bevel=0.05)
         box((0.9, 0.9, 0.15), (s * (RW / 2 + 0.25), yy, 1.55), "Latao")
-        cyl(0.12, 0.6, (s * (RW / 2 + 0.25), yy, 1.9), "Latao", verts=8)
-        sphere(0.2, (s * (RW / 2 + 0.25), yy, 2.35), "Cristal", sub=1, scale=(1, 1, 1.5))
+        lampiao_ponte(s * (RW / 2 + 0.25), yy, 1.625)
     for yy in (L * 0.33, L * 0.66):
         sphere(0.1, (s * (RW / 2 + 0.2), yy, 1.0), "Latao", sub=1)
 # corpo de pedra com arco sobre o riacho
@@ -93,6 +131,33 @@ for o in [r_] + list(r_.children):
     for v in o.data.vertices:
         if v.co.z > -0.3:
             v.co.z += hump(v.co.y)
+
+if "--so-ponte" in sys.argv:  # só a ponte (arena e portão ficam como estão) + prévia do lampião
+    bpy.ops.object.select_all(action="DESELECT")
+    r_.select_set(True)
+    for c in r_.children: c.select_set(True)
+    bpy.context.view_layer.objects.active = r_
+    path = os.path.join(OUT, "Estrada", "SM_Ponte_Estrada.fbx")
+    bpy.ops.export_scene.fbx(filepath=path, use_selection=True, apply_unit_scale=True, apply_scale_options="FBX_SCALE_ALL",
+                             axis_forward="-Z", axis_up="Y", bake_space_transform=True, object_types={"MESH", "EMPTY"},
+                             use_custom_props=True, mesh_smooth_type="FACE", use_mesh_modifiers=True, add_leaf_bones=False)
+    print("FBX", path)
+    RD = sys.argv[sys.argv.index("--") + 3]
+    bpy.ops.object.light_add(type="SUN"); bpy.context.active_object.rotation_euler = (math.radians(55), 0, math.radians(-30))
+    w = bpy.data.worlds.new("W"); scene.world = w; w.use_nodes = True
+    next(n_ for n_ in w.node_tree.nodes if n_.type == "BACKGROUND").inputs[0].default_value = (0.3, 0.33, 0.42, 1)
+    bpy.ops.object.camera_add(); cam = bpy.context.active_object; scene.camera = cam; cam.data.lens = 50
+    try: scene.render.engine = "BLENDER_EEVEE_NEXT"
+    except TypeError: scene.render.engine = "BLENDER_EEVEE"
+    scene.view_settings.view_transform = "Standard"
+    scene.render.resolution_x, scene.render.resolution_y = 900, 900
+    for nome, loc, alvo in (("ponte_lampiao.png", (1.2, -1.6, 2.9), (RW / 2 + 0.25, 0.3, 2.3)),
+                            ("ponte_inteira.png", (-9, -7, 5), (0, L / 2, 0.5))):
+        cam.location = loc
+        cam.rotation_euler = (Vector(alvo) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
+        scene.render.filepath = os.path.join(RD, nome); bpy.ops.render.render(write_still=True)
+    print("OK SO PONTE")
+    sys.exit(0)
 
 # ================================================================= 2) PORTÃO SOMBRIO (porta 3,8 x 2,2 = tamanho da fog wall)
 DW, DH = 3.8, 2.2

@@ -1,0 +1,49 @@
+{
+  "tolerance": 1e-05,
+  "mode": "a",
+  "houses": {
+    "SM_Casa_Pequena": {
+      "differences": [],
+      "vegetation_tris": {
+        "before": 1860,
+        "other": 1860
+      }
+    },
+    "SM_Casa_Grande": {
+      "differences": [],
+      "vegetation_tris": {
+        "before": 4496,
+        "other": 4496
+      }
+    },
+    "SM_Casa_Roda_Dagua": {
+      "differences": [],
+      "vegetation_tris": {
+        "before": 4612,
+        "other": 4612
+      }
+    },
+    "SM_Casa_Pequena_Destruida": {
+      "differences": [],
+      "vegetation_tris": {
+        "before": 3702,
+        "other": 3702
+      }
+    },
+    "SM_Casa_Grande_Destruida": {
+      "differences": [],
+      "vegetation_tris": {
+        "before": 8304,
+        "other": 8304
+      }
+    },
+    "SM_Casa_Roda_Dagua_Destruida": {
+      "differences": [],
+      "vegetation_tris": {
+        "before": 8506,
+        "other": 8506
+      }
+    }
+  },
+  "passed": true
+}

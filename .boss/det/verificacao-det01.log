@@ -1,0 +1,33 @@
+RANDSTATE: all 27 models identical across HEAD / before / after
+FBX version: 7400
+TRIS head SM_Casa_Pequena 5384
+FBX version: 7400
+TRIS head SM_Casa_Grande 10672
+FBX version: 7400
+TRIS head SM_Casa_Roda_Dagua 10556
+FBX version: 7400
+TRIS head SM_Casa_Pequena_Destruida 9226
+FBX version: 7400
+TRIS head SM_Casa_Grande_Destruida 16944
+FBX version: 7400
+TRIS head SM_Casa_Roda_Dagua_Destruida 15676
+FBX version: 7400
+TRIS head SM_Moinho_Vento 6352
+FBX version: 7400
+TRIS depois SM_Casa_Pequena 10544
+FBX version: 7400
+TRIS depois SM_Casa_Grande 21422
+FBX version: 7400
+TRIS depois SM_Casa_Roda_Dagua 14084
+FBX version: 7400
+TRIS depois SM_Casa_Pequena_Destruida 13556
+FBX version: 7400
+TRIS depois SM_Casa_Grande_Destruida 25854
+FBX version: 7400
+TRIS depois SM_Casa_Roda_Dagua_Destruida 17948
+FBX version: 7400
+TRIS depois SM_Moinho_Vento 8304
+PASS: protected ivy, OPEN registrations, ivy mesh/UV buffers and RNG
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

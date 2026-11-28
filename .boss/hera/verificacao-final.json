@@ -1,0 +1,23 @@
+﻿{
+    "ProtectedFilesUnchanged":  true,
+    "NoNewFiles":  true,
+    "TemporaryDirectoriesRemoved":  true,
+    "Renders":  [
+                    "hera-casa-grande-destruida.png",
+                    "hera-casa-grande.png",
+                    "hera-casa-pequena-destruida.png",
+                    "hera-casa-pequena.png",
+                    "hera-casa-roda-dagua-destruida.png",
+                    "hera-casa-roda-dagua.png",
+                    "hera-geral.png"
+                ],
+    "ChangedFiles":  [
+                         "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Fonte~\\gerar_vilarejo.py",
+                         "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\SM_Casa_Pequena.fbx",
+                         "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\SM_Casa_Grande.fbx",
+                         "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\SM_Casa_Roda_Dagua.fbx",
+                         "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\SM_Casa_Pequena_Destruida.fbx",
+                         "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\SM_Casa_Grande_Destruida.fbx",
+                         "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\SM_Casa_Roda_Dagua_Destruida.fbx"
+                     ]
+}

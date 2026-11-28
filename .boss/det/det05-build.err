@@ -1,0 +1,4 @@
+D:\Programacao\BrassSouls\Assets\Art\Models\Vilarejo\Fonte~\gerar_vilarejo.py:17: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+D:\Programacao\BrassSouls\Assets\Art\Models\Vilarejo\Fonte~\gerar_vilarejo.py:1873: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world = bpy.data.worlds.new("W"); scene.world = world; world.use_nodes = True

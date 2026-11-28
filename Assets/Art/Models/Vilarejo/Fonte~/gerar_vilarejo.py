@@ -1012,7 +1012,8 @@ def house(w, d, base_h, wall_h, roof_h, cx=0, cy=0, front_windows=(), side_windo
     # base de pedra + pedras salientes
     if RUIN:
         walls_hollow(w + 0.1, d + 0.1, 0, base_h, "Pedra", 0.35, cx, cy)
-        box((w - 0.6, d - 0.6, 0.1), (cx, cy, base_h - 0.05), "MadeiraQueimada")
+        # assoalho no chão (topo 0,1 = soleira da porta); em base_h ele flutuava na altura do peito
+        box((w - 0.6, d - 0.6, 0.1), (cx, cy, 0.05), "MadeiraQueimada")
     else:
         box((w + 0.1, d + 0.1, base_h), (cx, cy, base_h / 2), "Pedra", bevel=0.03)
     for _ in range(int(w * d * 0.8)):
@@ -1096,7 +1097,8 @@ def door_at(face, hw, hd, u, dw, dh, cx=0, cy=0, canopy=True):
     rot_cyl = (math.pi / 2, 0, 0) if face in "FB" else (math.pi / 2, 0, math.pi / 2)
     zc = (dh - dw / 2) / 2 + 0.25
     if RUIN:
-        box(face_size(face, dw + 0.4, 0.16, dh - dw / 2 + 0.05), face_pt(face, hw, hd, u, zc, 0.02, cx, cy), "PedraEscura")
+        # e=0,035: frente em 0,115, à frente da viga (0,10); em 0,02 as faces coincidiam e piscavam
+        box(face_size(face, dw + 0.4, 0.16, dh - dw / 2 + 0.05), face_pt(face, hw, hd, u, zc, 0.035, cx, cy), "PedraEscura")
         cyl(dw / 2 + 0.2, 0.15, face_pt(face, hw, hd, u, dh - dw / 2 + 0.25, 0.015, cx, cy), "PedraEscura", rot=rot_cyl, verts=16)
         cutter_box(face_pt(face, hw, hd, u, zc + 0.05, -0.1, cx, cy), face_size(face, dw, 1.0, dh - dw / 2 + 0.35))
         length, thickness = dh - 0.3, 0.08
@@ -2328,7 +2330,10 @@ for o in MODELS:
 
 # exportar cada modelo na origem
 fbx_dir = OUT
+SO = sys.argv[sys.argv.index("--so") + 1].split(",") if "--so" in sys.argv else None  # exportar só estes
 for o in MODELS:
+    if SO and o.name not in SO:
+        continue
     bpy.ops.object.select_all(action="DESELECT")
     o.location = (0, 0, 0)
     o.select_set(True)

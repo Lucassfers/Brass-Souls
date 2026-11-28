@@ -1,0 +1,44 @@
+{
+  "before_tris": 8940,
+  "after_tris": 8930,
+  "randstate": [
+    [
+      "SM_Casa_Pequena",
+      "dfb392dda22d"
+    ],
+    [
+      "SM_Casa_Grande",
+      "f9a47157c6d8"
+    ],
+    [
+      "SM_Casa_Roda_Dagua",
+      "4c7780920bbc"
+    ],
+    [
+      "SM_Casa_Pequena_Destruida",
+      "ab83a52eb024"
+    ],
+    [
+      "SM_Casa_Grande_Destruida",
+      "5e6b18724faf"
+    ],
+    [
+      "SM_Casa_Roda_Dagua_Destruida",
+      "f52de8fd7f60"
+    ],
+    [
+      "SM_Moinho_Vento",
+      "37679996548d"
+    ],
+    [
+      "SM_Poco",
+      "f0adcd2ea5dc"
+    ]
+  ],
+  "fbx_sha256": "93f10a09a5aa74099eac7ab276c7ef9d70cc52534431271f1730fa25a30bf274",
+  "min_stone_radius": 0.8499998949029801,
+  "normals": {
+    "external_out": 32,
+    "internal_in": 32
+  }
+}

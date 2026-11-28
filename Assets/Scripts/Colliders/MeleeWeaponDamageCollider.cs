@@ -73,6 +73,7 @@ public class MeleeWeaponDamageCollider : DamageCollider
         damageEffect.magicDamage = magicDamage;
         damageEffect.fireDamage = fireDamage;
         damageEffect.eterDamage = eterDamage;
+        damageEffect.poiseDamage = poiseDamage;
         damageEffect.contactPoint = contactPoint;
         damageEffect.angleHitFrom = Vector3.SignedAngle(characterCausingDamage.transform.forward, damageTarget.transform.forward, Vector3.up);
 

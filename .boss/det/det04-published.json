@@ -1,0 +1,42 @@
+{
+  "changed": [
+    "SM_Casa_Grande.fbx",
+    "SM_Casa_Grande_Destruida.fbx",
+    "SM_Casa_Pequena.fbx",
+    "SM_Casa_Pequena_Destruida.fbx",
+    "SM_Casa_Roda_Dagua.fbx",
+    "SM_Casa_Roda_Dagua_Destruida.fbx",
+    "SM_Moinho_Vento.fbx",
+    "Fonte~\\gerar_vilarejo.py"
+  ],
+  "triangles": {
+    "SM_Casa_Pequena": {
+      "before": 14974,
+      "after": 16102
+    },
+    "SM_Casa_Pequena_Destruida": {
+      "before": 14850,
+      "after": 15722
+    },
+    "SM_Casa_Grande": {
+      "before": 32914,
+      "after": 35418
+    },
+    "SM_Casa_Grande_Destruida": {
+      "before": 29304,
+      "after": 31248
+    },
+    "SM_Casa_Roda_Dagua": {
+      "before": 26766,
+      "after": 27330
+    },
+    "SM_Casa_Roda_Dagua_Destruida": {
+      "before": 20592,
+      "after": 21024
+    },
+    "SM_Moinho_Vento": {
+      "before": 8304,
+      "after": 9056
+    }
+  }
+}

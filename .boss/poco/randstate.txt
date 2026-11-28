@@ -1,0 +1,8 @@
+RANDSTATE SM_Casa_Pequena dfb392dda22d
+RANDSTATE SM_Casa_Grande f9a47157c6d8
+RANDSTATE SM_Casa_Roda_Dagua 4c7780920bbc
+RANDSTATE SM_Casa_Pequena_Destruida ab83a52eb024
+RANDSTATE SM_Casa_Grande_Destruida 5e6b18724faf
+RANDSTATE SM_Casa_Roda_Dagua_Destruida f52de8fd7f60
+RANDSTATE SM_Moinho_Vento 37679996548d
+RANDSTATE SM_Poco f0adcd2ea5dc

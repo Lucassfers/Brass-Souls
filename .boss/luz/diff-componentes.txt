@@ -1,0 +1,93 @@
+--- 1001 &1026697763
++++ 1001 &1026697763
+@@ -9,6 +9,14 @@
+     - target: {fileID: 5154732302721470277, guid: 8fcb9d2d43929c04f8c70c38581418d4, type: 3}
+       propertyPath: m_StaticEditorFlags
+       value: 93
++      objectReference: {fileID: 0}
++    - target: {fileID: 6065908312485665119, guid: 8fcb9d2d43929c04f8c70c38581418d4, type: 3}
++      propertyPath: m_Range
++      value: 6.5
++      objectReference: {fileID: 0}
++    - target: {fileID: 6065908312485665119, guid: 8fcb9d2d43929c04f8c70c38581418d4, type: 3}
++      propertyPath: m_Intensity
++      value: 5
+       objectReference: {fileID: 0}
+     - target: {fileID: 6360420542244127405, guid: 8fcb9d2d43929c04f8c70c38581418d4, type: 3}
+       propertyPath: 'm_Materials.Array.data[0]'
+
+--- 1001 &3719777429203357246
++++ 1001 &3719777429203357246
+@@ -22,6 +22,10 @@
+       propertyPath: m_LocalRotation.z
+       value: -0.2741274
+       objectReference: {fileID: 0}
++    - target: {fileID: 2867377611714850070, guid: b8608306b52f4a14c81e465eeed68819, type: 3}
++      propertyPath: sharedProfile
++      value: 
++      objectReference: {fileID: 11400000, guid: 0acdf1b073a0b71468e915542c8c0522, type: 2}
+     - target: {fileID: 3497661002847591314, guid: b8608306b52f4a14c81e465eeed68819, type: 3}
+       propertyPath: m_Name
+       value: Lua
+@@ -48,39 +52,43 @@
+       objectReference: {fileID: 0}
+     - target: {fileID: 4301452443501268717, guid: b8608306b52f4a14c81e465eeed68819, type: 3}
+       propertyPath: ambientSky.b
+-      value: 0.38
++      value: 0.304
+       objectReference: {fileID: 0}
+     - target: {fileID: 4301452443501268717, guid: b8608306b52f4a14c81e465eeed68819, type: 3}
+       propertyPath: ambientSky.g
+-      value: 0.21
++      value: 0.168
+       objectReference: {fileID: 0}
+     - target: {fileID: 4301452443501268717, guid: b8608306b52f4a14c81e465eeed68819, type: 3}
+       propertyPath: ambientSky.r
+-      value: 0.16
++      value: 0.128
++      objectReference: {fileID: 0}
++    - target: {fileID: 4301452443501268717, guid: b8608306b52f4a14c81e465eeed68819, type: 3}
++      propertyPath: foliageNight
++      value: 0.75
+       objectReference: {fileID: 0}
+     - target: {fileID: 4301452443501268717, guid: b8608306b52f4a14c81e465eeed68819, type: 3}
+       propertyPath: ambientGround.b
+-      value: 0.09
++      value: 0.072000004
+       objectReference: {fileID: 0}
+     - target: {fileID: 4301452443501268717, guid: b8608306b52f4a14c81e465eeed68819, type: 3}
+       propertyPath: ambientGround.g
+-      value: 0.06
++      value: 0.048
+       objectReference: {fileID: 0}
+     - target: {fileID: 4301452443501268717, guid: b8608306b52f4a14c81e465eeed68819, type: 3}
+       propertyPath: ambientGround.r
+-      value: 0.05
++      value: 0.040000003
+       objectReference: {fileID: 0}
+     - target: {fileID: 4301452443501268717, guid: b8608306b52f4a14c81e465eeed68819, type: 3}
+       propertyPath: ambientEquator.b
+-      value: 0.22
++      value: 0.176
+       objectReference: {fileID: 0}
+     - target: {fileID: 4301452443501268717, guid: b8608306b52f4a14c81e465eeed68819, type: 3}
+       propertyPath: ambientEquator.g
+-      value: 0.12
++      value: 0.096
+       objectReference: {fileID: 0}
+     - target: {fileID: 4301452443501268717, guid: b8608306b52f4a14c81e465eeed68819, type: 3}
+       propertyPath: ambientEquator.r
+-      value: 0.1
++      value: 0.080000006
+       objectReference: {fileID: 0}
+     - target: {fileID: 4634010518284156761, guid: b8608306b52f4a14c81e465eeed68819, type: 3}
+       propertyPath: m_Name
+@@ -100,7 +108,7 @@
+       objectReference: {fileID: 0}
+     - target: {fileID: 6807152568376190566, guid: b8608306b52f4a14c81e465eeed68819, type: 3}
+       propertyPath: m_Intensity
+-      value: 0.45
++      value: 0.2
+       objectReference: {fileID: 0}
+     - target: {fileID: 6807152568376190566, guid: b8608306b52f4a14c81e465eeed68819, type: 3}
+       propertyPath: m_Shadows.m_Strength

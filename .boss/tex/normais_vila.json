@@ -1,0 +1,223 @@
+{
+  "Reboco": {
+    "tijolo_pct": 3.90777587890625,
+    "pinceladas": 2404,
+    "normal_strength": 5.3935394287109375,
+    "normal_abs_xy": 0.10497364717371321
+  },
+  "RebocoSujo": {
+    "tijolo_pct": 13.235855102539062,
+    "pinceladas": 7401,
+    "normal_strength": 4.6531524658203125,
+    "normal_abs_xy": 0.10475294823740043
+  },
+  "Madeira": {
+    "madeira_exposta_pct": 0.0,
+    "veio_no_pct": 14.59808349609375,
+    "pinceladas": 2616,
+    "normal_strength": 4.5511016845703125,
+    "normal_abs_xy": 0.17499461454503676
+  },
+  "MadeiraClara": {
+    "madeira_exposta_pct": 0.0,
+    "veio_no_pct": 13.31939697265625,
+    "pinceladas": 2403,
+    "normal_strength": 5.0504302978515625,
+    "normal_abs_xy": 0.17501017252604167
+  },
+  "MadeiraQueimada": {
+    "carvao_pct": 13.14849853515625,
+    "pinceladas": 7026,
+    "normal_strength": 3.2031402587890625,
+    "normal_abs_xy": 0.17493651146982228
+  },
+  "Porta": {
+    "madeira_exposta_pct": 3.997802734375,
+    "veio_no_pct": 19.37713623046875,
+    "pinceladas": 3032,
+    "normal_strength": 4.2464141845703125,
+    "normal_abs_xy": 0.1749995811312806
+  },
+  "PortaEscura": {
+    "madeira_exposta_pct": 4.0008544921875,
+    "veio_no_pct": 19.38018798828125,
+    "pinceladas": 3001,
+    "normal_strength": 4.4889984130859375,
+    "normal_abs_xy": 0.17495619829963235
+  },
+  "Tronco": {
+    "madeira_exposta_pct": 0.0,
+    "veio_no_pct": 43.5516357421875,
+    "pinceladas": 7406,
+    "normal_strength": 2.4887542724609375,
+    "normal_abs_xy": 0.17499138327205882
+  },
+  "Pedra": {
+    "pinceladas": 850,
+    "normal_strength": 5.1060028076171875,
+    "normal_abs_xy": 0.17497953527113969
+  },
+  "PedraEscura": {
+    "pinceladas": 866,
+    "normal_strength": 4.4835968017578125,
+    "normal_abs_xy": 0.17503500545726103
+  },
+  "Telhado": {
+    "pinceladas": 1004,
+    "normal_strength": 3.4143829345703125,
+    "normal_abs_xy": 0.17511213714001228
+  },
+  "Rejunte": {
+    "pedrinhas_pct": 0.0,
+    "pinceladas": 543,
+    "normal_strength": 7.3321075439453125,
+    "normal_abs_xy": 0.17500365014169733
+  },
+  "Terra": {
+    "pedrinhas_pct": 0.921630859375,
+    "pinceladas": 2091,
+    "normal_strength": 10.917373657226562,
+    "normal_abs_xy": 0.1750515806908701
+  },
+  "Musgo": {
+    "pinceladas": 1000,
+    "normal_strength": 2.5692596435546875,
+    "normal_abs_xy": 0.10510630888097428
+  },
+  "Lona": {
+    "pinceladas": 490,
+    "normal_strength": 2.6553802490234375,
+    "normal_abs_xy": 0.10531897451363359
+  },
+  "Folha": {
+    "pinceladas": 1000,
+    "normal_strength": 2.6263885498046875,
+    "normal_abs_xy": 0.10522957596124388
+  },
+  "Folha2": {
+    "pinceladas": 1000,
+    "normal_strength": 2.3787078857421875,
+    "normal_abs_xy": 0.10526296578201594
+  },
+  "Latao": {
+    "patina_pct": 1.202392578125,
+    "pinceladas": 90,
+    "normal_strength": 3.7513580322265625,
+    "normal_abs_xy": 0.10495413985906862
+  },
+  "Cobre": {
+    "patina_pct": 4.74853515625,
+    "pinceladas": 91,
+    "normal_strength": 3.7675628662109375,
+    "normal_abs_xy": 0.10526936848958332
+  },
+  "Ferro": {
+    "patina_pct": 2.471923828125,
+    "pinceladas": 90,
+    "normal_strength": 3.3282012939453125,
+    "normal_abs_xy": 0.10493499157475487
+  },
+  "Basalto": {
+    "pinceladas": 1068,
+    "normal_strength": 4.4077606201171875,
+    "normal_abs_xy": 0.17506725834865197
+  },
+  "BasaltoMedio": {
+    "pinceladas": 1067,
+    "normal_strength": 4.2951507568359375,
+    "normal_abs_xy": 0.17493513518688725
+  },
+  "BasaltoClaro": {
+    "pinceladas": 1066,
+    "normal_strength": 4.1241302490234375,
+    "normal_abs_xy": 0.17501561781939337
+  },
+  "PedraEntalhe": {
+    "pinceladas": 831,
+    "normal_strength": 5.8503265380859375,
+    "normal_abs_xy": 0.17461200788909312
+  },
+  "BronzeVelho": {
+    "pinceladas": 221,
+    "normal_strength": 3.1122589111328125,
+    "normal_abs_xy": 0.10477462469362746
+  },
+  "FerroPortao": {
+    "pinceladas": 89,
+    "normal_strength": 2.9721221923828125,
+    "normal_abs_xy": 0.10531771790747547
+  },
+  "Ferrugem": {
+    "pinceladas": 89,
+    "normal_strength": 3.8015289306640625,
+    "normal_abs_xy": 0.10496706495098038
+  },
+  "Patina": {
+    "pinceladas": 89,
+    "normal_strength": 4.3984527587890625,
+    "normal_abs_xy": 0.10551805683210783
+  },
+  "Estandarte": {
+    "pinceladas": 490,
+    "normal_strength": 2.6811981201171875,
+    "normal_abs_xy": 0.10510182100183824
+  },
+  "Domo": {
+    "pinceladas": 356,
+    "normal_strength": 3.6502838134765625,
+    "normal_abs_xy": 0.10499620624617033
+  },
+  "Cera": {
+    "pinceladas": 300,
+    "normal_strength": 2.6827239990234375,
+    "normal_abs_xy": 0.10492469937193627
+  },
+  "Reboco_B": {
+    "tijolo_pct": 3.90777587890625,
+    "pinceladas": 2404,
+    "normal_strength": 5.3935394287109375,
+    "normal_abs_xy": 0.10497364717371321
+  },
+  "Reboco_C": {
+    "tijolo_pct": 3.90777587890625,
+    "pinceladas": 2404,
+    "normal_strength": 5.3935394287109375,
+    "normal_abs_xy": 0.10497364717371321
+  },
+  "RebocoSujo_B": {
+    "tijolo_pct": 13.235855102539062,
+    "pinceladas": 7401,
+    "normal_strength": 4.6531524658203125,
+    "normal_abs_xy": 0.10475294823740043
+  },
+  "RebocoSujo_C": {
+    "tijolo_pct": 13.235855102539062,
+    "pinceladas": 7401,
+    "normal_strength": 4.6531524658203125,
+    "normal_abs_xy": 0.10475294823740043
+  },
+  "Madeira_B": {
+    "madeira_exposta_pct": 0.0,
+    "veio_no_pct": 14.59808349609375,
+    "pinceladas": 2616,
+    "normal_strength": 4.5511016845703125,
+    "normal_abs_xy": 0.17499461454503676
+  },
+  "Madeira_C": {
+    "madeira_exposta_pct": 0.0,
+    "veio_no_pct": 14.59808349609375,
+    "pinceladas": 2616,
+    "normal_strength": 4.5511016845703125,
+    "normal_abs_xy": 0.17499461454503676
+  },
+  "Telhado_B": {
+    "pinceladas": 1005,
+    "normal_strength": 3.4918670654296875,
+    "normal_abs_xy": 0.17499856387867646
+  },
+  "Telhado_C": {
+    "pinceladas": 1005,
+    "normal_strength": 3.5959320068359375,
+    "normal_abs_xy": 0.17498827167585784
+  }
+}

@@ -1,0 +1,2 @@
+MeshFilter=Assets/Art/Models/Vilarejo/SM_Poco.fbx tris=9266
+Play=False

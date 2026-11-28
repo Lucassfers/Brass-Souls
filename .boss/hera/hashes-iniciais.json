@@ -1,0 +1,562 @@
+﻿[
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada.meta",
+        "Hash":  "5D42B784D4871EC52CF23181AAD843331D77F582989A0BE1555CFD0F9DB92B4D"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Marcos.meta",
+        "Hash":  "6192E72BEA27FC556F06ED750735EC16193C5B723E267991906F856A645CF8E3"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Materiais.meta",
+        "Hash":  "F56EE40F9B37C668C7CDAB91CBA4518A3701CC348EBE48A51AAF0F5F05A82199"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\SM_Agua_Tanque_Roda.asset",
+        "Hash":  "79D53B57D0ED1C911C40D4BB26D104DBE58746A32C64D8B0B12BCECFF7E45CC1"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\SM_Agua_Tanque_Roda.asset.meta",
+        "Hash":  "F18B8A3EA02660E0BD8EE5BE32DDC27E80B39836F9172E90C16FB78BE26FD0D0"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\SM_Barril.fbx",
+        "Hash":  "7842A7F1DC0EEACFBC19D5296F15867B1EDCD402E65D8BCAB3BBD2ADEE2695D7"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\SM_Barril.fbx.meta",
+        "Hash":  "09651D4ABAFBF8A92E0C4F4FB50AC74E604E5C930851EBDBF7A7E6A82F778E4A"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\SM_Casa_Grande.fbx",
+        "Hash":  "4B9E609059E8CFA3476A87458D1E1DB7DAFCF09754E0B99DD0611A1C10F38574"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\SM_Casa_Grande.fbx.meta",
+        "Hash":  "A7162D64F1F86B4F6F430ABE906658D5EC1DA99C717919FBDB21BB65EA17FBB7"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\SM_Casa_Grande_Destruida.fbx",
+        "Hash":  "3E0A757EAAFD667ED72E469A0EE3BCC505D3E53668C9F0DF1A457388531EF543"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\SM_Casa_Grande_Destruida.fbx.meta",
+        "Hash":  "3BC7F8D049360B1D565421728CD48317818A87BBBCFD1B0F934D08020522092F"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\SM_Casa_Pequena.fbx",
+        "Hash":  "E34A7B15D9396CA55EF86F50D4F53056EA2DC76BA2FA946A486D9CAD7B107240"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\SM_Casa_Pequena.fbx.meta",
+        "Hash":  "CCC52EF7717FDEEFDB6C90C5A62FC36D5E5A10C85EA666FFFBDB948255A74A08"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\SM_Casa_Pequena_Destruida.fbx",
+        "Hash":  "5758F10A92DC53DC24DD85577C1527E3355F3A94194A8D3F607862FDB25AD42A"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\SM_Casa_Pequena_Destruida.fbx.meta",
+        "Hash":  "6034C36C73792CA7D91488EBB9A52804023E338C0C62F4F5B6A77CEAE44BD198"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\SM_Casa_Roda_Dagua.fbx",
+        "Hash":  "4D7DC801FAB9BCD11AB8E5E5C08BFA9F7FCFC971AB022E0FF7A1D7F487F248A9"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\SM_Casa_Roda_Dagua.fbx.meta",
+        "Hash":  "65243AAC2F307F2D47FC00348C217B11019D7B88E0A36FDC2FAEC2B3C727B6AF"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\SM_Casa_Roda_Dagua_Destruida.fbx",
+        "Hash":  "381E83F94DFD9B0677643BB5F6AFBC484F745190B3F071B897C17771C6A03C69"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\SM_Casa_Roda_Dagua_Destruida.fbx.meta",
+        "Hash":  "A30C43B64C39A8AE458E00EFF6010A8AED12CD6177BD69169E00B7D13B09505E"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\SM_Cerca_Madeira.fbx",
+        "Hash":  "81C8666FD32725598A0DA26B98D4715C97499014E464098C6D58606E7455FB3C"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\SM_Cerca_Madeira.fbx.meta",
+        "Hash":  "65279D50F7EFDE93F88232C19F0E73521E5D3E5C6FE58F51C80F8EAB4441ACBC"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\SM_Floreira.fbx",
+        "Hash":  "E7987CC80B0CFE1D6BD522067E7C3793666AC17018164454C5013EA39D0B5BF6"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\SM_Floreira.fbx.meta",
+        "Hash":  "DFA81DACBFA37843CF3C484F6D837E084640DB3DE60DE09B2848C45EE34AA1D8"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\SM_Lampiao_Cristal.fbx",
+        "Hash":  "400341EA03B8CCADD8FA56C5B87CBA6D8AD43BB2BA0571E2136FCEA3285A5FA9"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\SM_Lampiao_Cristal.fbx.meta",
+        "Hash":  "0AA0531F61511BE0FEE65BB3946915A064A0999F4446994FE73ED209C48539E9"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\SM_Moinho_Vento.fbx",
+        "Hash":  "8F29D15510B53DAEB79DFCE5FDA0D05C8EFFC3BF286C4C017758C17220A63105"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\SM_Moinho_Vento.fbx.meta",
+        "Hash":  "6609F04FB8F0FE1F2D5AD74A786E3AB30B6FE40877AD08B76D59ABD254D5AB5C"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\SM_Pedras.fbx",
+        "Hash":  "3D53B79AD73F4DF770BC3E1CBD6A5EBC02307CB7E3B75061FFD280CDFCB97E10"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\SM_Pedras.fbx.meta",
+        "Hash":  "122D38E6819C991920220AABE5EE0B1F00AF023EBC9DBE542B8AD3DDBF6F0315"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\SM_Poco.fbx",
+        "Hash":  "8878F01907392817C54A7B3DE8495449322D71614538919285212FF08939469F"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\SM_Poco.fbx.meta",
+        "Hash":  "97197C725A43C66CEC0EF014DE5923C3A10790D363B5077CF55B81D864EAD611"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\SM_Poco_SemTampa.asset",
+        "Hash":  "18ACD19AAD47F9453C68705076A697DE412F60B35C35A133B144D26D2E09C76A"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\SM_Poco_SemTampa.asset.meta",
+        "Hash":  "F314ACCBEF3403C8C20EB69AA6AB140E0A15CDDEF725465D0CBD1F1C0F5B760E"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\SM_Ponte_Pedra.fbx",
+        "Hash":  "AD840DA616E9E7B44B0F8F473088BA83486FB910A07336E3C6AA55462FF86111"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\SM_Ponte_Pedra.fbx.meta",
+        "Hash":  "BA53D50F8A668ADBFECBDA86BABF6C849E8C031443C183CC0151F9F66DF2D86F"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\SM_Tanque_Cristal.fbx",
+        "Hash":  "517061E419D8AC099FFEDC635C36DB7D5BBDF853D24305126A24CA9A95622914"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\SM_Tanque_Cristal.fbx.meta",
+        "Hash":  "D89F02A4305055536F1264F7D418100A2E3ACE6FDA37FB479561575956CB89CE"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\Gerados.meta",
+        "Hash":  "F34D7458C54E1365ED20EF0539B730C6B7785786D2706EE30F605316B2946E1E"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\SM_Caminho_Pedras.fbx",
+        "Hash":  "5ED7897679DD4C0F1DE939C39437524A57BB0B22EBA2C397892A248308294D70"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\SM_Caminho_Pedras.fbx.meta",
+        "Hash":  "CB6FC3FC38CD3DFFE8E603BDB33CFEC4FC783601F6901A08028EAECA665ED821"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\SM_Caminho_Pedras_Destruido.fbx",
+        "Hash":  "7F6CA526DC3D0F6EEAE6CFE76015C217B36EF5AF41847F0C570B4888F39AC555"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\SM_Caminho_Pedras_Destruido.fbx.meta",
+        "Hash":  "9A0F05434F8879373BE700DDA725077518C7C29BAAE367CD6B98968DF6BDCC39"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\SM_Estrada_Curva45.fbx",
+        "Hash":  "A45BD4A9AAA2365881D13484A35B8AFE9EE497DCF6CD084E7EDD89094C955759"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\SM_Estrada_Curva45.fbx.meta",
+        "Hash":  "3740D94F65386A85421DE03908395EDA44FF281CB99AFC40C8863E9F6E396D34"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\SM_Estrada_Curva45_Cobre.fbx",
+        "Hash":  "7F81F5D5D9FA67E1C2E036D4DB0832A0BEE3956F143D75C3F9835545D949D278"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\SM_Estrada_Curva45_Cobre.fbx.meta",
+        "Hash":  "326C4AE5A454698051335B0D9D6044FCEA1D0822D8BDCDCFC57755ED67401AC3"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\SM_Estrada_Curva45_Cobre_Destruida.fbx",
+        "Hash":  "56BB6C437ADB1B836D42E4243DC33B4BD764C95EDC14497A0F0329F4901D1D06"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\SM_Estrada_Curva45_Cobre_Destruida.fbx.meta",
+        "Hash":  "4666FC4E83F1AF33730F6127831510F630EFE420E9EB74801FB0283F77B4DA3E"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\SM_Estrada_Curva45_Destruida.fbx",
+        "Hash":  "3FB7756FA4BB6BF0162A86364F488170C7D06B47D437D9DE9CE6CF8299FD8B3D"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\SM_Estrada_Curva45_Destruida.fbx.meta",
+        "Hash":  "7E24F19BD1771BEA3113396257669602C47CCFAED9B8D2AE975C2E5684AF1775"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\SM_Estrada_Fim.fbx",
+        "Hash":  "15636BEADDB154113D3339D579DA18F8D76DDAC9C9E69AEF82E24130EB5EB95A"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\SM_Estrada_Fim.fbx.meta",
+        "Hash":  "06732FA840F245D406CC5642902A0CF798BD9D10381E223184900A9BA562890E"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\SM_Estrada_Fim_Destruida.fbx",
+        "Hash":  "508CCBA53275C5663703E53D47EE1458CBD5A2F42411EF199ECAB56A575E1138"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\SM_Estrada_Fim_Destruida.fbx.meta",
+        "Hash":  "90B97D5E2028EA89797B424B7BC6F8A38EB32D041BDD9C40B7B05397E9523A16"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\SM_Estrada_Praca.fbx",
+        "Hash":  "43CA61180A7F2D034DBB0E26A0C1D134B1EDBBEF1319CA653359F53D84116BEE"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\SM_Estrada_Praca.fbx.meta",
+        "Hash":  "AB969FEE3FF31855877D3D0897C8C6FCB3103C90855EA9CB7BA8155D9B75F81A"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\SM_Estrada_Praca_Destruida.fbx",
+        "Hash":  "009D1A40F1DF35DC349620DB4DB39140E48FAFE154EA3A7FDBCC236E55D7AA78"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\SM_Estrada_Praca_Destruida.fbx.meta",
+        "Hash":  "524B25FCF3B000E4CE3BF68782C2EE2A05C1DFD1CD704DA206BA68377976F228"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\SM_Estrada_Reta.fbx",
+        "Hash":  "F420C1BA52FB1C647EF020A9A1A1D06B12B20A8DCDBE851BBF40FD055B175004"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\SM_Estrada_Reta.fbx.meta",
+        "Hash":  "E2D1E3345A1487726101FCA3ADCA514893A4DD6EAEFEEC417A0E193BD0F4680A"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\SM_Estrada_Reta_Cobre.fbx",
+        "Hash":  "3BCB5286CF9356EA72ABDE993A5AA003F6437EA92EC585ACEF441D519F12309E"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\SM_Estrada_Reta_Cobre.fbx.meta",
+        "Hash":  "69FED1D9E791039CB93E75F551C58F2E7F0A33458D88885DDE8DF82CA1C79737"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\SM_Estrada_Reta_Cobre_Destruida.fbx",
+        "Hash":  "3ED4E2D6AA84DC6874A30B2B4747C6B019A2D70566262D6752B97EC83A9D3F01"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\SM_Estrada_Reta_Cobre_Destruida.fbx.meta",
+        "Hash":  "062194C48ABFCCF424EAD7959240046BC9FB42A81B196847CF8D752EF9030EEB"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\SM_Estrada_Reta_Destruida.fbx",
+        "Hash":  "1487711C20DB0EE1A644F612C1DD3EA5573B96B08F6513F6F7F7F8C113338A06"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\SM_Estrada_Reta_Destruida.fbx.meta",
+        "Hash":  "5D0DFBF9C0701EB8C39259A2F7B378A324093B9E8F78C38D92B4311C2CCCF386"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\SM_Ponte_Estrada.fbx",
+        "Hash":  "91D0FD10342C7717F248AAF8B1F3B95CBD3E8B3F8D1B82DC50136A9CD3C89EEF"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\SM_Ponte_Estrada.fbx.meta",
+        "Hash":  "64209539D38470AE581401CC8E14CAF83AA0FDF1F6F9FBE2FF605132D991E884"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\Gerados\\SM_Caminho_Casa_Leste_1.asset",
+        "Hash":  "AA7538AEF433AE64DA37F00AA71AC4B9AF4DE21E59E6D6FD660E7FACCE64BAF4"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\Gerados\\SM_Caminho_Casa_Leste_1.asset.meta",
+        "Hash":  "1C9989ABCBAE9FE08F74165AF336D0F8BAF1CBE229926B276CD5E51D6CF84386"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\Gerados\\SM_Caminho_Casa_Leste_2.asset",
+        "Hash":  "C1C4CB7E2514BDD8C34B9E34B0DA3B3F8A26F4686D169A69CEAB0677F34666F5"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\Gerados\\SM_Caminho_Casa_Leste_2.asset.meta",
+        "Hash":  "73C589598AF249E721E7EED66280DFF078E451F5A271B2A0BE1D32ECFB13E10E"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\Gerados\\SM_Caminho_Casa_Oeste_1.asset",
+        "Hash":  "B6F4683AB16D3033BF8C3CF82F0DEBAA03EAB7C8C6D6C8CE8F67DF5390D80787"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\Gerados\\SM_Caminho_Casa_Oeste_1.asset.meta",
+        "Hash":  "9E5512E9CBD9FEF34B7AB0AE1DE7BB3519BEFDC25E59D177F7128D985ABCEDCC"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\Gerados\\SM_Caminho_Casa_Oeste_2.asset",
+        "Hash":  "E8CB93F29975FE4185C2F95ABF7B30859E6D171C6C6E2A6DB36B1EE5AA672E7F"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\Gerados\\SM_Caminho_Casa_Oeste_2.asset.meta",
+        "Hash":  "D6BB0A31BCCBD53E3875CE77B71818BBDC3E69A232F159AC9C21F1649373A5BE"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\Gerados\\SM_Caminho_Casa_Praca_Leste.asset",
+        "Hash":  "65A3883B8EC9B7723AA61809D351913F781E25F418FB735A78801ED767C68767"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\Gerados\\SM_Caminho_Casa_Praca_Leste.asset.meta",
+        "Hash":  "F7DE8A51A657517F379D2E6F3FA608AE480CC9D65DF3FB203467F23978494CCF"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\Gerados\\SM_Caminho_Casa_Praca_Oeste.asset",
+        "Hash":  "CE13FFFC590FA3A4E017933E47630366DEB730B1CF8CB34273CB4723F6E669B7"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\Gerados\\SM_Caminho_Casa_Praca_Oeste.asset.meta",
+        "Hash":  "9923B356536C20C3A9403867ECDDFF2BC4596D0F9A8D0721DD9DB906A6334871"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\Gerados\\SM_Caminho_Moinho.asset",
+        "Hash":  "18B5CC3A7B2369D0620D817072E66E5D4D9B05D11E3F03F91ADC9FCD9DAC14DD"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\Gerados\\SM_Caminho_Moinho.asset.meta",
+        "Hash":  "2FF968C22C6DC99D3D71D90A61F0D78207E30C30C67EE7A48D4CCD21DDD8D8E4"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\Gerados\\SM_Caminho_Queimado_1.asset",
+        "Hash":  "F93D99ADC395E9364D325EFC805BD02772EEA864EFE752755ADE8B4F681B27BC"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\Gerados\\SM_Caminho_Queimado_1.asset.meta",
+        "Hash":  "8B1CA8E91D451EC97640683B6F66313DB64FCE7DAA32D0B57515F645139E6ED9"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\Gerados\\SM_Caminho_Queimado_2.asset",
+        "Hash":  "6592C40B6C23719E74A20DCFCC57BF74E71E484478FBE7F019F55280C6B802EE"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\Gerados\\SM_Caminho_Queimado_2.asset.meta",
+        "Hash":  "23CD9A0577A51CCC98AB84BBDE89AFB56B5BAEF1DC50691730F764715BB53B4C"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\Gerados\\SM_Caminho_Queimado_3.asset",
+        "Hash":  "66D07C78CBD6AE7512DBB2A45F6B2BE4A64B69BA738044C6833CF603AD2EEDC6"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\Gerados\\SM_Caminho_Queimado_3.asset.meta",
+        "Hash":  "2BED4EFC45A52F329A4F31C9BA2F70FD9B09FF1CD11AFD0F91420DC51664452D"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\Gerados\\SM_Caminho_Queimado_4.asset",
+        "Hash":  "A8272BF25D1B0ACE0BC8AE6BDDE9B010D4B5A3F9E751B280B28C9B7B81F0161E"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Estrada\\Gerados\\SM_Caminho_Queimado_4.asset.meta",
+        "Hash":  "167596D9FC5EF302CD8111C26114D67DF97F340A02D90F6279530B9C808BFE78"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Fonte~\\Arena_Ponte.blend",
+        "Hash":  "14DD462F23555C9E32A796B05CCE2A053402E9D0045392703DF5ED7684B010D2"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Fonte~\\gerar_arena_ponte.py",
+        "Hash":  "7277C5878EAD097D62AE73B98B35A2FD2768EA3DB35C5A4F6523400971A2837E"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Fonte~\\gerar_caminho.py",
+        "Hash":  "AD69AD9601FC37C4AE522034FB1B01CC49634BD089A7237C53453CA3FD653049"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Fonte~\\gerar_lanterna.py",
+        "Hash":  "DA20ED0F8D78685266D7FF2C22D18B002A0907C3B8823023DDA51703CD4B40AD"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Fonte~\\gerar_marcos.py",
+        "Hash":  "70F2E0DCB88D507DD3F4C1B594A5B206A0618DFB03055C4EB433D17610C4EC21"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Fonte~\\gerar_portao_grande.py",
+        "Hash":  "D4499473D2C16627F18751C856F4041CCA6DFAB8762C196E30C77756C0BA2248"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Fonte~\\gerar_relicario.py",
+        "Hash":  "447E648869F348C56E29E7B4A4F9A93B607A012E713E207AED49FE59385B8DDA"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Fonte~\\gerar_vilarejo.py",
+        "Hash":  "04D6847C9A784252E9F8281AD362CC42BC3DAF0CAD6A512C7A2AAE1FEEE6B7D8"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Fonte~\\Lanterna_Eter.blend",
+        "Hash":  "13B955439CE520F6CE7F2FC140BF95B03CEA8EE4E3E063E8E3F42FAEB34CDA60"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Fonte~\\Marcos.blend",
+        "Hash":  "5F997E7726C2A9A4A071752C6541BD8A2D1D4B85D29731D9FFE3A26B5C6D6E6E"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Fonte~\\Portao_Grande.blend",
+        "Hash":  "8ED3BF8662186EFC32A36B88DE17C44C57195C70DDFC7CCA9A205B0D66BD2DC9"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Fonte~\\Vilarejo_Steampunk.blend",
+        "Hash":  "9F5A123383F98B0AA0EB5F97BFED73DB57D72F81AD8B7E5FA54A32F83A762E53"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Marcos\\SM_Arena_Anel.fbx",
+        "Hash":  "B756CAB1692D4854E3E6C484CE35AD5F0954FFA41984A33722EEB22A56E836CF"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Marcos\\SM_Arena_Anel.fbx.meta",
+        "Hash":  "A1C594F624557E6DC73A3D1191212ADC15ABAFD2B11967194182974D13FB516C"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Marcos\\SM_Arena_Guardiao.fbx",
+        "Hash":  "726CAD9D9294EA6E4A2DC01FC49DFD95CFEC966CA7419A126E88F38B0B0BF412"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Marcos\\SM_Arena_Guardiao.fbx.meta",
+        "Hash":  "A87A2B6C7FC95CC3FA413CC2E971130699BDAB89A8F4A2CBF894F6A7BAC11AB2"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Marcos\\SM_Arena_Portao.fbx",
+        "Hash":  "832F8A30FF5D5C02C1D918E3D85488FB718E5B67AAA29D1C53AA736BBFA2FA94"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Marcos\\SM_Arena_Portao.fbx.meta",
+        "Hash":  "374BAEC4D0D40EB4B68F476E900559BC55D67AAEDB1279FDBFD881F011AF5F5D"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Marcos\\SM_Arena_Portao_Grande.fbx",
+        "Hash":  "CABA04ADA5CAEAA6195C119AAC871A65074AF38181E14AE9DB6B3D21E4CC2448"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Marcos\\SM_Arena_Portao_Grande.fbx.meta",
+        "Hash":  "BE4A4D8D86CC0E7A0BBFE04D0EB6692A33E0C002145BEEB3CC06F336A5D0B0EA"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Marcos\\SM_Arena_Portao_Sombrio.fbx",
+        "Hash":  "E065414D37FF753CAC00FA52D50D2F75E39D38C4F5A907EB45876435728652CE"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Marcos\\SM_Arena_Portao_Sombrio.fbx.meta",
+        "Hash":  "58EEBF28D47B3446E11A829673FAAD138745E59240018C1D5E821774E0EB6669"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Marcos\\SM_Cidadela_Ordem.fbx",
+        "Hash":  "91521C53F8BC887AA1924E6E2B209AB2E3DA89B1B3EBE61B78DDB572EE8472D0"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Marcos\\SM_Cidadela_Ordem.fbx.meta",
+        "Hash":  "2E6246E6307FFCC547CC2E8087075DC25C415E374AB53F8A127102440A6E05C0"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Marcos\\SM_Esqueleto_Gaiola.asset",
+        "Hash":  "FDA95C63F6ECF3233CE959A2D7E00DCDB59C852620F8D2D9032C0C9BFDED0F22"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Marcos\\SM_Esqueleto_Gaiola.asset.meta",
+        "Hash":  "7A1AD4C0D32DE0849CAC232BF552BE37FA550C97B838F2149307457B13487322"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Marcos\\SM_Relicario_Macabro.fbx",
+        "Hash":  "2331BAA708E794E75FFD267BD0A4CB34401E33DE3996256AC0774C31CA2D248B"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Marcos\\SM_Relicario_Macabro.fbx.meta",
+        "Hash":  "3B7EA2D761FEAFB19376A84F2A74069C7A9B171D0ED0A65A2DD0E1AB63FC3974"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Materiais\\Agua_Calha_Roda.mat",
+        "Hash":  "68CD129DD89DE811BDB436947CF24BB0C3C59C29AC9C861238E94208776A1ACA"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Materiais\\Agua_Calha_Roda.mat.meta",
+        "Hash":  "75EBC18E6C6E9EEE254F08E374DC42DDC60530EAE6CCC979D1E6432F933AA1A6"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Materiais\\Agua_Poco.mat",
+        "Hash":  "BB199312E0F339FBC85E8B04F40BC9F42BB9D21F814F4134C8B0356A062EF796"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Materiais\\Agua_Poco.mat.meta",
+        "Hash":  "3E998FF5A999571359015DE4567BA9CFD9079E5B329DD2A96C7B01AF4DDEC479"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Materiais\\Agua_Rio_Vilarejo.mat",
+        "Hash":  "04580575097A4EA72C936463AF2A114485B5AE3A948F13236891DF90298AA718"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Materiais\\Agua_Rio_Vilarejo.mat.meta",
+        "Hash":  "0E514F00A98E506DE6AB7C7F10A9562170E4B2715A02700B60D1C050D694CB66"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Materiais\\Agua_Tanque_Roda.mat",
+        "Hash":  "7879597F548D85741572785E04596734285CB051E9580B738A86674B1A79BC6A"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Materiais\\Agua_Tanque_Roda.mat.meta",
+        "Hash":  "3B0FEAC33F8A1609FAD37CED577CCDC6C32A474302E9A83FC20FF82639D301E6"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Materiais\\Feixe_Cidadela.mat",
+        "Hash":  "60A4A4EBE44C1CF241086D577666B450DA4B429C468B8A49ACD689F3434B9AA0"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Materiais\\Feixe_Cidadela.mat.meta",
+        "Hash":  "D047A8059FBE90EDDD5DFACCFCE9B9394325C2F92C1C081BA256BFB2ABD70AF0"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Materiais\\Fumaca_Cidadela_Volume.mat",
+        "Hash":  "F03E4FFB1115AC082E4FC07D9919BCECEA369663723D9197D134C77F1B85B9A2"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Materiais\\Fumaca_Cidadela_Volume.mat.meta",
+        "Hash":  "F82BBAA77AA005E8EA7B0115E13E3CF603938B5A9158CBD012AA37BF2BC03E1B"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Materiais\\Fumaca_Incendio_Volume.mat",
+        "Hash":  "55BAF3A9CDF8E5E190C8EA65C47E4622DD60CF8DF9039EF263DEE1670D605FB5"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Materiais\\Fumaca_Incendio_Volume.mat.meta",
+        "Hash":  "4D1D81523FC2384F83F6A76E001F1AE036D24103FFCAE2DF2F1D313921B282EF"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Materiais\\M_Arena_Brasa.mat",
+        "Hash":  "1E3DEB5735CE4E132E18515EE767FEECF25B1DA6711E414BCB6EC7F28E593E23"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Materiais\\M_Arena_Brasa.mat.meta",
+        "Hash":  "22F1DB514A07C27179B91EF6C010BD76E0FD8A3FA0BA0450EAFC3C14717E2073"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Materiais\\M_Arena_Osso.mat",
+        "Hash":  "E4E259006420A9F290801056E41027526FC3AAAFF142BF6C9BC0508AFA982F7C"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Materiais\\M_Arena_Osso.mat.meta",
+        "Hash":  "69368F84FA88971AD625129F40742C8E293392E08F73FB54111C000ED8318874"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Materiais\\Osso_Textura.png",
+        "Hash":  "9DDC9073A08F2A7E19D7A4DB274D0D1C48A27B09A85A9EED4DA9CF078A3FEB0C"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Materiais\\Osso_Textura.png.meta",
+        "Hash":  "789220C3CB6EF78E8DA318646EE8A7830F4BAE1C2A6CD7F5ADE5C1AFBD8B99BA"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Materiais\\Rio_Riacho.asset",
+        "Hash":  "23A9ADDE4ECE02C2C277541405364521453FC54C84EE65B2EE297EB39BA5A217"
+    },
+    {
+        "Path":  "D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Materiais\\Rio_Riacho.asset.meta",
+        "Hash":  "E09E49C527B0D1F103DD55DB05420D53A5CD2DA91EAD0D3A753B16CD43B4EB30"
+    }
+]

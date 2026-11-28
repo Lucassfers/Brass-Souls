@@ -1,0 +1,92 @@
+{
+  "a_passed": true,
+  "b_passed": true,
+  "houses": {
+    "SM_Casa_Pequena": {
+      "leaves": 253,
+      "hera01_leaves": 136,
+      "vegetation_tris": {
+        "before": 1860,
+        "other": 2896
+      },
+      "min_wall_distance": 0.030499935150146484,
+      "min_stone_clearance": 0.030499935150146484
+    },
+    "SM_Casa_Grande": {
+      "leaves": 824,
+      "hera01_leaves": 428,
+      "vegetation_tris": {
+        "before": 4496,
+        "other": 8218
+      },
+      "min_wall_distance": 0.030499935150146484,
+      "min_stone_clearance": 0.030499935150146484,
+      "min_abs_u": 0.7283907532691956,
+      "max_abs_u": 1.2620314359664917
+    },
+    "SM_Casa_Roda_Dagua": {
+      "leaves": 0,
+      "hera01_leaves": 0,
+      "vegetation_tris": {
+        "before": 4612,
+        "other": 4612
+      },
+      "min_wall_distance": null,
+      "min_stone_clearance": null
+    },
+    "SM_Casa_Pequena_Destruida": {
+      "leaves": 978,
+      "hera01_leaves": 515,
+      "vegetation_tris": {
+        "before": 3702,
+        "other": 8310
+      },
+      "min_wall_distance": 0.030499935150146484,
+      "min_stone_clearance": 0.030499935150146484
+    },
+    "SM_Casa_Grande_Destruida": {
+      "leaves": 1600,
+      "hera01_leaves": 867,
+      "vegetation_tris": {
+        "before": 8304,
+        "other": 15562
+      },
+      "min_wall_distance": 0.030499935150146484,
+      "min_stone_clearance": 0.030499935150146484,
+      "min_abs_u": 0.7283907532691956,
+      "max_abs_u": 1.2620314359664917
+    },
+    "SM_Casa_Roda_Dagua_Destruida": {
+      "leaves": 608,
+      "hera01_leaves": 270,
+      "vegetation_tris": {
+        "before": 8506,
+        "other": 11440
+      },
+      "min_wall_distance": 0.030499935150146484,
+      "min_stone_clearance": 0.030499935150146484
+    }
+  },
+  "copied_hashes": {
+    "SM_Casa_Pequena.fbx": "1668c7db79e7d41138cabdcd34a711dc8dc104ca3c7c16b34ff2177d4e4912d3",
+    "SM_Casa_Grande.fbx": "8fa0ce9aef2cacb0d9ee697c164c22eba9470e8715e9b444c9dcae0462a0c1a2",
+    "SM_Casa_Roda_Dagua.fbx": "de113e81a8947225cba73bb1a95916800c2e00a265f4108a97d1ccded4981ce7",
+    "SM_Casa_Pequena_Destruida.fbx": "6a85d71367a21f45a7c529d54ca781c868ecc77ecc6a90b945ccaefd4cc4bc10",
+    "SM_Casa_Grande_Destruida.fbx": "adfe5c60638c6e494ff9421a86ca39563cde56e88bb77deb76b35a57466835ff",
+    "SM_Casa_Roda_Dagua_Destruida.fbx": "0c6437903e9d690a88577d8d8752c3fb3d221c7372d4fac1cc70ebbb6797b46c"
+  },
+  "renders": [
+    "hera-casa-pequena.png",
+    "hera-casa-grande.png",
+    "hera-casa-roda-dagua.png",
+    "hera-casa-pequena-destruida.png",
+    "hera-casa-grande-destruida.png",
+    "hera-casa-roda-dagua-destruida.png",
+    "hera-geral.png",
+    "hera-noite-casa-grande.png"
+  ],
+  "only_seven_village_files_modified": true,
+  "unrelated_hashes_unchanged": true,
+  "temporary_folders_removed": true,
+  "status": " M Assets/Art/Models/Vilarejo/Fonte~/gerar_vilarejo.py\n M Assets/Art/Models/Vilarejo/SM_Casa_Grande.fbx\n M Assets/Art/Models/Vilarejo/SM_Casa_Grande_Destruida.fbx\n M Assets/Art/Models/Vilarejo/SM_Casa_Pequena.fbx\n M Assets/Art/Models/Vilarejo/SM_Casa_Pequena_Destruida.fbx\n M Assets/Art/Models/Vilarejo/SM_Casa_Roda_Dagua.fbx\n M Assets/Art/Models/Vilarejo/SM_Casa_Roda_Dagua_Destruida.fbx\n"
+}

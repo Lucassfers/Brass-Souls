@@ -21,7 +21,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Orc_Colorize_v3_Material
-  m_Shader: {fileID: -6465566751694194690, guid: 309c45446a9a1634281ffabf833dc7a4, type: 3}
+  m_Shader: {fileID: -6465566751694194690, guid: 22806231d4e37ba44b9c5f0989b5453e, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -93,6 +93,10 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _PincelTex:
+        m_Texture: {fileID: 2800000, guid: d9d585d4d665d3c47ae296671609357c, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _SampleTexture2D_9650cbb554764540b7a50f1806348e20_Texture_1_Texture2D:
         m_Texture: {fileID: 2800000, guid: 760dbdfbb74537648975126f4253de50, type: 3}
         m_Scale: {x: 1, y: 1}
@@ -146,6 +150,8 @@ Material:
     - _Metallic_count: 1
     - _OcclusionStrength: 1
     - _Parallax: 0.005
+    - _PincelForca: 0.8
+    - _PincelTile: 0.33333334
     - _QueueControl: 0
     - _QueueOffset: 0
     - _ReceiveShadows: 1

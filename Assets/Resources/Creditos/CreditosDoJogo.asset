@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50c4325bafd7dbb40a7148dfb4a0e3a2, type: 3}
+  m_Name: CreditosDoJogo
+  m_EditorClassIdentifier: 
+  epilogo: 
+  duracaoEpilogo: 7
+  secoes:
+  - titulo: Desenvolvedores
+    linhas:
+    - Henrique Laroque
+    - Lucas Fernandes
+  - titulo: Professores Orientadores
+    linhas:
+    - Bruna Ribeiro
+    - Gladimir Ceroni Catarino
+  - titulo: "Projeto Acad\xEAmico"
+    linhas:
+    - "An\xE1lise e Desenvolvimento de Sistemas"
+    - UniSenac Campus Pelotas
+  velocidadeRolagem: 70
+  agradecimento: 'Obrigado por jogar Brass Souls
+
+    e a todos que apoiaram este
+    projeto.'
+  rodapeAcademico: "An\xE1lise e Desenvolvimento de Sistemas \xB7 UniSenac Campus
+    Pelotas \xB7 2026"
+  logoDaInstituicao: {fileID: 21300000, guid: 9db73f658ec58a84ab70b72921c4a73c, type: 3}
+  textoFim: FIM
+  duracaoCartaoFinal: 9
+  fonte: {fileID: 11400000, guid: 839cd13eddf0bb14f9562905f6713656, type: 2}
+  prefabLogo: {fileID: 7994409661786135315, guid: 9a46ae35fa66c964e871bd416efeb483, type: 3}

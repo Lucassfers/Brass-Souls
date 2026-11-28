@@ -1,0 +1,7 @@
+Cena=Assets/Scenes/Scene_World_02.unity Play=False Perfil=Assets/Art/Environment/Atmosphere/Noite Profile.asset
+Demais componentes de perfil iguais ao diurno=3/3; foliageNight=0.75 global=0.75
+Luz dos olhos do Guardiao intensidade=3 range=14 ativo=True
+Luz Éter intensidade=0 range=4 ativo=False
+Temporária restante=False
+SaveScene=True
+Console=0,6,1

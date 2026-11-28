@@ -11,6 +11,7 @@ public class AIOrcCombatManager : AICharacterCombatManager
 
     [Header("Damage")]
     public int baseDamage = 25;
+    [SerializeField] float basePoiseDamage = 20f;
     [SerializeField] float attack01DamageModifier = 1f;
     [SerializeField] float attack02DamageModifier = 1.4f;
     [SerializeField] float attack03DamageModifier = 1.8f;
@@ -30,18 +31,21 @@ public class AIOrcCombatManager : AICharacterCombatManager
     {
         aiCharacter.characterSoundFXManager.PlayAttackGruntSoundFX();
         orcAxDamageCollider.physicalDamage = baseDamage * attack01DamageModifier;
+        orcAxDamageCollider.poiseDamage = basePoiseDamage * attack01DamageModifier;
     }
 
     public void SetAttack02Damage()
     {
         aiCharacter.characterSoundFXManager.PlayAttackGruntSoundFX();
         orcAxDamageCollider.physicalDamage = baseDamage * attack02DamageModifier;
+        orcAxDamageCollider.poiseDamage = basePoiseDamage * attack02DamageModifier;
     }
 
     public void SetAttack03Damage()
     {
         aiCharacter.characterSoundFXManager.PlayAttackGruntSoundFX();
         orcAxDamageCollider.physicalDamage = baseDamage * attack03DamageModifier;
+        orcAxDamageCollider.poiseDamage = basePoiseDamage * attack03DamageModifier;
     }
 
     public void OpenAxDamageCollider()

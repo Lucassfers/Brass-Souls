@@ -29,6 +29,7 @@ public class EnemySwordDamageCollider : DamageCollider
         damageEffect.magicDamage = magicDamage;
         damageEffect.fireDamage = fireDamage;
         damageEffect.eterDamage = eterDamage;
+        damageEffect.poiseDamage = poiseDamage;
         damageEffect.contactPoint = contactPoint;
         damageEffect.angleHitFrom = Vector3.SignedAngle(enemyCharacter.transform.forward, damageTarget.transform.forward, Vector3.up);
 

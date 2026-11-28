@@ -98,6 +98,7 @@ public class PlayerNetworkManager : CharacterNetworkManager
             player.playerStatsManager.blockingFireAbsorption = player.playerCombatManager.currentWeaponBeingUsed.fireBaseDamageAbsorption;
             player.playerStatsManager.blockingLightningAbsorption = player.playerCombatManager.currentWeaponBeingUsed.lightningBaseDamageAbsorption;
             player.playerStatsManager.blockingEterAbsorption = player.playerCombatManager.currentWeaponBeingUsed.eterBaseDamageAbsorption;
+            player.playerStatsManager.blockingStability = player.playerCombatManager.currentWeaponBeingUsed.stability;
         }
     }
 

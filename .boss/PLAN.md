@@ -1,3 +1,21 @@
+# Reações de bloqueio (26/11/2026) — branch feat/reacoes-de-bloqueio (nasceu da dev 06d8ea93)
+
+Pedido: Block_Ping_01, Block_Light_01, Block_Medium_01, Block_Heavy_01, Block_Colossal_01, "o mais Elden Ring possível".
+Decisão: corpo/pernas/raiz = reações profissionais do Nephilite (off_guard_block_ping/light/medium/heavy + stun p/ Colossal),
+o MESMO pacote do "Blocking Idle (1h Weapon)" (off_guard_idle_01). Braço esquerdo refeito para o escudo no antebraço
+(Shield_Guard_L + o deslocamento da mão do Nephilite no espaço do peito, por IK). Estados na layer Action Override.
+1. [~] bloq-01-clipes (astra) — builder + 5 .anim. 01: braço copiado do Nephilite abria o escudo para fora (reprovado). 01b: escudo travado no peito girava/deitava com o tronco (reprovado). 01c: escudo no espaço do root, ok de frente, MAS antebraço atravessa a placa em Heavy/Colossal f2–6 (punho dobrado até 21°). .anim atuais = 01c (15:30). Próximo: 01d-punho (punho travado). Codex no limite até 17:32.
+2. [ ] bloq-02-ligacao (sol) — estados no Humanoid.controller, reativar TakeBlockedDamageEffect, poise até o bloqueio, crossfade curto. Precisa de 01.
+3. [ ] bloq-03-teste — Play: tocar as 5 reações no player com escudo, golpe duplo, inimigo/Orc batendo na guarda.
+
+# Guard break (27/11/2026) — mesma árvore (feat/texturas-pinceladas), sem commit
+Pedido: Guard_Break_01 no estilo das reações de bloqueio/Elden Ring. Fonte off_guard_break_01 (corpo intocado, sem amortecer torção);
+braço = delta de músculo do Nephilite sobre Shield_Guard_L, cruzando para Shield_Carry_L no fim; punho travado (lição do 01d).
+O usuário está escrevendo o código do guard break (tutorial) — árvore com 4 erros de compilação dele; não corrigir.
+1. [x] gb-01-guard-break — Codex no limite (até 29/11 00:23); usuário pediu a animação já → Claude fez direto. k=1,0 passou de primeira;
+   renders .boss/renders/guardbreak*.png revisados. Estado Guard_Break_01 na Action Override (→ Empty 0,9 / 0,25 s).
+   O save do controller gravou junto os estados Block_* que o usuário tinha criado no Editor sem salvar.
+
 # Água interativa (26/11/2026) — branch feat/otimizacao-de-desempenho (decisão do usuário)
 
 Tutorial "Shader Graph Interactive Water" (Minions Art) aplicado ao SW3 do rio: só a parte de ondulação (refração, espuma

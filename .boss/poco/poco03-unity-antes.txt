@@ -1,0 +1,24 @@
+SM_Poco MeshFilter Assets/Art/Models/Vilarejo/SM_Poco_SemTampa.asset
+SM_Poco_Agua MeshFilter Assets/Art/Models/Vilarejo/SM_Poco.fbx
+SM_Poco MeshCollider Assets/Art/Models/Vilarejo/SM_Poco_SemTampa.asset
+CONSOLE 8406016 [GrassRuntimeGen] 681513 pontos em 2456 ms
+UnityEngine.Debug:Log (object)
+GrassRuntimeGen:GenerateFromArray (UnityEngine.GameObject[]) (at Assets/Tools/GrassTool MinionsART/GrassRuntimeGen.cs:66)
+GrassRuntimeGen:Generate () (at Assets/Tools/GrassTool MinionsART/GrassRuntimeGen.cs:38)
+GrassRuntimeGen:Awake () (at Assets/Tools/GrassTool MinionsART/GrassRuntimeGen.cs:33)
+
+CONSOLE 1 Releasing render texture that is set as Camera.targetTexture!
+UnityEngine.Object:DestroyImmediate (UnityEngine.Object)
+MCPDynamicCode:Execute ()
+System.Reflection.MethodBase:Invoke (object,object[])
+MCPForUnity.Editor.Tools.ExecuteCode:InvokeCompiled (System.Reflection.Assembly,string) (at ./Library/PackageCache/com.coplaydev.unity-mcp@da7b9ae4aeeb/Editor/Tools/ExecuteCode.cs:275)
+MCPForUnity.Editor.Tools.ExecuteCode:CompileAndExecute (string,string) (at ./Library/PackageCache/com.coplaydev.unity-mcp@da7b9ae4aeeb/Editor/Tools/ExecuteCode.cs:257)
+MCPForUnity.Editor.Tools.ExecuteCode:HandleExecute (Newtonsoft.Json.Linq.JObject) (at ./Library/PackageCache/com.coplaydev.unity-mcp@da7b9ae4aeeb/Editor/Tools/ExecuteCode.cs:130)
+MCPForUnity.Editor.Tools.ExecuteCode:HandleCommand (Newtonsoft.Json.Linq.JObject) (at ./Library/PackageCache/com.coplaydev.unity-mcp@da7b9ae4aeeb/Editor/Tools/ExecuteCode.cs:95)
+MCPForUnity.Editor.Tools.CommandRegistry:ExecuteCommand (string,Newtonsoft.Json.Linq.JObject,System.Threading.Tasks.TaskCompletionSource`1<string>) (at ./Library/PackageCache/com.coplaydev.unity-mcp@da7b9ae4aeeb/Editor/Tools/CommandRegistry.cs:295)
+MCPForUnity.Editor.Services.Transport.TransportCommandDispatcher:ProcessCommand (string,MCPForUnity.Editor.Services.Transport.TransportCommandDispatcher/PendingCommand) (at ./Library/PackageCache/com.coplaydev.unity-mcp@da7b9ae4aeeb/Editor/Services/Transport/TransportCommandDispatcher.cs:366)
+MCPForUnity.Editor.Services.Transport.TransportCommandDispatcher:ProcessQueue () (at ./Library/PackageCache/com.coplaydev.unity-mcp@da7b9ae4aeeb/Editor/Services/Transport/TransportCommandDispatcher.cs:262)
+MCPForUnity.Editor.Services.Transport.TransportCommandDispatcher:<RequestMainThreadPump>g__Pump|11_0 () (at ./Library/PackageCache/com.coplaydev.unity-mcp@da7b9ae4aeeb/Editor/Services/Transport/TransportCommandDispatcher.cs:184)
+MCPForUnity.Editor.Services.Transport.TransportCommandDispatcher/<>c:<RequestMainThreadPump>b__11_1 (object) (at ./Library/PackageCache/com.coplaydev.unity-mcp@da7b9ae4aeeb/Editor/Services/Transport/TransportCommandDispatcher.cs:189)
+UnityEngine.UnitySynchronizationContext:ExecuteTasks ()
+

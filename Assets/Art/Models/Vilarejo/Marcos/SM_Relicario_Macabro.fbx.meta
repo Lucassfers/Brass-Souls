@@ -7,6 +7,21 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: M_Vil_Cera
+    second: {fileID: 2100000, guid: 00c25ecf4304884409b2268e916d77de, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_Ferro
+    second: {fileID: 2100000, guid: d192a595d53ed214f95cdfbc44501e7f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_Ferrugem
+    second: {fileID: 2100000, guid: eb1b5efefd46b574da2c7a07e635caa4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: M_Vil_Osso
     second: {fileID: 2100000, guid: 7939499d5c68fae43a6074ccc814c23e, type: 2}
   materials:

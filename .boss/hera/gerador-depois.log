@@ -1,0 +1,131 @@
+D:\Programacao\BrassSouls\Assets\Art\Models\Vilarejo\Fonte~\gerar_vilarejo.py:17: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+D:\Programacao\BrassSouls\Assets\Art\Models\Vilarejo\Fonte~\gerar_vilarejo.py:1430: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world = bpy.data.worlds.new("W"); scene.world = world; world.use_nodes = True
+02:29.000  reports          | WARNING Path 'U:\Dropbox\SyntyStudios\Polygon_Generic_Assets\_Working\_Textures\PolygonGeneric_Texture_01_A.psd' cannot be made relative for Image 'file4741'
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+02:29.000  reports          | WARNING Path 'U:\Dropbox\SyntyStudios\Polygon_Generic_Assets\_Working\_Textures\PolygonGeneric_Texture_01_A.psd' cannot be made relative for Image 'file4829'
+FBX version: 7700
+FBX version: 7700
+FBX version: 7500
+FBX version: 7500
+FBX version: 7500
+FBX version: 7500
+FBX version: 7500
+FBX version: 7500
+Warning: No mesh data to join
+Warning: No mesh data to join
+FBX version: 7500
+FBX version: 7500
+
+FBX export starting... 'D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Fonte~\\_hera_depois\\SM_Casa_Pequena.fbx'
+export finished in 0.0277 sec.
+FBX D:\Programacao\BrassSouls\Assets\Art\Models\Vilarejo\Fonte~\_hera_depois\SM_Casa_Pequena.fbx
+
+FBX export starting... 'D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Fonte~\\_hera_depois\\SM_Casa_Grande.fbx'
+export finished in 0.0688 sec.
+FBX D:\Programacao\BrassSouls\Assets\Art\Models\Vilarejo\Fonte~\_hera_depois\SM_Casa_Grande.fbx
+
+FBX export starting... 'D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Fonte~\\_hera_depois\\SM_Casa_Roda_Dagua.fbx'
+export finished in 0.0316 sec.
+FBX D:\Programacao\BrassSouls\Assets\Art\Models\Vilarejo\Fonte~\_hera_depois\SM_Casa_Roda_Dagua.fbx
+
+FBX export starting... 'D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Fonte~\\_hera_depois\\SM_Casa_Pequena_Destruida.fbx'
+export finished in 0.0345 sec.
+FBX D:\Programacao\BrassSouls\Assets\Art\Models\Vilarejo\Fonte~\_hera_depois\SM_Casa_Pequena_Destruida.fbx
+
+FBX export starting... 'D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Fonte~\\_hera_depois\\SM_Casa_Grande_Destruida.fbx'
+export finished in 0.0528 sec.
+FBX D:\Programacao\BrassSouls\Assets\Art\Models\Vilarejo\Fonte~\_hera_depois\SM_Casa_Grande_Destruida.fbx
+
+FBX export starting... 'D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Fonte~\\_hera_depois\\SM_Casa_Roda_Dagua_Destruida.fbx'
+export finished in 0.0450 sec.
+FBX D:\Programacao\BrassSouls\Assets\Art\Models\Vilarejo\Fonte~\_hera_depois\SM_Casa_Roda_Dagua_Destruida.fbx
+
+FBX export starting... 'D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Fonte~\\_hera_depois\\SM_Moinho_Vento.fbx'
+export finished in 0.0178 sec.
+FBX D:\Programacao\BrassSouls\Assets\Art\Models\Vilarejo\Fonte~\_hera_depois\SM_Moinho_Vento.fbx
+
+FBX export starting... 'D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Fonte~\\_hera_depois\\SM_Poco.fbx'
+export finished in 0.0116 sec.
+FBX D:\Programacao\BrassSouls\Assets\Art\Models\Vilarejo\Fonte~\_hera_depois\SM_Poco.fbx
+
+FBX export starting... 'D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Fonte~\\_hera_depois\\SM_Ponte_Pedra.fbx'
+export finished in 0.0202 sec.
+FBX D:\Programacao\BrassSouls\Assets\Art\Models\Vilarejo\Fonte~\_hera_depois\SM_Ponte_Pedra.fbx
+
+FBX export starting... 'D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Fonte~\\_hera_depois\\SM_Lampiao_Cristal.fbx'
+export finished in 0.0075 sec.
+FBX D:\Programacao\BrassSouls\Assets\Art\Models\Vilarejo\Fonte~\_hera_depois\SM_Lampiao_Cristal.fbx
+
+FBX export starting... 'D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Fonte~\\_hera_depois\\SM_Cerca_Madeira.fbx'
+export finished in 0.0070 sec.
+FBX D:\Programacao\BrassSouls\Assets\Art\Models\Vilarejo\Fonte~\_hera_depois\SM_Cerca_Madeira.fbx
+
+FBX export starting... 'D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Fonte~\\_hera_depois\\SM_Barril.fbx'
+export finished in 0.0075 sec.
+FBX D:\Programacao\BrassSouls\Assets\Art\Models\Vilarejo\Fonte~\_hera_depois\SM_Barril.fbx
+
+FBX export starting... 'D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Fonte~\\_hera_depois\\SM_Floreira.fbx'
+export finished in 0.0115 sec.
+FBX D:\Programacao\BrassSouls\Assets\Art\Models\Vilarejo\Fonte~\_hera_depois\SM_Floreira.fbx
+
+FBX export starting... 'D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Fonte~\\_hera_depois\\SM_Pedras.fbx'
+export finished in 0.0078 sec.
+FBX D:\Programacao\BrassSouls\Assets\Art\Models\Vilarejo\Fonte~\_hera_depois\SM_Pedras.fbx
+
+FBX export starting... 'D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Fonte~\\_hera_depois\\SM_Tanque_Cristal.fbx'
+export finished in 0.0069 sec.
+FBX D:\Programacao\BrassSouls\Assets\Art\Models\Vilarejo\Fonte~\_hera_depois\SM_Tanque_Cristal.fbx
+
+FBX export starting... 'D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Fonte~\\_hera_depois\\Estrada\\SM_Estrada_Reta.fbx'
+export finished in 0.0126 sec.
+FBX D:\Programacao\BrassSouls\Assets\Art\Models\Vilarejo\Fonte~\_hera_depois\Estrada\SM_Estrada_Reta.fbx
+
+FBX export starting... 'D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Fonte~\\_hera_depois\\Estrada\\SM_Estrada_Reta_Cobre.fbx'
+export finished in 0.0152 sec.
+FBX D:\Programacao\BrassSouls\Assets\Art\Models\Vilarejo\Fonte~\_hera_depois\Estrada\SM_Estrada_Reta_Cobre.fbx
+
+FBX export starting... 'D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Fonte~\\_hera_depois\\Estrada\\SM_Estrada_Curva45.fbx'
+export finished in 0.0121 sec.
+FBX D:\Programacao\BrassSouls\Assets\Art\Models\Vilarejo\Fonte~\_hera_depois\Estrada\SM_Estrada_Curva45.fbx
+
+FBX export starting... 'D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Fonte~\\_hera_depois\\Estrada\\SM_Estrada_Curva45_Cobre.fbx'
+export finished in 0.0148 sec.
+FBX D:\Programacao\BrassSouls\Assets\Art\Models\Vilarejo\Fonte~\_hera_depois\Estrada\SM_Estrada_Curva45_Cobre.fbx
+
+FBX export starting... 'D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Fonte~\\_hera_depois\\Estrada\\SM_Estrada_Fim.fbx'
+export finished in 0.0110 sec.
+FBX D:\Programacao\BrassSouls\Assets\Art\Models\Vilarejo\Fonte~\_hera_depois\Estrada\SM_Estrada_Fim.fbx
+
+FBX export starting... 'D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Fonte~\\_hera_depois\\Estrada\\SM_Estrada_Praca.fbx'
+export finished in 0.0219 sec.
+FBX D:\Programacao\BrassSouls\Assets\Art\Models\Vilarejo\Fonte~\_hera_depois\Estrada\SM_Estrada_Praca.fbx
+
+FBX export starting... 'D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Fonte~\\_hera_depois\\Estrada\\SM_Estrada_Reta_Destruida.fbx'
+export finished in 0.0184 sec.
+FBX D:\Programacao\BrassSouls\Assets\Art\Models\Vilarejo\Fonte~\_hera_depois\Estrada\SM_Estrada_Reta_Destruida.fbx
+
+FBX export starting... 'D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Fonte~\\_hera_depois\\Estrada\\SM_Estrada_Reta_Cobre_Destruida.fbx'
+export finished in 0.0182 sec.
+FBX D:\Programacao\BrassSouls\Assets\Art\Models\Vilarejo\Fonte~\_hera_depois\Estrada\SM_Estrada_Reta_Cobre_Destruida.fbx
+
+FBX export starting... 'D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Fonte~\\_hera_depois\\Estrada\\SM_Estrada_Curva45_Destruida.fbx'
+export finished in 0.0211 sec.
+FBX D:\Programacao\BrassSouls\Assets\Art\Models\Vilarejo\Fonte~\_hera_depois\Estrada\SM_Estrada_Curva45_Destruida.fbx
+
+FBX export starting... 'D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Fonte~\\_hera_depois\\Estrada\\SM_Estrada_Curva45_Cobre_Destruida.fbx'
+export finished in 0.0223 sec.
+FBX D:\Programacao\BrassSouls\Assets\Art\Models\Vilarejo\Fonte~\_hera_depois\Estrada\SM_Estrada_Curva45_Cobre_Destruida.fbx
+
+FBX export starting... 'D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Fonte~\\_hera_depois\\Estrada\\SM_Estrada_Fim_Destruida.fbx'
+export finished in 0.0143 sec.
+FBX D:\Programacao\BrassSouls\Assets\Art\Models\Vilarejo\Fonte~\_hera_depois\Estrada\SM_Estrada_Fim_Destruida.fbx
+
+FBX export starting... 'D:\\Programacao\\BrassSouls\\Assets\\Art\\Models\\Vilarejo\\Fonte~\\_hera_depois\\Estrada\\SM_Estrada_Praca_Destruida.fbx'
+export finished in 0.0245 sec.
+FBX D:\Programacao\BrassSouls\Assets\Art\Models\Vilarejo\Fonte~\_hera_depois\Estrada\SM_Estrada_Praca_Destruida.fbx
+Info: Saved as "Vilarejo_Steampunk.blend"
+SALVO
+
+Blender quit

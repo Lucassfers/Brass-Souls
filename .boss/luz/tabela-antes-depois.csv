@@ -1,0 +1,67 @@
+﻿caminho,intensidade_antes,intensidade_depois,range_antes,range_depois
+Caldeira da Ordem/Caldeira_Ordem/Caldeira_Luz/Luz Éter,0.0,0.0,4.0,4.0
+História da Demo/Acampamento/Máquina de extração/Éter da válvula,2.4,4.8,3.5,4.54999971
+História da Demo/Acampamento/Éter dos carrinhos 1,2.2,4.4,3.5,4.54999971
+História da Demo/Acampamento/Éter dos carrinhos 2,2.2,4.4,3.5,4.54999971
+História da Demo/Arena/Plinto de alma 1/Alma presa 1,2.5,5.0,3.8,4.93999958
+História da Demo/Arena/Plinto de alma 1/Frasco de alma 1 (Bottle_01)/Fogo azul/Point Light,1.6,3.2,4.0,5.2
+História da Demo/Arena/Plinto de alma 2/Alma presa 2,2.5,5.0,3.8,4.93999958
+História da Demo/Arena/Plinto de alma 2/Frasco de alma 2 (Bottle_02)/Fogo azul/Point Light,1.6,3.2,4.0,5.2
+História da Demo/Arena/Plinto de alma 3/Alma presa 3,2.5,5.0,3.8,4.93999958
+História da Demo/Arena/Plinto de alma 3/Frasco de alma 3 (Bottle_03)/Fogo azul/Point Light,1.6,3.2,4.0,5.2
+História da Demo/Arena/Plinto de alma 4/Alma presa 4,2.5,5.0,3.8,4.93999958
+História da Demo/Arena/Plinto de alma 4/Frasco de alma 4 (Bottle_01)/Fogo azul/Point Light,1.6,3.2,4.0,5.2
+História da Demo/Arena/Plinto de alma 5/Alma presa 5,2.5,5.0,3.8,4.93999958
+História da Demo/Arena/Plinto de alma 5/Frasco de alma 5 (Bottle_02)/Fogo azul/Point Light,1.6,3.2,4.0,5.2
+História da Demo/Batedor da Ordem/Luz da lanterna,1.4,3.5,3.6,3.6
+História da Demo/Vila Queimada/Luz do fogo 1,1.7,4.5,4.0,6.0
+História da Demo/Vila Queimada/Luz do fogo 2,1.7,4.5,4.0,6.0
+História da Demo/Vila Queimada/Luz do fogo 3,1.7,4.5,4.0,6.0
+História da Demo/Vila Queimada/Éter no frasco - casa,1.7,3.4,2.4,3.12000012
+História da Demo/Vila Queimada/Éter no frasco - vila,1.8,3.6,2.5,3.25
+Mapa Novo/Estruturas/Acampamento Orc/Fogueira/Point Light,2.5,5.0,5.0,6.5
+Mapa Novo/Vila Steampunk/Arena/Luz dos olhos do Guardiao,3.0,3.0,14.0,14.0
+Mapa Novo/Vila Steampunk/Arena/SM_Arena_Guardiao/Socket_Fogo_01.001/Luz do braseiro,2.2,5.0,9.0,10.0
+Mapa Novo/Vila Steampunk/Arena/SM_Arena_Guardiao/Socket_Fogo_02.001/Luz do braseiro,2.2,5.0,9.0,10.0
+Mapa Novo/Vila Steampunk/Arena/SM_Arena_Guardiao/Socket_Fogo_03/Luz do braseiro,2.2,5.0,9.0,10.0
+Mapa Novo/Vila Steampunk/Arena/SM_Arena_Guardiao/Socket_Fogo_04/Luz do braseiro,2.2,5.0,9.0,10.0
+Mapa Novo/Vila Steampunk/Arena/SM_Arena_Guardiao/Socket_Fogo_05/Luz do braseiro,2.2,5.0,9.0,10.0
+Mapa Novo/Vila Steampunk/Arena/SM_Arena_Guardiao/Socket_Fogo_06/Luz do braseiro,2.2,5.0,9.0,10.0
+Mapa Novo/Vila Steampunk/Arena/SM_Arena_Portao_Grande/Socket_Fogo_01/Luz do braseiro,2.2,5.0,9.0,10.0
+Mapa Novo/Vila Steampunk/Arena/SM_Arena_Portao_Grande/Socket_Fogo_02/Luz do braseiro,2.2,5.0,9.0,10.0
+Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da janela 01 - SM_Casa_Grande X-,nova,2.5,nova,5.0
+Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da janela 02 - SM_Casa_Grande X+,nova,2.5,nova,5.0
+Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da janela 03 - SM_Casa_Grande Z+,nova,2.5,nova,5.0
+Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da janela 04 - SM_Casa_Grande X-,nova,2.5,nova,5.0
+Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da janela 05 - SM_Casa_Grande X+,nova,2.5,nova,5.0
+Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da janela 06 - SM_Casa_Grande Z+,nova,2.5,nova,5.0
+Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da janela 07 - SM_Casa_Pequena Z+,nova,2.5,nova,5.0
+Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da janela 08 - SM_Casa_Pequena X-,nova,2.5,nova,5.0
+Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da janela 09 - SM_Casa_Pequena Z+,nova,2.5,nova,5.0
+Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da janela 10 - SM_Casa_Pequena X-,nova,2.5,nova,5.0
+Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da janela 11 - SM_Casa_Pequena Z+,nova,2.5,nova,5.0
+Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da janela 12 - SM_Casa_Pequena X-,nova,2.5,nova,5.0
+Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da janela 13 - SM_Casa_Roda_Dagua Z+,nova,2.5,nova,5.0
+Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da janela 14 - SM_Moinho_Vento Z+,nova,2.5,nova,5.0
+Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da ponte (norte),2.0,6.0,7.0,9.0
+Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da ponte (sul),2.0,6.0,7.0,9.0
+Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da porta,2.2,5.0,8.0,8.0
+Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da porta,2.2,5.0,8.0,8.0
+Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da porta,2.2,5.0,8.0,8.0
+Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da porta,2.2,5.0,8.0,8.0
+Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da porta,2.2,5.0,8.0,8.0
+Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da porta,2.2,5.0,8.0,8.0
+Mapa Novo/Vila Steampunk/Luzes da Noite/Luz das runas - portao da arena,nova,5.0,nova,8.0
+Mapa Novo/Vila Steampunk/Luzes da Noite/Luz do lampião,2.4,7.0,8.0,10.0
+Mapa Novo/Vila Steampunk/Luzes da Noite/Luz do lampião,2.4,7.0,8.0,10.0
+Mapa Novo/Vila Steampunk/Luzes da Noite/Luz do lampião,2.4,7.0,8.0,10.0
+Mapa Novo/Vila Steampunk/Luzes da Noite/Luz do lampião,2.4,7.0,8.0,10.0
+Mapa Novo/Vila Steampunk/Luzes da Noite/Luz do lampião,2.4,7.0,8.0,10.0
+Mapa Novo/Vila Steampunk/Luzes da Noite/Luz do lampião,2.4,7.0,8.0,10.0
+Mapa Novo/Vila Steampunk/Luzes da Noite/Luz do lampião,2.4,7.0,8.0,10.0
+Mapa Novo/Vila Steampunk/Luzes da Noite/Luz do lampião,2.4,7.0,8.0,10.0
+Mapa Novo/Vila Steampunk/Luzes da Noite/Luz do lampião,2.4,7.0,8.0,10.0
+Mapa Novo/Vila Steampunk/Luzes da Noite/Luz do lampião,2.4,7.0,8.0,10.0
+Mapa Novo/Vila Steampunk/Luzes da Noite/Luz do lampião,2.4,7.0,8.0,10.0
+Mapa Novo/Vila Steampunk/Luzes da Noite/Luz do tanque de cristal 1,nova,3.0,nova,5.0
+Mapa Novo/Vila Steampunk/Luzes da Noite/Luz do tanque de cristal 2,nova,3.0,nova,5.0

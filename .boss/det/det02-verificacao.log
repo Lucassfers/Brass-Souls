@@ -1,0 +1,65 @@
+SOURCE_SHA256 28def949c2ea01d7ad3a8e515bdfee25d0598b18de8250fc96908d40bf8e6e13
+PASS RANDSTATE: 27/27 HEAD = antes = depois
+PASS protected ivy(), _open(), OPEN calls and ruined door
+FBX version: 7400
+TRIS antes SM_Casa_Pequena 10462
+FBX version: 7400
+TRIS antes SM_Casa_Pequena_Destruida 13244
+FBX version: 7400
+TRIS antes SM_Casa_Grande 20472
+FBX version: 7400
+TRIS antes SM_Casa_Grande_Destruida 24550
+FBX version: 7400
+TRIS antes SM_Casa_Roda_Dagua 12154
+FBX version: 7400
+TRIS antes SM_Casa_Roda_Dagua_Destruida 14858
+FBX version: 7400
+TRIS antes SM_Moinho_Vento 8304
+FBX version: 7400
+TRIS antes SM_Floreira 542
+FBX version: 7400
+TRIS depois SM_Casa_Pequena 10462
+FBX version: 7400
+TRIS depois SM_Casa_Pequena_Destruida 13244
+FBX version: 7400
+TRIS depois SM_Casa_Grande 20472
+FBX version: 7400
+TRIS depois SM_Casa_Grande_Destruida 24550
+FBX version: 7400
+TRIS depois SM_Casa_Roda_Dagua 12154
+FBX version: 7400
+TRIS depois SM_Casa_Roda_Dagua_Destruida 14858
+FBX version: 7400
+TRIS depois SM_Moinho_Vento 8304
+FBX version: 7400
+TRIS depois SM_Floreira 542
+FBX version: 7400
+TRIS head SM_Casa_Pequena 5384
+FBX version: 7400
+TRIS head SM_Casa_Pequena_Destruida 9226
+FBX version: 7400
+TRIS head SM_Casa_Grande 10672
+FBX version: 7400
+TRIS head SM_Casa_Grande_Destruida 16944
+FBX version: 7400
+TRIS head SM_Casa_Roda_Dagua 10556
+FBX version: 7400
+TRIS head SM_Casa_Roda_Dagua_Destruida 15676
+FBX version: 7400
+TRIS head SM_Moinho_Vento 6352
+FBX version: 7400
+TRIS head SM_Floreira 652
+Traceback (most recent call last):
+  File "D:\Programacao\BrassSouls\.boss\det\det02_verify.py", line 55, in <module>
+    assert cards == {'SM_Casa_Pequena': 20, 'SM_Casa_Pequena_Destruida': 6,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     'SM_Casa_Grande': 60, 'SM_Casa_Grande_Destruida': 18,
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     'SM_Casa_Roda_Dagua': 110, 'SM_Casa_Roda_Dagua_Destruida': 33, 'SM_Floreira': 20}, cards
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'SM_Casa_Pequena': 30, 'SM_Casa_Pequena_Destruida': 9, 'SM_Casa_Grande': 90, 'SM_Casa_Grande_Destruida': 27, 'SM_Casa_Roda_Dagua': 165, 'SM_Casa_Roda_Dagua_Destruida': 50, 'SM_Floreira': 30}
+
+Error: script failed, file: 'D:\Programacao\BrassSouls\.boss\det\det02_verify.py', exiting.
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

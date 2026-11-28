@@ -1,0 +1,389 @@
+--- antes/gerar_vilarejo.py
++++ depois/gerar_vilarejo.py
+@@ -51,6 +51,8 @@
+ mat("FlorRosa", (0.95, 0.45, 0.65))
+ mat("FlorLilas", (0.60, 0.45, 0.90))
+ mat("Agua", (0.30, 0.65, 0.90), rough=0.05, emit=(0.2, 0.5, 0.8), strength=0.4)
++mat("AguaTanque", (0.30, 0.65, 0.90), rough=0.05, emit=(0.2, 0.5, 0.8), strength=0.4)
++mat("PedraTanque", (0.59, 0.60, 0.58))
+ mat("Ferro", (0.18, 0.18, 0.20), rough=0.5, metal=0.8)
+ mat("Corda", (0.70, 0.58, 0.38))
+ mat("Rejunte", (0.33, 0.29, 0.24), rough=0.95)
+@@ -70,6 +72,7 @@
+ # Texturas do vaso no Blender; o remap dos materiais Unity é feito no Editor.
+ _vaso_tex_dir = OUT.replace("\\", "/").split("/Assets/")[0] + "/Assets/Art/Models/Vilarejo/Materiais/"
+ for _key, _filename in (("MadeiraVaso", "Vaso_Madeira.png"), ("TerraVaso", "Vaso_Terra.png"),
++                        ("PedraTanque", "Pedra_Tanque.png"),
+                         ("FolhasVaso", "Folha_Vaso.png"), ("Cortina", "Cortina_Tecido.png"),
+                         ("CortinaAzul", "Cortina_Tecido.png"), ("CortinaVerde", "Cortina_Tecido.png")):
+     _m = MATS[_key]
+@@ -78,7 +81,7 @@
+     _tex = _nodes.new("ShaderNodeTexImage")
+     _tex.image = bpy.data.images.load(_vaso_tex_dir + _filename, check_existing=True)
+     _tex.interpolation = "Closest"
+-    if _key in ("MadeiraVaso", "TerraVaso"):
++    if _key in ("MadeiraVaso", "TerraVaso", "PedraTanque"):
+         _links.new(_tex.outputs["Color"], _b.inputs["Base Color"])
+     else:
+         _mix = _nodes.new("ShaderNodeMixRGB")
+@@ -1195,18 +1198,22 @@
+     bpy.ops.object.origin_set(type="ORIGIN_CURSOR")
+     return j
+ 
+-def finish_model(name, moving=None, pivot=None, sub=""):
+-    """Junta as peças estáticas em um mesh; 'moving' (lista) vira filho separado (ex.: pás/roda);
+-    peças de água viram o filho _Agua (para trocar pelo material do Stylized Water 3); sockets viram filhos."""
++def finish_model(name, moving=None, pivot=None, sub="", extra_moving=None):
++    """Mesh estático, água por material e filhos móveis com origem no pivô.
++    extra_moving recebe (objetos, pivô, sufixo); sockets continuam filhos do mesh raiz."""
+     global CUR, SOCK
+     print("RANDSTATE", "SM_" + name, hashlib.sha1(repr(random.getstate()).encode()).hexdigest()[:12])
++    sys.stdout.flush()
+     moving = moving or []
++    groups = ([(moving, pivot, "_Giratorio")] if moving else []) + list(extra_moving or [])
++    all_moving = {o for objs, _, _ in groups for o in objs}
+     for o in CUR:
+         for md in list(o.modifiers):
+             bpy.context.view_layer.objects.active = o
+             bpy.ops.object.modifier_apply(modifier=md.name)
+-    water = [o for o in CUR if o not in moving and o.data.materials and o.data.materials[0].name == "M_Vil_Agua"]
+-    static = [o for o in CUR if o not in moving and o not in water]
++    water = [o for o in CUR if o not in all_moving and o.data.materials and o.data.materials[0].name == "M_Vil_Agua"]
++    tank_water = [o for o in CUR if o not in all_moving and o.data.materials and o.data.materials[0].name == "M_Vil_AguaTanque"]
++    static = [o for o in CUR if o not in all_moving and o not in water and o not in tank_water]
+     bpy.ops.object.select_all(action="DESELECT")
+     for o in static:
+         o.select_set(True)
+@@ -1221,16 +1228,18 @@
+     root.name = root.data.name = "SM_" + name
+     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+     bpy.ops.object.origin_set(type="ORIGIN_CURSOR")  # cursor em 0,0,0 => base no chão
+-    if moving:
++    for objs, group_pivot, suffix in groups:
++        if not objs:
++            continue
+         bpy.ops.object.select_all(action="DESELECT")
+-        for o in moving:
++        for o in objs:
+             o.select_set(True)
+-        bpy.context.view_layer.objects.active = moving[0]
++        bpy.context.view_layer.objects.active = objs[0]
+         bpy.ops.object.join()
+         mv = bpy.context.active_object
+-        mv.name = mv.data.name = "SM_" + name + "_Giratorio"
++        mv.name = mv.data.name = "SM_" + name + suffix
+         bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+-        scene.cursor.location = pivot
++        scene.cursor.location = group_pivot
+         bpy.ops.object.origin_set(type="ORIGIN_CURSOR")
+         scene.cursor.location = (0, 0, 0)
+         mv.parent = root
+@@ -1241,6 +1250,9 @@
+         bpy.ops.object.shade_flat() if hasattr(bpy.ops.object, "shade_flat") else None
+     if water:
+         w = _join(water, "SM_" + name + "_Agua")
++        w.parent = root
++    if tank_water:
++        w = _join(tank_water, "SM_" + name + "_AguaTanque")
+         w.parent = root
+     if VEG:
+         vg = _join(list(VEG), "SM_" + name + "_Vegetacao")
+@@ -1342,34 +1354,256 @@
+     box((1.3, 1.3, 2.4), (-3.6, -2.0, 1.2), "Pedra", bevel=0.04)
+     pipe([(-3.6, -2.0, 5.3), (-3.6, -2.0, 5.8), (-2.2, -2.0, 5.8), (-2.2, -2.0, 4.3)])
+     pipe([(-3.15, -2.0, 2.0), (-3.15, -3.4, 2.0), (-3.15, -3.4, 0.2)])
+-    WX, WY, WZ, WR = -4.8, 0.9, 2.2, 2.0
+-    # calha de madeira sobre a roda + cascata
+-    box((0.8, 5.8, 0.3), (WX, 1.1, 4.55), "MadeiraClara")
+-    for yy in (3.8, -1.6):
+-        box((0.2, 0.2, 4.5), (WX + 0.45, yy, 2.25), "Madeira")
++    WX, WY, WZ, WR = -4.8, 0.9, 2.4, 2.0
++    # Os dois esteios antigos passavam por _finish("Madeira") antes dos raios.
++    if ruin:
++        random.random(); random.random()
++
++    def timber(size, loc, rot=None, bevel=.012):
++        o = uv_box(box(size, loc, "MadeiraVaso", rot=rot, bevel=bevel), .8)
++        # O veio da textura corre em U. Oriente U pelo eixo longo da tábua.
++        long_axis = max(range(3), key=lambda i: size[i])
++        uv = o.data.uv_layers.active
++        for face in o.data.polygons:
++            normal = max(range(3), key=lambda i: abs(face.normal[i]))
++            axes = [i for i in range(3) if i != normal]
++            if long_axis in axes:
++                axes = [long_axis, next(i for i in axes if i != long_axis)]
++            for li in face.loop_indices:
++                p = o.data.vertices[o.data.loops[li].vertex_index].co
++                uv.data[li].uv = (p[axes[0]]/.8, p[axes[1]]/.8)
++        return o
++
++    def beam(a, b, width=.13, depth=None):
++        a, b = Vector(a), Vector(b)
++        o = timber((width, depth or width, (b-a).length), (a+b)/2)
++        o.rotation_euler = (b-a).to_track_quat("Z", "Y").to_euler()
++        return o
++
++    def water_grid(x0, x1, y0, y1, zfun, material, gutter=False):
++        nx, ny = math.ceil((x1-x0)/.25), math.ceil((y1-y0)/.25)
++        vertices = [(x0+(x1-x0)*i/nx, y0+(y1-y0)*j/ny, zfun(y0+(y1-y0)*j/ny))
++                    for j in range(ny+1) for i in range(nx+1)]
++        faces = [(j*(nx+1)+i, j*(nx+1)+i+1, (j+1)*(nx+1)+i+1, (j+1)*(nx+1)+i)
++                 for j in range(ny) for i in range(nx)]
++        o = mesh_obj("lamina_"+material, vertices, faces, material)
++        uv = o.data.uv_layers.new(name="UVMap")
++        for face in o.data.polygons:
++            for li in face.loop_indices:
++                p = o.data.vertices[o.data.loops[li].vertex_index].co
++                uv.data[li].uv = ((p.x-x0)/(x1-x0), 4.4-p.y) if gutter else (p.x, p.y)
++        return o
++
++    # Tanque realmente oco: duas fiadas, capa de lajes e fundo rebaixado.
++    tank_rng = random.Random("roda:tanque")
++    def stone(size, loc, cap=False):
++        o = uv_box(box(size, loc, "PedraTanque", bevel=.018 if cap else .025), 1.0)
++        offset = Vector((tank_rng.random(), tank_rng.random()))
++        for loop in o.data.uv_layers.active.data:
++            loop.uv += offset
++        return o
++
++    # No canto frontal direito, o pedestal existente ocupa o trecho x >= -4.25, y <= -1.35.
++    for row in range(2):
++        z = .12 + row*.30 + .145
++        for xx in (-6.05, -3.85):
++            start = -1.9 if xx < -5 else -1.35
++            count = math.ceil((3.7-start)/.57)
++            length = (3.7-start)/count
++            for j in range(count):
++                yy = start+(j+.5)*length
++                stone((.30, length-.012, .29), (xx+tank_rng.uniform(-.015,.015), yy, z))
++        for yy, end in ((-1.75, -4.25), (3.55, -4.0)):
++            count = math.ceil((end+5.9)/.57)
++            length = (end+5.9)/count
++            for j in range(count):
++                stone((length-.012, .30, .29), (-5.9+(j+.5)*length, yy+tank_rng.uniform(-.015,.015), z))
++    for xx in (-6.05, -3.85):
++        start = -1.93 if xx < -5 else -1.35
++        count = math.ceil((3.73-start)/.8)
++        length = (3.73-start)/count
++        for j in range(count):
++            stone((.36, length-.01, .10), (xx, start+(j+.5)*length, .77), True)
++    for yy, end in ((-1.75,-4.25), (3.55,-4.03)):
++        count = math.ceil((end+5.87)/.8)
++        length = (end+5.87)/count
++        for j in range(count):
++            stone((length-.01,.36,.10), (-5.87+(j+.5)*length,yy,.77), True)
++    box((1.9,5.0,.12),(-4.95,.9,.06),"PedraEscura")
++    water_grid(-5.90,-4.0,-1.6,3.4,lambda y: .40 if ruin else .62,"AguaTanque")
++
++    # Calha aberta: tábuas, cintas externas em U e bica com queda de 15 graus.
++    gutter_start = len(CUR)
++    slope = .06/4.45
++    angle = math.atan(slope)
++    timber((.62,4.45,.06),(WX,2.225,4.8+.03-.06),rot=(angle,0,0))
++    for sign in (-1,1):
++        for row in range(2):
++            timber((.06,4.51,.105),(WX+sign*.28,2.225,4.8+.03+.055+row*.11),rot=(angle,0,0))
++    timber((.62,.06,.22),(WX,4.45,4.97))
++    for yy in (.12,1.15,2.18,3.21,4.30):
++        zz = 4.8+slope*yy
++        box((.67,.055,.035),(WX,yy,zz-.075),"Latao",rot=(angle,0,0),bevel=.008)
++        for sign in (-1,1):
++            box((.035,.055,.29),(WX+sign*.325,yy,zz+.05),"Latao",bevel=.006)
++            for z in (zz-.02,zz+.15):
++                cyl(.023,.02,(WX+sign*.348,yy,z),"Latao",rot=(0,math.pi/2,0),verts=6)
++    lip_length=.27
++    box((.62,lip_length,.035),(WX,-lip_length/2,4.80-lip_length/2*math.tan(math.radians(15))),
++        "Cobre",rot=(math.radians(15),0,0),bevel=.008)
++    for sign in (-1,1):
++        box((.035,lip_length,.10),(WX+sign*.295,-lip_length/2,4.81),"Cobre",rot=(math.radians(15),0,0))
++    gutter_parts = list(CUR[gutter_start:])
+     if not ruin:
+-        box((0.6, 5.8, 0.06), (WX, 1.1, 4.68), "Agua")
+-        box((0.6, 0.12, 3.9), (WX, -1.85, 2.6), "Agua")
+-        socket("Cascata", (WX, -1.85, 4.6), 0, (0.6 / 5.0, 1, 4.0 / 20.0), asset="Waterfall_5x20")
+-    # canal de pedra
+-    box((2.8, 5.6, 0.6), (WX, WY, 0.3), "Pedra", bevel=0.04)
+-    box((2.2, 5.0, 0.1), (WX, WY, 0.62 if not ruin else 0.45), "Agua")
+-    cyl(0.18, 2.4, (-4.2, WY, WZ), "Ferro", rot=(0, math.pi / 2, 0), verts=10)
++        water_grid(WX-.24,WX+.24,-lip_length,4.4,
++                   lambda y: 4.93+slope*y if y>=0 else 4.93+y*math.tan(math.radians(15)),"Agua",True)
++        socket("Cascata",(WX,-lip_length,4.93-lip_length*math.tan(math.radians(15))),
++               0,(.48/5,1,4.2/20),asset="Waterfall_5x20")
++
++    # Pórtico: travessa acima do envelope da roda, postes fora dos aros.
++    for xx in (-6.05,-3.85):
++        timber((.17,.18,3.82),(xx,.15,2.73))
++        box((.22,.23,.18),(xx,.15,.91),"Ferro",bevel=.018)
++        beam((xx,.15,4.01),(xx+(.49 if xx < WX else -.49),.15,4.65),.11)
++    timber((2.38,.18,.12),(-4.95,.15,4.69))
++    # Cavalete e mancal externo: eixo contínuo, sem pilar atravessando o tambor.
++    for yy in (WY-.45,WY+.45):
++        beam((-6.05,yy,.82),(-6.05,WY,2.28),.15)
++    timber((.30,.58,.16),(-6.05,WY,2.23))
++    cyl(.28,.21,(-6.05,WY,WZ),"Latao",rot=(0,math.pi/2,0),verts=10)
++    cyl(.18,3.18,(-4.59,WY,WZ),"Ferro",rot=(0,math.pi/2,0),verts=10)
++
++    # Torre de quatro esteios, contraventada, com escada e estrado de tábuas.
++    TX, TY = -4.8, 4.95
++    for xx in (TX-.7,TX+.7):
++        for yy in (TY-.7,TY+.7):
++            stone((.34,.34,.24),(xx,yy,.12))
++            timber((.16,.16,4.66),(xx,yy,2.57))
++            box((.20,.20,.20),(xx,yy,.32),"Ferro",bevel=.015)
++    for xx in (TX-.7,TX+.7):
++        timber((.16,1.65,.20),(xx,TY,4.77))
++    for j in range(9):
++        timber((1.8,.185,.10),(TX,TY-.84+j*.21,4.95))
++    for a,b in (((TX-.7,TY-.7,.4),(TX-.7,TY+.7,3.9)),
++                ((TX-.7,TY+.7,.4),(TX-.7,TY-.7,3.9)),
++                ((TX-.7,TY+.7,.4),(TX+.7,TY+.7,3.9)),
++                ((TX+.7,TY+.7,.4),(TX-.7,TY+.7,3.9))):
++        beam(a,b,.10)
++    for yy in (TY-.37,TY+.37):
++        beam((TX-.94,yy,.12),(TX-.94,yy,5.17),.08)
++    for j in range(15):
++        cyl(.035,.82,(TX-.94,TY,.38+j*.32),"MadeiraClara",rot=(math.pi/2,0,0),verts=8)
++
++    # Caixa de 16 aduelas separadas; tábuas verticais e três aros funcionais.
++    tank_start = len(CUR)
++    cyl(.73,.08,(TX,TY,5.04),"MadeiraClara",verts=16)
++    for i in range(16):
++        a=(i+.5)*math.tau/16
++        timber((.07,2*.78*math.tan(math.pi/16)-.01,1.25),
++               (TX+.745*math.cos(a),TY+.745*math.sin(a),5.625),rot=(0,0,a))
++    for zz in (5.14,5.64,6.14):
++        torus(.788,.035,(TX,TY,zz),"Latao",seg=16)
++        for i in range(8):
++            a=i*math.tau/8
++            sphere(.028,(TX+.816*math.cos(a),TY+.816*math.sin(a),zz),"Latao")
++    cyl(.95,.12,(TX,TY,6.29),"Telhado",verts=16)
++    cyl(.95,.60,(TX,TY,6.65),"Telhado",verts=16,r2=.055)
++    cyl(.065,.16,(TX,TY,7.0),"Latao",verts=8,r2=.025)
++    tank_parts=list(CUR[tank_start:])
++    # Saída com cotovelo e registro: boca sobre a água do início da calha.
++    pipe([(TX,TY-.73,5.20),(TX,4.12,5.20),(TX,4.12,5.14)],.075)
++    torus(.09,.025,(TX,4.12,5.14),"Latao",seg=10)
++    cyl(.035,.18,(TX-.10,4.12,5.20),"Ferro",rot=(0,math.pi/2,0),verts=8)
++    torus(.16,.022,(TX-.21,4.12,5.20),"Latao",rot=(0,math.pi/2,0),seg=12)
++    for i in range(4):
++        a=i*math.pi/2
++        cyl(.015,.15,(TX-.21,4.12+.075*math.cos(a),5.20+.075*math.sin(a)),"Latao",
++            rot=(a-math.pi/2,0,0),verts=6)
++    if not ruin:
++        socket("Bica",(TX,4.12,5.14),asset="Saida_Caixa_Dagua")
++
++    # Bomba de éter: corpo, visor, manômetro, sucção e recalque rastreáveis.
++    PX,PY=-3.45,4.6
++    stone((.8,.8,.25),(PX,PY,.125))
++    cyl(.24,.12,(PX,PY,.31),"Latao",verts=10)
++    cyl(.20,.70,(PX,PY,.72),"Latao",verts=10)
++    cyl(.207,.23,(PX,PY,.74),"Cristal",verts=10)
++    for zz in (.57,.90):
++        cyl(.23,.065,(PX,PY,zz),"Cobre",verts=10)
++    for i in range(4):
++        a=i*math.pi/2
++        cyl(.025,.65,(PX+.22*math.cos(a),PY+.22*math.sin(a),.74),"Latao",verts=6)
++    sphere(.22,(PX,PY,1.065),"Latao",sub=2,scale=(1,1,.55))
++    pipe([(PX,PY,1.1),(TX+.91,PY,1.3),(TX+.91,TY,1.3),
++          (TX+.91,TY,6.10),(TX+.72,TY,6.10)],.07)
++    for zz in (1.4,2.6,3.8,4.9,6.0):
++        beam_o=box((.24,.09,.07),(TX+.82,TY,zz),"Latao",bevel=.01)
++        torus(.085,.019,(TX+.91,TY,zz),"Latao",seg=10)
++    pipe([(PX,PY,.48),(PX,3.95,.32),(-4.40,3.95,.32),
++          (-4.40,3.95,1.02),(-4.40,3.18,1.02),(-4.40,3.18,.30)],.075)
++    cyl(.14,.09,(-4.40,3.18,.30),"Latao",verts=10)
++    for dx in (-.075,0,.075):
++        box((.018,.18,.012),(-4.40+dx,3.18,.25),"Escuro")
++    # Mostrador virado para -Y, de leitura fácil entre o tubo e o volante.
++    pipe([(PX,PY-.1,.98),(PX,PY-.27,1.17)],.028)
++    cyl(.135,.055,(PX,PY-.28,1.17),"Latao",rot=(math.pi/2,0,0),verts=12)
++    cyl(.105,.012,(PX,PY-.313,1.17),"Lona",rot=(math.pi/2,0,0),verts=12)
++    box((.018,.012,.085),(PX+.018,PY-.324,1.195),"Escuro",rot=(0,math.radians(30),0))
++    for i in range(7):
++        a=math.radians(-120+i*40)
++        box((.012,.009,.022),(PX+math.sin(a)*.083,PY-.324,1.17+math.cos(a)*.083),"Escuro",rot=(0,a,0))
++    BP=(PX,PY-.53,.70)
++    cyl(.05,.46,(PX,PY-.32,.70),"Ferro",rot=(math.pi/2,0,0),verts=8)
++    pump_start=len(CUR)
++    torus(.38,.032,BP,"Ferro",rot=(math.pi/2,0,0),seg=12)
++    cyl(.09,.10,BP,"Latao",rot=(math.pi/2,0,0),verts=10)
++    for i in range(6):
++        a=i*math.tau/6
++        o=box((.036,.035,.32),(PX+.21*math.sin(a),BP[1],BP[2]+.21*math.cos(a)),"Latao",rot=(0,a,0),bevel=.006)
++    bomba=list(CUR[pump_start:])
++
++    # Cambotas retas, raios e pás radiais; tudo no mesmo pivô móvel.
+     wheel = []
+-    for side in (-0.35, 0.35):
+-        wheel.append(torus(WR, 0.1, (WX + side, WY, WZ), "MadeiraClara", rot=(0, math.pi / 2, 0), seg=24))
++    for side in (-0.36, 0.36):
++        for i in range(16):
++            a=(i+.5)*math.tau/16
++            # Seção trapezoidal entre os raios 1.80 e 2.02, extrudada em X.
++            verts=[]
++            for xx in (WX+side-.04,WX+side+.04):
++                for radius,aa in ((1.80,a-math.pi/16),(2.02,a-math.pi/16),
++                                  (2.02,a+math.pi/16),(1.80,a+math.pi/16)):
++                    verts.append((xx,WY+radius*math.cos(aa),WZ+radius*math.sin(aa)))
++            o=mesh_obj("cambota",verts,[(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)],"MadeiraVaso")
++            uv_box(o,.8)
++            # Faces dos aros: U tangente ao segmento, V radial.
++            for face in o.data.polygons:
++                for li in face.loop_indices:
++                    p=o.data.vertices[o.data.loops[li].vertex_index].co
++                    o.data.uv_layers.active.data[li].uv=((-math.sin(a)*(p.y-WY)+math.cos(a)*(p.z-WZ))/.8,
++                                                        (math.cos(a)*(p.y-WY)+math.sin(a)*(p.z-WZ))/.8)
++            wheel.append(o)
++            if i%2==0:
++                aa=i*math.tau/16
++                xx=WX+side+(.055 if side>0 else -.055)
++                wheel.append(box((.025,.29,.15),(xx,WY+1.91*math.cos(aa),WZ+1.91*math.sin(aa)),
++                                 "Latao",rot=(aa,0,0),bevel=.012))
++                for da in (-.045,.045):
++                    wheel.append(cyl(.025,.025,(xx+(.02 if side>0 else -.02),WY+1.91*math.cos(aa+da),WZ+1.91*math.sin(aa+da)),
++                                     "Latao",rot=(0,math.pi/2,0),verts=6))
+         wheel.append(torus(WR * 0.45, 0.06, (WX + side, WY, WZ), "Latao", rot=(0, math.pi / 2, 0), seg=16))
+     wheel.append(cyl(0.35, 0.9, (WX, WY, WZ), "Latao", rot=(0, math.pi / 2, 0), verts=12))
+     for i in range(8):
+         a = i * math.pi / 4
+         for side in (-0.35, 0.35):
+             if ruin and random.random() < 0.3: continue
+-            o = box((0.08, 0.12, WR * 2), (WX + side, WY, WZ), "MadeiraClara"); o.rotation_euler = (a, 0, 0); wheel.append(o)
++            o = timber((0.08, 0.12, WR * 2), (WX + side, WY, WZ), rot=(a,0,0)); wheel.append(o)
+     for i in range(16):
+         a = i * math.pi / 8
+         if ruin and random.random() < 0.4: continue
+-        o = box((0.85, 0.08, 0.5), (WX, WY + math.cos(a) * WR, WZ + math.sin(a) * WR), "MadeiraClara")
+-        o.rotation_euler = (a, 0, 0); wheel.append(o)
++        wheel.append(timber((.80,.52,.06),(WX,WY+1.96*math.cos(a),WZ+1.96*math.sin(a)),
++                            rot=(a+math.radians(12),0,0)))
++        wheel.append(timber((.80,.06,2*1.70*math.tan(math.pi/16)-.012),
++                            (WX,WY+1.70*math.cos(a),WZ+1.70*math.sin(a)),rot=(a,0,0)))
+     if ruin:
+         bpy.context.view_layer.update()
+         P = Vector((WX, WY, WZ))
+@@ -1382,8 +1616,22 @@
+         cutter_sphere((-1.6, -0.8, 5.4), 1.5)
+         cutter_sphere((3.0, 3.0, 1.8), 1.4)
+         cutter_sphere((1.9, -3.1, 4.9), 1.25)
+-        apply_damage(exclude=wheel)
+-    finish_model("Casa_Roda_Dagua" + ("_Destruida" if ruin else ""), moving=wheel, pivot=(WX, WY, WZ))
++        apply_damage(exclude=wheel+bomba)
++        # Dano novo usa RNG local; sem registro 'sphere' para não gerar entulho global.
++        # Aplique só à caixa/calha, preservando a mesma lista de dano da casa acima.
++        damage_rng=random.Random("roda:ruina")
++        for pos,radius,parts in (((TX-.67,TY-.30,5.85),.60,tank_parts),
++                                 ((WX,1.42,4.99),.45,gutter_parts)):
++            bpy.ops.mesh.primitive_ico_sphere_add(radius=radius,subdivisions=2,location=pos)
++            cutter=bpy.context.object; cutter.name="CUTTER_roda_local"; cutter.hide_render=True
++            for v in cutter.data.vertices:
++                v.co *= damage_rng.uniform(.78,1.12)
++            CUTTERS.append(cutter)
++            for o in parts:
++                md=o.modifiers.new("quebra_roda_local","BOOLEAN")
++                md.operation="DIFFERENCE"; md.object=cutter; md.solver=SOLVER
++    finish_model("Casa_Roda_Dagua" + ("_Destruida" if ruin else ""), moving=wheel, pivot=(WX, WY, WZ),
++                 extra_moving=[(bomba,BP,"_Bomba")])
+     cleanup_cutters(); RUIN = False
+ 
+ for _ruin in (False, True):

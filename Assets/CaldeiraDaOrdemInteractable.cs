@@ -16,6 +16,9 @@ public class CaldeiraDaOrdemInteractable : Interactable
     [SerializeField] Vector3 pontoDeAtivacaoLocal = new Vector3(0.213056f, 0f, 1.009177f);
     [SerializeField] float yawDeAtivacaoLocal = 181f;
 
+    // caldeiras presentes na cena, por ID, para o respawn achar a última usada
+    static readonly Dictionary<int, CaldeiraDaOrdemInteractable> caldeirasNaCena = new Dictionary<int, CaldeiraDaOrdemInteractable>();
+
     [Header("Interaction Text")]
     [SerializeField] string unactivatedInteractionText = "Restaurar a Ordem";
     [SerializeField] string activatedInteractionText = "Descansar";
@@ -59,12 +62,16 @@ public class CaldeiraDaOrdemInteractable : Interactable
         }
         
         isActivated.OnValueChanged += OnIsActivatedChanged;
+        caldeirasNaCena[caldeiraDaOrdemID] = this;
     }
 
     public override void OnNetworkDespawn()
     {
         base.OnNetworkDespawn();
-        
+
+        if (caldeirasNaCena.TryGetValue(caldeiraDaOrdemID, out var registrada) && registrada == this)
+            caldeirasNaCena.Remove(caldeiraDaOrdemID);
+
         isActivated.OnValueChanged -= OnIsActivatedChanged;
     }
 
@@ -76,11 +83,9 @@ public class CaldeiraDaOrdemInteractable : Interactable
             WorldSaveGameManager.instance.currentCharacterData.caldeirasDaOrdemActivated.Remove(caldeiraDaOrdemID);
 
         WorldSaveGameManager.instance.currentCharacterData.caldeirasDaOrdemActivated.Add(caldeiraDaOrdemID, true);
+        WorldSaveGameManager.instance.currentCharacterData.ultimaCaldeiraDaOrdemID = caldeiraDaOrdemID;
 
-        player.characterController.enabled = false;
-        player.transform.SetPositionAndRotation(transform.TransformPoint(pontoDeAtivacaoLocal),
-            transform.rotation * Quaternion.Euler(0f, yawDeAtivacaoLocal, 0f));
-        player.characterController.enabled = true;
+        PosicionarJogador(player);
 
         player.playerAnimatorManager.PlayTargetActionAnimation("Activate_Caldeira_Da_Ordem_01", true);
         PlayerUIManager.instance.playerUIPopUpManager.SendCaldeiraRestoredPopUp("CALDEIRA DA ORDEM RESTAURADA");
@@ -93,10 +98,25 @@ public class CaldeiraDaOrdemInteractable : Interactable
         Debug.Log("Descansando na Caldeira da Ordem");
 
         interactableCollider.enabled = true; //TEMPORARIO
+        WorldSaveGameManager.instance.currentCharacterData.ultimaCaldeiraDaOrdemID = caldeiraDaOrdemID;
         player.playerNetworkManager.currentHealth.Value = player.playerNetworkManager.maxHealth.Value;
         player.playerNetworkManager.currentStamina.Value = player.playerNetworkManager.maxStamina.Value;
 
         WorldAIManager.instance.ResetAllCharacters();
+    }
+
+    // Coloca o jogador em frente à caldeira, no ponto da animação de ativação.
+    public void PosicionarJogador(PlayerManager player)
+    {
+        player.characterController.enabled = false;
+        player.transform.SetPositionAndRotation(transform.TransformPoint(pontoDeAtivacaoLocal),
+            transform.rotation * Quaternion.Euler(0f, yawDeAtivacaoLocal, 0f));
+        player.characterController.enabled = true;
+    }
+
+    public static bool TentarPegarCaldeira(int id, out CaldeiraDaOrdemInteractable caldeira)
+    {
+        return caldeirasNaCena.TryGetValue(id, out caldeira) && caldeira != null;
     }
 
     private IEnumerator WaitForAnimationAndPopUpThenRestoreCollider()

@@ -4,15 +4,32 @@ Uso: python gerar_texturas_vaso.py. Cores em sRGB; folhas em branco + alpha.
 Quadrantes UV: 0 gerânio, 1 tufo oval, 2 coração, 3 ramo com cinco folhas.
 """
 from pathlib import Path
+import sys
+sys.dont_write_bytecode = True
+import json
 import math
 import random
 import numpy as np
 from PIL import Image, ImageDraw
 
+ROOT = Path(__file__).resolve().parents[5]
+sys.path.insert(0, str(ROOT / 'ArtSource' / 'Pincel'))
+from pincel import Canvas, family, lavender, scatter, recolor, Stroke, calibrated_normal
+sys.path.insert(0, str(ROOT / 'Assets' / 'Art' / 'Environment' / 'Textures'))
+from generate_anime_textures import REFERENCE, LUMA, calibrate, report, detail_mask, detail_pass
+
 OUT = Path(__file__).resolve().parent.parent / 'Materiais'
 
 
-def wood():
+def surface(name, n=256, value_step=.04):
+    base = tuple(round(v) for v in REFERENCE[name])
+    palette = family(base, value_step=value_step)
+    # Um tile UV como antes; nenhuma escala de material/mesh e modificada.
+    return Canvas(n, 1., base, seed=name, palette=palette), palette, random.Random(name)
+
+
+def esboco_vaso_madeira(return_knots=False):
+    knots = []
     rng = random.Random('det03:madeira-pintada')
     im = Image.new('RGB', (256, 256))
     d = ImageDraw.Draw(im)
@@ -31,6 +48,7 @@ def wood():
                 d.line([(x, yy - 1) for x, yy in pts], fill=tuple((base * 1.09).astype(int)), width=1)
         for _ in range(1 + board % 2):
             x, y = rng.randrange(256), top + rng.randrange(16, 49)
+            knots.append((x,y))
             for wrap in (-256, 0, 256):
                 for rx, ry, shade in ((18, 7, .86), (12, 5, 1.12), (8, 3, .73), (3, 1, .60)):
                     d.ellipse((x + wrap - rx, y - ry, x + wrap + rx, y + ry), outline=tuple((base * shade).astype(int)), width=1)
@@ -39,42 +57,9 @@ def wood():
         for _ in range(9):
             x = rng.randrange(256)
             d.line((x, top + 1, min(255, x + rng.randrange(3, 10)), top + 1), fill=(192, 146, 90))
-    return im
+    return (im, knots) if return_knots else im
 
-
-def tank_stone():
-    """Pedra fria pintada, periódica nos dois eixos; sem ruído de alta frequência."""
-    rng = random.Random('roda:pedra-tanque')
-    y, x = np.mgrid[:256, :256] / 256
-    value = np.zeros((256, 256))
-    for _ in range(3):
-        cx, cy = rng.random(), rng.random()
-        dx = (x - cx + .5) % 1 - .5
-        dy = (y - cy + .5) % 1 - .5
-        value += rng.uniform(-15, 12) * np.exp(-(dx*dx+dy*dy)/rng.uniform(.025, .07))
-    base = np.array((151, 154, 148))
-    im = Image.fromarray(np.uint8(np.clip(base + value[..., None], 0, 255)))
-    d = ImageDraw.Draw(im)
-    def periodic(points, color, width=1):
-        for ox in (-256, 0, 256):
-            for oy in (-256, 0, 256):
-                d.line([(px+ox, py+oy) for px, py in points], fill=color, width=width)
-    # Lascas largas próximas das bordas da pedra, sem desenhar uma grade preta.
-    for _ in range(12):
-        px, py = rng.randrange(256), rng.choice((rng.randrange(9), 248+rng.randrange(8)))
-        periodic([(px, py), (px+5, py-2), (px+rng.randrange(9, 20), py)], (184, 187, 178), 2)
-    for _ in range(34):
-        px, py = rng.randrange(256), rng.randrange(256)
-        periodic([(px, py), (px+1, py+1)], (111, 119, 117))
-    for _ in range(2):
-        px, py = rng.randrange(256), rng.randrange(256)
-        points = [(px, py), (px+8, py+9), (px+6, py+18), (px+17, py+27), (px+21, py+38)]
-        periodic(points, (112, 121, 121))
-        periodic([(a+1, b) for a, b in points], (171, 176, 169))
-    return im
-
-
-def soil():
+def esboco_vaso_terra():
     rng = random.Random('det03:terra-umida')
     im = Image.new('RGB', (256, 256), (60, 40, 31))
     d = ImageDraw.Draw(im)
@@ -98,18 +83,145 @@ def soil():
     return im
 
 
-def fabric():
-    y, x = np.mgrid[:128, :128]
-    gray = 195 + 19*np.cos(x/128*math.tau*3) + 4*np.cos(x/128*math.tau*6)
-    gray = gray + ((x % 3 == 0) * 2 - (y % 3 == 0) * 2)
-    gray = np.where(y > 113, gray * .77, gray)
-    im = Image.fromarray(np.uint8(np.clip(gray, 0, 255))).convert('RGB')
+def wood(with_height=False):
+    sketch, knots = esboco_vaso_madeira(return_knots=True)
+    guide = np.roll(np.array(sketch), -32, axis=0)
+    base = tuple(round(v) for v in REFERENCE['Vaso_Madeira'])
+    families = [family((153,106,61), value_step=.035),
+                family(lavender((65,43,30), .18), value_step=.02)]
+    palette, rng = families[0], random.Random('Vaso_Madeira')
+    canvas = Canvas(256, 1., base, seed='Vaso_Madeira')
+    yy = np.indices((256,256))[0]
+    phase = (yy+32) % 256
+    solid = phase % 64 < 62
+    for board in range(4):
+        mask = solid & (phase//64 == board)
+        strokes = scatter(rng, 1., palette, 3, 2.8, 0, 3,
+                          (.15,.45), (.012,.025), cross_frac=0,
+                          region=(0, board/4, 1, (board+1)/4))
+        strokes = [s._replace(y_m=1-s.y_m+32/256) for s in strokes]
+        canvas.paint(recolor(strokes, guide, 1., families[:1], rng), mask)
+    # A segunda passada segue veios e aneis dos nos do esboco.
+    detail_pass(canvas, guide, families[:1], rng, mask=solid,
+                length=(.012,.035), width=(.0039,.0078), coverage=3.)
+    # Aneis curtos tangentes preservam os nos, sem copiar pixels do esboco.
+    knot_families = [families[0], family((110,76,44), value_step=.025)]
+    knot_detail = detail_mask(guide, threshold=8) & solid
+    marks = []
+    for cx,cy in knots:
+        for rx,ry in ((18,7), (12,5), (8,3), (3,1)):
+            for t in np.linspace(0, math.tau, max(12,rx*6), endpoint=False):
+                px,py = cx+rx*math.cos(t), (cy-32+ry*math.sin(t)) % 256
+                angle = math.atan2(-ry*math.cos(t), -rx*math.sin(t))
+                length = .009
+                marks.append(Stroke(px/256-.5*length*math.cos(angle),
+                                    1-py/256-.5*length*math.sin(angle),
+                                    math.degrees(angle), length, 1/256, 0))
+    canvas.paint(recolor(marks, guide, 1., knot_families, rng), knot_detail)
+    joints = [Stroke(0, 1-y/256, 0, 1., 2/256, families[1][3]) for y in range(31,256,64)]
+    canvas.paint(joints, ~solid)
+    depressed = ~solid
+    y, x = np.mgrid[:256,:256]
+    for cx, cy in knots:
+        dx = (x-cx+128)%256-128
+        dy = (y-(cy-32)+128)%256-128
+        depressed |= (dx/8)**2+(dy/3)**2 < 1
+    im = calibrate(canvas.image(), REFERENCE['Vaso_Madeira'])
+    height = canvas.height()-depressed.astype(float)
+    return (im,height) if with_height else im
+
+
+def tank_stone(with_height=False):
+    """Um bloco de pedra fria; lascas na borda e duas fissuras, sem grade nova."""
+    canvas, palette, rng = surface('Pedra_Tanque', value_step=.043)
+    strokes = scatter(rng, 1., palette, 3, 2., rng.uniform(0, 180), 12,
+                      (.08, .25), (.03, .07), cross_frac=0)
+    canvas.paint([s._replace(color=rng.choice((4, 5))) if s.y_m > 2/3 else s for s in strokes])
+    for region in ((0, 0, 1, .035), (0, .965, 1, 1)):
+        chips = scatter(rng, 1., palette, 5, .8, 10, 20,
+                        (.035, .08), (.008, .016), cross_frac=0, region=region)
+        canvas.paint(chips)
+    im = canvas.image()
+    cracks = Image.new('L', im.size)
+    crack_draw = ImageDraw.Draw(cracks)
     d = ImageDraw.Draw(im)
-    d.line((0, 114, 127, 114), fill=(229, 229, 229))
-    for x in range(0, 128, 8):
-        d.line((x, 121, x+3, 118, x+6, 121), fill=(226, 226, 226), width=1)
-        d.point((x+3, 124), fill=(234, 234, 234))
-    return im
+    for _ in range(2):
+        px, py = rng.randrange(256), rng.randrange(256)
+        points = [(px, py), (px+8, py+9), (px+6, py+18), (px+17, py+27), (px+21, py+38)]
+        for ox in (-256, 0, 256):
+            for oy in (-256, 0, 256):
+                d.line([(x+ox, y+oy) for x,y in points], fill=lavender((112,121,121), .2))
+                crack_draw.line([(x+ox,y+oy) for x,y in points], fill=255)
+    im = calibrate(im, REFERENCE['Pedra_Tanque'])
+    height = canvas.height()-np.asarray(cracks).astype(bool)
+    return (im,height) if with_height else im
+
+
+def soil(with_height=False):
+    guide = np.array(esboco_vaso_terra())
+    families = [family((66,44,32), value_step=.018),
+                family((94,106,115), value_step=.015),
+                family((66,89,42), value_step=.015)]
+    canvas = Canvas(256, 1., (60,40,31), seed='Vaso_Terra')
+    rng = random.Random('Vaso_Terra')
+    # Detalhes tem familias proprias e ficam reservados para a passada curta.
+    pebble = (guide[:,:,2] > guide[:,:,0])
+    leaves = (guide[:,:,1] > guide[:,:,0]+10)
+    detail = detail_mask(guide, threshold=12, radius=12) & (pebble | leaves)
+    ground = ~(pebble | leaves)
+    strokes = scatter(rng, 1., families[0], 3, 2.2, 10, 20,
+                      (.04,.12), (.015,.04), cross_frac=0)
+    canvas.paint(recolor(strokes, guide, 1., families[:1], rng), ground)
+    # Componentes periodicos: cada pedrinha/folha recebe 2-4 marcas curtas.
+    seen = np.zeros((256,256), bool)
+    for material, mask in ((families[1],pebble), (families[2],leaves)):
+        for y,x in zip(*np.where(mask & detail)):
+            if seen[y,x]:
+                continue
+            stack, points = [(y,x)], []
+            seen[y,x] = True
+            while stack:
+                py,px = stack.pop()
+                points.append((py,px))
+                for ny,nx in (((py-1)%256,px),((py+1)%256,px),(py,(px-1)%256),(py,(px+1)%256)):
+                    if mask[ny,nx] and not seen[ny,nx]:
+                        seen[ny,nx] = True
+                        stack.append((ny,nx))
+            if len(points) < 3:
+                continue
+            component = np.zeros_like(mask)
+            rows,cols = np.array(points).T
+            component[rows,cols] = True
+            # Duas a quatro bandas curtas recortadas pelo detalhe original.
+            marks = []
+            for band in np.array_split(np.array(sorted(points)), min(4,max(2,len(points)//24))):
+                py,px = band[len(band)//2]
+                marks.append(Stroke(px/256-.012, 1-py/256, 0, .024, .012, 0))
+            canvas.paint(recolor(marks, guide, 1., [material], rng), component & detail)
+    im = calibrate(canvas.image(), REFERENCE['Vaso_Terra'])
+    return (im,canvas.height()) if with_height else im
+
+
+def fabric(with_height=False):
+    canvas, palette, rng = surface('Cortina_Tecido', n=128, value_step=.025)
+    yy, xx = np.mgrid[:128, :128]
+    # Conserva tres dobras e barra inferior; toda a trama agora e tinta.
+    folds = np.rint(2*np.cos(xx/128*math.tau*3)+.5*np.cos(xx/128*math.tau*6)).astype(int)
+    hem = np.abs((yy-114+64) % 128-64) <= 7
+    levels = np.clip(3+folds-hem*2, 0, 6)
+    for angle in (0, 90):
+        strokes = scatter(rng, 1., palette, 3, 1.5, angle, 2,
+                          (.05, .16), (.008, .016), cross_frac=0)
+        # Mascara por nivel conserva a dobra por baixo das duas passadas cruzadas.
+        for index in range(7):
+            canvas.paint([s._replace(color=index) for s in strokes], levels == index)
+    im = canvas.image()
+    d = ImageDraw.Draw(im)
+    for x in range(0,128,8):
+        d.line((x,118,x+3,115,x+6,118), fill=palette[6])
+        d.point((x+3,121), fill=palette[6])
+    im = calibrate(im, REFERENCE['Cortina_Tecido'])
+    return (im,canvas.height()) if with_height else im
 
 
 def leaf(kind):
@@ -163,14 +275,40 @@ def leaf(kind):
     return Image.fromarray(np.uint8(np.clip(rgba,0,1)*255+.5))
 
 
-if __name__ == '__main__':
+def main():
+    from gerar_texturas_vila import normal_sheet
     OUT.mkdir(parents=True, exist_ok=True)
-    textures = {'Vaso_Madeira.png': wood(), 'Vaso_Terra.png': soil(), 'Cortina_Tecido.png': fabric(),
-                'Pedra_Tanque.png': tank_stone()}
-    atlas = Image.new('RGBA', (512,512))
-    for i in range(4):
-        atlas.paste(leaf(i), ((i%2)*256, (1-i//2)*256))
-    textures['Folha_Vaso.png'] = atlas
-    for name, im in textures.items():
-        im.save(OUT / name)
-        print(name, im.size, im.mode)
+    stats = {}
+    for name, generate in (('Vaso_Madeira',wood), ('Vaso_Terra',soil),
+                           ('Cortina_Tecido',fabric), ('Pedra_Tanque',tank_stone)):
+        im, height = generate(with_height=True)
+        path = OUT / (name+'.png')
+        if path.exists():
+            with Image.open(path) as source:
+                im = source.copy()
+        else:
+            im.save(path)
+        a = np.asarray(im, float)
+        y = a @ LUMA
+        target = np.array(REFERENCE[name]) @ LUMA
+        assert im.mode == 'RGB' and im.size == ((128,128) if name == 'Cortina_Tecido' else (256,256))
+        assert abs(y.mean()/target-1) <= .05, (name, 'media')
+        for axis in (0,1):
+            seam = np.abs(np.take(a,0,axis)-np.take(a,-1,axis)).mean()
+            assert seam <= 1.5*np.abs(np.diff(a,axis=axis)).mean(), (name,'emenda',axis)
+        if name in ('Pedra_Tanque','Vaso_Terra'):
+            limits = (10,18) if name == 'Pedra_Tanque' else (6,12)
+            assert limits[0] <= y.std() <= limits[1], (name,y.std())
+        limits = (.06,.15) if name == 'Cortina_Tecido' else (.10,.25)
+        normal, strength, slope = calibrated_normal(height,limits)
+        normal.save(OUT / (name+'_Normal.png'))
+        stats[name] = dict(normal_strength=strength, normal_abs_xy=slope, desvio_Y=float(y.std()))
+        print(name, stats[name], flush=True)
+    review = ROOT/'.boss/tex'
+    review.mkdir(parents=True,exist_ok=True)
+    (review/'normais_vaso.json').write_text(json.dumps(stats,indent=2),encoding='utf-8')
+    normal_sheet()
+
+
+if __name__ == '__main__':
+    main()

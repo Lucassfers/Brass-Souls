@@ -1,0 +1,44 @@
+GUARD BREAK — 2026-11-27 22:02:09; modo=save; Unity 6000.0.70f1; 30 fps; preview scene.
+braço(t) = (1-s)(G + k(N(t)-N0)) + s(C + k(N(t)-Nf)); s=0 até o pico, smoothstep até o fim. Punho/dedos = lerp(G,C,s).
+Fonte=straight_sword_off_guard_break_01; duração=1.867; averageSpeed=(-0.0314, 0.0000, -0.2775)
+Tentativa k=1.000: PASSOU
+
+VERIFICAÇÃO Guard_Break_01 (asset gravado e reimportado): APROVADO
+  pico do braço da fonte=frame 23; ganho k=1.000
+  músculos cortados pelo intervalo da fonte: Left Forearm Twist In-Out (29 frames)
+  continuidade braço: frame 0 vs Guard=0.000; último vs Carry=0.000 (limite 0,02)
+  normal da face vs forward do root: máximo=80.754° no frame 35.500
+  centro do escudo: deslocamento máximo=(-0.262,0.310,-0.374) m no frame 15.000 (root: +X direita, +Y cima, +Z frente)
+  penetração máxima=-0.054 m (f56.000; limite -0,01); cabeça mínima=0.209 m (f0.000; limite 0,06); chão mínimo=0.379 m (f0.000; limite 0,05)
+  averageSpeed erro=0.0000%
+  f0: normal/forward=8.326°; centro Δ=(0.000,0.000,0.000); pen=-0.140; cabeça=0.209
+  f2: normal/forward=17.897°; centro Δ=(-0.173,0.397,-0.178); pen=-0.204; cabeça=0.340
+  f4: normal/forward=26.304°; centro Δ=(-0.232,0.370,-0.233); pen=-0.180; cabeça=0.275
+  f6: normal/forward=41.262°; centro Δ=(-0.277,0.315,-0.272); pen=-0.156; cabeça=0.251
+  f8: normal/forward=54.156°; centro Δ=(-0.297,0.289,-0.315); pen=-0.159; cabeça=0.259
+  f10: normal/forward=64.006°; centro Δ=(-0.293,0.281,-0.365); pen=-0.138; cabeça=0.265
+  f12: normal/forward=67.172°; centro Δ=(-0.278,0.286,-0.380); pen=-0.123; cabeça=0.259
+  f14: normal/forward=69.384°; centro Δ=(-0.266,0.301,-0.378); pen=-0.117; cabeça=0.253
+  f16: normal/forward=71.763°; centro Δ=(-0.259,0.318,-0.369); pen=-0.116; cabeça=0.252
+  f18: normal/forward=73.595°; centro Δ=(-0.256,0.326,-0.363); pen=-0.115; cabeça=0.251
+  f20: normal/forward=74.891°; centro Δ=(-0.256,0.328,-0.359); pen=-0.115; cabeça=0.249
+  f22: normal/forward=75.858°; centro Δ=(-0.260,0.324,-0.358); pen=-0.114; cabeça=0.247
+  f24: normal/forward=76.664°; centro Δ=(-0.267,0.317,-0.361); pen=-0.115; cabeça=0.244
+  f26: normal/forward=76.830°; centro Δ=(-0.273,0.309,-0.364); pen=-0.116; cabeça=0.241
+  f28: normal/forward=75.982°; centro Δ=(-0.277,0.300,-0.366); pen=-0.116; cabeça=0.239
+  f30: normal/forward=75.037°; centro Δ=(-0.284,0.287,-0.361); pen=-0.121; cabeça=0.245
+  f32: normal/forward=78.547°; centro Δ=(-0.306,0.270,-0.343); pen=-0.140; cabeça=0.257
+  f34: normal/forward=80.320°; centro Δ=(-0.322,0.243,-0.318); pen=-0.147; cabeça=0.258
+  f36: normal/forward=80.672°; centro Δ=(-0.331,0.211,-0.291); pen=-0.141; cabeça=0.275
+  f38: normal/forward=78.726°; centro Δ=(-0.331,0.175,-0.267); pen=-0.138; cabeça=0.296
+  f40: normal/forward=75.358°; centro Δ=(-0.314,0.128,-0.252); pen=-0.130; cabeça=0.319
+  f42: normal/forward=70.474°; centro Δ=(-0.281,0.083,-0.252); pen=-0.111; cabeça=0.352
+  f44: normal/forward=66.569°; centro Δ=(-0.242,0.054,-0.264); pen=-0.093; cabeça=0.384
+  f46: normal/forward=67.596°; centro Δ=(-0.241,0.060,-0.264); pen=-0.089; cabeça=0.389
+  f48: normal/forward=68.832°; centro Δ=(-0.242,0.066,-0.267); pen=-0.085; cabeça=0.389
+  f50: normal/forward=70.358°; centro Δ=(-0.246,0.070,-0.274); pen=-0.082; cabeça=0.384
+  f52: normal/forward=70.763°; centro Δ=(-0.247,0.071,-0.283); pen=-0.076; cabeça=0.376
+  f54: normal/forward=69.989°; centro Δ=(-0.241,0.067,-0.298); pen=-0.066; cabeça=0.371
+  f56: normal/forward=68.460°; centro Δ=(-0.227,0.061,-0.317); pen=-0.054; cabeça=0.372
+
+CONCLUÍDO: asset gravado em Assets/Art/Animations/Player/Shield/Guard_Break_01.anim; renders guardbreak.png e guardbreak-src.png.

@@ -21,8 +21,10 @@ public class TakeBlockedDamageEffect : InstantCharacterEffect
     public float poiseDamage = 0;
     public bool poiseIsBroken = false;      // Se a poise de um personagem for quebrada, ele será "Atordoado" e tocará uma animação de dano
 
-    // (TO DO) BUILD UPS
-    // build up effect amounts
+    [Header("Stamina Damage")]
+    [UnityEngine.Serialization.FormerlySerializedAs("baseStaminaDamage")]
+    public float staminaDamage = 0;
+    public float finalStaminaDamage = 0;
 
     [Header("Animation")]
     public bool playDamageAnimation = true;
@@ -48,13 +50,12 @@ public class TakeBlockedDamageEffect : InstantCharacterEffect
             return;
 
         CalculateDamage(character);
-        // (TO DO) REATIVAR QUANDO OS ESTADOS "Block_*" EXISTIREM NO ANIMATOR DO PLAYER
-        // SEM O ESTADO, O CROSSFADE FALHA E AS FLAGS DE AÇÃO (canMove/canRotate) FICAM TRAVADAS
+        CalculateStaminaDamage(character);
         //PlayDirectionalBasedDamageAnimation(character);
         PlayDamageSFX(character);
         PlayDamageVFX(character);
 
-
+        CheckForGuardBreak(character);
     }
 
     private void CalculateDamage(CharacterManager character)
@@ -86,6 +87,34 @@ public class TakeBlockedDamageEffect : InstantCharacterEffect
         character.characterNetworkManager.currentHealth.Value -= finalDamageDealt;
 
 
+    }
+
+    private void CalculateStaminaDamage(CharacterManager character)
+    {
+        if (!character.IsOwner)
+            return;
+
+        finalStaminaDamage = staminaDamage;
+
+        float staminaDamageAbsorption = finalStaminaDamage * (character.characterStatsManager.blockingStability / 100);
+        float staminaDamageAfterAbsorption = finalStaminaDamage - staminaDamageAbsorption;
+
+        character.characterNetworkManager.currentStamina.Value -= staminaDamageAfterAbsorption;
+    }
+
+    private void CheckForGuardBreak(CharacterManager character)
+    {
+        //if (character.characterNetworkManager.currentStamina.Value <= 0)
+        // SFX Q NAO TEM
+
+        if (!character.IsOwner)
+            return;
+
+        if (character.characterNetworkManager.currentStamina.Value <= 0)
+        {
+            character.characterAnimatorManager.PlayTargetActionAnimation("Guard_Break_01", true);
+            character.characterNetworkManager.isBlocking.Value = false;
+        }
     }
 
     private void PlayDamageVFX(CharacterManager character)

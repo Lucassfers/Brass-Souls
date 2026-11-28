@@ -1,0 +1,262 @@
+{
+  "passed": true,
+  "window_cases": [
+    {
+      "face": "F",
+      "arched": false,
+      "curtains": false,
+      "ruin": false,
+      "max_curtain_e": 0
+    },
+    {
+      "face": "F",
+      "arched": false,
+      "curtains": false,
+      "ruin": true,
+      "max_curtain_e": 0
+    },
+    {
+      "face": "F",
+      "arched": false,
+      "curtains": true,
+      "ruin": false,
+      "max_curtain_e": 0.15433001518249512
+    },
+    {
+      "face": "F",
+      "arched": false,
+      "curtains": true,
+      "ruin": true,
+      "max_curtain_e": 0
+    },
+    {
+      "face": "F",
+      "arched": true,
+      "curtains": false,
+      "ruin": false,
+      "max_curtain_e": 0
+    },
+    {
+      "face": "F",
+      "arched": true,
+      "curtains": false,
+      "ruin": true,
+      "max_curtain_e": 0
+    },
+    {
+      "face": "F",
+      "arched": true,
+      "curtains": true,
+      "ruin": false,
+      "max_curtain_e": 0.15433001518249512
+    },
+    {
+      "face": "F",
+      "arched": true,
+      "curtains": true,
+      "ruin": true,
+      "max_curtain_e": 0
+    },
+    {
+      "face": "B",
+      "arched": false,
+      "curtains": false,
+      "ruin": false,
+      "max_curtain_e": 0
+    },
+    {
+      "face": "B",
+      "arched": false,
+      "curtains": false,
+      "ruin": true,
+      "max_curtain_e": 0
+    },
+    {
+      "face": "B",
+      "arched": false,
+      "curtains": true,
+      "ruin": false,
+      "max_curtain_e": 0.15433025360107422
+    },
+    {
+      "face": "B",
+      "arched": false,
+      "curtains": true,
+      "ruin": true,
+      "max_curtain_e": 0
+    },
+    {
+      "face": "B",
+      "arched": true,
+      "curtains": false,
+      "ruin": false,
+      "max_curtain_e": 0
+    },
+    {
+      "face": "B",
+      "arched": true,
+      "curtains": false,
+      "ruin": true,
+      "max_curtain_e": 0
+    },
+    {
+      "face": "B",
+      "arched": true,
+      "curtains": true,
+      "ruin": false,
+      "max_curtain_e": 0.15433025360107422
+    },
+    {
+      "face": "B",
+      "arched": true,
+      "curtains": true,
+      "ruin": true,
+      "max_curtain_e": 0
+    },
+    {
+      "face": "R",
+      "arched": false,
+      "curtains": false,
+      "ruin": false,
+      "max_curtain_e": 0
+    },
+    {
+      "face": "R",
+      "arched": false,
+      "curtains": false,
+      "ruin": true,
+      "max_curtain_e": 0
+    },
+    {
+      "face": "R",
+      "arched": false,
+      "curtains": true,
+      "ruin": false,
+      "max_curtain_e": 0.15433001518249512
+    },
+    {
+      "face": "R",
+      "arched": false,
+      "curtains": true,
+      "ruin": true,
+      "max_curtain_e": 0
+    },
+    {
+      "face": "R",
+      "arched": true,
+      "curtains": false,
+      "ruin": false,
+      "max_curtain_e": 0
+    },
+    {
+      "face": "R",
+      "arched": true,
+      "curtains": false,
+      "ruin": true,
+      "max_curtain_e": 0
+    },
+    {
+      "face": "R",
+      "arched": true,
+      "curtains": true,
+      "ruin": false,
+      "max_curtain_e": 0.15433001518249512
+    },
+    {
+      "face": "R",
+      "arched": true,
+      "curtains": true,
+      "ruin": true,
+      "max_curtain_e": 0
+    },
+    {
+      "face": "L",
+      "arched": false,
+      "curtains": false,
+      "ruin": false,
+      "max_curtain_e": 0
+    },
+    {
+      "face": "L",
+      "arched": false,
+      "curtains": false,
+      "ruin": true,
+      "max_curtain_e": 0
+    },
+    {
+      "face": "L",
+      "arched": false,
+      "curtains": true,
+      "ruin": false,
+      "max_curtain_e": 0.15433013439178467
+    },
+    {
+      "face": "L",
+      "arched": false,
+      "curtains": true,
+      "ruin": true,
+      "max_curtain_e": 0
+    },
+    {
+      "face": "L",
+      "arched": true,
+      "curtains": false,
+      "ruin": false,
+      "max_curtain_e": 0
+    },
+    {
+      "face": "L",
+      "arched": true,
+      "curtains": false,
+      "ruin": true,
+      "max_curtain_e": 0
+    },
+    {
+      "face": "L",
+      "arched": true,
+      "curtains": true,
+      "ruin": false,
+      "max_curtain_e": 0.15433013439178467
+    },
+    {
+      "face": "L",
+      "arched": true,
+      "curtains": true,
+      "ruin": true,
+      "max_curtain_e": 0
+    }
+  ],
+  "triangles": {
+    "SM_Casa_Pequena": {
+      "before": 14974,
+      "after": 16102
+    },
+    "SM_Casa_Pequena_Destruida": {
+      "before": 14850,
+      "after": 15722
+    },
+    "SM_Casa_Grande": {
+      "before": 32914,
+      "after": 35418
+    },
+    "SM_Casa_Grande_Destruida": {
+      "before": 29304,
+      "after": 31248
+    },
+    "SM_Casa_Roda_Dagua": {
+      "before": 26766,
+      "after": 27330
+    },
+    "SM_Casa_Roda_Dagua_Destruida": {
+      "before": 20592,
+      "after": 21024
+    },
+    "SM_Moinho_Vento": {
+      "before": 8304,
+      "after": 9056
+    }
+  },
+  "glass_material": "M_Vil_Vidro",
+  "ivy_open_unchanged": true,
+  "foliage_children_unchanged": true
+}
