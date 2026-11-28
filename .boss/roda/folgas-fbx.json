@@ -1,0 +1,14 @@
+{
+  "SM_Casa_Roda_Dagua": {
+    "roda": 0,
+    "bomba": 0,
+    "exemplos_roda": [],
+    "exemplos_bomba": []
+  },
+  "SM_Casa_Roda_Dagua_Destruida": {
+    "roda": 0,
+    "bomba": 0,
+    "exemplos_roda": [],
+    "exemplos_bomba": []
+  }
+}

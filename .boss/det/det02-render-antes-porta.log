@@ -1,0 +1,7 @@
+D:\Programacao\BrassSouls\.boss\det\det02_render.py:97: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world = bpy.data.worlds.new('Preview_World'); scene.world = world; world.use_nodes = True
+00:06.890  render           | Saved: 'D:\Programacao\BrassSouls\Assets\Art\Models\Vilarejo\Fonte~\_det_build\det02-porta-antes.png'
+PANEL antes porta
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

@@ -6,6 +6,7 @@ Shader "BrassSouls/Environment/World Triplanar Lit"
 {
     Properties
     {
+        [Toggle(_OBJECT_SPACE)] _ObjectSpace ("Mapear no espaço do objeto", Float) = 0
         [Header(Topo)]
         [NoScaleOffset] _TopMap ("Albedo", 2D) = "white" {}
         [NoScaleOffset] [Normal] _TopNormal ("Normal", 2D) = "bump" {}
@@ -72,6 +73,7 @@ Shader "BrassSouls/Environment/World Triplanar Lit"
             half4 _PatchTint;
             float _PatchScale;
             half _PatchContrast;
+            float _ObjectSpace;
         CBUFFER_END
 
         struct WorldSurface
@@ -128,9 +130,21 @@ Shader "BrassSouls/Environment/World Triplanar Lit"
         }
 
         // Escolhe a projeção pela direção da face e devolve albedo e normal em espaço de mundo.
+        #if defined(_OBJECT_SPACE)
+        WorldSurface SampleWorldSurface(float3 positionWS, float3 geometricNormalWS, float3 positionOS, float3 geometricNormalOS)
+        #else
         WorldSurface SampleWorldSurface(float3 positionWS, float3 geometricNormalWS)
+        #endif
         {
             float3 n = normalize(geometricNormalWS);
+            #if defined(_OBJECT_SPACE)
+                float3 objectScale = max(float3(length(UNITY_MATRIX_M._m00_m10_m20),
+                                               length(UNITY_MATRIX_M._m01_m11_m21),
+                                               length(UNITY_MATRIX_M._m02_m12_m22)), float3(1e-5, 1e-5, 1e-5));
+                float3 positionMetersOS = positionOS * objectScale;
+                // Normais usam a escala inversa no referencial local medido em metros.
+                n = normalize(geometricNormalOS / objectScale);
+            #endif
             float3 a = abs(n);
             bool isTop = a.y >= 0.6;
             bool alongX = a.x >= a.z;
@@ -141,6 +155,10 @@ Shader "BrassSouls/Environment/World Triplanar Lit"
 
             float2 uv = isTop ? positionWS.xz / _TopTiling
                               : (alongX ? positionWS.zy : positionWS.xy) / _SideTiling;
+            #if defined(_OBJECT_SPACE)
+                uv = isTop ? positionMetersOS.xz / _TopTiling
+                           : (alongX ? positionMetersOS.zy : positionMetersOS.xy) / _SideTiling;
+            #endif
 
             // Derivadas explícitas: a amostragem fica dentro do desvio sem perder os mipmaps.
             float2 uvDx = ddx(uv);
@@ -149,6 +167,12 @@ Shader "BrassSouls/Environment/World Triplanar Lit"
         #if defined(_ANTI_TILE)
             // A região em metros mantém albedo e normal alinhados, sem depender do tiling.
             float2 positionMeters = isTop ? positionWS.xz : (alongX ? positionWS.zy : positionWS.xy);
+            #if defined(_OBJECT_SPACE)
+                // As regioes AntiTile continuam nos eixos de mundo, mesmo ao girar o objeto.
+                float3 worldAxes = abs(normalize(geometricNormalWS));
+                positionMeters = worldAxes.y >= 0.6 ? positionWS.xz
+                               : (worldAxes.x >= worldAxes.z ? positionWS.zy : positionWS.xy);
+            #endif
             AntiTileRegion region = ComputeAntiTileRegion(positionMeters, _AntiTileCell, _AntiTileBlend);
         #endif
 
@@ -200,6 +224,10 @@ Shader "BrassSouls/Environment/World Triplanar Lit"
             surface.albedo = albedoSample.rgb * _BaseColor.rgb * (1.0 + (macro - 0.5) * 2.0 * _MacroVariation);
             surface.albedo *= lerp(half3(1.0, 1.0, 1.0), _PatchTint.rgb, patch);
             surface.normalWS = normalize(normalTS.x * t + normalTS.y * b + normalTS.z * n);
+            #if defined(_OBJECT_SPACE)
+                // Remove a escala do referencial metrico antes da inversa transposta para mundo.
+                surface.normalWS = TransformObjectToWorldNormal(surface.normalWS * objectScale);
+            #endif
             return surface;
         }
         ENDHLSL
@@ -215,6 +243,7 @@ Shader "BrassSouls/Environment/World Triplanar Lit"
             #pragma fragment Frag
 
             #pragma shader_feature_local_fragment _TOP_VARIANT
+            #pragma shader_feature_local _ _OBJECT_SPACE
             #pragma shader_feature_local_fragment _ANTI_TILE
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
@@ -245,6 +274,10 @@ Shader "BrassSouls/Environment/World Triplanar Lit"
                 float3 positionWS : TEXCOORD0;
                 float3 normalWS : TEXCOORD1;
                 half fogFactor : TEXCOORD2;
+                #if defined(_OBJECT_SPACE)
+                    float3 positionOS : TEXCOORD4;
+                    float3 normalOS : TEXCOORD5;
+                #endif
                 #if defined(REQUIRES_VERTEX_SHADOW_COORD_INTERPOLATOR)
                     float4 shadowCoord : TEXCOORD3;
                 #endif
@@ -264,6 +297,10 @@ Shader "BrassSouls/Environment/World Triplanar Lit"
                 output.positionWS = vertexInput.positionWS;
                 output.normalWS = TransformObjectToWorldNormal(input.normalOS);
                 output.fogFactor = ComputeFogFactor(vertexInput.positionCS.z);
+                #if defined(_OBJECT_SPACE)
+                    output.positionOS = input.positionOS.xyz;
+                    output.normalOS = input.normalOS;
+                #endif
                 #if defined(REQUIRES_VERTEX_SHADOW_COORD_INTERPOLATOR)
                     output.shadowCoord = GetShadowCoord(vertexInput);
                 #endif
@@ -281,7 +318,11 @@ Shader "BrassSouls/Environment/World Triplanar Lit"
                 UNITY_SETUP_INSTANCE_ID(input);
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input);
 
+                #if defined(_OBJECT_SPACE)
+                    WorldSurface surface = SampleWorldSurface(input.positionWS, input.normalWS, input.positionOS, input.normalOS);
+                #else
                 WorldSurface surface = SampleWorldSurface(input.positionWS, input.normalWS);
+                #endif
 
                 InputData inputData = (InputData)0;
                 inputData.positionWS = input.positionWS;
@@ -435,6 +476,7 @@ Shader "BrassSouls/Environment/World Triplanar Lit"
             #pragma vertex Vert
             #pragma fragment Frag
             #pragma shader_feature_local_fragment _ANTI_TILE
+            #pragma shader_feature_local _ _OBJECT_SPACE
             #pragma multi_compile_instancing
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/RenderingLayers.hlsl"
 
@@ -450,6 +492,10 @@ Shader "BrassSouls/Environment/World Triplanar Lit"
                 float4 positionCS : SV_POSITION;
                 float3 positionWS : TEXCOORD0;
                 float3 normalWS : TEXCOORD1;
+                #if defined(_OBJECT_SPACE)
+                    float3 positionOS : TEXCOORD2;
+                    float3 normalOS : TEXCOORD3;
+                #endif
                 UNITY_VERTEX_INPUT_INSTANCE_ID
                 UNITY_VERTEX_OUTPUT_STEREO
             };
@@ -463,6 +509,10 @@ Shader "BrassSouls/Environment/World Triplanar Lit"
                 output.positionWS = TransformObjectToWorld(input.positionOS.xyz);
                 output.positionCS = TransformWorldToHClip(output.positionWS);
                 output.normalWS = TransformObjectToWorldNormal(input.normalOS);
+                #if defined(_OBJECT_SPACE)
+                    output.positionOS = input.positionOS.xyz;
+                    output.normalOS = input.normalOS;
+                #endif
                 return output;
             }
 
@@ -477,7 +527,11 @@ Shader "BrassSouls/Environment/World Triplanar Lit"
                 UNITY_SETUP_INSTANCE_ID(input);
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input);
 
+                #if defined(_OBJECT_SPACE)
+                    WorldSurface surface = SampleWorldSurface(input.positionWS, input.normalWS, input.positionOS, input.normalOS);
+                #else
                 WorldSurface surface = SampleWorldSurface(input.positionWS, input.normalWS);
+                #endif
                 outNormalWS = half4(NormalizeNormalPerPixel(surface.normalWS), 0.0);
 
             #ifdef _WRITE_RENDERING_LAYERS

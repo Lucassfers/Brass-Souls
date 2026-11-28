@@ -1,0 +1,7 @@
+D:\Programacao\BrassSouls\.boss\det\renderizar_det01b.py:95: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+00:06.797  render           | Saved: 'D:\Programacao\BrassSouls\Assets\Art\Models\Vilarejo\Fonte~\_det_build\det01-frente-casa-grande-depois.png'
+PANEL depois frente-casa-grande
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

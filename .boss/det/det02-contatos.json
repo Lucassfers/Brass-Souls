@@ -1,0 +1,17 @@
+{
+  "SM_Casa_Pequena": {
+    "static_vs_existing_ivy": 0,
+    "plants_vs_existing_ivy": 0,
+    "contact_centers": []
+  },
+  "SM_Casa_Grande": {
+    "static_vs_existing_ivy": 0,
+    "plants_vs_existing_ivy": 0,
+    "contact_centers": []
+  },
+  "SM_Casa_Roda_Dagua": {
+    "static_vs_existing_ivy": 0,
+    "plants_vs_existing_ivy": 0,
+    "contact_centers": []
+  }
+}

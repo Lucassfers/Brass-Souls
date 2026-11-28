@@ -1,0 +1,1256 @@
+[
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da janela 04 - SM_Casa_Grande X-",
+    "name": "Luz da janela 04 - SM_Casa_Grande X-",
+    "position": [
+      14.8250008,
+      2.42248678,
+      51.91327
+    ],
+    "intensity": 2.5,
+    "range": 5.0,
+    "color": [
+      1.0,
+      0.72,
+      0.4
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Arena/SM_Arena_Portao_Grande/Socket_Fogo_01/Luz do braseiro",
+    "name": "Luz do braseiro",
+    "position": [
+      -33.0,
+      2.3,
+      141.799988
+    ],
+    "intensity": 5.0,
+    "range": 10.0,
+    "color": [
+      1.0,
+      0.45,
+      0.15
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da janela 08 - SM_Casa_Pequena X-",
+    "name": "Luz da janela 08 - SM_Casa_Pequena X-",
+    "position": [
+      -10.1587067,
+      2.32248664,
+      36.66043
+    ],
+    "intensity": 2.5,
+    "range": 5.0,
+    "color": [
+      1.0,
+      0.72,
+      0.4
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz do lampião",
+    "name": "Luz do lampião",
+    "position": [
+      -2.39999962,
+      2.3118217,
+      10.0
+    ],
+    "intensity": 7.0,
+    "range": 10.0,
+    "color": [
+      0.45,
+      0.72,
+      1.0
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Arena/SM_Arena_Guardiao/Socket_Fogo_04/Luz do braseiro",
+    "name": "Luz do braseiro",
+    "position": [
+      -10.4785309,
+      2.35,
+      178.25
+    ],
+    "intensity": 5.0,
+    "range": 10.0,
+    "color": [
+      1.0,
+      0.45,
+      0.15
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da janela 01 - SM_Casa_Grande X-",
+    "name": "Luz da janela 01 - SM_Casa_Grande X-",
+    "position": [
+      -12.3249989,
+      2.42248678,
+      20.0867157
+    ],
+    "intensity": 2.5,
+    "range": 5.0,
+    "color": [
+      1.0,
+      0.72,
+      0.4
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da porta",
+    "name": "Luz da porta",
+    "position": [
+      13.8689041,
+      2.42248678,
+      7.65605164
+    ],
+    "intensity": 5.0,
+    "range": 8.0,
+    "color": [
+      1.0,
+      0.68,
+      0.32
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "História da Demo/Vila Queimada/Éter no frasco - vila",
+    "name": "Éter no frasco - vila",
+    "position": [
+      6.5,
+      0.416087329,
+      100.5
+    ],
+    "intensity": 3.6,
+    "range": 3.25,
+    "color": [
+      0.3019608,
+      0.5803922,
+      1.0
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz das runas - portao da arena",
+    "name": "Luz das runas - portao da arena",
+    "position": [
+      -26.5,
+      4.0,
+      142.669983
+    ],
+    "intensity": 5.0,
+    "range": 8.0,
+    "color": [
+      0.3,
+      0.58,
+      1.0
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "História da Demo/Batedor da Ordem/Luz da lanterna",
+    "name": "Luz da lanterna",
+    "position": [
+      -4.0,
+      0.6530765,
+      63.8
+    ],
+    "intensity": 3.5,
+    "range": 3.6,
+    "color": [
+      1.0,
+      0.48,
+      0.19
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da janela 03 - SM_Casa_Grande Z+",
+    "name": "Luz da janela 03 - SM_Casa_Grande Z+",
+    "position": [
+      -9.715,
+      2.02248669,
+      10.8767242
+    ],
+    "intensity": 2.5,
+    "range": 5.0,
+    "color": [
+      1.0,
+      0.72,
+      0.4
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da janela 11 - SM_Casa_Pequena Z+",
+    "name": "Luz da janela 11 - SM_Casa_Pequena Z+",
+    "position": [
+      6.198704,
+      2.12248659,
+      32.79956
+    ],
+    "intensity": 2.5,
+    "range": 5.0,
+    "color": [
+      1.0,
+      0.72,
+      0.4
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da janela 07 - SM_Casa_Pequena Z+",
+    "name": "Luz da janela 07 - SM_Casa_Pequena Z+",
+    "position": [
+      -6.19870567,
+      2.12248659,
+      33.20044
+    ],
+    "intensity": 2.5,
+    "range": 5.0,
+    "color": [
+      1.0,
+      0.72,
+      0.4
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da ponte (sul)",
+    "name": "Luz da ponte (sul)",
+    "position": [
+      0.0,
+      2.5,
+      64.3
+    ],
+    "intensity": 6.0,
+    "range": 9.0,
+    "color": [
+      0.45,
+      0.72,
+      1.0
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "História da Demo/Arena/Plinto de alma 2/Frasco de alma 2 (Bottle_02)/Fogo azul/Point Light",
+    "name": "Point Light",
+    "position": [
+      -39.0,
+      2.19918346,
+      175.0
+    ],
+    "intensity": 3.2,
+    "range": 5.2,
+    "color": [
+      0.3,
+      0.55,
+      1.0
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da porta",
+    "name": "Luz da porta",
+    "position": [
+      10.4749985,
+      2.62248659,
+      56.1232758
+    ],
+    "intensity": 5.0,
+    "range": 8.0,
+    "color": [
+      1.0,
+      0.68,
+      0.32
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Arena/SM_Arena_Guardiao/Socket_Fogo_01.001/Luz do braseiro",
+    "name": "Luz do braseiro",
+    "position": [
+      -42.52147,
+      2.35,
+      159.75
+    ],
+    "intensity": 5.0,
+    "range": 10.0,
+    "color": [
+      1.0,
+      0.45,
+      0.15
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "História da Demo/Arena/Plinto de alma 5/Alma presa 5",
+    "name": "Alma presa 5",
+    "position": [
+      -14.0,
+      1.45,
+      162.0
+    ],
+    "intensity": 5.0,
+    "range": 4.93999958,
+    "color": [
+      0.3019608,
+      0.5803922,
+      1.0
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "História da Demo/Vila Queimada/Éter no frasco - casa",
+    "name": "Éter no frasco - casa",
+    "position": [
+      8.799999,
+      0.468108177,
+      102.5
+    ],
+    "intensity": 3.4,
+    "range": 3.12000012,
+    "color": [
+      0.3019608,
+      0.5803922,
+      1.0
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Arena/SM_Arena_Guardiao/Socket_Fogo_02.001/Luz do braseiro",
+    "name": "Luz do braseiro",
+    "position": [
+      -17.6306267,
+      2.35,
+      152.764709
+    ],
+    "intensity": 5.0,
+    "range": 10.0,
+    "color": [
+      1.0,
+      0.45,
+      0.15
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "História da Demo/Arena/Plinto de alma 3/Frasco de alma 3 (Bottle_03)/Fogo azul/Point Light",
+    "name": "Point Light",
+    "position": [
+      -30.0,
+      2.25491762,
+      185.0
+    ],
+    "intensity": 3.2,
+    "range": 5.2,
+    "color": [
+      0.3,
+      0.55,
+      1.0
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "História da Demo/Vila Queimada/Luz do fogo 1",
+    "name": "Luz do fogo 1",
+    "position": [
+      11.5,
+      0.6198188,
+      84.0
+    ],
+    "intensity": 4.5,
+    "range": 6.0,
+    "color": [
+      1.0,
+      0.52,
+      0.22
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da janela 09 - SM_Casa_Pequena Z+",
+    "name": "Luz da janela 09 - SM_Casa_Pequena Z+",
+    "position": [
+      -8.198706,
+      2.12248659,
+      58.20044
+    ],
+    "intensity": 2.5,
+    "range": 5.0,
+    "color": [
+      1.0,
+      0.72,
+      0.4
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da porta",
+    "name": "Luz da porta",
+    "position": [
+      -7.97499847,
+      2.62248659,
+      15.8767242
+    ],
+    "intensity": 5.0,
+    "range": 8.0,
+    "color": [
+      1.0,
+      0.68,
+      0.32
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "História da Demo/Acampamento/Éter dos carrinhos 1",
+    "name": "Éter dos carrinhos 1",
+    "position": [
+      -43.5,
+      1.45,
+      97.5
+    ],
+    "intensity": 4.4,
+    "range": 4.54999971,
+    "color": [
+      0.3019608,
+      0.5803922,
+      1.0
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Arena/Luz dos olhos do Guardiao",
+    "name": "Luz dos olhos do Guardiao",
+    "position": [
+      -26.5,
+      3.8,
+      188.0
+    ],
+    "intensity": 3.0,
+    "range": 14.0,
+    "color": [
+      1.0,
+      0.1,
+      0.06
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da janela 10 - SM_Casa_Pequena X-",
+    "name": "Luz da janela 10 - SM_Casa_Pequena X-",
+    "position": [
+      -12.1587057,
+      2.32248664,
+      61.66043
+    ],
+    "intensity": 2.5,
+    "range": 5.0,
+    "color": [
+      1.0,
+      0.72,
+      0.4
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz do tanque de cristal 1",
+    "name": "Luz do tanque de cristal 1",
+    "position": [
+      -4.0,
+      1.20051312,
+      101.0
+    ],
+    "intensity": 3.0,
+    "range": 5.0,
+    "color": [
+      0.3,
+      0.58,
+      1.0
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Arena/SM_Arena_Guardiao/Socket_Fogo_06/Luz do braseiro",
+    "name": "Luz do braseiro",
+    "position": [
+      -42.52147,
+      2.35,
+      178.25
+    ],
+    "intensity": 5.0,
+    "range": 10.0,
+    "color": [
+      1.0,
+      0.45,
+      0.15
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da porta",
+    "name": "Luz da porta",
+    "position": [
+      8.658707,
+      2.42248678,
+      36.3995667
+    ],
+    "intensity": 5.0,
+    "range": 8.0,
+    "color": [
+      1.0,
+      0.68,
+      0.32
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "História da Demo/Arena/Plinto de alma 5/Frasco de alma 5 (Bottle_02)/Fogo azul/Point Light",
+    "name": "Point Light",
+    "position": [
+      -14.0,
+      2.19918346,
+      162.0
+    ],
+    "intensity": 3.2,
+    "range": 5.2,
+    "color": [
+      0.3,
+      0.55,
+      1.0
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz do lampião",
+    "name": "Luz do lampião",
+    "position": [
+      2.39999962,
+      2.33751655,
+      2.0
+    ],
+    "intensity": 7.0,
+    "range": 10.0,
+    "color": [
+      0.45,
+      0.72,
+      1.0
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da porta",
+    "name": "Luz da porta",
+    "position": [
+      -8.658707,
+      2.42248678,
+      29.6004333
+    ],
+    "intensity": 5.0,
+    "range": 8.0,
+    "color": [
+      1.0,
+      0.68,
+      0.32
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz do lampião",
+    "name": "Luz do lampião",
+    "position": [
+      -3.60000038,
+      2.2842958,
+      48.3999939
+    ],
+    "intensity": 7.0,
+    "range": 10.0,
+    "color": [
+      0.45,
+      0.72,
+      1.0
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da janela 05 - SM_Casa_Grande X+",
+    "name": "Luz da janela 05 - SM_Casa_Grande X+",
+    "position": [
+      16.375,
+      2.27248669,
+      62.2082825
+    ],
+    "intensity": 2.5,
+    "range": 5.0,
+    "color": [
+      1.0,
+      0.72,
+      0.4
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "História da Demo/Arena/Plinto de alma 1/Frasco de alma 1 (Bottle_01)/Fogo azul/Point Light",
+    "name": "Point Light",
+    "position": [
+      -37.9999847,
+      2.33149767,
+      161.0
+    ],
+    "intensity": 3.2,
+    "range": 5.2,
+    "color": [
+      0.3,
+      0.55,
+      1.0
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "História da Demo/Arena/Plinto de alma 2/Alma presa 2",
+    "name": "Alma presa 2",
+    "position": [
+      -39.0,
+      1.45,
+      175.0
+    ],
+    "intensity": 5.0,
+    "range": 4.93999958,
+    "color": [
+      0.3019608,
+      0.5803922,
+      1.0
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz do lampião",
+    "name": "Luz do lampião",
+    "position": [
+      -2.39999962,
+      2.30039477,
+      42.0
+    ],
+    "intensity": 7.0,
+    "range": 10.0,
+    "color": [
+      0.45,
+      0.72,
+      1.0
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "História da Demo/Arena/Plinto de alma 1/Alma presa 1",
+    "name": "Alma presa 1",
+    "position": [
+      -38.0,
+      1.45,
+      161.0
+    ],
+    "intensity": 5.0,
+    "range": 4.93999958,
+    "color": [
+      0.3019608,
+      0.5803922,
+      1.0
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "História da Demo/Acampamento/Máquina de extração/Éter da válvula",
+    "name": "Éter da válvula",
+    "position": [
+      -38.9,
+      1.45,
+      107.0
+    ],
+    "intensity": 4.8,
+    "range": 4.54999971,
+    "color": [
+      0.3019608,
+      0.5803922,
+      1.0
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da porta",
+    "name": "Luz da porta",
+    "position": [
+      -10.6587057,
+      2.42248678,
+      54.6004333
+    ],
+    "intensity": 5.0,
+    "range": 8.0,
+    "color": [
+      1.0,
+      0.68,
+      0.32
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da janela 02 - SM_Casa_Grande X+",
+    "name": "Luz da janela 02 - SM_Casa_Grande X+",
+    "position": [
+      -13.875,
+      2.27248669,
+      9.791733
+    ],
+    "intensity": 2.5,
+    "range": 5.0,
+    "color": [
+      1.0,
+      0.72,
+      0.4
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz do lampião",
+    "name": "Luz do lampião",
+    "position": [
+      2.39999962,
+      2.30552173,
+      34.0
+    ],
+    "intensity": 7.0,
+    "range": 10.0,
+    "color": [
+      0.45,
+      0.72,
+      1.0
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz do lampião",
+    "name": "Luz do lampião",
+    "position": [
+      3.60000038,
+      2.31804824,
+      48.3999939
+    ],
+    "intensity": 7.0,
+    "range": 10.0,
+    "color": [
+      0.45,
+      0.72,
+      1.0
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Estruturas/Acampamento Orc/Fogueira/Point Light",
+    "name": "Point Light",
+    "position": [
+      -21.5,
+      2.25,
+      94.0
+    ],
+    "intensity": 5.0,
+    "range": 6.5,
+    "color": [
+      0.9607843,
+      0.467847347,
+      0.08627448
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz do lampião",
+    "name": "Luz do lampião",
+    "position": [
+      3.60000038,
+      2.28504348,
+      55.6000061
+    ],
+    "intensity": 7.0,
+    "range": 10.0,
+    "color": [
+      0.45,
+      0.72,
+      1.0
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Arena/SM_Arena_Guardiao/Socket_Fogo_03/Luz do braseiro",
+    "name": "Luz do braseiro",
+    "position": [
+      -10.4785309,
+      2.35,
+      159.75
+    ],
+    "intensity": 5.0,
+    "range": 10.0,
+    "color": [
+      1.0,
+      0.45,
+      0.15
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "História da Demo/Arena/Plinto de alma 3/Alma presa 3",
+    "name": "Alma presa 3",
+    "position": [
+      -30.0,
+      1.45,
+      185.0
+    ],
+    "intensity": 5.0,
+    "range": 4.93999958,
+    "color": [
+      0.3019608,
+      0.5803922,
+      1.0
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da ponte (norte)",
+    "name": "Luz da ponte (norte)",
+    "position": [
+      0.0,
+      2.5,
+      79.7
+    ],
+    "intensity": 6.0,
+    "range": 9.0,
+    "color": [
+      0.45,
+      0.72,
+      1.0
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz do tanque de cristal 2",
+    "name": "Luz do tanque de cristal 2",
+    "position": [
+      6.0,
+      1.218385,
+      47.0
+    ],
+    "intensity": 3.0,
+    "range": 5.0,
+    "color": [
+      0.3,
+      0.58,
+      1.0
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz do lampião",
+    "name": "Luz do lampião",
+    "position": [
+      -2.39999962,
+      2.27158046,
+      26.0
+    ],
+    "intensity": 7.0,
+    "range": 10.0,
+    "color": [
+      0.45,
+      0.72,
+      1.0
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz do lampião",
+    "name": "Luz do lampião",
+    "position": [
+      -3.60000038,
+      2.27017379,
+      55.6000061
+    ],
+    "intensity": 7.0,
+    "range": 10.0,
+    "color": [
+      0.45,
+      0.72,
+      1.0
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "História da Demo/Arena/Plinto de alma 4/Alma presa 4",
+    "name": "Alma presa 4",
+    "position": [
+      -15.0,
+      1.45,
+      178.0
+    ],
+    "intensity": 5.0,
+    "range": 4.93999958,
+    "color": [
+      0.3019608,
+      0.5803922,
+      1.0
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da janela 12 - SM_Casa_Pequena X-",
+    "name": "Luz da janela 12 - SM_Casa_Pequena X-",
+    "position": [
+      10.1587067,
+      2.32248664,
+      29.33957
+    ],
+    "intensity": 2.5,
+    "range": 5.0,
+    "color": [
+      1.0,
+      0.72,
+      0.4
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "História da Demo/Acampamento/Éter dos carrinhos 2",
+    "name": "Éter dos carrinhos 2",
+    "position": [
+      -46.0,
+      1.45,
+      101.5
+    ],
+    "intensity": 4.4,
+    "range": 4.54999971,
+    "color": [
+      0.3019608,
+      0.5803922,
+      1.0
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Arena/SM_Arena_Portao_Grande/Socket_Fogo_02/Luz do braseiro",
+    "name": "Luz do braseiro",
+    "position": [
+      -20.0,
+      2.3,
+      141.799988
+    ],
+    "intensity": 5.0,
+    "range": 10.0,
+    "color": [
+      1.0,
+      0.45,
+      0.15
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Arena/SM_Arena_Guardiao/Socket_Fogo_05/Luz do braseiro",
+    "name": "Luz do braseiro",
+    "position": [
+      -26.5,
+      2.35,
+      187.5
+    ],
+    "intensity": 5.0,
+    "range": 10.0,
+    "color": [
+      1.0,
+      0.45,
+      0.15
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz do lampião",
+    "name": "Luz do lampião",
+    "position": [
+      2.39999962,
+      2.28284621,
+      18.0
+    ],
+    "intensity": 7.0,
+    "range": 10.0,
+    "color": [
+      0.45,
+      0.72,
+      1.0
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da janela 14 - SM_Moinho_Vento Z+",
+    "name": "Luz da janela 14 - SM_Moinho_Vento Z+",
+    "position": [
+      21.66143,
+      5.399231,
+      34.0
+    ],
+    "intensity": 2.5,
+    "range": 5.0,
+    "color": [
+      1.0,
+      0.72,
+      0.4
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Caldeira da Ordem/Caldeira_Ordem/Caldeira_Luz/Luz Éter",
+    "name": "Luz Éter",
+    "position": [
+      -5.59505757E-08,
+      0.7972352,
+      51.36
+    ],
+    "intensity": 0.0,
+    "range": 4.0,
+    "color": [
+      0.180392161,
+      0.9019608,
+      0.9411765
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": false
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da janela 06 - SM_Casa_Grande Z+",
+    "name": "Luz da janela 06 - SM_Casa_Grande Z+",
+    "position": [
+      12.2149963,
+      2.02248669,
+      61.1232758
+    ],
+    "intensity": 2.5,
+    "range": 5.0,
+    "color": [
+      1.0,
+      0.72,
+      0.4
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "História da Demo/Vila Queimada/Luz do fogo 3",
+    "name": "Luz do fogo 3",
+    "position": [
+      20.6,
+      0.6479417,
+      113.0
+    ],
+    "intensity": 4.5,
+    "range": 6.0,
+    "color": [
+      1.0,
+      0.52,
+      0.22
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz do lampião",
+    "name": "Luz do lampião",
+    "position": [
+      3.60000038,
+      2.27619433,
+      92.3999939
+    ],
+    "intensity": 7.0,
+    "range": 10.0,
+    "color": [
+      0.45,
+      0.72,
+      1.0
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "História da Demo/Arena/Plinto de alma 4/Frasco de alma 4 (Bottle_01)/Fogo azul/Point Light",
+    "name": "Point Light",
+    "position": [
+      -14.9999866,
+      2.33149767,
+      178.0
+    ],
+    "intensity": 3.2,
+    "range": 5.2,
+    "color": [
+      0.3,
+      0.55,
+      1.0
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da janela 13 - SM_Casa_Roda_Dagua Z+",
+    "name": "Luz da janela 13 - SM_Casa_Roda_Dagua Z+",
+    "position": [
+      8.308899,
+      2.42248678,
+      11.7560577
+    ],
+    "intensity": 2.5,
+    "range": 5.0,
+    "color": [
+      1.0,
+      0.72,
+      0.4
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "História da Demo/Vila Queimada/Luz do fogo 2",
+    "name": "Luz do fogo 2",
+    "position": [
+      8.242547,
+      0.7246614,
+      103.532394
+    ],
+    "intensity": 4.5,
+    "range": 6.0,
+    "color": [
+      1.0,
+      0.52,
+      0.22
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  }
+]

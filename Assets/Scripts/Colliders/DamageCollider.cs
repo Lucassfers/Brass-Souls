@@ -14,6 +14,9 @@ public class DamageCollider : MonoBehaviour
     public float lightningDamage = 0;
     public float eterDamage = 0;
 
+    [Header("Poise")]
+    public float poiseDamage = 0; // Dano de poise (quebra de postura) que este colisor causa ao atingir um alvo
+
     [Header("Contact Point")]
     protected Vector3 contactPoint;
 
@@ -145,6 +148,8 @@ public class DamageCollider : MonoBehaviour
             damageEffect.magicDamage = magicDamage;
             damageEffect.fireDamage = fireDamage;
             damageEffect.eterDamage = eterDamage;
+            damageEffect.poiseDamage = poiseDamage;
+            damageEffect.staminaDamage = poiseDamage;
             damageEffect.contactPoint = contactPoint;
             
             damageTarget.characterEffectsManager.ProcessInstantEffect(damageEffect);
@@ -170,6 +175,7 @@ public class DamageCollider : MonoBehaviour
         damageEffect.magicDamage = magicDamage;
         damageEffect.fireDamage = fireDamage;
         damageEffect.eterDamage = eterDamage;
+        damageEffect.poiseDamage = poiseDamage;
         damageEffect.contactPoint = contactPoint;
 
         damageTarget.characterEffectsManager.ProcessInstantEffect(damageEffect);

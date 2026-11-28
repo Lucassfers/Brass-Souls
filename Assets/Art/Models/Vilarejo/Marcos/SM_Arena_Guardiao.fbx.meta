@@ -7,13 +7,63 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: M_Vil_Basalto
+    second: {fileID: 2100000, guid: 1f681daae83a6b242971024597f06519, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_BasaltoClaro
+    second: {fileID: 2100000, guid: 4840cf59d2edee44a8cbf5165ddd65e3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: M_Vil_Brasa
     second: {fileID: 2100000, guid: 851ef785f363bc4498842525792f1e8b, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: M_Vil_Estandarte
+    second: {fileID: 2100000, guid: 9ff077643ccc900449a27c4dc346eec3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_Ferro
+    second: {fileID: 2100000, guid: d192a595d53ed214f95cdfbc44501e7f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_Ferrugem
+    second: {fileID: 2100000, guid: eb1b5efefd46b574da2c7a07e635caa4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_Latao
+    second: {fileID: 2100000, guid: 54b72066b7a4ee34aac054626711cecd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_Madeira
+    second: {fileID: 2100000, guid: 66d903c78b7658c45b0fe59063882c62, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_MadeiraQueimada
+    second: {fileID: 2100000, guid: 6d35a2b8ae5c46c4b9dd9a88c50fa231, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: M_Vil_Osso
     second: {fileID: 2100000, guid: 7939499d5c68fae43a6074ccc814c23e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_PedraEscura
+    second: {fileID: 2100000, guid: 9c51bdb7f19814c459f4a0a0d382398e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Vil_Tronco
+    second: {fileID: 2100000, guid: 8a27432a881c3fe46b28733e70e3945c, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

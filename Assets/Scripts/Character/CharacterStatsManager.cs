@@ -15,6 +15,14 @@ public class CharacterStatsManager : MonoBehaviour
     public float blockingFireAbsorption;
     public float blockingLightningAbsorption;
     public float blockingEterAbsorption;
+    public float blockingStability;
+
+    [Header("Poise")]
+    public float totalPoiseDamage;
+    public float offensivePoiseBonus;
+    public float basePoiseDefense;
+    public float defaultPoiseResetTime = 8f;
+    public float poiseResetTimer = 0f;
 
 
     protected virtual void Awake()
@@ -24,6 +32,12 @@ public class CharacterStatsManager : MonoBehaviour
 
     protected virtual void Start()
     {
+        
+    }
+
+    protected virtual void Update()
+    {
+        HandlePoiseResetTimer();
         
     }
 
@@ -77,6 +91,18 @@ public class CharacterStatsManager : MonoBehaviour
         if (currentStaminaAmount < previousStaminaAmount)
         {
             staminaRegenerationTimer = 0;
+        }
+    }
+
+    protected virtual void HandlePoiseResetTimer()
+    {
+        if (poiseResetTimer > 0)
+        {
+            poiseResetTimer -= Time.deltaTime;
+        }
+        else
+        {
+            totalPoiseDamage = 0;
         }
     }
 }

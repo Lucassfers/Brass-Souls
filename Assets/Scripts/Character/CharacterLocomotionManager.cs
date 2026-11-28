@@ -40,7 +40,8 @@ public class CharacterLocomotionManager : MonoBehaviour
 
         if (isGrounded)
         {
-            if (yVelocity.y < 0)
+            // <= inclui o 0 inicial do spawn: sem isso o boneco flutua até 0,3 m (raio do ground check) ao descer de um degrau.
+            if (yVelocity.y <= 0)
             {
                 //character.isJumping = false;
                 inAirTimer = 0;

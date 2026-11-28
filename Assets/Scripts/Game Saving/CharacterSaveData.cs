@@ -57,6 +57,7 @@ public class CharacterSaveData
 
     [Header("Caldeiras Da Ordem")]
     public SerializableDictionary<int, bool> caldeirasDaOrdemActivated;    // O INT É O ID DA CALDEIRA, O BOOL É O STATUS DE ATIVADO
+    public int ultimaCaldeiraDaOrdemID = -1;    // ONDE O JOGADOR RENASCE AO MORRER (-1 = NENHUMA AINDA, RENASCE ONDE COMEÇOU)
     
     [Header("Bosses")]
     public SerializableDictionary<int, bool> bossesAwakened;    // O INT É O ID DO BOSS, O BOOL É O STATUS DE DESPERTADO

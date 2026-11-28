@@ -1,0 +1,12 @@
+FBX version: 7400
+FBX version: 7400
+TRIS SM_Casa_Roda_Dagua 26734 -> 41716
+FILHOS ['SM_Casa_Roda_Dagua_Agua', 'SM_Casa_Roda_Dagua_AguaTanque', 'SM_Casa_Roda_Dagua_Bomba', 'SM_Casa_Roda_Dagua_Flores', 'SM_Casa_Roda_Dagua_FolhasVaso', 'SM_Casa_Roda_Dagua_Giratorio', 'SM_Casa_Roda_Dagua_Vegetacao', 'Socket_Bica_01', 'Socket_Cascata_01']
+FBX version: 7400
+FBX version: 7400
+TRIS SM_Casa_Roda_Dagua_Destruida 21132 -> 35904
+FILHOS ['SM_Casa_Roda_Dagua_Destruida_AguaTanque', 'SM_Casa_Roda_Dagua_Destruida_Bomba', 'SM_Casa_Roda_Dagua_Destruida_Flores', 'SM_Casa_Roda_Dagua_Destruida_FolhasVaso', 'SM_Casa_Roda_Dagua_Destruida_Giratorio', 'SM_Casa_Roda_Dagua_Destruida_Hera', 'SM_Casa_Roda_Dagua_Destruida_Vegetacao']
+OK: hera, OPEN e todas as outras funções preservadas; folhagem idêntica nos FBX
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

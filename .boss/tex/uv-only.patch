@@ -1,0 +1,166 @@
+--- gerar_vilarejo_antes.py
++++ gerar_vilarejo.py
+@@ -152,6 +152,7 @@
+ def uv_box(obj, tile_m):
+     """Projeção em metros pela normal LOCAL; não depende do transform do objeto."""
+     me = obj.data
++    me["uv_ok"] = 1  # UV própria: preservar atlas/escala já escolhidos.
+     uv = me.uv_layers.active or me.uv_layers.new(name="UVMap")
+     for poly in me.polygons:
+         dominant = max(range(3), key=lambda axis: abs(poly.normal[axis]))
+@@ -160,6 +161,52 @@
+             p = me.vertices[me.loops[li].vertex_index].co
+             uv.data[li].uv = (p[axes[0]] / tile_m, p[axes[1]] / tile_m)
+     return obj
++
++UV_METERS = frozenset("Reboco RebocoSujo Madeira MadeiraClara MadeiraQueimada Porta PortaEscura Tronco Pedra PedraEscura Telhado Rejunte Terra Musgo Lona Folha Folha2 Latao Cobre Ferro".split())
++UV_GRAIN = frozenset("Madeira MadeiraClara MadeiraQueimada Porta PortaEscura Tronco".split())
++
++
++def uv_meters(obj, model, index):
++    """UV por face antes dos modificadores; RNG privado, sem alterar a geometria."""
++    if obj.type != "MESH" or obj.data.get("uv_ok"):
++        return
++    me = obj.data
++    keys = [m.name.removeprefix("M_Vil_") if m else "" for m in me.materials]
++    if not any(key in UV_METERS for key in keys) or not me.vertices:
++        return
++    uv = me.uv_layers.active or me.uv_layers.new(name="UVMap")
++    rng = random.Random("%s:%s" % (model, index))
++    offset = (rng.uniform(0, 8), rng.uniform(0, 8))
++    scale = obj.scale
++    length = [(max(v.co[a] for v in me.vertices) - min(v.co[a] for v in me.vertices)) * abs(scale[a]) for a in range(3)]
++    grain = max(range(3), key=lambda a: length[a])
++    world = obj.matrix_world
++    normals = world.to_3x3().inverted_safe().transposed()
++    world_points = None
++    for poly in me.polygons:
++        key = keys[poly.material_index] if poly.material_index < len(keys) else ""
++        if key not in UV_METERS:
++            continue
++        normal = (normals @ poly.normal).normalized()
++        if key == "Telhado" and abs(normal.z) < .95:
++            if world_points is None:
++                world_points = [world @ v.co for v in me.vertices]
++            up = (Vector((0, 0, 1)) - normal * normal.z).normalized()
++            right = up.cross(normal).normalized()
++            eave = Vector(obj["uv_roof_eave"]) if "uv_roof_eave" in obj else min(world_points, key=lambda p: p.z)
++            row_h = obj.get("uv_roof_row_h", .45)
++            for li in poly.loop_indices:
++                p = world_points[me.loops[li].vertex_index]
++                uv.data[li].uv = (p.dot(right) / 1.8, (p - eave).dot(up) / (4 * row_h))
++        else:
++            dominant = max(range(3), key=lambda a: abs(poly.normal[a]))
++            axes = list(((1, 2), (0, 2), (0, 1))[dominant])
++            if key in UV_GRAIN and grain in axes and axes[1] != grain:
++                axes.reverse()
++            for li in poly.loop_indices:
++                p = me.vertices[me.loops[li].vertex_index].co
++                uv.data[li].uv = tuple(p[a] * scale[a] + offset[i] for i, a in enumerate(axes))
++
+ 
+ def sphere(r, loc, m, sub=1, scale=(1, 1, 1), jitter=0.0):
+     bpy.ops.mesh.primitive_ico_sphere_add(radius=r, subdivisions=sub, location=loc)
+@@ -202,10 +249,16 @@
+     run = w / 2 + oh
+     rise = run * math.tan(a)
+     L = run / math.cos(a)
++    rows = int(L / 0.45)
+     for s in (1, -1):
+-        box((L, d + 2 * oh, t),
++        # Origem extrapolada do relevo no beiral: compensa a espessura para
++        # que os centros das ripas existentes caiam exatamente em V = n/4.
++        eave = (cx + s * run, cy, z0 + h - rise + t / math.cos(a) + 0.01)
++        roof = box((L, d + 2 * oh, t),
+             (cx + s * run / 2, cy, z0 + h - rise / 2 + t / 2 / math.cos(a)),
+             "Telhado", rot=(0, s * a, 0))
++        roof["uv_roof_row_h"] = L / rows
++        roof["uv_roof_eave"] = eave
+         if RUIN:
+             nb = int((d + 2 * oh) / 0.6)
+             for i in range(nb + 1):
+@@ -216,12 +269,13 @@
+                 o = box((L * frac, 0.12, 0.16), (cx + s * run * k, yy, z0 + h - rise * k - 0.12), "MadeiraQueimada", rot=(0, s * a, 0))
+                 o["nocut"] = 1
+         # fileiras de telhas (relevo)
+-        rows = int(L / 0.45)
+         for i in range(1, rows):
+             k = i / rows
+-            box((0.06, d + 2 * oh, 0.05),
++            rib = box((0.06, d + 2 * oh, 0.05),
+                 (cx + s * run * k, cy, z0 + h - rise * k + t / math.cos(a) + 0.01),
+                 "Telhado", rot=(0, s * a, 0))
++            rib["uv_roof_row_h"] = L / rows
++            rib["uv_roof_eave"] = eave
+         if moss:
+             for _ in range(3):
+                 k = random.uniform(0.2, 0.8)
+@@ -336,6 +390,7 @@
+                     faces.append((a, a+1, a+8, a+7))
+             panel = surface("curtain_pleated", verts, faces, fabric)
+             uv = panel.data.uv_layers.new(name="UVMap")
++            panel.data["uv_ok"] = 1
+             for lp in panel.data.loops:
+                 i = lp.vertex_index
+                 uv.data[lp.index].uv = ((i%7)/6, 1-(i//7)/5)
+@@ -352,6 +407,7 @@
+                 verts.append(face_pt(face, hw, hd, u+(f-.5)*w, zz, .15+.005*math.sin(f*math.tau*4), cx, cy))
+         valance = surface("curtain_valance", verts, [(i*2,i*2+1,i*2+3,i*2+2) for i in range(24)], fabric)
+         uv = valance.data.uv_layers.new(name="UVMap")
++        valance.data["uv_ok"] = 1
+         for lp in valance.data.loops:
+             i = lp.vertex_index
+             uv.data[lp.index].uv = ((i//2)/24, 0 if i%2 else .35)
+@@ -626,6 +682,7 @@
+         me.from_pydata(stem_verts,[],stem_faces)
+         me.materials.append(MATS["FolhasVaso"])
+         uv = me.uv_layers.new(name="UVMap")
++        me["uv_ok"] = 1
+         col = me.color_attributes.new(name="LumpOcclusion",type="FLOAT_COLOR",domain="CORNER")
+         me.color_attributes.active_color = col
+         for lp in me.loops:
+@@ -654,6 +711,7 @@
+         me.from_pydata(verts,[],faces)
+         me.materials.append(MATS[material])
+         uv = me.uv_layers.new(name="UVMap")
++        me["uv_ok"] = 1
+         col = me.color_attributes.new(name="LumpOcclusion",type="FLOAT_COLOR",domain="CORNER")
+         me.color_attributes.active_color = col
+         for p in me.polygons:
+@@ -817,6 +875,7 @@
+             p.use_smooth = True
+         uv = me.uv_layers.new(name="UVMap")
+         col = me.color_attributes.new(name="LumpOcclusion", type="FLOAT_COLOR", domain="CORNER")
++        me["uv_ok"] = 1
+         me.color_attributes.active_color = col
+         for lp in me.loops:
+             uv.data[lp.index].uv = uvs[lp.vertex_index]
+@@ -850,6 +909,7 @@
+         sm.materials.append(MATS["Tronco"])
+         source, _ = veg_src("Shrub_01", "center")
+         sm.uv_layers.new(name=source.uv_layers.active.name)
++        sm["uv_ok"] = 1  # Preservar as fitas de Tronco da hera.
+         sm.update()
+         so = bpy.data.objects.new("hera_ramos_" + face, sm)
+         bpy.context.collection.objects.link(so)
+@@ -1215,6 +1275,12 @@
+     moving = moving or []
+     groups = ([(moving, pivot, "_Giratorio")] if moving else []) + list(extra_moving or [])
+     all_moving = {o for objs, _, _ in groups for o in objs}
++    bpy.context.view_layer.update()
++    # Inclui vegetação e filhos móveis mesmo quando não pertencem a CUR.
++    uv_objects = list(dict.fromkeys(CUR + VEG + HERA + FLORES + FOLHAS_VASO +
++                                   [o for objs, _, _ in groups for o in objs]))
++    for index, obj in enumerate(uv_objects):
++        uv_meters(obj, name, index)
+     for o in CUR:
+         for md in list(o.modifiers):
+             bpy.context.view_layer.objects.active = o
+@@ -1396,6 +1462,7 @@
+                  for j in range(ny) for i in range(nx)]
+         o = mesh_obj("lamina_"+material, vertices, faces, material)
+         uv = o.data.uv_layers.new(name="UVMap")
++        o.data["uv_ok"] = 1
+         for face in o.data.polygons:
+             for li in face.loop_indices:
+                 p = o.data.vertices[o.data.loops[li].vertex_index].co

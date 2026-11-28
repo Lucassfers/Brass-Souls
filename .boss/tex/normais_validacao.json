@@ -1,0 +1,570 @@
+{
+  "protected_albedos": 32,
+  "hashes_after": {
+    "Assets/Art/Models/Vilarejo/Materiais/Cortina_Tecido.png": "165d8590af18a161e071b18bb3e664441a97d6875d0082d4d64d59fc9586e807",
+    "Assets/Art/Models/Vilarejo/Materiais/Pedra_Tanque.png": "929e7d9f4731df0cecd83b3e20ac96c7a6b0b3d892b50d0eb1feeb404fd69afb",
+    "Assets/Art/Models/Vilarejo/Materiais/Vaso_Madeira.png": "92a7262b0acfff9bf4cd924795e192ea940f291e24d1e58fecd11430dc518564",
+    "Assets/Art/Models/Vilarejo/Materiais/Vaso_Terra.png": "8db53427ecba78f3dc630bb757d76204759ed45c2b16dcd56de2380d7f22e334",
+    "Assets/Art/Models/Vilarejo/Materiais/Vil_Cobre.png": "1283671a21ebf171a2f97dbcc21faf9ff68d2bc2ae6ae478eab6285088319f36",
+    "Assets/Art/Models/Vilarejo/Materiais/Vil_Ferro.png": "3952c6e1450684ffd8c10b995ec22b90adb40f6c8be9df5d1f97e0a72b9b716d",
+    "Assets/Art/Models/Vilarejo/Materiais/Vil_Folha.png": "b5f6ceb97efd2cc645e090b7165d93060d96d8128593baacbe1780cb2d087d0b",
+    "Assets/Art/Models/Vilarejo/Materiais/Vil_Folha2.png": "3b6765540b125a6c090572af8b1314565e63d3246c136ae6d8300be185235e5e",
+    "Assets/Art/Models/Vilarejo/Materiais/Vil_Latao.png": "216765195554fc46acdd59a167fba4bdefc4fa67f081fb0b8d3e052e693f1a8a",
+    "Assets/Art/Models/Vilarejo/Materiais/Vil_Lona.png": "92e96067428902696bb5661607112d5938305feb346a46a151a64f8d279ff8e2",
+    "Assets/Art/Models/Vilarejo/Materiais/Vil_Madeira.png": "ce42bda511cb3730a64a056d100044a06b583cdd6cd3cfd26c39ac13e14376e6",
+    "Assets/Art/Models/Vilarejo/Materiais/Vil_Madeira_B.png": "dfabe8fba723bb276702210662a5a277d0f824a37c42803cbc771ef31b0106a7",
+    "Assets/Art/Models/Vilarejo/Materiais/Vil_Madeira_C.png": "b31f6361c5ac1448f05b93939d2944ce0172c1e15b4e5b4081844f6e90513449",
+    "Assets/Art/Models/Vilarejo/Materiais/Vil_MadeiraClara.png": "0bafe6671a7a3c487812c40c243816c062a1fde7a0ddf94244e761fabebc3e0b",
+    "Assets/Art/Models/Vilarejo/Materiais/Vil_MadeiraQueimada.png": "b14412a7198f33544f921b265bb1db53a1e34a8045ed7fe0ce37c10f41172f13",
+    "Assets/Art/Models/Vilarejo/Materiais/Vil_Musgo.png": "e62452cbd4f5f11c220f0eeb3c2188c369b2b54f430224dfbbe45158c4be786a",
+    "Assets/Art/Models/Vilarejo/Materiais/Vil_Pedra.png": "362c6950365ca6e7c8caeeceeecf3a5806f401ac47c985ddb3f675e987bb7384",
+    "Assets/Art/Models/Vilarejo/Materiais/Vil_PedraEscura.png": "423f79a3986ad2aa45d8ce3302cc121f3c0e6d6985f9a9f2eefa8f47d24fc22b",
+    "Assets/Art/Models/Vilarejo/Materiais/Vil_Porta.png": "31cc746db1791dc6ad5eab5c10d03a2c95b4e2b81911d8ab84f52b24236f2c08",
+    "Assets/Art/Models/Vilarejo/Materiais/Vil_PortaEscura.png": "6e47360ac5b3dd5bfc628c9b470a07baebe8ab2961f7958b1101fd627c3b4d2d",
+    "Assets/Art/Models/Vilarejo/Materiais/Vil_Reboco.png": "98de539b5f701cd686084a830f4c1f3541cb4b79b1c49f0f00d263ea49656759",
+    "Assets/Art/Models/Vilarejo/Materiais/Vil_Reboco_B.png": "a3c49d6a8dca319f5ab88b959c1e71f10ba88c6d97fec11237a1cb3835332541",
+    "Assets/Art/Models/Vilarejo/Materiais/Vil_Reboco_C.png": "236684f3dd4a1f950978f5b379c92b18efc518833eae103bca1c392f139ea507",
+    "Assets/Art/Models/Vilarejo/Materiais/Vil_RebocoSujo.png": "6a4a07dfc0a7ab456436e2a91ebf6412e116c02bd5b3d2ef28468166de6efdcc",
+    "Assets/Art/Models/Vilarejo/Materiais/Vil_RebocoSujo_B.png": "cbb31f1829007e211d13c28a6519e8e3af921ed2b89ec4827d3cedbef6c3cd98",
+    "Assets/Art/Models/Vilarejo/Materiais/Vil_RebocoSujo_C.png": "b7ec3682d640359b5ddf5650a9009619b1f46f5b7d456428ee909f88eaa407b2",
+    "Assets/Art/Models/Vilarejo/Materiais/Vil_Rejunte.png": "dfe39dac67546125f7b159fbf39ed311def3a15d5e12e4e5d3b7cee7fda549b1",
+    "Assets/Art/Models/Vilarejo/Materiais/Vil_Telhado.png": "b77df5146873a14b048718b612b4d3cee120d527a4b33e76104d744e45141846",
+    "Assets/Art/Models/Vilarejo/Materiais/Vil_Telhado_B.png": "65a792c1e47e374994786b982fcf22a8b2cd7e7c1f3f67727eccd86c20b43d82",
+    "Assets/Art/Models/Vilarejo/Materiais/Vil_Telhado_C.png": "a3753c83e992237948f8595aede080859189e29a83f5b792f7d0aee68ad2ff9c",
+    "Assets/Art/Models/Vilarejo/Materiais/Vil_Terra.png": "b233234d51734ba0dce72e6ef096213ea432bfdac29d2a16326d97b808199b72",
+    "Assets/Art/Models/Vilarejo/Materiais/Vil_Tronco.png": "de452f21bd59f3d6a96c255391215bf6a7209acc6460b684cc2e0438d71cb228"
+  },
+  "normals": {
+    "Vil_Reboco": {
+      "mean_abs_xy": 0.10497364717371321,
+      "limits": [
+        0.06,
+        0.15
+      ],
+      "seam_V_U": [
+        0.18835637981727618,
+        0.2095563533780269
+      ],
+      "unit_error": 0.00590749151945269
+    },
+    "Vil_RebocoSujo": {
+      "mean_abs_xy": 0.10475294823740043,
+      "limits": [
+        0.06,
+        0.15
+      ],
+      "seam_V_U": [
+        0.23837528042132033,
+        0.5538319760884878
+      ],
+      "unit_error": 0.005969373805239098
+    },
+    "Vil_Madeira": {
+      "mean_abs_xy": 0.17499461454503676,
+      "limits": [
+        0.1,
+        0.25
+      ],
+      "seam_V_U": [
+        0.4275644025392269,
+        0.06299171218821581
+      ],
+      "unit_error": 0.005903374775555692
+    },
+    "Vil_MadeiraClara": {
+      "mean_abs_xy": 0.17501017252604167,
+      "limits": [
+        0.1,
+        0.25
+      ],
+      "seam_V_U": [
+        0.26015540956129024,
+        0.010300591715976332
+      ],
+      "unit_error": 0.005536278670188022
+    },
+    "Vil_MadeiraQueimada": {
+      "mean_abs_xy": 0.17493651146982228,
+      "limits": [
+        0.1,
+        0.25
+      ],
+      "seam_V_U": [
+        0.5672535361130422,
+        0.17193622307633707
+      ],
+      "unit_error": 0.005969373805239098
+    },
+    "Vil_Porta": {
+      "mean_abs_xy": 0.1749995811312806,
+      "limits": [
+        0.1,
+        0.25
+      ],
+      "seam_V_U": [
+        0.5050378560071181,
+        0.027097287134581913
+      ],
+      "unit_error": 0.005969373805239098
+    },
+    "Vil_PortaEscura": {
+      "mean_abs_xy": 0.17495619829963235,
+      "limits": [
+        0.1,
+        0.25
+      ],
+      "seam_V_U": [
+        0.45322655815421936,
+        0.05524654640370367
+      ],
+      "unit_error": 0.006093149935492259
+    },
+    "Vil_Tronco": {
+      "mean_abs_xy": 0.17499138327205882,
+      "limits": [
+        0.1,
+        0.25
+      ],
+      "seam_V_U": [
+        0.3626665817206074,
+        0.048741574662382534
+      ],
+      "unit_error": 0.006270230608479643
+    },
+    "Vil_Pedra": {
+      "mean_abs_xy": 0.17497953527113969,
+      "limits": [
+        0.1,
+        0.25
+      ],
+      "seam_V_U": [
+        0.20792077431677536,
+        0.2639610616808478
+      ],
+      "unit_error": 0.005783738502963209
+    },
+    "Vil_PedraEscura": {
+      "mean_abs_xy": 0.17503500545726103,
+      "limits": [
+        0.1,
+        0.25
+      ],
+      "seam_V_U": [
+        0.26626402040011077,
+        0.207584874632681
+      ],
+      "unit_error": 0.005719896677428116
+    },
+    "Vil_Telhado": {
+      "mean_abs_xy": 0.17511213714001228,
+      "limits": [
+        0.1,
+        0.25
+      ],
+      "seam_V_U": [
+        0.40343360467680994,
+        0.12780920023543302
+      ],
+      "unit_error": 0.005969373805239098
+    },
+    "Vil_Rejunte": {
+      "mean_abs_xy": 0.17500365014169733,
+      "limits": [
+        0.1,
+        0.25
+      ],
+      "seam_V_U": [
+        0.18965575240496058,
+        0.27721100951014066
+      ],
+      "unit_error": 0.0056587298725438995
+    },
+    "Vil_Terra": {
+      "mean_abs_xy": 0.1750515806908701,
+      "limits": [
+        0.1,
+        0.25
+      ],
+      "seam_V_U": [
+        0.1708966688987931,
+        0.2504891422498128
+      ],
+      "unit_error": 0.006392486168711242
+    },
+    "Vil_Musgo": {
+      "mean_abs_xy": 0.10510630888097428,
+      "limits": [
+        0.06,
+        0.15
+      ],
+      "seam_V_U": [
+        0.22649639215510584,
+        0.2008246466046847
+      ],
+      "unit_error": 0.004924437816533844
+    },
+    "Vil_Lona": {
+      "mean_abs_xy": 0.10531897451363359,
+      "limits": [
+        0.06,
+        0.15
+      ],
+      "seam_V_U": [
+        0.10300578595067181,
+        0.16228260380789641
+      ],
+      "unit_error": 0.0051692614365355105
+    },
+    "Vil_Folha": {
+      "mean_abs_xy": 0.10522957596124388,
+      "limits": [
+        0.06,
+        0.15
+      ],
+      "seam_V_U": [
+        0.2549216440221905,
+        0.2100522125664562
+      ],
+      "unit_error": 0.005412571842407177
+    },
+    "Vil_Folha2": {
+      "mean_abs_xy": 0.10526296578201594,
+      "limits": [
+        0.06,
+        0.15
+      ],
+      "seam_V_U": [
+        0.23189317992343328,
+        0.1767759019340399
+      ],
+      "unit_error": 0.004979719062408128
+    },
+    "Vil_Latao": {
+      "mean_abs_xy": 0.10495413985906862,
+      "limits": [
+        0.06,
+        0.15
+      ],
+      "seam_V_U": [
+        0.24554736937440685,
+        0.10736941116749375
+      ],
+      "unit_error": 0.005230458024859441
+    },
+    "Vil_Cobre": {
+      "mean_abs_xy": 0.10526936848958332,
+      "limits": [
+        0.06,
+        0.15
+      ],
+      "seam_V_U": [
+        0.2840594224670339,
+        0.109496075499238
+      ],
+      "unit_error": 0.004618324390354811
+    },
+    "Vil_Ferro": {
+      "mean_abs_xy": 0.10493499157475487,
+      "limits": [
+        0.06,
+        0.15
+      ],
+      "seam_V_U": [
+        0.3221843264993294,
+        0.1638345514912626
+      ],
+      "unit_error": 0.0056587298725438995
+    },
+    "Vil_Basalto": {
+      "mean_abs_xy": 0.17506725834865197,
+      "limits": [
+        0.1,
+        0.25
+      ],
+      "seam_V_U": [
+        0.22658776180361773,
+        0.1626734776505673
+      ],
+      "unit_error": 0.005969373805238876
+    },
+    "Vil_BasaltoMedio": {
+      "mean_abs_xy": 0.17493513518688725,
+      "limits": [
+        0.1,
+        0.25
+      ],
+      "seam_V_U": [
+        0.18974861894304154,
+        0.2008617700225034
+      ],
+      "unit_error": 0.006086819413139377
+    },
+    "Vil_BasaltoClaro": {
+      "mean_abs_xy": 0.17501561781939337,
+      "limits": [
+        0.1,
+        0.25
+      ],
+      "seam_V_U": [
+        0.2298177885470998,
+        0.22695659205058674
+      ],
+      "unit_error": 0.006086819413139599
+    },
+    "Vil_PedraEntalhe": {
+      "mean_abs_xy": 0.17461200788909312,
+      "limits": [
+        0.1,
+        0.25
+      ],
+      "seam_V_U": [
+        0.10861125776983109,
+        0.29326681024249046
+      ],
+      "unit_error": 0.005969373805238987
+    },
+    "Vil_BronzeVelho": {
+      "mean_abs_xy": 0.10477462469362746,
+      "limits": [
+        0.06,
+        0.15
+      ],
+      "seam_V_U": [
+        0.22792223842155604,
+        0.1682660085926695
+      ],
+      "unit_error": 0.005352840026259464
+    },
+    "Vil_FerroPortao": {
+      "mean_abs_xy": 0.10531771790747547,
+      "limits": [
+        0.06,
+        0.15
+      ],
+      "seam_V_U": [
+        0.3047814228466074,
+        0.11811944036305469
+      ],
+      "unit_error": 0.004485260626889698
+    },
+    "Vil_Ferrugem": {
+      "mean_abs_xy": 0.10496706495098038,
+      "limits": [
+        0.06,
+        0.15
+      ],
+      "seam_V_U": [
+        0.319847928263206,
+        0.132683432797679
+      ],
+      "unit_error": 0.004732459138188316
+    },
+    "Vil_Patina": {
+      "mean_abs_xy": 0.10551805683210783,
+      "limits": [
+        0.06,
+        0.15
+      ],
+      "seam_V_U": [
+        0.3201817062261104,
+        0.09726948894139409
+      ],
+      "unit_error": 0.004495852899795372
+    },
+    "Vil_Estandarte": {
+      "mean_abs_xy": 0.10510182100183824,
+      "limits": [
+        0.06,
+        0.15
+      ],
+      "seam_V_U": [
+        0.10163761328277189,
+        0.18769973528645298
+      ],
+      "unit_error": 0.0054752071318631135
+    },
+    "Vil_Domo": {
+      "mean_abs_xy": 0.10499620624617033,
+      "limits": [
+        0.06,
+        0.15
+      ],
+      "seam_V_U": [
+        0.2842809364548495,
+        0.12679828146631328
+      ],
+      "unit_error": 0.0047942683599940805
+    },
+    "Vil_Cera": {
+      "mean_abs_xy": 0.10492469937193627,
+      "limits": [
+        0.06,
+        0.15
+      ],
+      "seam_V_U": [
+        0.2857453912033677,
+        0.1294202103300176
+      ],
+      "unit_error": 0.0047942683599941915
+    },
+    "Vil_Reboco_B": {
+      "mean_abs_xy": 0.10497364717371321,
+      "limits": [
+        0.06,
+        0.15
+      ],
+      "seam_V_U": [
+        0.18835637981727618,
+        0.2095563533780269
+      ],
+      "unit_error": 0.00590749151945269
+    },
+    "Vil_Reboco_C": {
+      "mean_abs_xy": 0.10497364717371321,
+      "limits": [
+        0.06,
+        0.15
+      ],
+      "seam_V_U": [
+        0.18835637981727618,
+        0.2095563533780269
+      ],
+      "unit_error": 0.00590749151945269
+    },
+    "Vil_RebocoSujo_B": {
+      "mean_abs_xy": 0.10475294823740043,
+      "limits": [
+        0.06,
+        0.15
+      ],
+      "seam_V_U": [
+        0.23837528042132033,
+        0.5538319760884878
+      ],
+      "unit_error": 0.005969373805239098
+    },
+    "Vil_RebocoSujo_C": {
+      "mean_abs_xy": 0.10475294823740043,
+      "limits": [
+        0.06,
+        0.15
+      ],
+      "seam_V_U": [
+        0.23837528042132033,
+        0.5538319760884878
+      ],
+      "unit_error": 0.005969373805239098
+    },
+    "Vil_Madeira_B": {
+      "mean_abs_xy": 0.17499461454503676,
+      "limits": [
+        0.1,
+        0.25
+      ],
+      "seam_V_U": [
+        0.4275644025392269,
+        0.06299171218821581
+      ],
+      "unit_error": 0.005903374775555692
+    },
+    "Vil_Madeira_C": {
+      "mean_abs_xy": 0.17499461454503676,
+      "limits": [
+        0.1,
+        0.25
+      ],
+      "seam_V_U": [
+        0.4275644025392269,
+        0.06299171218821581
+      ],
+      "unit_error": 0.005903374775555692
+    },
+    "Vil_Telhado_B": {
+      "mean_abs_xy": 0.17499856387867646,
+      "limits": [
+        0.1,
+        0.25
+      ],
+      "seam_V_U": [
+        0.40054184591148695,
+        0.11761844720901603
+      ],
+      "unit_error": 0.005719896677428116
+    },
+    "Vil_Telhado_C": {
+      "mean_abs_xy": 0.17498827167585784,
+      "limits": [
+        0.1,
+        0.25
+      ],
+      "seam_V_U": [
+        0.40217444928005763,
+        0.12975036247250635
+      ],
+      "unit_error": 0.006093149935492259
+    },
+    "Vaso_Madeira": {
+      "mean_abs_xy": 0.17506492465150125,
+      "limits": [
+        0.1,
+        0.25
+      ],
+      "seam_V_U": [
+        0.04858325514880173,
+        0.28432822437485217
+      ],
+      "unit_error": 0.005907491519452468
+    },
+    "Vaso_Terra": {
+      "mean_abs_xy": 0.1750180113549326,
+      "limits": [
+        0.1,
+        0.25
+      ],
+      "seam_V_U": [
+        0.15666718183660083,
+        0.27706414009710406
+      ],
+      "unit_error": 0.005969373805238876
+    },
+    "Pedra_Tanque": {
+      "mean_abs_xy": 0.1748818191827512,
+      "limits": [
+        0.1,
+        0.25
+      ],
+      "seam_V_U": [
+        0.3197994925281677,
+        0.24885398061887887
+      ],
+      "unit_error": 0.006093149935492259
+    },
+    "Cortina_Tecido": {
+      "mean_abs_xy": 0.105029296875,
+      "limits": [
+        0.06,
+        0.15
+      ],
+      "seam_V_U": [
+        0.16915809644531812,
+        0.15346932277835265
+      ],
+      "unit_error": 0.004863222591451999
+    },
+    "Arvore_Casca": {
+      "mean_abs_xy": 0.17491508932674632,
+      "limits": [
+        0.1,
+        0.25
+      ],
+      "seam_V_U": [
+        0.35003130589336245,
+        0.07126046423715483
+      ],
+      "unit_error": 0.005903374775555692
+    }
+  },
+  "normal_count": 44,
+  "new_marcos_count": 11,
+  "status": "PASS"
+}

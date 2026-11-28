@@ -1,0 +1,135 @@
+REAÇÕES DE GUARDA — 2026-11-26 15:37:34
+Modo: render; Unity: 6000.0.70f1; 30 fps; preview scene; sem Play Mode.
+Alvos no espaço do root com posição/yaw do root motion; rotação 75% guarda + 25% UpperChest. Metros, sem escala dos ossos.
+Penetração: cápsulas do ShieldPoseBuilder, todos os vértices do escudo. Distância à cabeça: superfície triangular até o bone Head.
+Continuidade contra off_guard_idle[0] + Shield_Guard_L[0]. Preservar todas as curvas exceto braço esquerdo e os seis músculos amortecidos em Medium/Heavy/Colossal.
+Player.prefab: avatar=ModularCharactersAvatar; humanScale=0.996; escudo=SM_Wep_Shield_02_Enarmes; escala da mão=(0.010,0.010,0.010)
+Root dos renders: deslocamento retargetado pelo Animator no avatar do Player; pode diferir do averageSpeed importado do avatar da fonte.
+
+Block_Ping_01: fonte=straight_sword_off_guard_block_ping_01; duração=0.433; frames=0..13
+
+Block_Light_01: fonte=straight_sword_off_guard_block_light_01; duração=0.733; frames=0..22
+
+Block_Medium_01: fonte=straight_sword_off_guard_block_medium_01; duração=0.900; frames=0..27
+
+Block_Heavy_01: fonte=straight_sword_off_guard_block_heavy_01; duração=1.300; frames=0..39
+
+Block_Colossal_01: fonte=straight_sword_off_guard_block_stun_01; duração=1.867; frames=0..56
+
+VERIFICAÇÃO Block_Ping_01 (candidato em memória; asset anterior mantido)
+  Estado=APROVADO; amostragem: todos os frames + meios de frame pelo Animator com root motion.
+  Continuidade braço/frame 0=0.000; limite=0,02. Correção frame 0=(0.000,0.000,0.000); frame 1=(0.000,0.000,0.000); frame 2=(0.000,0.000,0.000)
+  Continuidade início (corpo; informativo): máximo=0.174; alvo <=0,05: FORA DO ALVO
+    Right Upper Leg Front-Back: delta=0.174; gerado=0.604; guarda=0.430
+    Right Lower Leg Stretch: delta=0.125; gerado=0.798; guarda=0.673
+    Right Shoulder Down-Up: delta=-0.099; gerado=-0.009; guarda=0.090
+  Continuidade fim (corpo; informativo): máximo=0.174; alvo <=0,05: FORA DO ALVO
+    Right Upper Leg Front-Back: delta=0.174; gerado=0.604; guarda=0.430
+    Right Lower Leg Stretch: delta=0.125; gerado=0.798; guarda=0.673
+    Right Shoulder Down-Up: delta=-0.099; gerado=-0.009; guarda=0.090
+  averageSpeed origem=(-0.000000037, 0.000000000, -0.000000263); candidato=(-0.000000037, 0.000000000, -0.000000263) m/s; erro relativo=0.0000%; limite=2% (sem piso no denominador).
+  Curvas preservadas idênticas chave a chave=94 (incluindo RootT/Q); erro máximo amortecimento=0; erro dedos=0; LeftHandT/Q removidas; loop=False.
+  Envelope: pico=3; pico original de m(t)=6; A=0.035 m; R=4.000 graus; últimos dois frames e=0.
+  Torção máxima UpperChest/root antes=4.448; depois=4.448 graus; k=1.000; torção Y relativa à orientação anatômica da guarda.
+  Alcance limitado a 0,97: 0/14 frames; frames=
+  Deslocamento máximo centro/root=(0.019,0.043,-0.054) m; frame=3.000; lateral absoluto máximo=0.020 m (limite 0,12).
+  Ângulo máximo normal horizontal/forward root=10.675 graus (limite 25); correção máxima colisão=0.000 m.
+  Penetração máxima=-0.104 m (limite -0,01); frame=7.000; cabeça mínima=0.174 m (limite 0,06); punho máximo=17.344 graus (limite 22).
+  Altura mínima mão/root=0.982 m; mão-quadril mínimo=0.220 m.
+  Renders: frames=0, 1, 2, 3, 4, 6, 8, 13; linhas: 3/4 frontal-esquerdo; lateral esquerda; FRONTAL pura no forward do root. Grade=0,5 m.
+  Root final render Block_Ping_01=(0.000,0.000,0.000) m; arquivo=bloq-ping.png
+
+VERIFICAÇÃO Block_Light_01 (candidato em memória; asset anterior mantido)
+  Estado=APROVADO; amostragem: todos os frames + meios de frame pelo Animator com root motion.
+  Continuidade braço/frame 0=0.000; limite=0,02. Correção frame 0=(0.000,0.000,0.000); frame 1=(0.000,0.000,0.000); frame 2=(0.000,0.000,0.000)
+  Continuidade início (corpo; informativo): máximo=0.174; alvo <=0,05: FORA DO ALVO
+    Right Upper Leg Front-Back: delta=0.174; gerado=0.604; guarda=0.430
+    Right Lower Leg Stretch: delta=0.125; gerado=0.798; guarda=0.673
+    Right Shoulder Down-Up: delta=-0.099; gerado=-0.009; guarda=0.090
+  Continuidade fim (corpo; informativo): máximo=0.174; alvo <=0,05: FORA DO ALVO
+    Right Upper Leg Front-Back: delta=0.174; gerado=0.604; guarda=0.430
+    Right Lower Leg Stretch: delta=0.125; gerado=0.798; guarda=0.673
+    Right Shoulder Down-Up: delta=-0.099; gerado=-0.009; guarda=0.090
+  averageSpeed origem=(-0.006517344, 0.000000000, -0.188038500); candidato=(-0.006517344, 0.000000000, -0.188038500) m/s; erro relativo=0.0000%; limite=2% (sem piso no denominador).
+  Curvas preservadas idênticas chave a chave=94 (incluindo RootT/Q); erro máximo amortecimento=0; erro dedos=0; LeftHandT/Q removidas; loop=False.
+  Envelope: pico=3; pico original de m(t)=5; A=0.060 m; R=6.000 graus; últimos dois frames e=0.
+  Torção máxima UpperChest/root antes=4.165; depois=4.165 graus; k=1.000; torção Y relativa à orientação anatômica da guarda.
+  Alcance limitado a 0,97: 0/23 frames; frames=
+  Deslocamento máximo centro/root=(-0.004,0.113,-0.120) m; frame=3.000; lateral absoluto máximo=0.010 m (limite 0,12).
+  Ângulo máximo normal horizontal/forward root=10.117 graus (limite 25); correção máxima colisão=0.000 m.
+  Penetração máxima=-0.086 m (limite -0,01); frame=3.000; cabeça mínima=0.159 m (limite 0,06); punho máximo=21.158 graus (limite 22).
+  Altura mínima mão/root=0.920 m; mão-quadril mínimo=0.218 m.
+  Renders: frames=0, 1, 2, 3, 4, 6, 12, 22; linhas: 3/4 frontal-esquerdo; lateral esquerda; FRONTAL pura no forward do root. Grade=0,5 m.
+  Root final render Block_Light_01=(0.000,0.000,-0.150) m; arquivo=bloq-light.png
+
+VERIFICAÇÃO Block_Medium_01 (candidato em memória; asset anterior mantido)
+  Estado=APROVADO; amostragem: todos os frames + meios de frame pelo Animator com root motion.
+  Continuidade braço/frame 0=0.000; limite=0,02. Correção frame 0=(0.000,0.000,0.000); frame 1=(0.000,0.000,0.000); frame 2=(0.000,0.000,0.000)
+  Continuidade início (corpo; informativo): máximo=0.174; alvo <=0,05: FORA DO ALVO
+    Right Upper Leg Front-Back: delta=0.174; gerado=0.604; guarda=0.430
+    Right Lower Leg Stretch: delta=0.125; gerado=0.798; guarda=0.673
+    Right Shoulder Down-Up: delta=-0.099; gerado=-0.009; guarda=0.090
+  Continuidade fim (corpo; informativo): máximo=0.174; alvo <=0,05: FORA DO ALVO
+    Right Upper Leg Front-Back: delta=0.174; gerado=0.604; guarda=0.430
+    Right Lower Leg Stretch: delta=0.125; gerado=0.798; guarda=0.673
+    Right Shoulder Down-Up: delta=-0.099; gerado=-0.009; guarda=0.090
+  averageSpeed origem=(-0.015930640, 0.000000000, -0.459614800); candidato=(-0.015930640, 0.000000000, -0.459614800) m/s; erro relativo=0.0000%; limite=2% (sem piso no denominador).
+  Curvas preservadas idênticas chave a chave=88 (incluindo RootT/Q); erro máximo amortecimento=7.4505806E-08; erro dedos=0; LeftHandT/Q removidas; loop=False.
+  Envelope: pico=4; pico original de m(t)=4; A=0.090 m; R=9.000 graus; últimos dois frames e=0.
+  Torção máxima UpperChest/root antes=12.976; depois=12.327 graus; k=0.800; torção Y relativa à orientação anatômica da guarda.
+  Alcance limitado a 0,97: 0/28 frames; frames=
+  Deslocamento máximo centro/root=(-0.004,0.124,-0.148) m; frame=4.000; lateral absoluto máximo=0.015 m (limite 0,12).
+  Ângulo máximo normal horizontal/forward root=10.692 graus (limite 25); correção máxima colisão=0.025 m.
+  Penetração máxima=-0.062 m (limite -0,01); frame=4.000; cabeça mínima=0.132 m (limite 0,06); punho máximo=21.444 graus (limite 22).
+  Altura mínima mão/root=0.925 m; mão-quadril mínimo=0.220 m.
+  Renders: frames=0, 1, 2, 3, 4, 6, 15, 27; linhas: 3/4 frontal-esquerdo; lateral esquerda; FRONTAL pura no forward do root. Grade=0,5 m.
+  Root final render Block_Medium_01=(0.000,0.000,-0.450) m; arquivo=bloq-medium.png
+
+VERIFICAÇÃO Block_Heavy_01 (candidato em memória; asset anterior mantido)
+  Estado=APROVADO; amostragem: todos os frames + meios de frame pelo Animator com root motion.
+  Continuidade braço/frame 0=0.000; limite=0,02. Correção frame 0=(0.000,0.000,0.000); frame 1=(0.000,0.000,0.025); frame 2=(0.000,0.000,0.050)
+  Continuidade início (corpo; informativo): máximo=0.174; alvo <=0,05: FORA DO ALVO
+    Right Upper Leg Front-Back: delta=0.174; gerado=0.604; guarda=0.430
+    Right Lower Leg Stretch: delta=0.125; gerado=0.798; guarda=0.673
+    Right Shoulder Down-Up: delta=-0.099; gerado=-0.009; guarda=0.090
+  Continuidade fim (corpo; informativo): máximo=0.174; alvo <=0,05: FORA DO ALVO
+    Right Upper Leg Front-Back: delta=0.174; gerado=0.604; guarda=0.430
+    Right Lower Leg Stretch: delta=0.125; gerado=0.798; guarda=0.673
+    Right Shoulder Down-Up: delta=-0.099; gerado=-0.009; guarda=0.090
+  averageSpeed origem=(-0.034310890, 0.000000000, -0.989924700); candidato=(-0.034310890, 0.000000000, -0.989924700) m/s; erro relativo=0.0000%; limite=2% (sem piso no denominador).
+  Curvas preservadas idênticas chave a chave=88 (incluindo RootT/Q); erro máximo amortecimento=2.98023224E-08; erro dedos=0; LeftHandT/Q removidas; loop=False.
+  Envelope: pico=3; pico original de m(t)=5; A=0.120 m; R=12.000 graus; últimos dois frames e=0.
+  Torção máxima UpperChest/root antes=25.564; depois=22.507 graus; k=0.600; torção Y relativa à orientação anatômica da guarda.
+  Alcance limitado a 0,97: 0/40 frames; frames=
+  Deslocamento máximo centro/root=(-0.011,0.147,-0.093) m; frame=3.000; lateral absoluto máximo=0.046 m (limite 0,12).
+  Ângulo máximo normal horizontal/forward root=9.690 graus (limite 25); correção máxima colisão=0.075 m.
+  Penetração máxima=-0.062 m (limite -0,01); frame=16.000; cabeça mínima=0.125 m (limite 0,06); punho máximo=19.213 graus (limite 22).
+  Altura mínima mão/root=0.828 m; mão-quadril mínimo=0.200 m.
+  Renders: frames=0, 1, 2, 3, 4, 6, 21, 39; linhas: 3/4 frontal-esquerdo; lateral esquerda; FRONTAL pura no forward do root. Grade=0,5 m.
+  Root final render Block_Heavy_01=(0.000,0.000,-1.400) m; arquivo=bloq-heavy.png
+
+VERIFICAÇÃO Block_Colossal_01 (candidato em memória; asset anterior mantido)
+  Estado=APROVADO; amostragem: todos os frames + meios de frame pelo Animator com root motion.
+  Continuidade braço/frame 0=0.000; limite=0,02. Correção frame 0=(0.000,0.000,0.000); frame 1=(0.000,0.000,0.043); frame 2=(0.000,0.000,0.085)
+  Continuidade início (corpo; informativo): máximo=0.174; alvo <=0,05: FORA DO ALVO
+    Right Upper Leg Front-Back: delta=0.174; gerado=0.604; guarda=0.430
+    Right Lower Leg Stretch: delta=0.125; gerado=0.798; guarda=0.673
+    Right Shoulder Down-Up: delta=-0.099; gerado=-0.009; guarda=0.090
+  Continuidade fim (corpo; informativo): máximo=0.174; alvo <=0,05: FORA DO ALVO
+    Right Upper Leg Front-Back: delta=0.174; gerado=0.604; guarda=0.430
+    Right Lower Leg Stretch: delta=0.125; gerado=0.798; guarda=0.673
+    Right Shoulder Down-Up: delta=-0.099; gerado=-0.009; guarda=0.090
+  averageSpeed origem=(-0.038710500, 0.000000000, -1.119010000); candidato=(-0.038710500, 0.000000000, -1.119010000) m/s; erro relativo=0.0000%; limite=2% (sem piso no denominador).
+  Curvas preservadas idênticas chave a chave=88 (incluindo RootT/Q); erro máximo amortecimento=2.98023224E-08; erro dedos=0; LeftHandT/Q removidas; loop=False.
+  Envelope: pico=3; pico original de m(t)=26; A=0.150 m; R=15.000 graus; últimos dois frames e=0.
+  Torção máxima UpperChest/root antes=22.630; depois=20.294 graus; k=0.500; torção Y relativa à orientação anatômica da guarda.
+  Alcance limitado a 0,97: 0/57 frames; frames=
+  Deslocamento máximo centro/root=(0.062,0.170,-0.111) m; frame=3.000; lateral absoluto máximo=0.073 m (limite 0,12).
+  Ângulo máximo normal horizontal/forward root=18.373 graus (limite 25); correção máxima colisão=0.150 m.
+  Penetração máxima=-0.062 m (limite -0,01); frame=2.000; cabeça mínima=0.131 m (limite 0,06); punho máximo=21.534 graus (limite 22).
+  Altura mínima mão/root=0.800 m; mão-quadril mínimo=0.220 m.
+  Renders: frames=0, 1, 2, 3, 4, 6, 29, 56; linhas: 3/4 frontal-esquerdo; lateral esquerda; FRONTAL pura no forward do root. Grade=0,5 m.
+  Root final render Block_Colossal_01=(0.000,0.000,-2.272) m; arquivo=bloq-colossal.png
+  Colossal original: altura mínima da mão=0.871 m (frame 15); mínimo mão-quadril=0.313 m; abaixa abaixo dos quadris=False
+
+CONCLUÍDO: 0 assets gravados e verificados; 5 PNGs. Candidatos reprovados não substituem os assets anteriores.

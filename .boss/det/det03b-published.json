@@ -1,0 +1,20 @@
+{
+  "changed": [
+    "SM_Casa_Grande.fbx",
+    "SM_Casa_Grande_Destruida.fbx",
+    "SM_Casa_Pequena.fbx",
+    "SM_Casa_Pequena_Destruida.fbx",
+    "SM_Casa_Roda_Dagua.fbx",
+    "SM_Casa_Roda_Dagua_Destruida.fbx",
+    "SM_Floreira.fbx"
+  ],
+  "sha256": {
+    "SM_Casa_Pequena": "27637527247e71d254384e6ed3cc14497208f959787e6e349b856e93fe56f5e9",
+    "SM_Casa_Pequena_Destruida": "9fc99e50f390cfb3b6047f392492a642c4be284a614f7f7d65404d7ced85d521",
+    "SM_Casa_Grande": "de87e914ce2f9ab3cfcf7fe053692ccffed6b77ee36a99b78513b131221ed856",
+    "SM_Casa_Grande_Destruida": "9f651e8ceeab88596633322557c1156f11d8a7ed086427d080b58e85c2b94eb5",
+    "SM_Casa_Roda_Dagua": "9394ceadc6ba66dba108303b41352d245b812bafbbcda827e0546b2c845df240",
+    "SM_Casa_Roda_Dagua_Destruida": "86d9a49831b26e672335c24c2215a5fb0adb383caa14fc630ffdc6969025bd64",
+    "SM_Floreira": "bf8495d63039b685649cb3b025c07f98dcf181a2d262814908dd402688d6b072"
+  }
+}

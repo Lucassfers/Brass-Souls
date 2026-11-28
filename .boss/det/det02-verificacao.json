@@ -1,0 +1,368 @@
+{
+  "randstate": {
+    "count": 27,
+    "identical": true,
+    "values": [
+      [
+        "SM_Casa_Pequena",
+        "dfb392dda22d"
+      ],
+      [
+        "SM_Casa_Grande",
+        "f9a47157c6d8"
+      ],
+      [
+        "SM_Casa_Roda_Dagua",
+        "4c7780920bbc"
+      ],
+      [
+        "SM_Casa_Pequena_Destruida",
+        "ab83a52eb024"
+      ],
+      [
+        "SM_Casa_Grande_Destruida",
+        "5e6b18724faf"
+      ],
+      [
+        "SM_Casa_Roda_Dagua_Destruida",
+        "f52de8fd7f60"
+      ],
+      [
+        "SM_Moinho_Vento",
+        "37679996548d"
+      ],
+      [
+        "SM_Poco",
+        "f0adcd2ea5dc"
+      ],
+      [
+        "SM_Ponte_Pedra",
+        "2458251f99bd"
+      ],
+      [
+        "SM_Lampiao_Cristal",
+        "2458251f99bd"
+      ],
+      [
+        "SM_Cerca_Madeira",
+        "99305c9a0926"
+      ],
+      [
+        "SM_Barril",
+        "99305c9a0926"
+      ],
+      [
+        "SM_Floreira",
+        "b9d9ea3367a7"
+      ],
+      [
+        "SM_Pedras",
+        "302eef078416"
+      ],
+      [
+        "SM_Tanque_Cristal",
+        "302eef078416"
+      ],
+      [
+        "SM_Estrada_Reta",
+        "1ea582bc09ef"
+      ],
+      [
+        "SM_Estrada_Reta_Cobre",
+        "a034a1c556d5"
+      ],
+      [
+        "SM_Estrada_Curva45",
+        "e6c93229242f"
+      ],
+      [
+        "SM_Estrada_Curva45_Cobre",
+        "985b828f32a5"
+      ],
+      [
+        "SM_Estrada_Fim",
+        "06e4a246d456"
+      ],
+      [
+        "SM_Estrada_Praca",
+        "0b69255dfd52"
+      ],
+      [
+        "SM_Estrada_Reta_Destruida",
+        "c437b1f973cd"
+      ],
+      [
+        "SM_Estrada_Reta_Cobre_Destruida",
+        "230c226fde67"
+      ],
+      [
+        "SM_Estrada_Curva45_Destruida",
+        "5336c8f0546a"
+      ],
+      [
+        "SM_Estrada_Curva45_Cobre_Destruida",
+        "fa5cbfc5c2f5"
+      ],
+      [
+        "SM_Estrada_Fim_Destruida",
+        "c468af7bf4bd"
+      ],
+      [
+        "SM_Estrada_Praca_Destruida",
+        "4d2a92f82735"
+      ]
+    ]
+  },
+  "tris": {
+    "SM_Casa_Pequena": {
+      "antes": {
+        "total": 10544,
+        "meshes": {
+          "SM_Casa_Pequena_Hera": 514,
+          "SM_Casa_Pequena_Vegetacao": 1430,
+          "SM_Casa_Pequena": 8600
+        }
+      },
+      "depois": {
+        "total": 10348,
+        "meshes": {
+          "SM_Casa_Pequena_Flores": 40,
+          "SM_Casa_Pequena_Hera": 678,
+          "SM_Casa_Pequena_Vegetacao": 718,
+          "SM_Casa_Pequena": 8912
+        }
+      },
+      "head": {
+        "total": 5384,
+        "meshes": {
+          "SM_Casa_Pequena_Vegetacao": 1860,
+          "SM_Casa_Pequena": 3524
+        }
+      }
+    },
+    "SM_Casa_Pequena_Destruida": {
+      "antes": {
+        "total": 13556,
+        "meshes": {
+          "SM_Casa_Pequena_Destruida_Hera": 1920,
+          "SM_Casa_Pequena_Destruida_Vegetacao": 2620,
+          "SM_Casa_Pequena_Destruida": 9016
+        }
+      },
+      "depois": {
+        "total": 13196,
+        "meshes": {
+          "SM_Casa_Pequena_Destruida_Flores": 12,
+          "SM_Casa_Pequena_Destruida_Hera": 2016,
+          "SM_Casa_Pequena_Destruida_Vegetacao": 2032,
+          "SM_Casa_Pequena_Destruida": 9136
+        }
+      },
+      "head": {
+        "total": 9226,
+        "meshes": {
+          "SM_Casa_Pequena_Destruida_Vegetacao": 3702,
+          "SM_Casa_Pequena_Destruida": 5524
+        }
+      }
+    },
+    "SM_Casa_Grande": {
+      "antes": {
+        "total": 21422,
+        "meshes": {
+          "SM_Casa_Grande_Hera": 1174,
+          "SM_Casa_Grande_Vegetacao": 3240,
+          "SM_Casa_Grande": 17008
+        }
+      },
+      "depois": {
+        "total": 19986,
+        "meshes": {
+          "SM_Casa_Grande_Flores": 120,
+          "SM_Casa_Grande_Hera": 1682,
+          "SM_Casa_Grande_Vegetacao": 980,
+          "SM_Casa_Grande": 17204
+        }
+      },
+      "head": {
+        "total": 10672,
+        "meshes": {
+          "SM_Casa_Grande_Vegetacao": 4496,
+          "SM_Casa_Grande": 6176
+        }
+      }
+    },
+    "SM_Casa_Grande_Destruida": {
+      "antes": {
+        "total": 25854,
+        "meshes": {
+          "SM_Casa_Grande_Destruida_Hera": 2866,
+          "SM_Casa_Grande_Destruida_Vegetacao": 6092,
+          "SM_Casa_Grande_Destruida": 16896
+        }
+      },
+      "depois": {
+        "total": 24406,
+        "meshes": {
+          "SM_Casa_Grande_Destruida_Flores": 36,
+          "SM_Casa_Grande_Destruida_Hera": 3158,
+          "SM_Casa_Grande_Destruida_Vegetacao": 3956,
+          "SM_Casa_Grande_Destruida": 17256
+        }
+      },
+      "head": {
+        "total": 16944,
+        "meshes": {
+          "SM_Casa_Grande_Destruida_Vegetacao": 8304,
+          "SM_Casa_Grande_Destruida": 8640
+        }
+      }
+    },
+    "SM_Casa_Roda_Dagua": {
+      "antes": {
+        "total": 14084,
+        "meshes": {
+          "SM_Casa_Roda_Dagua_Agua": 36,
+          "SM_Casa_Roda_Dagua_Giratorio": 1388,
+          "SM_Casa_Roda_Dagua_Vegetacao": 4612,
+          "SM_Casa_Roda_Dagua": 8048
+        }
+      },
+      "depois": {
+        "total": 11620,
+        "meshes": {
+          "SM_Casa_Roda_Dagua_Agua": 36,
+          "SM_Casa_Roda_Dagua_Flores": 220,
+          "SM_Casa_Roda_Dagua_Giratorio": 1388,
+          "SM_Casa_Roda_Dagua_Hera": 928,
+          "SM_Casa_Roda_Dagua_Vegetacao": 448,
+          "SM_Casa_Roda_Dagua": 8600
+        }
+      },
+      "head": {
+        "total": 10556,
+        "meshes": {
+          "SM_Casa_Roda_Dagua_Agua": 36,
+          "SM_Casa_Roda_Dagua_Giratorio": 1388,
+          "SM_Casa_Roda_Dagua_Vegetacao": 4612,
+          "SM_Casa_Roda_Dagua": 4520
+        }
+      }
+    },
+    "SM_Casa_Roda_Dagua_Destruida": {
+      "antes": {
+        "total": 17948,
+        "meshes": {
+          "SM_Casa_Roda_Dagua_Destruida_Agua": 12,
+          "SM_Casa_Roda_Dagua_Destruida_Giratorio": 1268,
+          "SM_Casa_Roda_Dagua_Destruida_Hera": 730,
+          "SM_Casa_Roda_Dagua_Destruida_Vegetacao": 7708,
+          "SM_Casa_Roda_Dagua_Destruida": 8230
+        }
+      },
+      "depois": {
+        "total": 14654,
+        "meshes": {
+          "SM_Casa_Roda_Dagua_Destruida_Agua": 12,
+          "SM_Casa_Roda_Dagua_Destruida_Flores": 66,
+          "SM_Casa_Roda_Dagua_Destruida_Giratorio": 1268,
+          "SM_Casa_Roda_Dagua_Destruida_Hera": 1174,
+          "SM_Casa_Roda_Dagua_Destruida_Vegetacao": 3544,
+          "SM_Casa_Roda_Dagua_Destruida": 8590
+        }
+      },
+      "head": {
+        "total": 15676,
+        "meshes": {
+          "SM_Casa_Roda_Dagua_Destruida_Agua": 12,
+          "SM_Casa_Roda_Dagua_Destruida_Giratorio": 1268,
+          "SM_Casa_Roda_Dagua_Destruida_Vegetacao": 8506,
+          "SM_Casa_Roda_Dagua_Destruida": 5890
+        }
+      }
+    },
+    "SM_Moinho_Vento": {
+      "antes": {
+        "total": 8304,
+        "meshes": {
+          "SM_Moinho_Vento_Giratorio": 1172,
+          "SM_Moinho_Vento": 7132
+        }
+      },
+      "depois": {
+        "total": 8304,
+        "meshes": {
+          "SM_Moinho_Vento_Giratorio": 1172,
+          "SM_Moinho_Vento": 7132
+        }
+      },
+      "head": {
+        "total": 6352,
+        "meshes": {
+          "SM_Moinho_Vento_Giratorio": 1172,
+          "SM_Moinho_Vento": 5180
+        }
+      }
+    },
+    "SM_Floreira": {
+      "antes": {
+        "total": 652,
+        "meshes": {
+          "SM_Floreira_Vegetacao": 596,
+          "SM_Floreira": 56
+        }
+      },
+      "depois": {
+        "total": 440,
+        "meshes": {
+          "SM_Floreira_Flores": 40,
+          "SM_Floreira_Hera": 272,
+          "SM_Floreira": 128
+        }
+      },
+      "head": {
+        "total": 652,
+        "meshes": {
+          "SM_Floreira_Vegetacao": 596,
+          "SM_Floreira": 56
+        }
+      }
+    }
+  },
+  "flowers": {
+    "SM_Casa_Pequena": 20,
+    "SM_Casa_Pequena_Destruida": 6,
+    "SM_Casa_Grande": 60,
+    "SM_Casa_Grande_Destruida": 18,
+    "SM_Casa_Roda_Dagua": 110,
+    "SM_Casa_Roda_Dagua_Destruida": 33,
+    "SM_Floreira": 20
+  },
+  "source_sha256": "d2cb2ea68d437aca62f8006eeda8f937eacaa42964357b845c70f1236e72066b",
+  "protected_functions": true,
+  "open_registrations": true,
+  "ivy_original_cards": {
+    "SM_Casa_Pequena": 257,
+    "SM_Casa_Pequena_Destruida": 960,
+    "SM_Casa_Grande": 587,
+    "SM_Casa_Grande_Destruida": 1433,
+    "SM_Casa_Roda_Dagua_Destruida": 365
+  },
+  "contacts": {
+    "SM_Casa_Pequena": {
+      "static_vs_existing_ivy": 0,
+      "plants_vs_existing_ivy": 0,
+      "contact_centers": []
+    },
+    "SM_Casa_Grande": {
+      "static_vs_existing_ivy": 0,
+      "plants_vs_existing_ivy": 0,
+      "contact_centers": []
+    },
+    "SM_Casa_Roda_Dagua": {
+      "static_vs_existing_ivy": 0,
+      "plants_vs_existing_ivy": 0,
+      "contact_centers": []
+    }
+  }
+}

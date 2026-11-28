@@ -1,0 +1,44 @@
+{
+  "objects": [
+    {
+      "name": "SM_Poco",
+      "type": "MESH",
+      "parent": null,
+      "mesh": "SM_Poco",
+      "tris": 9266,
+      "materials": [
+        "M_Vil_Pedra",
+        "M_Vil_PedraEscura",
+        "M_Vil_Madeira",
+        "M_Vil_Telhado",
+        "M_Vil_Musgo",
+        "M_Vil_Ferro",
+        "M_Vil_Corda",
+        "M_Vil_MadeiraClara"
+      ]
+    },
+    {
+      "name": "SM_Poco_Agua",
+      "type": "MESH",
+      "parent": "SM_Poco",
+      "mesh": "SM_Poco_Agua",
+      "tris": 60,
+      "materials": [
+        "M_Vil_Agua"
+      ]
+    }
+  ],
+  "materials": [
+    "M_Vil_Agua",
+    "M_Vil_Corda",
+    "M_Vil_Ferro",
+    "M_Vil_Madeira",
+    "M_Vil_MadeiraClara",
+    "M_Vil_Musgo",
+    "M_Vil_Pedra",
+    "M_Vil_PedraEscura",
+    "M_Vil_Telhado"
+  ],
+  "tris": 9326,
+  "protected_geometry": "4ed13a387e3db4d25ad30426c923c3d93f27266064170717f73c2c2da02b97d0"
+}

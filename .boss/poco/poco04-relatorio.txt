@@ -1,0 +1,47 @@
+POCO-04 - corda continua torcida no sarilho
+
+Arquivos de producao alterados nesta tarefa:
+- Assets/Art/Models/Vilarejo/Fonte~/gerar_vilarejo.py (somente secao do poco)
+- Assets/Art/Models/Vilarejo/SM_Poco.fbx (unico FBX copiado)
+Evidencias/scripts: .boss/poco/poco04-* e gerar_ate_poco.py
+Captura Unity: UIReview/Visual/poco/sarilho_depois.png
+
+12 toros substituidos por uma helice com 10 voltas completas + meia volta de entrada traseira.
+Eixo X, altura 2.3 m, linha central r=0.1025 m; largura 0.482085 m centrada em x=0.
+Tres fios, diametro externo 0.045 m, passo de torcao 0.07 m, material Corda.
+Referencial transportado pela curva; cada fio e um unico mesh conectado da ponta escondida ate a alca.
+Malha inicial: 5 lados/fio e aproximadamente 6 amostras/torcao; decimada a 2300 tris/fio.
+Normais customizadas dos fios preservadas no FBX e importadas na Unity.
+Passo axial 0.046 m; alivio do avanco axial nos ultimos 0.25 radianos para chegar vertical.
+Ponta inicial escondida na madeira atras da primeira volta. Sem RNG local remanescente ou novas chamadas random globais.
+Balde e alca apenas transladados para o novo prumo: delta [-0.02923687733709812, 0.0015987633960321546, 0.0] m.
+
+VALIDACAO
+RANDSTATE: 8/8 iguais a .boss/det/head-randstate.txt.
+FBX total (incluindo Agua): 8930 -> 9326 tris.
+Corda enrolada: 6254 tris (classificacao pelo centroide do triangulo ao longo da linha central).
+Orcamento conservador: TODOS os tres fios completos, incluindo ponta e prumo = 6900 tris < 7000.
+Distancia da linha central ao eixo: 102.499881 .. 102.500113 mm; alvo 102.5 mm.
+Distancia entre voltas adjacentes no mesmo angulo, medida na polilinha: 45.085153 .. 46.000300 mm; dentro de 45 +/- 3 mm.
+Juncao: gap 0 mm, fase compartilhada sem quebra, angulo discreto de tangentes 3.377306 graus < 10.
+Tres componentes de fio conectados atravessam a juncao; sem caps/juntas no sarilho.
+Nomes de objetos/meshes, parentes e ordem dos slots de materiais iguais (listas nos audits JSON/log).
+2162 triangulos fora da corda preservados (balde/alca compensados pela translacao);
+erro maximo de posicao 0.000000642 m, apenas precisao do FBX.
+Fonte fora da secao do poco identica ao snapshot: RUIN de door_at preservado.
+Scene_World_02.unity e SM_Poco.fbx.meta identicos ao inicio da tarefa por SHA256.
+
+RENDER E UNITY
+EEVEE: poco04-sarilho-antes.png e poco04-sarilho-depois.png; mesmas luzes/camera, distancia ~1 m, frente-baixo.
+Revisao visual: fios torcidos visiveis no rolo e no prumo; transicao continua; substituicao dos aneis lisos confirmada.
+Unity: somente execute_code C# 6; saiu do Play, abriu Scene_World_02 sem editar/salvar cena.
+AssetDatabase.ImportAsset com ForceUpdate | ForceSynchronousImport.
+Camera temporaria na posicao (-4,1.7,23.1) olhando (-5,2.25,24), FOV 50, near 0.05,
+renderPostProcessing=true, PNG 1280x720. targetTexture=null e rt.Release antes da destruicao.
+Console final: errors=0 warnings=1 log=1 Play=False scene=Assets/Scenes/Scene_World_02.unity dirty=False temporaryCameras=0
+Avisos: 1 antes e depois; nenhum erro novo. Camera temporaria removida.
+OUT temporario removido arquivo por arquivo; nenhum outro FBX ou blend de producao copiado.
+
+Como testar: abrir Scene_World_02, aproximar da borda do poco e observar o sarilho por baixo,
+seguindo a corda da ultima volta ate a alca; comparar com a captura e o comparativo HTML.
+Sem commit ou push.

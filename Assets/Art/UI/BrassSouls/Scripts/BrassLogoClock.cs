@@ -23,10 +23,22 @@ namespace BrassSouls.UI
         [Range(.05f, .4f)] public float tickDuration = .16f;
         float gearAngle;
 
+        /// <summary>Quando true, os ponteiros só se movem por ShowTime (usado pelos créditos finais).</summary>
+        [NonSerialized] public bool externalControl;
+
+        /// <summary>Aponta os ponteiros para um horário arbitrário (horas contínuas, segundos contínuos).</summary>
+        public void ShowTime(float hours, float seconds)
+        {
+            Point(hourHand, Mathf.Repeat(hours, 12) * 30);
+            Point(minuteHand, Mathf.Repeat(hours * 60, 60) * 6);
+            Point(secondHand, Mathf.Repeat(seconds, 60) * 6);
+        }
+
         void Update()
         {
             gearAngle = Mathf.Repeat(gearAngle + gearSpeed * Time.unscaledDeltaTime, 360);
             foreach (var part in gear) if (part) part.localRotation = Quaternion.Euler(0, 0, gearAngle);
+            if (externalControl) return;
 
             DateTime now = DateTime.Now;
             float fraction = now.Millisecond / 1000f;

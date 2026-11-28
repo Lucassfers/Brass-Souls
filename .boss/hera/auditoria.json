@@ -1,0 +1,86 @@
+[
+  {
+    "face": "F",
+    "u": -3.1,
+    "vertices": 1691,
+    "tris": 1468,
+    "min_outward_dot": 0.5524185299873352
+  },
+  {
+    "face": "F",
+    "u": -1.0,
+    "vertices": 2212,
+    "tris": 1922,
+    "min_outward_dot": 0.22686219215393066
+  },
+  {
+    "face": "F",
+    "u": 0.8,
+    "vertices": 2483,
+    "tris": 2152,
+    "min_outward_dot": 0.5509245991706848
+  },
+  {
+    "face": "B",
+    "u": -3.1,
+    "vertices": 1773,
+    "tris": 1540,
+    "min_outward_dot": 0.5559694170951843
+  },
+  {
+    "face": "B",
+    "u": -1.0,
+    "vertices": 1892,
+    "tris": 1648,
+    "min_outward_dot": 0.26747459173202515
+  },
+  {
+    "face": "B",
+    "u": 0.8,
+    "vertices": 1606,
+    "tris": 1400,
+    "min_outward_dot": 0.43002456426620483
+  },
+  {
+    "face": "R",
+    "u": -3.1,
+    "vertices": 1984,
+    "tris": 1720,
+    "min_outward_dot": 0.5517835021018982
+  },
+  {
+    "face": "R",
+    "u": -1.0,
+    "vertices": 2014,
+    "tris": 1752,
+    "min_outward_dot": 0.5510645508766174
+  },
+  {
+    "face": "R",
+    "u": 0.8,
+    "vertices": 1957,
+    "tris": 1702,
+    "min_outward_dot": 0.21684832870960236
+  },
+  {
+    "face": "L",
+    "u": -3.1,
+    "vertices": 1603,
+    "tris": 1396,
+    "min_outward_dot": 0.4351371228694916
+  },
+  {
+    "face": "L",
+    "u": -1.0,
+    "vertices": 2341,
+    "tris": 2032,
+    "min_outward_dot": 0.5521407127380371
+  },
+  {
+    "face": "L",
+    "u": 0.8,
+    "vertices": 1875,
+    "tris": 1634,
+    "min_outward_dot": 0.5511278510093689
+  }
+]

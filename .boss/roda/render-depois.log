@@ -1,0 +1,22 @@
+D:\Programacao\BrassSouls\.boss\roda\renderizar.py:57: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world=bpy.data.worlds.new('Ceu'); sc.world=world; world.use_nodes=True
+D:\Programacao\BrassSouls\.boss\roda\renderizar.py:62: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  grass.use_nodes=True
+00:12.281  render           | Saved: 'D:\Programacao\BrassSouls\.boss\roda\roda01-a-face-depois.png'
+FBX version: 7400
+RENDER depois a-face
+00:13.094  render           | Saved: 'D:\Programacao\BrassSouls\.boss\roda\roda01-b-conjunto-depois.png'
+FBX version: 7400
+RENDER depois b-conjunto
+00:13.875  render           | Saved: 'D:\Programacao\BrassSouls\.boss\roda\roda01-c-boca-depois.png'
+FBX version: 7400
+RENDER depois c-boca
+00:14.906  render           | Saved: 'D:\Programacao\BrassSouls\.boss\roda\roda01-d-bomba-depois.png'
+FBX version: 7400
+RENDER depois d-bomba
+00:15.875  render           | Saved: 'D:\Programacao\BrassSouls\.boss\roda\roda01-e-ruina-depois.png'
+FBX version: 7400
+RENDER depois e-ruina
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

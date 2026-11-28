@@ -1,0 +1,27 @@
+POCO-01 — balde e corda
+
+Gerador: alteração restrita à seção # 5) Poço; prefixo/sufixo preservados.
+Sarilho: 12 voltas com RNG local random.Random("poco:corda"); madeira aparente dos dois lados.
+Descida: tangente frontal da última volta, vertical, 3 fios de 6 lados, passo 0,07 m e diâmetro 0,045 m.
+Alça: meio arco de ferro, duas orelhas/pinos; laço abraçando o topo e nó de corda.
+Balde: 12 aduelas de 3 cm, aberto, levemente afunilado; fundo em 5 tábuas a z=1,04; 2 aros de ferro.
+
+RANDSTATE: 8/8 modelos até SM_Poco iguais ao HEAD de referência (randstate.txt).
+Geometria preservada: pedras, estrutura, eixo, telhado, musgo, água e manivela (hash de triângulos).
+Nomes, hierarquia, nomes dos meshes, materiais e ordem dos slots: idênticos.
+Meta: SHA256 97197c725a43c66cec0ef014de5923c3a10790d363b5077cf55b81d864ead611, intacto.
+Tris totais (inclui filho água): 1348 -> 8940.
+Tris raiz: 1288 -> 8880; água: 60 -> 60.
+
+ANTES objetos: SM_Poco, SM_Poco_Agua
+ANTES materiais: M_Vil_Agua, M_Vil_Corda, M_Vil_Ferro, M_Vil_Madeira, M_Vil_MadeiraClara, M_Vil_Musgo, M_Vil_Pedra, M_Vil_PedraEscura, M_Vil_Telhado
+DEPOIS objetos: SM_Poco, SM_Poco_Agua
+DEPOIS materiais: M_Vil_Agua, M_Vil_Corda, M_Vil_Ferro, M_Vil_Madeira, M_Vil_MadeiraClara, M_Vil_Musgo, M_Vil_Pedra, M_Vil_PedraEscura, M_Vil_Telhado
+
+Renders EEVEE antes/depois: comparativo.html (geral a 4 m, balde de cima, sarilho).
+Revisão visual: fundo visível; alça e corda em contato; rolo tocando corda; balde no prumo.
+Arquivos de produção: gerar_vilarejo.py e SM_Poco.fbx. Evidências/scripts em .boss/poco/.
+Não usei Unity Editor; não alterei cenas, .meta, .mat, hera, ramo RUIN de door_at nem outros FBX de produção.
+Não substituí o .blend original. Sem commit/push.
+Teste na Unity: após a importação normal, conferir o poço em 3/4 e de cima, materiais e ponto de amarração.
+OUT temporário removido arquivo por arquivo após copiar e verificar SM_Poco.fbx.

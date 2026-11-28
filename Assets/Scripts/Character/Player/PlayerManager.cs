@@ -16,6 +16,9 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
     [HideInInspector] public PlayerCombatManager playerCombatManager;
     [HideInInspector] public PlayerInteractionManager playerInteractionManager;
 
+    // ONDE O JOGADOR ENTROU NO MUNDO NESTA SESSÃO; RENASCE AQUI SE AINDA NÃO USOU NENHUMA CALDEIRA
+    Vector3 posicaoInicial;
+
     protected override void Awake()
     {
         base.Awake();
@@ -78,6 +81,7 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
         // SE ESSE É O PLAYER OBJECT CONTROLADO POR ESSE CLIENT
         if (IsOwner)
         {
+            posicaoInicial = transform.position; // o load do save abaixo sobrescreve, se houver
             PlayerCamera.instance.player = this;
             PlayerInputManager.instance.player = this;
             WorldSaveGameManager.instance.player = this;
@@ -174,14 +178,42 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
 
     public override IEnumerator ProcessDeathEvent(bool manuallySelectDeathAnimation = false)
     {
-        if (IsOwner && !isDead.Value)
+        // JÁ MORTO: OUTRA CHAMADA DA MESMA MORTE, NÃO RENASCE DUAS VEZES
+        if (isDead.Value)
+            yield break;
+
+        if (IsOwner)
         {
             PlayerUIManager.instance.playerUIPopUpManager.SendYouDiedPopUp();
         }
 
-        return base.ProcessDeathEvent(manuallySelectDeathAnimation);
+        // ANIMAÇÃO DE MORTE + 5 s DO "VOCÊ MORREU"
+        yield return base.ProcessDeathEvent(manuallySelectDeathAnimation);
 
-        // VERIFICAR SE HÁ JOGADORES VIVOS, SE 0 REAPARECER PERSONAGENS
+        if (IsOwner)
+            RenascerNaCaldeira();
+    }
+
+    // RENASCE NA ÚLTIMA CALDEIRA USADA (OU ONDE COMEÇOU) E, NO HOST, RESETA OS INIMIGOS COMO NO DESCANSO
+    private void RenascerNaCaldeira()
+    {
+        int idCaldeira = WorldSaveGameManager.instance.currentCharacterData.ultimaCaldeiraDaOrdemID;
+
+        if (CaldeiraDaOrdemInteractable.TentarPegarCaldeira(idCaldeira, out var caldeira))
+        {
+            caldeira.PosicionarJogador(this);
+        }
+        else
+        {
+            characterController.enabled = false;
+            transform.SetPositionAndRotation(posicaoInicial, Quaternion.identity);
+            characterController.enabled = true;
+        }
+
+        ReviveCharacter();
+
+        if (IsServer && WorldAIManager.instance != null)
+            WorldAIManager.instance.ResetAllCharacters();
     }
 
     public override void ReviveCharacter()
@@ -196,7 +228,8 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
             // RESTAURAR PONTOS DE FOCO
 
             // PLAY REBIRTH EFFECTS
-            playerAnimatorManager.PlayTargetActionAnimation("Empty", false);
+            // CAMINHO COMPLETO: SÓ "Empty" TOCARIA O DA UPPERBODY E O Dead_01 (ACTION OVERRIDE) CONTINUARIA
+            playerAnimatorManager.PlayTargetActionAnimation("Action Override.Empty", false);
         }
     }
 
@@ -221,6 +254,7 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
         playerNetworkManager.characterName.Value = currentCharacterData.characterName;
         Vector3 myPosition = new Vector3(currentCharacterData.xPosition, currentCharacterData.yPosition, currentCharacterData.zPosition);
         transform.position = myPosition;
+        posicaoInicial = myPosition;
         // O prefab fica girado 180° para aparecer de frente na tela de título; no mundo o jogador começa olhando para +Z, como a câmera.
         transform.rotation = Quaternion.identity;
 

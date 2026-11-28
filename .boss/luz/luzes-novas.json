@@ -1,0 +1,325 @@
+[
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da janela 04 - SM_Casa_Grande X-",
+    "name": "Luz da janela 04 - SM_Casa_Grande X-",
+    "position": [
+      14.8250008,
+      2.42248678,
+      51.91327
+    ],
+    "intensity": 2.5,
+    "range": 5.0,
+    "color": [
+      1.0,
+      0.72,
+      0.4
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da janela 08 - SM_Casa_Pequena X-",
+    "name": "Luz da janela 08 - SM_Casa_Pequena X-",
+    "position": [
+      -10.1587067,
+      2.32248664,
+      36.66043
+    ],
+    "intensity": 2.5,
+    "range": 5.0,
+    "color": [
+      1.0,
+      0.72,
+      0.4
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da janela 01 - SM_Casa_Grande X-",
+    "name": "Luz da janela 01 - SM_Casa_Grande X-",
+    "position": [
+      -12.3249989,
+      2.42248678,
+      20.0867157
+    ],
+    "intensity": 2.5,
+    "range": 5.0,
+    "color": [
+      1.0,
+      0.72,
+      0.4
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz das runas - portao da arena",
+    "name": "Luz das runas - portao da arena",
+    "position": [
+      -26.5,
+      4.0,
+      142.669983
+    ],
+    "intensity": 5.0,
+    "range": 8.0,
+    "color": [
+      0.3,
+      0.58,
+      1.0
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da janela 03 - SM_Casa_Grande Z+",
+    "name": "Luz da janela 03 - SM_Casa_Grande Z+",
+    "position": [
+      -9.715,
+      2.02248669,
+      10.8767242
+    ],
+    "intensity": 2.5,
+    "range": 5.0,
+    "color": [
+      1.0,
+      0.72,
+      0.4
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da janela 11 - SM_Casa_Pequena Z+",
+    "name": "Luz da janela 11 - SM_Casa_Pequena Z+",
+    "position": [
+      6.198704,
+      2.12248659,
+      32.79956
+    ],
+    "intensity": 2.5,
+    "range": 5.0,
+    "color": [
+      1.0,
+      0.72,
+      0.4
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da janela 07 - SM_Casa_Pequena Z+",
+    "name": "Luz da janela 07 - SM_Casa_Pequena Z+",
+    "position": [
+      -6.19870567,
+      2.12248659,
+      33.20044
+    ],
+    "intensity": 2.5,
+    "range": 5.0,
+    "color": [
+      1.0,
+      0.72,
+      0.4
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da janela 09 - SM_Casa_Pequena Z+",
+    "name": "Luz da janela 09 - SM_Casa_Pequena Z+",
+    "position": [
+      -8.198706,
+      2.12248659,
+      58.20044
+    ],
+    "intensity": 2.5,
+    "range": 5.0,
+    "color": [
+      1.0,
+      0.72,
+      0.4
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da janela 10 - SM_Casa_Pequena X-",
+    "name": "Luz da janela 10 - SM_Casa_Pequena X-",
+    "position": [
+      -12.1587057,
+      2.32248664,
+      61.66043
+    ],
+    "intensity": 2.5,
+    "range": 5.0,
+    "color": [
+      1.0,
+      0.72,
+      0.4
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz do tanque de cristal 1",
+    "name": "Luz do tanque de cristal 1",
+    "position": [
+      -4.0,
+      1.20051312,
+      101.0
+    ],
+    "intensity": 3.0,
+    "range": 5.0,
+    "color": [
+      0.3,
+      0.58,
+      1.0
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da janela 05 - SM_Casa_Grande X+",
+    "name": "Luz da janela 05 - SM_Casa_Grande X+",
+    "position": [
+      16.375,
+      2.27248669,
+      62.2082825
+    ],
+    "intensity": 2.5,
+    "range": 5.0,
+    "color": [
+      1.0,
+      0.72,
+      0.4
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da janela 02 - SM_Casa_Grande X+",
+    "name": "Luz da janela 02 - SM_Casa_Grande X+",
+    "position": [
+      -13.875,
+      2.27248669,
+      9.791733
+    ],
+    "intensity": 2.5,
+    "range": 5.0,
+    "color": [
+      1.0,
+      0.72,
+      0.4
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz do tanque de cristal 2",
+    "name": "Luz do tanque de cristal 2",
+    "position": [
+      6.0,
+      1.218385,
+      47.0
+    ],
+    "intensity": 3.0,
+    "range": 5.0,
+    "color": [
+      0.3,
+      0.58,
+      1.0
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da janela 12 - SM_Casa_Pequena X-",
+    "name": "Luz da janela 12 - SM_Casa_Pequena X-",
+    "position": [
+      10.1587067,
+      2.32248664,
+      29.33957
+    ],
+    "intensity": 2.5,
+    "range": 5.0,
+    "color": [
+      1.0,
+      0.72,
+      0.4
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da janela 14 - SM_Moinho_Vento Z+",
+    "name": "Luz da janela 14 - SM_Moinho_Vento Z+",
+    "position": [
+      21.66143,
+      5.399231,
+      34.0
+    ],
+    "intensity": 2.5,
+    "range": 5.0,
+    "color": [
+      1.0,
+      0.72,
+      0.4
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da janela 06 - SM_Casa_Grande Z+",
+    "name": "Luz da janela 06 - SM_Casa_Grande Z+",
+    "position": [
+      12.2149963,
+      2.02248669,
+      61.1232758
+    ],
+    "intensity": 2.5,
+    "range": 5.0,
+    "color": [
+      1.0,
+      0.72,
+      0.4
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  },
+  {
+    "path": "Mapa Novo/Vila Steampunk/Luzes da Noite/Luz da janela 13 - SM_Casa_Roda_Dagua Z+",
+    "name": "Luz da janela 13 - SM_Casa_Roda_Dagua Z+",
+    "position": [
+      8.308899,
+      2.42248678,
+      11.7560577
+    ],
+    "intensity": 2.5,
+    "range": 5.0,
+    "color": [
+      1.0,
+      0.72,
+      0.4
+    ],
+    "shadows": "None",
+    "bakeType": "Realtime",
+    "active": true
+  }
+]

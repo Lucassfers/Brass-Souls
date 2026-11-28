@@ -1,0 +1,12 @@
+[
+  {"instancia":"SM_Casa_Grande","posicao":[-12.575,0.0224866867,15.8767242],"reboco":"A","telhado":"B","madeira":"C"},
+  {"instancia":"SM_Casa_Pequena","posicao":[-12.1587057,0.0224866867,58.20044],"reboco":"B","telhado":"C","madeira":"A"},
+  {"instancia":"SM_Casa_Pequena","posicao":[-10.1587067,0.0224866867,33.20044],"reboco":"C","telhado":"A","madeira":"B"},
+  {"instancia":"SM_Casa_Pequena","posicao":[10.1587067,0.0224866867,32.79956],"reboco":"A","telhado":"B","madeira":"C"},
+  {"instancia":"SM_Casa_Roda_Dagua","posicao":[12.2689018,0.0224866867,11.7560577],"reboco":"B","telhado":"C","madeira":"A"},
+  {"instancia":"SM_Casa_Pequena_Destruida","posicao":[14.0412636,0.0224866867,103.820923],"reboco":"C","telhado":"A","madeira":"B"},
+  {"instancia":"SM_Casa_Grande","posicao":[15.0750008,0.0224866867,56.1232758],"reboco":"C","telhado":"B","madeira":"C"},
+  {"instancia":"SM_Casa_Grande_Destruida","posicao":[17.9400558,0.0224866867,82.1087341],"reboco":"B","telhado":"C","madeira":"A"},
+  {"instancia":"SM_Casa_Roda_Dagua_Destruida","posicao":[26.05048,0.0224866867,112.403625],"reboco":"B","telhado":"A","madeira":"B"},
+  {"instancia":"SM_Casa_Pequena_Destruida","posicao":[31.54126,0.0224866867,93.82092],"reboco":"A","telhado":"B","madeira":"C"}
+]

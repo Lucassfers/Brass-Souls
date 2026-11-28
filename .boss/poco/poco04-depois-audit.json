@@ -1,0 +1,30 @@
+{
+  "objects": [
+    {
+      "name": "SM_Poco",
+      "mesh": "SM_Poco",
+      "parent": null,
+      "materials": [
+        "M_Vil_Pedra",
+        "M_Vil_PedraEscura",
+        "M_Vil_Madeira",
+        "M_Vil_Telhado",
+        "M_Vil_Musgo",
+        "M_Vil_Corda",
+        "M_Vil_Ferro",
+        "M_Vil_MadeiraClara"
+      ],
+      "tris": 9266
+    },
+    {
+      "name": "SM_Poco_Agua",
+      "mesh": "SM_Poco_Agua",
+      "parent": "SM_Poco",
+      "materials": [
+        "M_Vil_Agua"
+      ],
+      "tris": 60
+    }
+  ],
+  "tris": 9326
+}

@@ -1,0 +1,22 @@
+{
+  "Vaso_Madeira": {
+    "normal_strength": 5.1323394775390625,
+    "normal_abs_xy": 0.17506492465150125,
+    "desvio_Y": 14.859290681625504
+  },
+  "Vaso_Terra": {
+    "normal_strength": 4.7996673583984375,
+    "normal_abs_xy": 0.1750180113549326,
+    "desvio_Y": 11.810213191683287
+  },
+  "Cortina_Tecido": {
+    "normal_strength": 1.9292755126953125,
+    "normal_abs_xy": 0.105029296875,
+    "desvio_Y": 9.207644426184848
+  },
+  "Pedra_Tanque": {
+    "normal_strength": 6.2804718017578125,
+    "normal_abs_xy": 0.1748818191827512,
+    "desvio_Y": 12.133375414329073
+  }
+}

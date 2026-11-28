@@ -1,0 +1,17 @@
+D:/Programacao/BrassSouls/Assets/Art/Models/Vilarejo/Fonte~/gerar_vilarejo.py:17: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+RANDSTATE SM_Caminho_Pedras 6465270b3d09
+FBX version: 7500
+FBX version: 7500
+RANDSTATE SM_Caminho_Pedras_Destruido 08cd43c3cbf8
+
+FBX export starting... 'D:/Programacao/BrassSouls/Assets/Art/Models/Vilarejo/Fonte~/_tex_build/depois\\Estrada\\SM_Caminho_Pedras.fbx'
+export finished in 0.0086 sec.
+FBX D:/Programacao/BrassSouls/Assets/Art/Models/Vilarejo/Fonte~/_tex_build/depois\Estrada\SM_Caminho_Pedras.fbx
+
+FBX export starting... 'D:/Programacao/BrassSouls/Assets/Art/Models/Vilarejo/Fonte~/_tex_build/depois\\Estrada\\SM_Caminho_Pedras_Destruido.fbx'
+export finished in 0.0131 sec.
+FBX D:/Programacao/BrassSouls/Assets/Art/Models/Vilarejo/Fonte~/_tex_build/depois\Estrada\SM_Caminho_Pedras_Destruido.fbx
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit
