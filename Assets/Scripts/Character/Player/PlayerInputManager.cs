@@ -141,7 +141,8 @@ public class PlayerInputManager : MonoBehaviour
                 dodgeInput = true;
                 LimparFilaDeAtaques();   // o último comando vale
             };
-            playerControls.PlayerActions.Jump.performed += i => jumpInput = true;
+            // PULO DESATIVADO: deixava o player pular por cima de cercas e obstáculos. Para religar, descomente.
+            // playerControls.PlayerActions.Jump.performed += i => jumpInput = true;
             playerControls.PlayerActions.SwitchRightWeapon.performed += i => switch_Right_Weapon_Input = true;
             playerControls.PlayerActions.SwitchLeftWeapon.performed += i => switch_Left_Weapon_Input = true;
             playerControls.PlayerActions.Interact.performed += i => interaction_Input = true;
