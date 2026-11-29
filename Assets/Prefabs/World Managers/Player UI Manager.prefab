@@ -5468,13 +5468,21 @@ PrefabInstance:
       propertyPath: m_Name
       value: Left Weapon Quick Slot UI
       objectReference: {fileID: 0}
+    - target: {fileID: 4688761720425168677, guid: 598029cadcf0d884cb37c5a8c735274c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6132898060184242711, guid: 598029cadcf0d884cb37c5a8c735274c, type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7626320936222824414, guid: 598029cadcf0d884cb37c5a8c735274c, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8538042313051811125, guid: 598029cadcf0d884cb37c5a8c735274c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9052332807603495924, guid: 598029cadcf0d884cb37c5a8c735274c, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -5644,6 +5652,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Speel Item Quick Slot UI
       objectReference: {fileID: 0}
+    - target: {fileID: 3139062068325474882, guid: 598029cadcf0d884cb37c5a8c735274c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7293931110047952662, guid: 598029cadcf0d884cb37c5a8c735274c, type: 3}
       propertyPath: motif
       value: 7
@@ -5805,6 +5817,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Item Quick Slot UI
       objectReference: {fileID: 0}
+    - target: {fileID: 3139062068325474882, guid: 598029cadcf0d884cb37c5a8c735274c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7293931110047952662, guid: 598029cadcf0d884cb37c5a8c735274c, type: 3}
       propertyPath: motif
       value: 8
@@ -5904,7 +5920,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 345184452575430069, guid: 598029cadcf0d884cb37c5a8c735274c, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 246
+      value: 142
       objectReference: {fileID: 0}
     - target: {fileID: 345184452575430069, guid: 598029cadcf0d884cb37c5a8c735274c, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -5966,6 +5982,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Right Quick Slot UI
       objectReference: {fileID: 0}
+    - target: {fileID: 4688761720425168677, guid: 598029cadcf0d884cb37c5a8c735274c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6084588652790446781, guid: 598029cadcf0d884cb37c5a8c735274c, type: 3}
       propertyPath: m_Alpha
       value: 1
@@ -5973,6 +5993,14 @@ PrefabInstance:
     - target: {fileID: 6132898060184242711, guid: 598029cadcf0d884cb37c5a8c735274c, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7626320936222824414, guid: 598029cadcf0d884cb37c5a8c735274c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8538042313051811125, guid: 598029cadcf0d884cb37c5a8c735274c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9052332807603495924, guid: 598029cadcf0d884cb37c5a8c735274c, type: 3}
       propertyPath: m_TextStyleHashCode
