@@ -294,13 +294,52 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
         }
     }
 
-    public void AttemptToPerformDodge()
+    // Como no Elden Ring: a esquiva corta a recuperação do ataque (depois do golpe, mesma janela do combo)
+    // e o fim do rolamento/backstep. Atordoamento, quedas e interações não são canceláveis.
+    const float FimCancelavelDaEsquiva = 0.7f;
+
+    public bool PodeCancelarComEsquiva()
     {
-        if (player.isPerformingAction)
-            return;
+        if (player.playerCombatManager.canComboWithMainHandWeapon)
+            return true;
+
+        int camada = player.animator.GetLayerIndex("Action Override");
+        if (camada < 0 || player.animator.IsInTransition(camada))
+            return false;
+
+        AnimatorStateInfo estado = player.animator.GetCurrentAnimatorStateInfo(camada);
+        return (estado.IsName("Roll_Forward_01") || estado.IsName("Back_Step_01")) && estado.normalizedTime >= FimCancelavelDaEsquiva;
+    }
+
+    // Encerra o ataque em recuperação antes de outra ação tomar o lugar dele.
+    public void EncerrarRecuperacaoDoAtaque()
+    {
+        if (player.playerNetworkManager.isAttacking.Value)
+        {
+            player.playerEquipmentManager.CloseDamageCollider();
+            player.playerNetworkManager.isAttacking.Value = false;
+        }
+        player.playerNetworkManager.isChargingAttack.Value = false;
+        player.playerCombatManager.canComboWithMainHandWeapon = false;
+    }
+
+    public bool AttemptToPerformDodge()
+    {
+        if (player.isPerformingAction && !PodeCancelarComEsquiva())
+            return false;
 
         if (player.playerNetworkManager.currentStamina.Value <= 0)
-            return;
+            return false;
+
+        if (player.isPerformingAction)
+        {
+            EncerrarRecuperacaoDoAtaque();
+            player.characterCombatManager.DisableCanDoRollingAttack();
+            player.characterCombatManager.DisableCanDoBackstepAttack();
+        }
+
+        // Esquivar abaixa a guarda; ela volta sozinha no fim se o botão continuar segurado.
+        player.playerNetworkManager.isBlocking.Value = false;
 
         // SE ESTAMOS MOVENDO ENQUANTO APERTAMOS PARA DAR UM DODGE, O PERSONAGEM VAI DAR UM ROLL
         if (PlayerInputManager.instance.moveAmount > 0)
@@ -326,11 +365,13 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
             rollDirection.y = 0;
             rollDirection.Normalize();
             currentActionMoveSpeed = backstepSpeed;
+            isRolling = false;   // pode vir encadeado de um rolamento
 
             player.playerAnimatorManager.PlayTargetActionAnimation("Back_Step_01", true, true);
         }
 
         player.playerNetworkManager.currentStamina.Value -= dodgeStaminaCost;
+        return true;
     }
 
     public void AttemptToPerformJump()
