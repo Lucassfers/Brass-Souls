@@ -19,6 +19,10 @@ public class WorldAIManager : MonoBehaviour
         if (instance == null)
         {
             instance = this;
+            // As listas são preenchidas em runtime. Uma referência salva no prefab (ex.: o asset Enemy.prefab)
+            // passava pelo null-check e o GetComponent nela derrubava a build ao descansar ou renascer.
+            spawnedInCharacters.Clear();
+            spawnedInBosses.Clear();
         }
         else
         {
