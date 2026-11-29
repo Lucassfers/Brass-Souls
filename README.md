@@ -1,3 +1,6 @@
+# Download do game no itch.io 
+https://ricklarroque.itch.io/brass-souls
+
 # Brass Souls
 
 **Brass Souls** é um jogo digital em desenvolvimento no estilo **soulslike**, com ambientação **steampunk** e elementos de fantasia sombria. O projeto apresenta um mundo movido por máquinas a vapor e por uma energia mística chamada **Éter**, uma matéria azul capaz de alimentar armas, máquinas e influenciar diretamente a alma dos seres vivos.
