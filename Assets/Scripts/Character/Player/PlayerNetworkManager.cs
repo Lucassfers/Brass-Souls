@@ -56,6 +56,7 @@ public class PlayerNetworkManager : CharacterNetworkManager
         WeaponItem newWeapon = Instantiate(WorldItemDatabase.Instance.GetWeaponByID(newID));
         player.playerInventoryManager.currentRightHandWeapon = newWeapon;
         player.playerEquipmentManager.LoadRightWeapon();
+        TocarTrocaDeArma(oldID, newID, AudioDoJogo.Sons ? AudioDoJogo.Sons.trocaArmaDireita : null);
 
         if (player.IsOwner)
         {
@@ -67,11 +68,19 @@ public class PlayerNetworkManager : CharacterNetworkManager
         WeaponItem newWeapon = Instantiate(WorldItemDatabase.Instance.GetWeaponByID(newID));
         player.playerInventoryManager.currentLeftHandWeapon = newWeapon;
         player.playerEquipmentManager.LoadLeftWeapon();
+        TocarTrocaDeArma(oldID, newID, AudioDoJogo.Sons ? AudioDoJogo.Sons.trocaArmaEsquerda : null);
 
         if (player.IsOwner)
         {
             PlayerUIManager.instance.playerUIHudManager.SetLeftWeaponQuickSlotIcon(newID);
         }
+    }
+
+    // Som de trocar de arma só numa troca de verdade: não no carregamento do save (primeiros 2 s da cena).
+    void TocarTrocaDeArma(int oldID, int newID, AudioClip[] sons)
+    {
+        if (oldID == newID || Time.timeSinceLevelLoad < 2f) return;
+        player.characterSoundFXManager.PlaySoundFX(AudioDoJogo.Sortear(sons), .8f, true, .05f);
     }
 
     public void OnCurrentWeaponBeingUsedIDChange(int oldID, int newID)

@@ -386,7 +386,7 @@ AudioSource:
   m_GameObject: {fileID: 498340892594391614}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -3165942800488051908, guid: 1e756b8647ad84e468aec290cca91358, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
@@ -551,7 +551,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  GlobalObjectIdHash: 2490117884
+  GlobalObjectIdHash: 1732205058
   InScenePlacedSourceGlobalObjectIdHash: 2490117884
   DeferredDespawnTick: 0
   Ownership: 1
@@ -949,12 +949,15 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 7131d701ae015a54aa3d856feccd513f, type: 3}
   - {fileID: 8300000, guid: 942019cf9ecd5854ebeb343b12b7f779, type: 3}
   - {fileID: 8300000, guid: 1a88f429c4a7b734f9c4254f0c654cea, type: 3}
+  deathSounds: []
   axWhooshes:
   - {fileID: 8300000, guid: 3d138035ce73de548aac7e0c67d6c0b5, type: 3}
   - {fileID: 8300000, guid: 941dea6c93e00d74ba7b98871a3782ef, type: 3}
   - {fileID: 8300000, guid: a98e6cc6de5742b4e8528306baf0c49e, type: 3}
   - {fileID: 8300000, guid: 09d613b7a2da80749aea2bd22cef27ce, type: 3}
-  axImpacts: []
+  axImpacts:
+  - {fileID: 8300000, guid: 1e3312d22540aa14597a1fb4739f2782, type: 3}
+  - {fileID: 8300000, guid: d0f166575306db84091dc03fce0eff69, type: 3}
   axImpactsOnGround:
   - {fileID: 8300000, guid: f0bba60dd1813bd40af826dbaa99b983, type: 3}
   - {fileID: 8300000, guid: fd706038486fee041947a774223dc22e, type: 3}
@@ -993,7 +996,7 @@ AudioSource:
   m_GameObject: {fileID: 5517236759230849570}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -3165942800488051908, guid: 1e756b8647ad84e468aec290cca91358, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
@@ -1139,7 +1142,7 @@ AudioSource:
   m_GameObject: {fileID: 8915560181689140371}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -3165942800488051908, guid: 1e756b8647ad84e468aec290cca91358, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1

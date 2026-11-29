@@ -22,9 +22,6 @@ public class TittleScreenManager : MonoBehaviour
     [Header("Load Menu")]
     [SerializeField] UI_Load_Game_Menu loadGameMenu;
 
-    [Header("Alternar Mapa")]
-    [SerializeField] TMP_Text worldSceneToggleText;
-
     [Header("Character Slots")]
     public CharacterSlot currentSelectedSlot = CharacterSlot.NO_SLOT;
 
@@ -43,24 +40,15 @@ public class TittleScreenManager : MonoBehaviour
         }
     }
 
-    private void Start()
+    // BOTÃO "CONFIGURAÇÕES" DO MENU PRINCIPAL (O MESMO PAINEL DO ESC NO JOGO)
+    public void OpenSettingsMenu()
     {
-        UpdateWorldSceneToggleText();
+        MenuDoJogo.AbrirConfiguracoes();
     }
 
-    // BOTÃO DO MENU QUE ALTERNA ENTRE O MAPA DE TESTES E O MAPA NOVO
-    public void ToggleWorldScene()
+    public void QuitGame()
     {
-        WorldSaveGameManager.instance.ToggleWorldScene();
-        UpdateWorldSceneToggleText();
-    }
-
-    private void UpdateWorldSceneToggleText()
-    {
-        if (worldSceneToggleText == null || WorldSaveGameManager.instance == null)
-            return;
-
-        worldSceneToggleText.text = WorldSaveGameManager.instance.IsUsingNewWorldScene() ? "Mapa: Novo" : "Mapa: Testes";
+        FluxoDoJogo.SairDoJogo();
     }
 
     public void StartNetworkAsHost()

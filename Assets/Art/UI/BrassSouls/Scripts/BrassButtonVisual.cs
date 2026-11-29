@@ -9,7 +9,7 @@ namespace BrassSouls.UI
 {
     [RequireComponent(typeof(Button))]
     public sealed class BrassButtonVisual : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler,
-        IPointerDownHandler, IPointerUpHandler, ISelectHandler, IDeselectHandler, ISubmitHandler
+        IPointerDownHandler, IPointerUpHandler, IPointerClickHandler, ISelectHandler, IDeselectHandler, ISubmitHandler
     {
         public TMP_Text label;
         public CanvasGroup selection;
@@ -60,12 +60,13 @@ namespace BrassSouls.UI
             if(selection) selection.alpha=emphasis*(down?.55f:1);
             if(lettering) lettering.anchoredPosition=origin+Vector2.right*(emphasis*4+(down?2:0));
         }
-        public void OnPointerEnter(PointerEventData e) { hovered=true; }
+        public void OnPointerEnter(PointerEventData e) { hovered=true; if(button.IsInteractable()) AudioDoJogo.TocarUI(AudioDoJogo.SomDeUI.Navegar); }
         public void OnPointerExit(PointerEventData e) { hovered=pressed=false; }
         public void OnPointerDown(PointerEventData e) { if(e.button==PointerEventData.InputButton.Left) pressed=true; }
         public void OnPointerUp(PointerEventData e) { pressed=false; }
-        public void OnSelect(BaseEventData e) { selected=true; }
+        public void OnPointerClick(PointerEventData e) { if(e.button==PointerEventData.InputButton.Left && button.IsInteractable()) AudioDoJogo.TocarUI(AudioDoJogo.SomDeUI.Confirmar); }
+        public void OnSelect(BaseEventData e) { selected=true; if(navigationInput) AudioDoJogo.TocarUI(AudioDoJogo.SomDeUI.Navegar); }
         public void OnDeselect(BaseEventData e) { selected=false; }
-        public void OnSubmit(BaseEventData e) { navigationInput=true; submitUntil=Time.unscaledTime+.12f; }
+        public void OnSubmit(BaseEventData e) { navigationInput=true; submitUntil=Time.unscaledTime+.12f; AudioDoJogo.TocarUI(AudioDoJogo.SomDeUI.Confirmar); }
     }
 }

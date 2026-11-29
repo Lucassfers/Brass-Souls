@@ -1,0 +1,208 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33fd11c01e8715f418703cba5d279d4d, type: 3}
+  m_Name: BibliotecaDeSons
+  m_EditorClassIdentifier: 
+  mixer: {fileID: 24100000, guid: 1e756b8647ad84e468aec290cca91358, type: 2}
+  grupoMusica: {fileID: -2273146209696275378, guid: 1e756b8647ad84e468aec290cca91358, type: 2}
+  grupoEfeitos: {fileID: -3165942800488051908, guid: 1e756b8647ad84e468aec290cca91358, type: 2}
+  grupoUI: {fileID: -3783893103257190392, guid: 1e756b8647ad84e468aec290cca91358, type: 2}
+  musicaAbertura: {fileID: 8300000, guid: 236a7490ad4cd0c4a9400dde877d5016, type: 3}
+  volumeAbertura: 0.25
+  vinhetaMorte: {fileID: 8300000, guid: 10091c536829a934e828a15342d8ed0f, type: 3}
+  volumeVinhetaMorte: 0.3
+  vinhetaBossDerrotado: {fileID: 8300000, guid: db6d136f2edd9a34b86e9894645fe7f3, type: 3}
+  volumeVinhetaBoss: 0.25
+  vinhetaCaldeira: {fileID: 8300000, guid: d1fe8d62cbb7dfa4498d88528d15fee9, type: 3}
+  volumeVinhetaCaldeira: 0.5
+  ambienteNoite:
+  - {fileID: 8300000, guid: a56961b480a684afc92f1c82668120ca, type: 3}
+  volumeAmbiente: 0.08
+  uiNavegar: {fileID: 8300000, guid: 39c3bb9b6fbba754a950c5f827fbb1ef, type: 3}
+  uiConfirmar: {fileID: 8300000, guid: 28563fd5e6d06d646b34fa45fc3175fe, type: 3}
+  uiVoltar: {fileID: 8300000, guid: 6b16191c67db1b44c9965cda8845eb62, type: 3}
+  uiAbrirMenu: {fileID: 8300000, guid: 08c17f3cd510d8644beeddb0bf6d6e48, type: 3}
+  volumeUI: 0.5
+  superficies:
+  - nome: Terra
+    chaves: []
+    caminhada:
+    - {fileID: 8300000, guid: a50c53a34e313fd4cb11ee9b99125744, type: 3}
+    - {fileID: 8300000, guid: d01b0b0f40f34af43823ec066c716e7f, type: 3}
+    - {fileID: 8300000, guid: 875d6e4230d0f7b47ba48b664bb1ab67, type: 3}
+    - {fileID: 8300000, guid: ca26202bc7e025a4f8e085eb01ce2610, type: 3}
+    - {fileID: 8300000, guid: 4b986d49bd22ec04f9ae9bc885a75ecd, type: 3}
+    - {fileID: 8300000, guid: ef5b42c631b5e9d48b890d1b1a09c9b7, type: 3}
+    - {fileID: 8300000, guid: 3d959730d1d62904384ccadf1f8322a6, type: 3}
+    - {fileID: 8300000, guid: dc8654530122a6343924d489fea9e305, type: 3}
+    - {fileID: 8300000, guid: 9a6c73e385f8f9149969830f5a13bded, type: 3}
+    - {fileID: 8300000, guid: 5fb5eb676454ae34fab44bb2c62f5028, type: 3}
+    corrida:
+    - {fileID: 8300000, guid: d5442b4ba06b02a45a834b76f577bad2, type: 3}
+    - {fileID: 8300000, guid: 08920ba8e99f69043bb268e6546f3087, type: 3}
+    - {fileID: 8300000, guid: 7e6de719c893b564894ed2ef46176987, type: 3}
+    - {fileID: 8300000, guid: 47288ea2883b0ec40a5c22fdf7abbf33, type: 3}
+    - {fileID: 8300000, guid: c4422db21f5fa104f926919bb7f80ece, type: 3}
+    - {fileID: 8300000, guid: 5dcc892401552324e888eca001a3fa30, type: 3}
+    - {fileID: 8300000, guid: 2f9b12a719be09047988d8703a061409, type: 3}
+    - {fileID: 8300000, guid: f16f6e826ef1cc5489bad74dc110fc5c, type: 3}
+    - {fileID: 8300000, guid: ee2853e34a216db4589058c89cda49d7, type: 3}
+    - {fileID: 8300000, guid: f0b2b0381aa9a4444965d09d872f06e2, type: 3}
+  - nome: Grama
+    chaves:
+    - terreno
+    - terrain
+    - grama
+    - grass
+    caminhada:
+    - {fileID: 8300000, guid: 51b8476327cc42b4898fdcaff64a0116, type: 3}
+    - {fileID: 8300000, guid: c61f489d43fc41e44b98035e4aefd0cb, type: 3}
+    - {fileID: 8300000, guid: 25b8d75a88bbcb143abea9d723156d9b, type: 3}
+    - {fileID: 8300000, guid: 0f7fb3fd441300845a7ba269632c5b5c, type: 3}
+    - {fileID: 8300000, guid: d574a23cb1299644e87c72fecdcb7c2e, type: 3}
+    - {fileID: 8300000, guid: 69863926269e0d4438691ca9969ada41, type: 3}
+    - {fileID: 8300000, guid: 8e4e31c959fecce498d5a2c4369f2936, type: 3}
+    - {fileID: 8300000, guid: 796178fc46b0bc44688a3f16e687cdb9, type: 3}
+    - {fileID: 8300000, guid: cb04e17bc78ebd647859da1d5e17803e, type: 3}
+    - {fileID: 8300000, guid: 1b359663ae6cf1245b7ec25eea4c1dcf, type: 3}
+    - {fileID: 8300000, guid: 77c124fd2e7f15f469eee71a48e696b3, type: 3}
+    - {fileID: 8300000, guid: b8e1fb37e523bfa41806fbb4ceb53d48, type: 3}
+    - {fileID: 8300000, guid: 770d788d1599d72438828091a2c7dc7f, type: 3}
+    - {fileID: 8300000, guid: 6e47a3b90cb20264bbee8f72423e7da4, type: 3}
+    - {fileID: 8300000, guid: 28a44a89181c3c546839b8db575cf21d, type: 3}
+    - {fileID: 8300000, guid: a89bc1243d16c1e47a90716d7a09bdd0, type: 3}
+    - {fileID: 8300000, guid: 85b613eee79f0ab409e801ef6b7a2d8d, type: 3}
+    - {fileID: 8300000, guid: 13b2281c5ad024e458d09722ae01daeb, type: 3}
+    - {fileID: 8300000, guid: eff930a318ff60440b82fc0029117d43, type: 3}
+    - {fileID: 8300000, guid: 094ab03a30d05e04085d26d606db3795, type: 3}
+    - {fileID: 8300000, guid: 3bbbaeefd7701ce449b90bd0caa394ab, type: 3}
+    - {fileID: 8300000, guid: 52b8a91987ff9f24ea129cb6bf18f84b, type: 3}
+    - {fileID: 8300000, guid: 6e68555e774b87b4fa201d98f6c1fc8e, type: 3}
+    - {fileID: 8300000, guid: e0876f247e8a4ca44adb63dd0708b2a5, type: 3}
+    - {fileID: 8300000, guid: 803ccdea16567fc4591029f69e1ab4b3, type: 3}
+    - {fileID: 8300000, guid: fba5a6fce5701764caec4dade9a36a07, type: 3}
+    - {fileID: 8300000, guid: e6530755bfd1e8d48aa48b178a342d40, type: 3}
+    - {fileID: 8300000, guid: 0cffc04b102328e4bbf8150297f9f3be, type: 3}
+    - {fileID: 8300000, guid: 2078af34d01cc01499cbf2e83005d264, type: 3}
+    - {fileID: 8300000, guid: b522b6cbb14943145b3d4777d928f075, type: 3}
+    - {fileID: 8300000, guid: 99e93cd32e65ce54984547b84f403a97, type: 3}
+    - {fileID: 8300000, guid: 1b01a26ca20b9a145a44903db174b05b, type: 3}
+    - {fileID: 8300000, guid: 7a752ada5e3645549b6be20669c269f6, type: 3}
+    - {fileID: 8300000, guid: dfdf1bed1430cbe46b916336eba95a25, type: 3}
+    - {fileID: 8300000, guid: c1cd00e93a27115498d28f217d36d564, type: 3}
+    - {fileID: 8300000, guid: b2f7e921bc8d6b04290f44b5d3699b0b, type: 3}
+    - {fileID: 8300000, guid: 2acca3662c94ada42b1d41536c77e0b5, type: 3}
+    - {fileID: 8300000, guid: 85a76e33a0756214cb781e69303f8cf0, type: 3}
+    - {fileID: 8300000, guid: 0ed06a3f50b2dbf40b86bf8f102437c3, type: 3}
+    - {fileID: 8300000, guid: 1efd7402fc29d7d4e8b660ae7c99877b, type: 3}
+    - {fileID: 8300000, guid: 93cec96c0683a1f41a83df4d7ebb41a7, type: 3}
+    - {fileID: 8300000, guid: 779cc18f3cfa19c48b853415454d9828, type: 3}
+    - {fileID: 8300000, guid: 639a6686d6e3e004aa05ed41977758a6, type: 3}
+    - {fileID: 8300000, guid: 66665d57f36f1844f8b63953798f6fc1, type: 3}
+    - {fileID: 8300000, guid: 99c7fa8f21c59e54e95e61653eb7ae25, type: 3}
+    - {fileID: 8300000, guid: 6ef89d80b59f3804f82d584fff72592e, type: 3}
+    - {fileID: 8300000, guid: 1a5dfdd989aef094bb263d642f46af68, type: 3}
+    - {fileID: 8300000, guid: c37239f5396b1854682ffa63649e2603, type: 3}
+    - {fileID: 8300000, guid: 0603d79cc60b50147ba49dfd40934404, type: 3}
+    - {fileID: 8300000, guid: 8ddf7433e0817b64d9d5f93cb1099fdb, type: 3}
+    corrida:
+    - {fileID: 8300000, guid: bad1c7e224acaa64d9f9f206cc602d58, type: 3}
+    - {fileID: 8300000, guid: 5710e6ce8f5ceb34789e282d223bb130, type: 3}
+    - {fileID: 8300000, guid: 61c563c3b0bb7e54a9973f31b52ff26d, type: 3}
+    - {fileID: 8300000, guid: faba0bc873b25974cb394c8890496817, type: 3}
+    - {fileID: 8300000, guid: 6d67a90a95d03164ebced28468ffff61, type: 3}
+    - {fileID: 8300000, guid: 9f0d85c31cc99364c8f6913cc769af2a, type: 3}
+    - {fileID: 8300000, guid: c0ef04d1ccb691b4180fea5502e748bc, type: 3}
+    - {fileID: 8300000, guid: 9c01628f01deb7744bb1cce6bfbd21a6, type: 3}
+    - {fileID: 8300000, guid: 8e245398d8bfe54408eb40c2e155f667, type: 3}
+    - {fileID: 8300000, guid: 1a2f4a8959d42a94c94ad4fb9804ce26, type: 3}
+    - {fileID: 8300000, guid: 05f1c2fd7eb5af04681f84cf9e6ad1c5, type: 3}
+    - {fileID: 8300000, guid: 194f28ea1dd425c45bdd17d5e23c8c69, type: 3}
+    - {fileID: 8300000, guid: 4313410275904bf44a299927b2274cd6, type: 3}
+    - {fileID: 8300000, guid: 90318d2c0f001b04faf0c12815a1727e, type: 3}
+    - {fileID: 8300000, guid: c19bc8dec3d24124698ffd877b522e29, type: 3}
+  - nome: Pedra
+    chaves:
+    - estrada
+    - caminho
+    - laje
+    - adro
+    - arena
+    - pedra
+    - road
+    - stone
+    caminhada:
+    - {fileID: 8300000, guid: 10990f0a75b263c4f9d4a48dbb814352, type: 3}
+    - {fileID: 8300000, guid: 857c22d2e8db18346b09104e2ca7992c, type: 3}
+    - {fileID: 8300000, guid: 860192f432bf4e04e9c6dea225114200, type: 3}
+    - {fileID: 8300000, guid: c9484ed4e6097894faf41da0cbfc90a8, type: 3}
+    - {fileID: 8300000, guid: de36026239b181749bde1d3f1578c2c2, type: 3}
+    - {fileID: 8300000, guid: f6baeb11c106a124b9c27a79a54bde98, type: 3}
+    - {fileID: 8300000, guid: 0e753848ec0511449afdc1e515af0555, type: 3}
+    - {fileID: 8300000, guid: ab8ec03b87ab3b545ae23f90de03a22f, type: 3}
+    - {fileID: 8300000, guid: 956d30eb58d33d54d82e9eb032961746, type: 3}
+    corrida:
+    - {fileID: 8300000, guid: e0ecb46c766f44c4ea764f02b634c5c0, type: 3}
+    - {fileID: 8300000, guid: c1036082b3ae23e428c3c3d9fbf7a156, type: 3}
+    - {fileID: 8300000, guid: 3892b2542edb9574abbf5ba276b21674, type: 3}
+    - {fileID: 8300000, guid: 005b2959f0a1ea44c8de27232cb05544, type: 3}
+    - {fileID: 8300000, guid: 9744d27c390d2134cb2b1b40d86d0cba, type: 3}
+    - {fileID: 8300000, guid: 911fef75b168bd9499a41406eff0f269, type: 3}
+    - {fileID: 8300000, guid: 66508b87b5b8f4c42b1920dec3d5bd65, type: 3}
+    - {fileID: 8300000, guid: 795de032c46deb94bb732d170e0fab57, type: 3}
+    - {fileID: 8300000, guid: fbfef6f67a386cb4e8ead303e85029c1, type: 3}
+    - {fileID: 8300000, guid: f7dcec1faeb4f8f4e8d6cac28423e0e7, type: 3}
+  - nome: Madeira
+    chaves:
+    - ponte
+    - madeira
+    - wood
+    - deck
+    caminhada:
+    - {fileID: 8300000, guid: 20f684b97ff9ecb4fa152a3645050e0f, type: 3}
+    - {fileID: 8300000, guid: 901d0318b07cbf741a6a6d39f4645928, type: 3}
+    - {fileID: 8300000, guid: 51c094ec40fb30549b6eb31509c92e07, type: 3}
+    - {fileID: 8300000, guid: da1e44b862f77314aa17a7d3dc558760, type: 3}
+    - {fileID: 8300000, guid: 0328f053ae8bb734f9e174b049106650, type: 3}
+    - {fileID: 8300000, guid: 21fe658a09eb6454eae14e28ba42fe63, type: 3}
+    - {fileID: 8300000, guid: 0864f6b5523142d43b9f385949c0af13, type: 3}
+    - {fileID: 8300000, guid: c841d91066b538046b0af1d4bea7f64a, type: 3}
+    - {fileID: 8300000, guid: 9f67042fc23e92045a4bc161b9ae9054, type: 3}
+    - {fileID: 8300000, guid: ba9f0743db5ab2b49aa5d939ac34271c, type: 3}
+    corrida:
+    - {fileID: 8300000, guid: b96f6a5fa9ce27e41b75be8d0f7cc34d, type: 3}
+    - {fileID: 8300000, guid: dd70c24cde501b749a5344a4642ce1fd, type: 3}
+    - {fileID: 8300000, guid: 88a7d086f9edcc946a2366305b040e15, type: 3}
+    - {fileID: 8300000, guid: 9bdc1e0595b5e8f4a995ac7f726c3b68, type: 3}
+    - {fileID: 8300000, guid: d2538d1659d34fe41a1827c276855c17, type: 3}
+    - {fileID: 8300000, guid: be807ede16cedaf42a1a9b6b80275957, type: 3}
+    - {fileID: 8300000, guid: 80092c16d6697b047a0d655cb1d82497, type: 3}
+    - {fileID: 8300000, guid: 35209c19162ae064b87fa1cd29e58b35, type: 3}
+    - {fileID: 8300000, guid: 024c26af0c8f880439050c1c011d9839, type: 3}
+    - {fileID: 8300000, guid: 116162ee847b56f4aa474e9ad0e9e978, type: 3}
+  impactoCarne:
+  - {fileID: 8300000, guid: 7cbd6cd765888ff418d01d98bd1ce9c2, type: 3}
+  - {fileID: 8300000, guid: 3df9bbbc130ccb344af5f3fc793a630f, type: 3}
+  bloqueioEscudo:
+  - {fileID: 8300000, guid: 72de2a353cacc46d3aad1d65f2599d2a, type: 3}
+  - {fileID: 8300000, guid: 07c38e0499aea4acd81b44991c0e4d07, type: 3}
+  - {fileID: 8300000, guid: f3645d7388d9f4efc88a56c59b3a70d4, type: 3}
+  quebraDeGuarda: {fileID: 8300000, guid: 7b444d2c823e4b744a7999d99588ad09, type: 3}
+  rolamento: []
+  trocaArmaDireita:
+  - {fileID: 8300000, guid: 0ecf18972377e4652ab7377a0993f14a, type: 3}
+  - {fileID: 8300000, guid: ebcbb664018f947728cb9b67468b0f48, type: 3}
+  trocaArmaEsquerda:
+  - {fileID: 8300000, guid: 9c147e798e1372c439e8e6119d821b5e, type: 3}
+  - {fileID: 8300000, guid: 3739ea2df45d85f4ea0b87d0f1cbb403, type: 3}
+  pegarItem: {fileID: 8300000, guid: 2fafc0a0572094916b47ba98081760ea, type: 3}
+  portaoAbrindo: {fileID: 8300000, guid: 8fc66e2575f5fe24685dac29e828367c, type: 3}

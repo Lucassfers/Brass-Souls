@@ -32,6 +32,7 @@ public class LanternaDeEterPickup : Interactable
     {
         if (!player.IsOwner) return;
         base.Interact(player);
+        AudioDoJogo.TocarEm(AudioDoJogo.Sons ? AudioDoJogo.Sons.pegarItem : null, transform.position, .9f, .02f);
 
         if (StoryUI.instance != null && falasAoPegar != null && falasAoPegar.Length > 0)
             StoryUI.instance.PlaySubtitles(falasAoPegar);

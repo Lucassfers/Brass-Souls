@@ -125,14 +125,48 @@ public class ArenaGateInteractable : Interactable
         }
 
         if (!aberto.Value)
-        {
-            PosicionarJogador(player);
-            if (TemEstado(player.animator, animacaoEmpurrar))
-                player.playerAnimatorManager.PlayTargetActionAnimation(animacaoEmpurrar, true);
-            Falar(falasEmpurrar);
-            aberto.Value = true;
-        }
+            StartCoroutine(EmpurrarDesarmado(player));
     }
+
+    // Guarda as armas, empurra o portão com as mãos livres e volta a empunhá-las.
+    // A troca de arma troca o Animator, por isso nunca acontece durante o empurrão.
+    private IEnumerator EmpurrarDesarmado(PlayerManager player)
+    {
+        var rede = player.playerNetworkManager;
+        int direita = rede.currentRightHandWeaponID.Value, esquerda = rede.currentLeftHandWeaponID.Value;
+        int desarmado = WorldItemDatabase.Instance.unarmedWeapon.itemID;
+        bool armado = direita != desarmado || esquerda != desarmado;
+
+        PosicionarJogador(player);
+        if (armado)
+        {
+            rede.currentRightHandWeaponID.Value = desarmado;
+            rede.currentLeftHandWeaponID.Value = desarmado;
+            TocarTrocaDeArma(player);
+            yield return new WaitForSeconds(DuracaoTrocaDeArma);
+            PosicionarJogador(player);
+        }
+
+        if (TemEstado(player.animator, animacaoEmpurrar))
+            player.playerAnimatorManager.PlayTargetActionAnimation(animacaoEmpurrar, true);
+        Falar(falasEmpurrar);
+        aberto.Value = true;
+        if (!armado) yield break;
+
+        yield return new WaitForSeconds(DuracaoDaAbertura);
+        rede.currentRightHandWeaponID.Value = direita;
+        rede.currentLeftHandWeaponID.Value = esquerda;
+        TocarTrocaDeArma(player);
+    }
+
+    // Mesmos parâmetros do PlayerEquipmentManager.SwitchRightWeapon (camada de cima, não prende o jogador).
+    private static void TocarTrocaDeArma(PlayerManager player)
+    {
+        player.playerAnimatorManager.PlayTargetActionAnimation(AnimacaoTrocaDeArma, false, false, true, true);
+    }
+
+    const string AnimacaoTrocaDeArma = "Upperbody Override.Swap_Right_Weapon_01";
+    const float DuracaoTrocaDeArma = 0.6f;   // straight_sword_main_equip_R_01
 
     // as animações de ação ficam na camada "Action Override", não na base: procurar em todas
     private static bool TemEstado(Animator animator, string estado)
@@ -223,7 +257,9 @@ public class ArenaGateInteractable : Interactable
 
     private void OnAbertoChanged(bool oldValue, bool newValue)
     {
-        if (newValue) StartCoroutine(AbrirFolhas());
+        if (!newValue) return;
+        StartCoroutine(AbrirFolhas());
+        AudioDoJogo.TocarEm(AudioDoJogo.Sons ? AudioDoJogo.Sons.portaoAbrindo : null, transform.position + Vector3.up * 2f, 1f, .03f);
     }
 
     private IEnumerator DesfazerCorrentes()
