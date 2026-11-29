@@ -4415,6 +4415,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5498533603964515534}
   - component: {fileID: 5446867150449330542}
+  - component: {fileID: 2177536045172495075}
   m_Layer: 7
   m_Name: Ball_R
   m_TagString: Untagged
@@ -4461,6 +4462,21 @@ CapsuleCollider:
   m_Height: 31.1
   m_Direction: 0
   m_Center: {x: 1.7, y: 3.4, z: 0}
+--- !u!114 &2177536045172495075
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5501448652150954016}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3a611fabd858144fa30b5409214ebc6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  distanceToGround: 0.05
+  liftToRearm: 0.05
+  minInterval: 0.18
 --- !u!1 &5501450087958817350
 GameObject:
   m_ObjectHideFlags: 0
@@ -12384,6 +12400,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5499187874972655604}
   - component: {fileID: 6300149994658126019}
+  - component: {fileID: 171666709654377114}
   m_Layer: 7
   m_Name: Ball_L
   m_TagString: Untagged
@@ -12430,6 +12447,21 @@ CapsuleCollider:
   m_Height: 31.1
   m_Direction: 0
   m_Center: {x: -1.7, y: -3.4, z: 0}
+--- !u!114 &171666709654377114
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5501562893835090712}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3a611fabd858144fa30b5409214ebc6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  distanceToGround: 0.05
+  liftToRearm: 0.05
+  minInterval: 0.18
 --- !u!1 &5501565178719061296
 GameObject:
   m_ObjectHideFlags: 0
@@ -72380,7 +72412,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  GlobalObjectIdHash: 3745592000
+  GlobalObjectIdHash: 4288309405
   InScenePlacedSourceGlobalObjectIdHash: 3745592000
   DeferredDespawnTick: 0
   Ownership: 1
@@ -72669,8 +72701,6 @@ MonoBehaviour:
   canPerformRollingAttack: 0
   canPerformBackstepAttack: 0
   canBlock: 1
-  hitsToStagger: 1
-  staggerResetTime: 5
   currentWeaponBeingUsed: {fileID: 0}
   canComboWithMainHandWeapon: 0
 --- !u!114 &-434536970015983482
@@ -72750,18 +72780,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 042a262167eeb2949aadbaaf85cccc08, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  currentRightHandWeapon: {fileID: 11400000, guid: 3c7021346d2bcd4419dd3ca4dc7bea2b, type: 2}
-  currentLeftHandWeapon: {fileID: 11400000, guid: 3c7021346d2bcd4419dd3ca4dc7bea2b, type: 2}
+  currentRightHandWeapon: {fileID: 11400000, guid: b380a3245107f1047a4c4e0c6fde6758, type: 2}
+  currentLeftHandWeapon: {fileID: 11400000, guid: dcf7cc19a8824a33b4e1bc0a713084ec, type: 2}
   weaponInRightHandSlots:
   - {fileID: 11400000, guid: 3c7021346d2bcd4419dd3ca4dc7bea2b, type: 2}
   - {fileID: 11400000, guid: b380a3245107f1047a4c4e0c6fde6758, type: 2}
   - {fileID: 0}
-  rightHandWeaponIndex: 0
+  rightHandWeaponIndex: 1
   weaponInLeftHandSlots:
   - {fileID: 11400000, guid: 3c7021346d2bcd4419dd3ca4dc7bea2b, type: 2}
-  - {fileID: 11400000, guid: b380a3245107f1047a4c4e0c6fde6758, type: 2}
   - {fileID: 11400000, guid: dcf7cc19a8824a33b4e1bc0a713084ec, type: 2}
-  leftHandWeaponIndex: 0
+  - {fileID: 0}
+  leftHandWeaponIndex: 1
 --- !u!114 &-3644200957325024884
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -72833,14 +72863,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   damageGrunts:
-  - {fileID: 8300000, guid: 9712f28e5c92fe446aba5991c531866b, type: 3}
-  - {fileID: 8300000, guid: e7a54e7319a45604cba6ad88a0e4b264, type: 3}
-  - {fileID: 8300000, guid: 6aecdb1822eed65418c8e1276386c96a, type: 3}
-  - {fileID: 8300000, guid: d58b2cdd1db345a408c3bb0c28183dd8, type: 3}
-  - {fileID: 8300000, guid: 701fb286dfbf9da47962a72634946190, type: 3}
-  - {fileID: 8300000, guid: 40e546c541d1e4c4cad2dc03226d6990, type: 3}
-  - {fileID: 8300000, guid: e3e87a47363e8534a9fc335d68cc1f0e, type: 3}
-  - {fileID: 8300000, guid: 6a4978ced38b8fa458399a7c65f27e10, type: 3}
+  - {fileID: 8300000, guid: 926fe67165f003f4db54962f6254aabf, type: 3}
+  - {fileID: 8300000, guid: fbd5f2e4e09cc3848a848fb4669ae3ef, type: 3}
+  - {fileID: 8300000, guid: d5c7f640009f5124eaa5e01ee06a6787, type: 3}
   attackGrunts:
   - {fileID: 8300000, guid: 0e823f208059a02488ddbf612cdfebca, type: 3}
   - {fileID: 8300000, guid: 160eba0a9d9242f46b4df6d0e29b0edc, type: 3}
@@ -72853,6 +72878,8 @@ MonoBehaviour:
   - {fileID: 8300000, guid: b094e3c0e97a9d941aff7457eb31d0e6, type: 3}
   - {fileID: 8300000, guid: aedc169a8eec23d4a8773e875d87fa4a, type: 3}
   footSteps: []
+  deathSounds:
+  - {fileID: 8300000, guid: d30c820ff550c794a86e903ad647e4ee, type: 3}
 --- !u!143 &6693204342018579262
 CharacterController:
   m_ObjectHideFlags: 0
@@ -72887,7 +72914,7 @@ AudioSource:
   m_GameObject: {fileID: 7625517551023611054}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -3165942800488051908, guid: 1e756b8647ad84e468aec290cca91358, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1

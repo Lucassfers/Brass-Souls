@@ -951,7 +951,7 @@ def _bb(o):
 def ground_z(x, y):
     for (cx, cy, hw, hd, bh) in HOUSE_FP:
         if abs(x - cx) < hw - 0.35 and abs(y - cy) < hd - 0.35:
-            return bh
+            return 0.1  # topo do assoalho da ruína; em bh o entulho flutuava
     return 0.0
 
 def rubble(x, y, r, n=None):

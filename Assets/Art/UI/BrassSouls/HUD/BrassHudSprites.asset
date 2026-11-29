@@ -61,3 +61,10 @@ MonoBehaviour:
       y: 26
       width: 151
       height: 548
+  - sprite: {fileID: 1508390017, guid: 851589bc7dcdd664a8a4c081e914b35f, type: 3}
+    visiblePixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 269
+      height: 415

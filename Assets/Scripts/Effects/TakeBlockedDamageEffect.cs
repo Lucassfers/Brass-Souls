@@ -113,6 +113,7 @@ public class TakeBlockedDamageEffect : InstantCharacterEffect
         if (character.characterNetworkManager.currentStamina.Value <= 0)
         {
             character.characterAnimatorManager.PlayTargetActionAnimation("Guard_Break_01", true);
+            AudioDoJogo.TocarEm(AudioDoJogo.Sons ? AudioDoJogo.Sons.quebraDeGuarda : null, character.transform.position + Vector3.up, 1f, .03f);
             character.characterNetworkManager.isBlocking.Value = false;
         }
     }
@@ -124,7 +125,8 @@ public class TakeBlockedDamageEffect : InstantCharacterEffect
 
     private void PlayDamageSFX(CharacterManager character)
     {
-       
+        // golpe aparado: metal no escudo, no ponto do contato
+        AudioDoJogo.TocarEm(AudioDoJogo.Sortear(AudioDoJogo.Sons ? AudioDoJogo.Sons.bloqueioEscudo : null), contactPoint, 1f);
     }
 
     private void PlayDirectionalBasedDamageAnimation(CharacterManager character)

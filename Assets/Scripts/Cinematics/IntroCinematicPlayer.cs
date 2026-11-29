@@ -30,6 +30,10 @@ public class IntroCinematicPlayer : MonoBehaviour
         if (IsPlaying)
             return;
 
+        // o vídeo não tem trilha: a música do título sai e entra a da abertura, que segue até o cartão no mundo
+        AudioDoJogo.SilenciarMusicaDoTitulo(2f);
+        if (AudioDoJogo.Sons) AudioDoJogo.TocarMusica(AudioDoJogo.Sons.musicaAbertura, 3f, false, AudioDoJogo.Sons.volumeAbertura);
+
         string videoPath = Path.Combine(Application.streamingAssetsPath, "Cinematics", "BrassSouls_Intro.mp4");
         if (!File.Exists(videoPath))
         {

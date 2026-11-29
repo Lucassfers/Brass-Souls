@@ -133,9 +133,10 @@ public class TakeDamageEffect : InstantCharacterEffect
 
     private void PlayDamageSFX(CharacterManager character)
     {
-        AudioClip physicalDamageSFX = WorldSoundFXManager.instance.ChooseRandomSFXFromArray(WorldSoundFXManager.instance.physicalDamageSFX);
-
-        character.characterSoundFXManager.PlaySoundFX(physicalDamageSFX);
+        // lâmina na carne, no ponto do contato (biblioteca); sem biblioteca, o som antigo no personagem
+        AudioClip impacto = AudioDoJogo.Sortear(AudioDoJogo.Sons ? AudioDoJogo.Sons.impactoCarne : null);
+        if (impacto) AudioDoJogo.TocarEm(impacto, contactPoint, .9f);
+        else character.characterSoundFXManager.PlaySoundFX(WorldSoundFXManager.instance.ChooseRandomSFXFromArray(WorldSoundFXManager.instance.physicalDamageSFX));
         character.characterSoundFXManager.PlayDamageGruntSoundFX();
     }
 

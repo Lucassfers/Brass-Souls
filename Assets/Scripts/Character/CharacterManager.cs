@@ -121,6 +121,8 @@ public class CharacterManager : NetworkBehaviour
         if (isDead.Value)
             yield break;
 
+        characterSoundFXManager.PlayDeathSoundFX();
+
         if (IsOwner)
         {
             // Marcar primeiro: mudar a vida pode chamar CheckHP novamente no mesmo instante.

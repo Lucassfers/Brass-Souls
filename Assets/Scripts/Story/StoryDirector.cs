@@ -40,6 +40,8 @@ public class StoryDirector : MonoBehaviour
         while (!StoryUI.instance) yield return null;
         StoryUI ui = StoryUI.instance;
         yield return ui.PlayCard(openingLines, null, true);
+        // a música da abertura (vinda da cinemática) se despede; fica só o ambiente da vila
+        AudioDoJogo.PararMusica(8f);
         if (ui && !endingStarted) ui.PlaySubtitles(afterOpening);
     }
 

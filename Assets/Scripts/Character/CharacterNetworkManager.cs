@@ -133,7 +133,7 @@ public class CharacterNetworkManager : NetworkBehaviour
         private void PerformActionAnimationFromServer(string animationID, bool applyRootMotion)
         {
             character.characterAnimatorManager.applyRootMotion = applyRootMotion;
-            character.animator.CrossFade(animationID, 0.2f);
+            character.animator.CrossFade(animationID, 0.2f, -1, 0f); // início explícito: repetir a mesma ação reinicia o estado
         }
 
         // ATTACK ---------------------------
@@ -165,7 +165,7 @@ public class CharacterNetworkManager : NetworkBehaviour
         private void PerformAttackActionAnimationFromServer(string animationID, bool applyRootMotion)
         {
             character.characterAnimatorManager.applyRootMotion = applyRootMotion;
-            character.animator.CrossFade(animationID, 0.2f);
+            character.animator.CrossFade(animationID, 0.2f, -1, 0f); // início explícito: repetir a mesma ação reinicia o estado
         }
 
     [ServerRpc(RequireOwnership = false)]

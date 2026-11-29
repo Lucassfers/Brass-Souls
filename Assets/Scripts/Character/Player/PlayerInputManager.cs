@@ -30,15 +30,20 @@ public class PlayerInputManager : MonoBehaviour
     [SerializeField] bool sprintInput = false;
     [SerializeField] bool jumpInput = false;
     [SerializeField] bool M1_Input = false;
-    [SerializeField] bool M2_Input = false;
     [SerializeField] bool switch_Right_Weapon_Input = false;
     [SerializeField] bool switch_Left_Weapon_Input = false;
     [SerializeField] bool interaction_Input = false;
 
-    // NOVO - BUFFER DE ESQUIVA (2026-11-16): antes nao existia; apertar esquiva no meio de uma acao perdia o comando.
-    [Header("DODGE BUFFER")]
-    [SerializeField] float dodgeBufferTime = 0.3f; // tempo que o aperto fica guardado se o player estiver ocupado
+    // Responsividade no estilo Elden Ring: o último comando de ação (esquiva, ataque leve ou pesado) fica guardado
+    // e sai no primeiro momento possível (fim do golpe, janela de combo, fim do rolamento). Um comando novo
+    // substitui o anterior. 0,9 s cobre um aperto logo no começo do golpe (a recuperação abre em ~0,9 s).
+    const float JanelaDoBuffer = 0.9f;
     private float dodgeBufferTimer = 0f;
+
+    // Defesa por botão segurado: entra sozinha quando a ação acaba. Um clique rápido mantém a guarda por um instante.
+    const float DuracaoDoToqueDeDefesa = 0.25f;
+    private bool defesaSegurada = false;
+    private float defesaToqueAte = 0f;
 
     [Header("LOCK ON INPUT")]
     [SerializeField] bool lockOn_Input = false;
@@ -62,7 +67,6 @@ public class PlayerInputManager : MonoBehaviour
 
     [Header("QUED INPUTS")]
     private bool input_Que_Is_Active = false;
-    [SerializeField] float default_Que_Input_Timer = 0.35f;
     [SerializeField] float que_Input_Timer = 0;
     [SerializeField] bool que_M1_Input = false;
     [SerializeField] bool que_M1Heavy_Input = false;
@@ -132,26 +136,29 @@ public class PlayerInputManager : MonoBehaviour
             playerControls.PlayerCamera.Camera.performed += OnCameraInput;
             playerControls.PlayerCamera.Camera.canceled += OnCameraInput;
 
-            playerControls.PlayerActions.Dodge.performed += i => dodgeInput = true;
+            playerControls.PlayerActions.Dodge.performed += i =>
+            {
+                dodgeInput = true;
+                LimparFilaDeAtaques();   // o último comando vale
+            };
             playerControls.PlayerActions.Jump.performed += i => jumpInput = true;
             playerControls.PlayerActions.SwitchRightWeapon.performed += i => switch_Right_Weapon_Input = true;
             playerControls.PlayerActions.SwitchLeftWeapon.performed += i => switch_Left_Weapon_Input = true;
             playerControls.PlayerActions.Interact.performed += i => interaction_Input = true;
 
             // ATACK INPUTS
-            playerControls.PlayerActions.M1.performed += i => M1_Input = true;
-            playerControls.PlayerActions.M1Heavy.performed += i => M1Heavy_Input = true;
+            // Atacar descarta uma esquiva guardada: o último comando vale.
+            playerControls.PlayerActions.M1.performed += i => { M1_Input = true; dodgeBufferTimer = 0f; };
+            playerControls.PlayerActions.M1Heavy.performed += i => { M1Heavy_Input = true; dodgeBufferTimer = 0f; };
             playerControls.PlayerActions.HoldM1Heavy.performed += i => Hold_M1Heavy_Input = true;
             playerControls.PlayerActions.HoldM1Heavy.canceled += i => Hold_M1Heavy_Input = false;
-            playerControls.PlayerActions.M2.performed += i => M2_Input = true;
-            playerControls.PlayerActions.M2.canceled += i =>
+            playerControls.PlayerActions.M2.performed += i =>
             {
-                // CLIQUE RÁPIDO: SOLTOU ANTES DO UPDATE PROCESSAR O APERTO, ENTÃO DESCARTA PARA O BLOQUEIO NÃO FICAR PRESO
-                M2_Input = false;
-
-                if (player != null && player.IsOwner)
-                    player.playerNetworkManager.isBlocking.Value = false;
+                defesaSegurada = true;
+                defesaToqueAte = Time.time + DuracaoDoToqueDeDefesa;
             };
+            // Soltar não abaixa a guarda aqui: o HandleM2Input faz isso, respeitando o tempo mínimo do clique.
+            playerControls.PlayerActions.M2.canceled += i => defesaSegurada = false;
 
             // LOCK ON INPUT
             playerControls.PlayerActions.LockOn.performed += i => lockOn_Input = true;
@@ -252,6 +259,9 @@ public class PlayerInputManager : MonoBehaviour
         dodgeInput = sprintInput = jumpInput = M1_Input = false;
         // NOVO - BUFFER DE ESQUIVA (2026-11-16)
         dodgeBufferTimer = 0f;
+        defesaSegurada = false;
+        defesaToqueAte = 0f;
+        LimparFilaDeAtaques();
         M1Heavy_Input = Hold_M1Heavy_Input = false;
         switch_Right_Weapon_Input = switch_Left_Weapon_Input = false;
         lockOn_Input = lockOn_Left_Input = lockOn_Right_Input = false;
@@ -497,7 +507,7 @@ public class PlayerInputManager : MonoBehaviour
         if (dodgeInput)
         {
             dodgeInput = false;
-            dodgeBufferTimer = dodgeBufferTime;
+            dodgeBufferTimer = JanelaDoBuffer;
         }
 
         if (dodgeBufferTimer <= 0)
@@ -505,11 +515,9 @@ public class PlayerInputManager : MonoBehaviour
 
         dodgeBufferTimer -= Time.deltaTime;
 
-        if (!player.isPerformingAction)
-        {
+        // Sai na hora se estiver livre, ou cortando a recuperação do ataque / o fim do rolamento.
+        if (player.playerLocomotionManager.AttemptToPerformDodge())
             dodgeBufferTimer = 0;
-            player.playerLocomotionManager.AttemptToPerformDodge();
-        }
     }
 
     private void HandleSprinting()
@@ -552,25 +560,49 @@ public class PlayerInputManager : MonoBehaviour
 
      private void HandleM2Input()
     {
-        if (M2_Input)
+        // METODO ANTIGO: o Mouse 2 executava o BrassSoulsAction (Parry) da arma da mão esquerda.
+        // WeaponItem weaponPerformingBrassSouls = player.playerCombatManager.SelectWeaponForBrassSouls();
+        // if (weaponPerformingBrassSouls == null || weaponPerformingBrassSouls.BrassSoulsAction == null)
+        //     return;
+        //
+        // weaponPerformingBrassSouls.BrassSoulsAction.AttemptToPerformAction(player);
+
+        // DEFESA POR BOTÃO SEGURADO (estilo Elden Ring): avaliada todo frame, não só no clique.
+        var rede = player.playerNetworkManager;
+        bool querDefender = defesaSegurada || Time.time < defesaToqueAte;
+
+        if (!querDefender)
         {
-            M2_Input = false;
+            if (rede.isBlocking.Value)
+                rede.isBlocking.Value = false;
+            return;
+        }
 
-            // METODO ANTIGO: o Mouse 2 executava o BrassSoulsAction (Parry) da arma da mão esquerda.
-            // WeaponItem weaponPerformingBrassSouls = player.playerCombatManager.SelectWeaponForBrassSouls();
-            // if (weaponPerformingBrassSouls == null || weaponPerformingBrassSouls.BrassSoulsAction == null)
-            //     return;
-            //
-            // weaponPerformingBrassSouls.BrassSoulsAction.AttemptToPerformAction(player);
+        if (rede.isBlocking.Value)
+        {
+            // Atacar ou rolar abaixa a guarda; ela volta sozinha quando a ação acabar.
+            if (player.playerAnimatorManager.EstaAtacando || (player.isPerformingAction && player.playerLocomotionManager.isRolling))
+                rede.isBlocking.Value = false;
+            return;
+        }
 
-            // MOUSE 2 (LB) EXECUTA A ACTION DA MÃO ESQUERDA (EX: OFF HAND MELEE ACTION = BLOQUEIO)
-            WeaponItem weapon = player.playerInventoryManager.currentLeftHandWeapon;
-            if (weapon == null || weapon.oh_M2_Action == null)
+        if (player.isPerformingAction)
+        {
+            // A guarda só corta a recuperação do ataque; no resto (rolamento, dano, interação) espera a ação acabar.
+            if (!player.playerCombatManager.canComboWithMainHandWeapon)
                 return;
 
-            player.playerNetworkManager.SetCharacterActionHand(false);
-            player.playerCombatManager.PerformWeaponBasedAction(weapon.oh_M2_Action, weapon);
+            player.playerLocomotionManager.EncerrarRecuperacaoDoAtaque();
+            player.playerAnimatorManager.PlayTargetActionAnimation("Action Override.Empty", false);
         }
+
+        // MOUSE 2 (LB) EXECUTA A ACTION DA MÃO ESQUERDA (EX: OFF HAND MELEE ACTION = BLOQUEIO)
+        WeaponItem weapon = player.playerInventoryManager.currentLeftHandWeapon;
+        if (weapon == null || weapon.oh_M2_Action == null)
+            return;
+
+        player.playerNetworkManager.SetCharacterActionHand(false);
+        player.playerCombatManager.PerformWeaponBasedAction(weapon.oh_M2_Action, weapon);
     }
 
     private void HandleHeavyAttackInput()
@@ -643,9 +675,17 @@ public class PlayerInputManager : MonoBehaviour
         if (player.isPerformingAction || player.playerNetworkManager.isJumping.Value)
         {
             quedInput = true;
-            que_Input_Timer = default_Que_Input_Timer;
+            que_Input_Timer = JanelaDoBuffer;
             input_Que_Is_Active = true;
         }
+    }
+
+    private void LimparFilaDeAtaques()
+    {
+        que_M1_Input = false;
+        que_M1Heavy_Input = false;
+        input_Que_Is_Active = false;
+        que_Input_Timer = 0;
     }
 
     private void ProcessQuedInput()
@@ -667,7 +707,22 @@ public class PlayerInputManager : MonoBehaviour
             if (que_Input_Timer > 0)
             {
                 que_Input_Timer -= Time.deltaTime;
+
+                // Só tenta quando o ataque pode sair de fato (evita mandar a ação para a rede a cada frame).
+                var combate = player.playerCombatManager;
+                bool podeAtacar = (!player.isPerformingAction || combate.canComboWithMainHandWeapon
+                    || combate.canPerformRollingAttack || combate.canPerformBackstepAttack)
+                    && player.playerNetworkManager.currentStamina.Value > 0;
+                if (!podeAtacar)
+                    return;
+
+                // Tenta o ataque guardado neste frame; se ele começou, a fila foi consumida (senão viraria um golpe extra).
+                int antes = player.playerAnimatorManager.AtaquesIniciados;
                 ProcessQuedInput();
+                HandleM1Input();
+                HandleHeavyAttackInput();
+                if (player.playerAnimatorManager.AtaquesIniciados != antes)
+                    LimparFilaDeAtaques();
             }
             else
             {

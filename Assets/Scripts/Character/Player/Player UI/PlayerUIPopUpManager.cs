@@ -49,6 +49,7 @@ public class PlayerUIPopUpManager : MonoBehaviour
 
     public void SendYouDiedPopUp()
     {
+        if (AudioDoJogo.Sons) AudioDoJogo.TocarVinheta(AudioDoJogo.Sons.vinhetaMorte, AudioDoJogo.Sons.volumeVinhetaMorte);
         // The dedicated view owns the full sequence; serialized legacy fields remain for older prefabs.
         if (deathPresentation)
         {
@@ -67,6 +68,7 @@ public class PlayerUIPopUpManager : MonoBehaviour
 
     public void SendBossDefeatedPopUp(string bossDefeatedMessage)
     {
+        if (AudioDoJogo.Sons) AudioDoJogo.TocarVinheta(AudioDoJogo.Sons.vinhetaBossDerrotado, AudioDoJogo.Sons.volumeVinhetaBoss);
         bossDefeatedPopUpText.text = bossDefeatedMessage;
         bossDefeatedPopUpBackgroundText.text = bossDefeatedMessage;
 
@@ -88,6 +90,7 @@ public class PlayerUIPopUpManager : MonoBehaviour
 
     public void SendCaldeiraRestoredPopUp(string caldeiraRestoredMessage)
     {
+        if (AudioDoJogo.Sons) AudioDoJogo.TocarVinheta(AudioDoJogo.Sons.vinhetaCaldeira, AudioDoJogo.Sons.volumeVinhetaCaldeira);
         CaldeiraRestoredPopUpText.text = caldeiraRestoredMessage;
         CaldeiraRestoredPopUpBackgroundText.text = caldeiraRestoredMessage;
 

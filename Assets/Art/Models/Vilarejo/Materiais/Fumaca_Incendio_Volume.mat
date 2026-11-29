@@ -53,7 +53,7 @@ Material:
     - _HeightErode: 0.8
     - _HeightErodeStart: 0.15
     - _MinSteps: 10
-    - _MouthRadius: 0.6
+    - _MouthRadius: 0.2
     - _NearFadeEnd: 4
     - _NearFadeStart: 1.5
     - _NoiseAmount: 1.15
@@ -62,9 +62,12 @@ Material:
     - _RadiusTop: 0.46
     - _RingMergeEnd: 0.6
     - _RingMergeStart: 0.1
-    - _RingRadius: 0.9
+    - _RingRadius: 0.3
     - _RiseSpeed: 1.2
     - _ShadowDistance: 0.08
+    - _ShadowFallbackLit: 0.75
+    - _ShadowLodEnd: 4
+    - _ShadowLodStart: 2.5
     - _ShadowStrength: 3
     - _Softness: 0.06
     - _SpreadPower: 0.7
