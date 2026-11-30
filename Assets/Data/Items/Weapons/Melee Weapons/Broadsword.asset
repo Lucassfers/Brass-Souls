@@ -33,7 +33,7 @@ MonoBehaviour:
   heavy_Attack_02_Modifier: 1.6
   charge_Attack_01_Modifier: 2
   charge_Attack_02_Modifier: 2.2
-  baseStaminaCost: 20
+  baseStaminaCost: 14
   lightAttackStaminaCostMultiplier: 1
   oh_M1_Action: {fileID: 0}
   oh_M1Heavy_Action: {fileID: 0}

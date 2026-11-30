@@ -25,8 +25,8 @@ MonoBehaviour:
   vinhetaCaldeira: {fileID: 8300000, guid: d1fe8d62cbb7dfa4498d88528d15fee9, type: 3}
   volumeVinhetaCaldeira: 0.5
   ambienteNoite:
-  - {fileID: 8300000, guid: a56961b480a684afc92f1c82668120ca, type: 3}
-  volumeAmbiente: 0.08
+  - {fileID: 8300000, guid: 7d41d04658d0871fbeac0eb5eda7634e, type: 3}
+  volumeAmbiente: 0.05
   uiNavegar: {fileID: 8300000, guid: 39c3bb9b6fbba754a950c5f827fbb1ef, type: 3}
   uiConfirmar: {fileID: 8300000, guid: 28563fd5e6d06d646b34fa45fc3175fe, type: 3}
   uiVoltar: {fileID: 8300000, guid: 6b16191c67db1b44c9965cda8845eb62, type: 3}
@@ -205,4 +205,4 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 9c147e798e1372c439e8e6119d821b5e, type: 3}
   - {fileID: 8300000, guid: 3739ea2df45d85f4ea0b87d0f1cbb403, type: 3}
   pegarItem: {fileID: 8300000, guid: 2fafc0a0572094916b47ba98081760ea, type: 3}
-  portaoAbrindo: {fileID: 8300000, guid: 8fc66e2575f5fe24685dac29e828367c, type: 3}
+  portaoAbrindo: {fileID: 8300000, guid: 70b9d75266a94b2e8291f447e935cb4b, type: 3}

@@ -39,7 +39,7 @@ MonoBehaviour:
   fireBaseDamageAbsorption: 0
   lightningBaseDamageAbsorption: 0
   eterBaseDamageAbsorption: 0
-  baseStaminaCost: 20
+  baseStaminaCost: 14
   lightAttackStaminaCostMultiplier: 1
   oh_M1_Action: {fileID: 11400000, guid: df50ad9b96675ba4987084fde133a087, type: 2}
   oh_M1Heavy_Action: {fileID: 11400000, guid: f0ccf71fed5da0442be944c223597410, type: 2}

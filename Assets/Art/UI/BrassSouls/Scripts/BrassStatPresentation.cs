@@ -3,7 +3,6 @@ using UnityEngine.UI;
 
 namespace BrassSouls.UI
 {
-    /// <summary>Observes the existing Slider. Never writes gameplay values or the Slider value.</summary>
     [RequireComponent(typeof(Slider))]
     public sealed class BrassStatPresentation : MonoBehaviour
     {
@@ -12,20 +11,24 @@ namespace BrassSouls.UI
         [Header("Damage trail (unscaled seconds)")]
         [Min(0)] public float damageHold = .32f;
         [Min(.01f)] public float damageCatchUp = .7f;
+        [Header("Stamina trail (unscaled seconds)")]
+        [Min(0)] public float staminaHold = .8f;
+        [Min(.01f)] public float staminaCatchUp = .6f;
         [Header("Resource smoothing (response per second)")]
         [Min(.01f)] public float consumptionResponse = 24;
         [Min(.01f)] public float recoveryResponse = 18;
         Slider source;
-        float target, displayed, holdUntil, previousMax;
+        float target, displayed, holdUntil, previousMax, staminaTrail;
 
         void Awake() { source = GetComponent<Slider>(); }
         void OnEnable()
         {
             if (!source) source=GetComponent<Slider>();
             source.onValueChanged.AddListener(ValueChanged);
-            target=displayed=source.normalizedValue;
+            target=displayed=staminaTrail=source.normalizedValue;
             previousMax=source.maxValue;
             holdUntil=0;
+            if(!health && !damageTrail) CreateStaminaTrail();
             DrawTrail();
         }
         void OnDisable() { if(source) source.onValueChanged.RemoveListener(ValueChanged); }
@@ -34,32 +37,39 @@ namespace BrassSouls.UI
             float next=source.normalizedValue;
             if (!Mathf.Approximately(previousMax,source.maxValue))
             {
-                // A new maximum initializes the view, without presenting progression as damage.
-                displayed=next;
+                // Evita mostrar a troca de maximo como gasto.
+                displayed=staminaTrail=next;
                 holdUntil=0;
             }
             else if (health)
             {
                 if (next < target) holdUntil=Time.unscaledTime+damageHold;
-                else displayed=next; // Healing is immediate, without a false damage trail.
+                else displayed=next; // Evita um falso rastro de dano ao curar.
             }
-            // Previously consumption snapped immediately. Both stamina directions now animate visually.
+            else if (next < target)
+            {
+                holdUntil=Time.unscaledTime+staminaHold;
+                displayed=next;
+                staminaTrail=Mathf.Max(staminaTrail,displayed);
+            }
             previousMax=source.maxValue;
             target=next;
             DrawTrail();
         }
         void LateUpdate() { UpdateResourceFill(Time.unscaledDeltaTime); }
 
-        // Explicit time inputs let Editor previews verify the same presentation without running gameplay.
         void UpdateResourceFill(float deltaTime)
         {
             if(health || !source || !source.fillRect || source.direction!=Slider.Direction.LeftToRight) return;
-            // Interpolate presentation only. The network/Slider value is always authoritative.
-            float response=target<displayed ? consumptionResponse : recoveryResponse;
-            displayed=Mathf.Lerp(displayed,target,1-Mathf.Exp(-response*deltaTime));
+            // Suaviza apenas a apresentacao; o Slider continua autoritativo.
+            displayed=Mathf.Lerp(displayed,target,1-Mathf.Exp(-recoveryResponse*deltaTime));
             if(Mathf.Abs(displayed-target)<.0005f) displayed=target;
             Vector2 end=source.fillRect.anchorMax;
             if(!Mathf.Approximately(end.x,displayed)) source.fillRect.anchorMax=new Vector2(displayed,end.y);
+            if(Time.unscaledTime>=holdUntil)
+                staminaTrail=Mathf.MoveTowards(staminaTrail,displayed,deltaTime*staminaCatchUp);
+            staminaTrail=Mathf.Max(staminaTrail,displayed);
+            DrawTrail();
         }
         void Update() { UpdateDamageTrail(Time.unscaledTime,Time.unscaledDeltaTime); }
 
@@ -70,11 +80,36 @@ namespace BrassSouls.UI
                 displayed=Mathf.MoveTowards(displayed,target,deltaTime*damageCatchUp);
                 DrawTrail();
             }
-            // The shared medallion is static artwork; no low-health pulse or full-stamina glow.
+        }
+        void CreateStaminaTrail()
+        {
+            if(!source.fillRect) return;
+            Image fill=source.fillRect.GetComponent<Image>();
+            if(!fill) return;
+            var trail=new GameObject("Stamina Trail",typeof(RectTransform),typeof(Image));
+            damageTrail=trail.GetComponent<RectTransform>();
+            damageTrail.SetParent(source.fillRect.parent,false);
+            damageTrail.SetSiblingIndex(source.fillRect.GetSiblingIndex());
+            damageTrail.pivot=source.fillRect.pivot;
+            damageTrail.anchorMin=new Vector2(0,source.fillRect.anchorMin.y);
+            damageTrail.anchorMax=source.fillRect.anchorMax;
+            damageTrail.offsetMin=source.fillRect.offsetMin;
+            damageTrail.offsetMax=source.fillRect.offsetMax;
+            Image image=trail.GetComponent<Image>();
+            image.sprite=fill.sprite;
+            image.type=fill.type;
+            image.material=fill.material;
+            image.pixelsPerUnitMultiplier=fill.pixelsPerUnitMultiplier;
+            Color color=Color.Lerp(fill.color,new Color(.12f,.1f,.07f),.55f);
+            color.a=1;
+            image.color=color;
+            image.raycastTarget=false;
         }
         void DrawTrail()
         {
-            if(damageTrail) damageTrail.anchorMax=new Vector2(Mathf.Clamp01(displayed),1);
+            if(!damageTrail) return;
+            if(health) damageTrail.anchorMax=new Vector2(Mathf.Clamp01(displayed),1);
+            else damageTrail.anchorMax=new Vector2(Mathf.Clamp01(staminaTrail),damageTrail.anchorMax.y);
         }
     }
 }
