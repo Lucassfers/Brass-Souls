@@ -72715,8 +72715,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c51c521b9b1eccc48bf58b7dcbe3636f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  staminaRegenerationAmount: 2
-  staminaRegenerationDelay: 2
+  staminaRegenerationAmount: 4
+  staminaRegenerationDelay: 1
   blockingPhysicalAbsorption: 0
   blockingMagicAbsorption: 0
   blockingFireAbsorption: 0
@@ -72765,7 +72765,7 @@ MonoBehaviour:
   jumpHeight: 4
   jumpForwardSpeed: 5
   freeFallSpeed: 2
-  dodgeStaminaCost: 25
+  dodgeStaminaCost: 16
   rollSpeed: 3.5
   backstepSpeed: 4
 --- !u!114 &-3691325463374241060
