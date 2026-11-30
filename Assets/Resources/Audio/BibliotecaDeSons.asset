@@ -205,4 +205,4 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 9c147e798e1372c439e8e6119d821b5e, type: 3}
   - {fileID: 8300000, guid: 3739ea2df45d85f4ea0b87d0f1cbb403, type: 3}
   pegarItem: {fileID: 8300000, guid: 2fafc0a0572094916b47ba98081760ea, type: 3}
-  portaoAbrindo: {fileID: 8300000, guid: 8fc66e2575f5fe24685dac29e828367c, type: 3}
+  portaoAbrindo: {fileID: 8300000, guid: 70b9d75266a94b2e8291f447e935cb4b, type: 3}
