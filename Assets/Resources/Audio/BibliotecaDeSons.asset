@@ -25,8 +25,8 @@ MonoBehaviour:
   vinhetaCaldeira: {fileID: 8300000, guid: d1fe8d62cbb7dfa4498d88528d15fee9, type: 3}
   volumeVinhetaCaldeira: 0.5
   ambienteNoite:
-  - {fileID: 8300000, guid: a56961b480a684afc92f1c82668120ca, type: 3}
-  volumeAmbiente: 0.08
+  - {fileID: 8300000, guid: 7d41d04658d0871fbeac0eb5eda7634e, type: 3}
+  volumeAmbiente: 0.05
   uiNavegar: {fileID: 8300000, guid: 39c3bb9b6fbba754a950c5f827fbb1ef, type: 3}
   uiConfirmar: {fileID: 8300000, guid: 28563fd5e6d06d646b34fa45fc3175fe, type: 3}
   uiVoltar: {fileID: 8300000, guid: 6b16191c67db1b44c9965cda8845eb62, type: 3}
