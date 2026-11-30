@@ -55277,6 +55277,7 @@ GameObject:
   - component: {fileID: 2880380626594561037}
   - component: {fileID: 4102705486717597231}
   - component: {fileID: 6852768401341908727}
+  - component: {fileID: 1301133224299976788}
   m_Layer: 7
   m_Name: Ball_L
   m_TagString: Untagged
@@ -55337,6 +55338,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 0.25
   height: 0
+--- !u!114 &1301133224299976788
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7260867340729616999}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3a611fabd858144fa30b5409214ebc6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  distanceToGround: 0.05
+  liftToRearm: 0.05
+  minInterval: 0.18
 --- !u!1 &7280801611798449599
 GameObject:
   m_ObjectHideFlags: 0
@@ -55582,6 +55598,7 @@ GameObject:
   - component: {fileID: 7916545814338351955}
   - component: {fileID: 6707188734922065690}
   - component: {fileID: 5049346356660958968}
+  - component: {fileID: 4394840019563357025}
   m_Layer: 7
   m_Name: Ball_R
   m_TagString: Untagged
@@ -55642,6 +55659,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 0.25
   height: 0
+--- !u!114 &4394840019563357025
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7307650320672997137}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3a611fabd858144fa30b5409214ebc6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  distanceToGround: 0.05
+  liftToRearm: 0.05
+  minInterval: 0.18
 --- !u!1 &7308977320937233525
 GameObject:
   m_ObjectHideFlags: 0
@@ -72553,7 +72585,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  GlobalObjectIdHash: 2400434369
+  GlobalObjectIdHash: 1929501248
   InScenePlacedSourceGlobalObjectIdHash: 3745592000
   DeferredDespawnTick: 0
   Ownership: 1
@@ -72866,26 +72898,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   damageGrunts:
-  - {fileID: 8300000, guid: 9712f28e5c92fe446aba5991c531866b, type: 3}
-  - {fileID: 8300000, guid: e7a54e7319a45604cba6ad88a0e4b264, type: 3}
-  - {fileID: 8300000, guid: 6aecdb1822eed65418c8e1276386c96a, type: 3}
-  - {fileID: 8300000, guid: d58b2cdd1db345a408c3bb0c28183dd8, type: 3}
-  - {fileID: 8300000, guid: 701fb286dfbf9da47962a72634946190, type: 3}
-  - {fileID: 8300000, guid: 40e546c541d1e4c4cad2dc03226d6990, type: 3}
-  - {fileID: 8300000, guid: e3e87a47363e8534a9fc335d68cc1f0e, type: 3}
-  - {fileID: 8300000, guid: 6a4978ced38b8fa458399a7c65f27e10, type: 3}
+  - {fileID: 8300000, guid: cbd052f35833b2a45938365893929c7d, type: 3}
+  - {fileID: 8300000, guid: 87ac3713ca8456f4bad04e759848af07, type: 3}
+  - {fileID: 8300000, guid: 2b36676a26aed5442a8c9642148a94af, type: 3}
+  - {fileID: 8300000, guid: e47278220533707418384fdf75ebf973, type: 3}
   attackGrunts:
-  - {fileID: 8300000, guid: 0e823f208059a02488ddbf612cdfebca, type: 3}
-  - {fileID: 8300000, guid: 160eba0a9d9242f46b4df6d0e29b0edc, type: 3}
-  - {fileID: 8300000, guid: 4caae054f6271ee4ea2e9486a33c40eb, type: 3}
-  - {fileID: 8300000, guid: 22116d4b5a7e3154b9f6cdc55c5b515d, type: 3}
-  - {fileID: 8300000, guid: 2a946e04bcd188a44a89e39624e3a558, type: 3}
-  - {fileID: 8300000, guid: a4a638d2996bda24cbc305f9369eec64, type: 3}
-  - {fileID: 8300000, guid: 81341f3eaae524448b76e3e06f67e635, type: 3}
-  - {fileID: 8300000, guid: 57da749f473bb124c87378dab31d5d83, type: 3}
-  - {fileID: 8300000, guid: b094e3c0e97a9d941aff7457eb31d0e6, type: 3}
-  - {fileID: 8300000, guid: aedc169a8eec23d4a8773e875d87fa4a, type: 3}
+  - {fileID: 8300000, guid: 8e2b0920e33e8e64f86ae879fda4060c, type: 3}
+  - {fileID: 8300000, guid: 1a47e20a29345b647b9cde0e2f106596, type: 3}
   footSteps: []
+  deathSounds:
+  - {fileID: 8300000, guid: 90e8e3a7a9768264bb4c3237f669dfcc, type: 3}
 --- !u!114 &4514732685349274428
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -72973,7 +72995,7 @@ AudioSource:
   m_GameObject: {fileID: 3339894773283677591}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -3165942800488051908, guid: 1e756b8647ad84e468aec290cca91358, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1

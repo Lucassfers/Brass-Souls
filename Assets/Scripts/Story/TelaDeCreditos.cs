@@ -285,19 +285,7 @@ public class TelaDeCreditos : MonoBehaviour
     IEnumerator VoltarAoMenu(float volumeOriginal)
     {
         // O boss já salvou ao morrer; salvar de novo guarda o que mudou depois (caldeira, posição).
-        if (WorldSaveGameManager.instance && WorldSaveGameManager.instance.player)
-            WorldSaveGameManager.instance.SaveGame();
-
-        // Encerra a sessão (host ou cliente) para a tela inicial poder abrir o host de novo na mesma porta.
-        NetworkManager rede = NetworkManager.Singleton;
-        if (rede && rede.IsListening)
-        {
-            rede.Shutdown();
-            while (rede.ShutdownInProgress) yield return null;
-        }
-
-        AsyncOperation carregar = SceneManager.LoadSceneAsync(0);
-        while (!carregar.isDone) yield return null;
+        yield return FluxoDoJogo.VoltarAoMenu();
         yield return null;
 
         AudioListener.volume = volumeOriginal;

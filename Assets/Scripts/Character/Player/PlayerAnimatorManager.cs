@@ -12,6 +12,8 @@ public class PlayerAnimatorManager : CharacterAnimatorManager
     [SerializeField] float attackStepStopGap = 0.5f; // ESPAÇO ENTRE AS CÁPSULAS
 
     private bool isPerformingAttackAction = false;
+    // A última ação tocada é um ataque e ainda não terminou.
+    public bool EstaAtacando => isPerformingAttackAction && player.isPerformingAction;
     private static readonly Collider[] nearbyCharacterColliders = new Collider[64];
 
     protected override void Awake()
@@ -89,8 +91,11 @@ public class PlayerAnimatorManager : CharacterAnimatorManager
         base.PlayTargetActionAnimation(targetAnimation, isPerformingAction, applyRootMotion, canRotate, canMove);
     }
 
+    public int AtaquesIniciados { get; private set; }
+
     public override void PlayTargetAttackActionAnimation(WeaponItem weapon, AttackType attackType, string targetAnimation, bool isPerformingAction, bool applyRootMotion = true, bool canRotate = false, bool canMove = false)
     {
+        AtaquesIniciados++;
         isPerformingAttackAction = true;
         base.PlayTargetAttackActionAnimation(weapon, attackType, targetAnimation, isPerformingAction, applyRootMotion, canRotate, canMove);
     }

@@ -112,6 +112,13 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
         playerNetworkManager.currentWeaponBeingUsed.OnValueChanged += playerNetworkManager.OnCurrentWeaponBeingUsedIDChange;
         playerNetworkManager.isBlocking.OnValueChanged += playerNetworkManager.OnIsBlockingChanged;
 
+        // NASCE COM O EQUIPAMENTO INICIAL DO PREFAB (ESPADA NA DIREITA, ESCUDO NA ESQUERDA)
+        if (IsOwner)
+        {
+            playerNetworkManager.currentRightHandWeaponID.Value = playerInventoryManager.currentRightHandWeapon.itemID;
+            playerNetworkManager.currentLeftHandWeaponID.Value = playerInventoryManager.currentLeftHandWeapon.itemID;
+        }
+
         // FLAGS
         playerNetworkManager.isChargingAttack.OnValueChanged += playerNetworkManager.OnIsChargingAttackChaged;
 

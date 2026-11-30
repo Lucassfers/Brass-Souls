@@ -207,7 +207,7 @@ public class CharacterAnimatorManager : MonoBehaviour
         
     {
         this.applyRootMotion = applyRootMotion;
-        character.animator.CrossFade(targetAnimation, 0.2f);
+        character.animator.CrossFade(targetAnimation, 0.2f, -1, 0f); // início explícito: repetir a mesma ação (ex.: esquiva encadeada) reinicia o estado
         // PODE SER USADO PARA PARAR O MOVIMENTO DO PERSONAGEM QUANDO ELE ESTIVER REALIZANDO UMA AÇÃO
         // EX: SE VOCE RECEBER DANO, E COMEÇAR A FAZER UMA ANIMAÇÃO DE DANO
         // ESSA FLAG VAI FICAR TRUE SE VOCÊ ESTIVER STUNADO 
@@ -237,7 +237,7 @@ public class CharacterAnimatorManager : MonoBehaviour
             UpdateAnimatorController(weapon.weaponAnimator);
 
         this.applyRootMotion = applyRootMotion;
-        character.animator.CrossFade(targetAnimation, 0.2f);
+        character.animator.CrossFade(targetAnimation, 0.2f, -1, 0f); // início explícito: repetir a mesma ação (ex.: esquiva encadeada) reinicia o estado
         character.isPerformingAction = isPerformingAction;
         character.characterLocomotionManager.canRotate = canRotate;
         character.characterLocomotionManager.canMove = canMove;

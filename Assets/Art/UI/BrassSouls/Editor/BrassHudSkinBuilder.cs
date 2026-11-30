@@ -16,6 +16,7 @@ namespace BrassSouls.UI.Editor
         public const string ThemePath = "Assets/Art/UI/BrassSouls/HUD/BrassHudTheme.asset";
         const string SlotPath = "Assets/Prefabs/UI/Quick Slot UI.prefab";
         static readonly Vector2 Center = new Vector2(.5f, .5f);
+        const float HandSlotGap = 16;
 
         [MenuItem("Tools/Brass Souls/UI/Apply refined stat bars")]
         public static void ApplyRefinedStatBars()
@@ -219,13 +220,18 @@ namespace BrassSouls.UI.Editor
             var left = Find(slots, "Left Weapon Quick Slot UI");
             var right = Find(slots, "Right Quick Slot UI");
             Place(left, Vector2.zero, new Vector2(slotSize.x * .5f, bottomY + rowStep), slotSize, Center);
-            Place(right, Vector2.zero, new Vector2(centerX * 2 - slotSize.x * .5f, bottomY + rowStep), slotSize, Center);
+            // Só as duas mãos aparecem: lado a lado, com um vão pequeno.
+            Place(right, Vector2.zero, new Vector2(slotSize.x * 1.5f + HandSlotGap, bottomY + rowStep), slotSize, Center);
             Place(spell, Vector2.zero, new Vector2(centerX, bottomY + rowStep * 2), slotSize, Center);
             Place(item, Vector2.zero, new Vector2(centerX, bottomY), slotSize, Center);
             var leftView = StyleSlot(left, theme, "ESQUERDA", false);
             var rightView = StyleSlot(right, theme, "DIREITA", true);
             var spellView = StyleSlot(spell, theme, "MAGIA", false);
             var itemView = StyleSlot(item, theme, "ITEM", false);
+            // A demo não tem magia nem item; os slots continuam ligados ao manager, só escondidos.
+            spell.gameObject.SetActive(false); item.gameObject.SetActive(false);
+            foreach (var hand in new[] { left, right })
+                foreach (string name in new[] { "BS Category", "BS Cycle", "BS Selected/Selection Marker" }) hand.Find(name).gameObject.SetActive(false);
 
             var manager = hud.GetComponent<PlayerUIHudManager>();
             var serialized = new SerializedObject(manager);

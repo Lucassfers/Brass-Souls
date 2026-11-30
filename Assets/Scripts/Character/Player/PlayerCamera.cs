@@ -114,6 +114,7 @@ public class PlayerCamera : MonoBehaviour
         { 
         // Mouse ja vem como delta por frame e recebe um multiplicador dedicado para ajuste fino.
         float inputMultiplier = PlayerInputManager.instance.IsCurrentDeviceMouse ? mouseSensitivityMultiplier : Time.deltaTime;
+        inputMultiplier *= ConfiguracoesDoJogo.Sensibilidade; // escolhida nas Configurações
 
         // NORMAL ROTATIONS
         // GIRA PRA ESQUERDA E DIREITA BASEADO NO MOVIMENTO DO MOUSE

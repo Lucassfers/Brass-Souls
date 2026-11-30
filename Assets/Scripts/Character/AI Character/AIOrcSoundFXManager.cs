@@ -43,9 +43,9 @@ public class AIOrcSoundFXManager : CharacterSoundFXManager
     }
 
     // NOVO - GAME FEEL (2026-11-16): passo pesado; antes o orc andava sem som (footSteps vazio no prefab) e sem tremor.
-    public override void PlayFootStepSoundFX()
+    public override void PlayFootStepSoundFX(Collider chao = null)
     {
-        base.PlayFootStepSoundFX();
+        base.PlayFootStepSoundFX(chao);
 
         if (PlayerCamera.instance != null)
             PlayerCamera.instance.Shake(transform.position, 0.05f, 0.15f);

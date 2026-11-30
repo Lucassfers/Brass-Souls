@@ -100,7 +100,14 @@ public class AIBossCharacterManager : AICharacterManager
         base.OnNetworkDespawn();
 
         bossFightIsActive.OnValueChanged -= OnBossFightIsActiveChanged;
+
+        // O jogador morreu no meio da luta e o reset despawnou o boss: a barra e a música iam ficar órfãs.
+        if (bossHealthBarInstance != null) Destroy(bossHealthBarInstance);
+        if (bossFightIsActive.Value && WorldSoundFXManager.instance != null && WorldSoundFXManager.instance.isActiveAndEnabled)
+            WorldSoundFXManager.instance.StopBossMusic();
     }
+
+    GameObject bossHealthBarInstance;
 
     private IEnumerator GetFogWallsFromWorldObjectManager()
     {
@@ -203,7 +210,9 @@ public class AIBossCharacterManager : AICharacterManager
         {
             WorldSoundFXManager.instance.PlayBossTrack(bossIntroClip, bossBattleLoopClip);
 
+            if (bossHealthBarInstance != null) Destroy(bossHealthBarInstance);
             GameObject bossHealthBar = Instantiate(PlayerUIManager.instance.playerUIHudManager.bossHealthBarObject, PlayerUIManager.instance.playerUIHudManager.bossHealthBarParent);
+            bossHealthBarInstance = bossHealthBar;
 
             UI_Boss_HP_Bar bossHPBar = bossHealthBar.GetComponentInChildren<UI_Boss_HP_Bar>();
             bossHPBar.EnableBossHPBar(this);

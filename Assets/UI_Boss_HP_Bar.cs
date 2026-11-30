@@ -16,6 +16,8 @@ public class UI_Boss_HP_Bar : UI_StatBar
 
     private void OnDestroy()
     {
+        // O boss pode já ter sido despawnado (reset ao morrer na luta).
+        if (bossCharacter == null) return;
         bossCharacter.aiCharacterNetworkManager.currentHealth.OnValueChanged -= OnBossHPChanged;
     }
 

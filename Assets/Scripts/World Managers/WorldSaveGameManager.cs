@@ -14,12 +14,10 @@ public class WorldSaveGameManager : MonoBehaviour
     [SerializeField] bool loadGame;
 
 
-    [Header("World Scene Index")]
-    [SerializeField] int worldSceneIndex = 1;
-
-    [Header("Alternar Mapa (Apresentação)")]
-    [SerializeField] int testWorldSceneIndex = 1;
-    [SerializeField] int newWorldSceneIndex = 2;
+    [Header("World Scene")]
+    // Pelo caminho, não pelo índice: o índice muda quando cenas entram ou saem da build.
+    [SerializeField] string worldScenePath = "Assets/Scenes/Scene_World_02.unity";
+    int worldSceneIndex = -1;
 
     [Header("Save Data Writer")]
     private SaveFileDataWriter saveFileDataWriter;
@@ -51,7 +49,12 @@ public class WorldSaveGameManager : MonoBehaviour
         else
         {
             Destroy(gameObject);
+            return;
         }
+
+        worldSceneIndex = SceneUtility.GetBuildIndexByScenePath(worldScenePath);
+        if (worldSceneIndex < 0)
+            Debug.LogError("A cena do mundo não está na build: " + worldScenePath, this);
     }
     private void Start()
     {
@@ -337,6 +340,8 @@ public class WorldSaveGameManager : MonoBehaviour
             return;
         }
 
+        AudioDoJogo.SilenciarMusicaDoTitulo(1.5f);
+
         // ESSE PRA UMA CENA APENAS
         string worldScene = SceneUtility.GetScenePathByBuildIndex(buildIndex);
         NetworkManager.Singleton.SceneManager.LoadScene(worldScene, LoadSceneMode.Single);
@@ -355,21 +360,9 @@ public class WorldSaveGameManager : MonoBehaviour
         return worldSceneIndex;
     }
 
-    // ALTERNA ENTRE O MAPA DE TESTES E O MAPA NOVO
-    public void ToggleWorldScene()
-    {
-        worldSceneIndex = IsUsingNewWorldScene() ? testWorldSceneIndex : newWorldSceneIndex;
-    }
-
-    public bool IsUsingNewWorldScene()
-    {
-        return worldSceneIndex == newWorldSceneIndex;
-    }
-
-    // OS DOIS MAPAS CONTAM COMO CENA DO MUNDO, ASSIM O CLIENTE FUNCIONA EM QUALQUER MAPA QUE O HOST ESCOLHER
     public bool IsWorldScene(int buildIndex)
     {
-        return buildIndex == worldSceneIndex || buildIndex == testWorldSceneIndex || buildIndex == newWorldSceneIndex;
+        return buildIndex == worldSceneIndex;
     }
 
 }
