@@ -33,4 +33,10 @@ public class AIEnemyCombatManager : AICharacterCombatManager
     {
         enemySwordDamageCollider.DisableDamageCollider();
     }
+
+    public override void CloseAllDamageColliders()
+    {
+        if (enemySwordDamageCollider != null)
+            enemySwordDamageCollider.DisableDamageCollider();
+    }
 }

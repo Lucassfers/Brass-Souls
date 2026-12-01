@@ -134,6 +134,12 @@ public class CharacterNetworkManager : NetworkBehaviour
         {
             character.characterAnimatorManager.applyRootMotion = applyRootMotion;
             character.animator.CrossFade(animationID, 0.2f, -1, 0f); // início explícito: repetir a mesma ação reinicia o estado
+
+            // STUN POR GOLPE (2026-12-01): a reação de dano de uma IA corta o ataque antes do evento que fecha o
+            // colisor da arma. Fecha também aqui, porque o dano do inimigo é detectado no cliente atingido.
+            AICharacterManager aiCharacter = character as AICharacterManager;
+            if (aiCharacter != null && aiCharacter.aiCharacterCombatManager != null && animationID.StartsWith("Hit_") && animationID.Contains("_Medium_"))
+                aiCharacter.aiCharacterCombatManager.CloseAllDamageColliders();
         }
 
         // ATTACK ---------------------------
