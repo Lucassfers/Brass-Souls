@@ -51,6 +51,24 @@ public class MeleeWeaponDamageCollider : DamageCollider
 
             DamageTarget(damageTarget);
         }
+        else
+        {
+            TryBreakObject(other);
+        }
+    }
+
+    // BARRIS E CAIXAS: SÓ O DONO DA ARMA (E SÓ JOGADOR) QUEBRA; A REDE É AVISADA PELO PRÓPRIO BreakableObject
+    private void TryBreakObject(Collider other)
+    {
+        if (!characterCausingDamage.IsOwner)
+            return;
+
+        PlayerManager player = characterCausingDamage as PlayerManager;
+        if (player == null)
+            return;
+
+        if (BreakableObject.TryGetFromCollider(other, out BreakableObject breakable))
+            breakable.RequestBreak(player, characterCausingDamage.transform.position, BreakableObject.BreakSource.Weapon);
     }
 
     protected override void GetBlockingDotValue(CharacterManager damageTarget)

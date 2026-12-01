@@ -94,6 +94,10 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
             playerNetworkManager.currentHealth.OnValueChanged += PlayerUIManager.instance.playerUIHudManager.SetNewHealthValue;
             playerNetworkManager.currentStamina.OnValueChanged += PlayerUIManager.instance.playerUIHudManager.SetNewStaminaValue;
             playerNetworkManager.currentStamina.OnValueChanged += playerStatsManager.ResetStaminaRegenTimer;
+
+            // CLIENTE QUE ENTROU: RECEBE OS BARRIS E CAIXAS QUE JÁ FORAM QUEBRADOS NA SESSÃO
+            if (!IsServer)
+                playerNetworkManager.RequestBrokenBreakablesServerRpc();
         }
 
         if (!IsOwner)

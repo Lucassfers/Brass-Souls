@@ -38,6 +38,11 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
     [SerializeField] float backstepSpeed = 3f;
     private float currentActionMoveSpeed;
 
+    [Header("Quebráveis")]
+    // FOLGA ALÉM DO RAIO DO CHARACTER CONTROLLER: ELE PARA ENCOSTADO NO BARRIL, ENTÃO A CÁPSULA PRECISA PASSAR UM POUCO DELE
+    [SerializeField] float rollBreakMargin = 0.3f;
+    private static readonly Collider[] rollBreakResults = new Collider[16];
+
     // override é usado para sobrescrever a função virtual da classe pai, nesse caso a função Awake da CharacterLocomotionManager
     protected override void Awake()
     {
@@ -58,6 +63,10 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
             player.characterNetworkManager.verticalMovement.Value = verticalMovement;
             player.characterNetworkManager.horizontalMovement.Value = horizontalMovement;
             player.characterNetworkManager.moveAmount.Value = moveAmount;
+
+            // ROLAMENTO (Roll_Forward_01, NÃO O BACKSTEP) QUEBRA BARRIS E CAIXAS NO CAMINHO
+            if (isRolling && player.isPerformingAction)
+                HandleRollBreakables();
         }
         else
         {
@@ -98,6 +107,27 @@ public class PlayerLocomotionManager : CharacterLocomotionManager
     //     }
 
     // }
+    private void HandleRollBreakables()
+    {
+        CharacterController cc = player.characterController;
+        if (cc == null)
+            return;
+
+        Vector3 centro = transform.TransformPoint(cc.center) + transform.forward * 0.2f;
+        float meiaAltura = Mathf.Max(0f, cc.height * 0.5f - cc.radius);
+        Vector3 pontaDeCima = centro + Vector3.up * meiaAltura;
+        Vector3 pontaDeBaixo = centro - Vector3.up * meiaAltura;
+
+        int quantidade = Physics.OverlapCapsuleNonAlloc(pontaDeBaixo, pontaDeCima, cc.radius + rollBreakMargin,
+            rollBreakResults, ~0, QueryTriggerInteraction.Ignore);
+
+        for (int i = 0; i < quantidade; i++)
+        {
+            if (BreakableObject.TryGetFromCollider(rollBreakResults[i], out BreakableObject breakable))
+                breakable.RequestBreak(player, transform.position, BreakableObject.BreakSource.Roll);
+        }
+    }
+
     public void HandleAllMovement()
     {
 
