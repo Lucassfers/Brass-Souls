@@ -15,7 +15,13 @@ public class AudioDoJogo : MonoBehaviour
     BibliotecaDeSons sons;
     AudioSource musicaA, musicaB, vinheta, ui, ambiente;
     bool musicaNoA = true;
-    Coroutine fadeMusica, fadeAmbiente;
+    Coroutine fadeMusica, fadeAmbiente, cicloAmbiente;
+
+    // Ambiente noturno (grilos) intermitente: toca um trecho, some, volta depois de um silêncio.
+    const float AmbienteTocaMin = 10f, AmbienteTocaMax = 20f;       // duração audível, incluindo os fades
+    const float AmbienteSilencioMin = 15f, AmbienteSilencioMax = 30f;
+    const float AmbienteFade = 3f;
+    const float AmbienteTom = .88f, AmbienteVariacaoTom = .03f;    // levemente mais lento e grave
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     static void Iniciar()
@@ -186,18 +192,62 @@ public class AudioDoJogo : MonoBehaviour
     void LigarAmbiente()
     {
         if (!sons || sons.ambienteNoite == null || sons.ambienteNoite.Length == 0) return;
-        ambiente.clip = sons.ambienteNoite[Random.Range(0, sons.ambienteNoite.Length)];
-        ambiente.volume = 0;
-        ambiente.Play();
-        if (fadeAmbiente != null) StopCoroutine(fadeAmbiente);
-        fadeAmbiente = StartCoroutine(Volume(ambiente, sons.volumeAmbiente, 4f));
+        AudioClip clip = sons.ambienteNoite[Random.Range(0, sons.ambienteNoite.Length)];
+        if (!clip) return;
+        if (fadeAmbiente != null) { StopCoroutine(fadeAmbiente); fadeAmbiente = null; }
+        if (cicloAmbiente != null) StopCoroutine(cicloAmbiente);
+        cicloAmbiente = StartCoroutine(CicloDoAmbiente(clip));
     }
 
     public static void DesligarAmbiente(float fade = 2f)
     {
-        if (!Instancia || !Instancia.ambiente.isPlaying) return;
+        if (!Instancia) return;
+        // o ciclo para mesmo em silêncio, senão ele religaria o som fora do mundo
+        if (Instancia.cicloAmbiente != null) { Instancia.StopCoroutine(Instancia.cicloAmbiente); Instancia.cicloAmbiente = null; }
+        if (!Instancia.ambiente.isPlaying) return;
         if (Instancia.fadeAmbiente != null) Instancia.StopCoroutine(Instancia.fadeAmbiente);
         Instancia.fadeAmbiente = Instancia.StartCoroutine(Instancia.Volume(Instancia.ambiente, 0, fade));
+    }
+
+    IEnumerator CicloDoAmbiente(AudioClip clip)
+    {
+        // Trocando de cena no meio de um trecho: um clipe diferente sai suave; o mesmo segue tocando.
+        if (ambiente.isPlaying && ambiente.clip != clip)
+        {
+            yield return FadeSuave(ambiente, 0, 1f);
+            ambiente.Stop();
+        }
+        bool primeiro = true;
+        while (true)
+        {
+            if (!ambiente.isPlaying)
+            {
+                yield return new WaitForSecondsRealtime(primeiro ? Random.Range(.5f, 3f) : Random.Range(AmbienteSilencioMin, AmbienteSilencioMax));
+                ambiente.clip = clip;
+                ambiente.pitch = AmbienteTom + Random.Range(-AmbienteVariacaoTom, AmbienteVariacaoTom);
+                ambiente.volume = 0;
+                ambiente.Play();
+                ambiente.time = Random.Range(0f, clip.length * .9f); // começa num ponto qualquer do clipe
+            }
+            primeiro = false;
+            float audivel = Random.Range(AmbienteTocaMin, AmbienteTocaMax);
+            yield return FadeSuave(ambiente, sons.volumeAmbiente, AmbienteFade);
+            yield return new WaitForSecondsRealtime(Mathf.Max(0, audivel - 2 * AmbienteFade));
+            yield return FadeSuave(ambiente, 0, AmbienteFade);
+            ambiente.Stop();
+        }
+    }
+
+    // Fade com curva suave (SmoothStep) e relógio real, sem degraus nem cliques.
+    IEnumerator FadeSuave(AudioSource fonte, float alvo, float duracao)
+    {
+        float inicio = fonte.volume;
+        for (float t = 0; t < duracao; t += Time.unscaledDeltaTime)
+        {
+            fonte.volume = Mathf.Lerp(inicio, alvo, Mathf.SmoothStep(0, 1, t / duracao));
+            yield return null;
+        }
+        fonte.volume = alvo;
     }
 
     IEnumerator Volume(AudioSource fonte, float alvo, float duracao)
