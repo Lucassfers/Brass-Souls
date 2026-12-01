@@ -95,47 +95,7 @@ public class MeleeWeaponDamageCollider : DamageCollider
         damageEffect.contactPoint = contactPoint;
         damageEffect.angleHitFrom = Vector3.SignedAngle(characterCausingDamage.transform.forward, damageTarget.transform.forward, Vector3.up);
 
-        switch (characterCausingDamage.characterCombatManager.currentAttackType)
-        {
-            case AttackType.LightAttack01:
-                ApplyAttackDamageModifiers(light_Attack_01_Modifier, damageEffect);
-                break;
-            case AttackType.LightAttack02:
-                ApplyAttackDamageModifiers(light_Attack_02_Modifier, damageEffect);
-                break;
-            case AttackType.HeavyAttack01:
-                ApplyAttackDamageModifiers(heavy_Attack_01_Modifier, damageEffect);
-                break;
-            case AttackType.HeavyAttack02:
-                ApplyAttackDamageModifiers(heavy_Attack_02_Modifier, damageEffect);
-                break;
-            case AttackType.ChargedAttack01:
-                ApplyAttackDamageModifiers(charge_Attack_01_Modifier, damageEffect);
-                break;
-            case AttackType.ChargedAttack02:
-                ApplyAttackDamageModifiers(charge_Attack_02_Modifier, damageEffect);
-                break;
-            default:
-                break;
-        }
-
-        //damageTarget.characterEffectsManager.ProcessInstantEffect(damageEffect);
-
-        if (characterCausingDamage.IsOwner)
-        {
-            damageTarget.characterNetworkManager.NotifyTheServerOfCharacterDamageServerRpc(damageTarget.NetworkObjectId,
-            characterCausingDamage.NetworkObjectId,
-            damageEffect.physicalDamage,
-            damageEffect.magicDamage,
-            damageEffect.fireDamage,
-            damageEffect.eterDamage,
-            damageEffect.poiseDamage,
-            damageEffect.angleHitFrom,
-            damageEffect.contactPoint.x,
-            damageEffect.contactPoint.y,
-            damageEffect.contactPoint.z);
-        }
-
+        // OS MODIFICADORES PRECISAM SER APLICADOS ANTES DO RPC, SENÃO O DANO VIAJA PELA REDE SEM ELES
         switch (characterCausingDamage.characterCombatManager.currentAttackType)
         {
             case AttackType.LightAttack01:
@@ -167,6 +127,23 @@ public class MeleeWeaponDamageCollider : DamageCollider
                 break;
             default:
                 break;
+        }
+
+        //damageTarget.characterEffectsManager.ProcessInstantEffect(damageEffect);
+
+        if (characterCausingDamage.IsOwner)
+        {
+            damageTarget.characterNetworkManager.NotifyTheServerOfCharacterDamageServerRpc(damageTarget.NetworkObjectId,
+            characterCausingDamage.NetworkObjectId,
+            damageEffect.physicalDamage,
+            damageEffect.magicDamage,
+            damageEffect.fireDamage,
+            damageEffect.eterDamage,
+            damageEffect.poiseDamage,
+            damageEffect.angleHitFrom,
+            damageEffect.contactPoint.x,
+            damageEffect.contactPoint.y,
+            damageEffect.contactPoint.z);
         }
     }
 
