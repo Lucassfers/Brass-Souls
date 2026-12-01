@@ -5,18 +5,40 @@ public class Parry : BrassSoulsItem
 {
     public override void AttemptToPerformAction(PlayerManager PlayerPerfomingAction)
     {
-        base.AttemptToPerformAction(PlayerPerfomingAction);
-
-        if (!PlayerPerfomingAction.IsOwner)
+        if (!CanIUseThisAbility(PlayerPerfomingAction))
             return;
 
-        PlayerPerfomingAction.playerNetworkManager.isBlocking.Value = true;
+        DeductStaminaCost(PlayerPerfomingAction);
+        DeductFocusPointsCost(PlayerPerfomingAction);
+        PlayerPerfomingAction.playerCombatManager.StartParryWindow();
+    }
 
+    public override bool CanIUseThisAbility(PlayerManager PlayerPerfomingAction)
+    {
+        string reason = null;
         WeaponItem weapon = PlayerPerfomingAction.playerInventoryManager.currentLeftHandWeapon;
-        PlayerPerfomingAction.playerStatsManager.blockingPhysicalAbsorption = weapon.physicalBaseDamageAbsorption;
-        PlayerPerfomingAction.playerStatsManager.blockingMagicAbsorption = weapon.magicBaseDamageAbsorption;
-        PlayerPerfomingAction.playerStatsManager.blockingFireAbsorption = weapon.fireBaseDamageAbsorption;
-        PlayerPerfomingAction.playerStatsManager.blockingLightningAbsorption = weapon.lightningBaseDamageAbsorption;
-        PlayerPerfomingAction.playerStatsManager.blockingEterAbsorption = weapon.eterBaseDamageAbsorption;
+
+        if (!PlayerPerfomingAction.IsOwner)
+            reason = "JOGADOR NAO E O DONO";
+        else if (PlayerPerfomingAction.isDead.Value)
+            reason = "JOGADOR MORTO";
+        else if (PlayerPerfomingAction.isPerformingAction)
+            reason = "ACAO EM ANDAMENTO";
+        else if (PlayerPerfomingAction.playerNetworkManager.isJumping.Value)
+            reason = "JOGADOR PULANDO";
+        else if (!PlayerPerfomingAction.playerLocomotionManager.isGrounded)
+            reason = "JOGADOR FORA DO CHAO";
+        else if (PlayerPerfomingAction.playerNetworkManager.currentStamina.Value <= 0)
+            reason = "SEM STAMINA";
+        else if (weapon == null || weapon.weaponClass != WeaponClass.MediumShield)
+            reason = "MAO ESQUERDA SEM ESCUDO";
+        else if (!PlayerPerfomingAction.playerCombatManager.CanStartParry())
+            reason = "PARRY EM JANELA OU COOLDOWN";
+
+        if (reason == null)
+            return true;
+
+        Debug.Log("[Parry] " + reason);
+        return false;
     }
 }

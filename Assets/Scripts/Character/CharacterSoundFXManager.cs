@@ -34,6 +34,21 @@ public class CharacterSoundFXManager : MonoBehaviour
         PlaySoundFX(rolamento ? rolamento : WorldSoundFXManager.instance.rollSFX, .9f, true, .06f);
     }
 
+    public virtual void PlayStanceBreakSoundFX()
+    {
+        PlaySoundFX(WorldSoundFXManager.instance.stanceBreakSFX);
+    }
+
+    public virtual void PlayParrySoundFX()
+    {
+        PlaySoundFX(WorldSoundFXManager.instance.parrySFX);
+    }
+
+    public virtual void PlayCriticalStrikeSoundFX()
+    {
+        PlaySoundFX(WorldSoundFXManager.instance.criticalStrikeSFX);
+    }
+
     [Header("Death")]
     [SerializeField] protected AudioClip[] deathSounds;
 

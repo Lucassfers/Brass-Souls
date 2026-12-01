@@ -30,6 +30,18 @@ public class LightAttackWeaponItemAction : WeaponItemAction
         if (!playerPerformingAction.playerLocomotionManager.isGrounded)
         return;
 
+        bool wasPerformingAction = playerPerformingAction.isPerformingAction;
+        playerPerformingAction.playerCombatManager.AttemptCriticalAttack();
+        if (!wasPerformingAction && playerPerformingAction.isPerformingAction)
+            return;
+
+        // DURANTE O RIPOSTE NÃO ABRE ATAQUE LEVE NEM PRENDE A FLAG DE ATAQUE.
+        if (playerPerformingAction.isPerformingAction &&
+            !playerPerformingAction.playerCombatManager.canComboWithMainHandWeapon &&
+            !playerPerformingAction.characterCombatManager.canPerformRollingAttack &&
+            !playerPerformingAction.characterCombatManager.canPerformBackstepAttack)
+            return;
+
         if (playerPerformingAction.IsOwner)
             playerPerformingAction.playerNetworkManager.isAttacking.Value = true;
         

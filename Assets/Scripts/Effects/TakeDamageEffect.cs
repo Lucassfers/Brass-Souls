@@ -16,7 +16,7 @@ public class TakeDamageEffect : InstantCharacterEffect
     public float eterDamage = 0;
 
     [Header("Final Damage")]
-    private int finalDamageDealt = 0; // O dano que o personagem recebe depois de TODOS os cálculos terem sido feitos
+    protected int finalDamageDealt = 0; // O dano que o personagem recebe depois de TODOS os cálculos terem sido feitos
 
     [Header("Poise")]
     public float poiseDamage = 0;
@@ -50,7 +50,7 @@ public class TakeDamageEffect : InstantCharacterEffect
 
     public override void ProcessEffect(CharacterManager character)
     {
-        if (character.characterNetworkManager.isInvulnerable.Value)
+        if (character.characterNetworkManager.isInvulnerable.Value || character.characterNetworkManager.isBeingCriticallyDamaged.Value)
             return;
         base.ProcessEffect(character);
 
@@ -67,11 +67,13 @@ public class TakeDamageEffect : InstantCharacterEffect
         PlayDamageSFX(character);
         PlayDamageVFX(character);
 
+        CalculateStanceDamage(character);
+
         // Se o personagem que está recebendo dano for um inimigo, ele irá checar se o personagem que causou o dano está presente e irá mudar seu alvo para ele.
         
     }
 
-    private void CalculateDamage(CharacterManager character)
+    protected virtual void CalculateDamage(CharacterManager character)
     {
         if (!character.IsOwner)
             return;
@@ -98,6 +100,7 @@ public class TakeDamageEffect : InstantCharacterEffect
         // CALCULA O DANO DE POISE PARA DETERMINAR SE O PERSONAGEM SERÁ ATORDOADO
 
         character.characterStatsManager.totalPoiseDamage -= poiseDamage;
+        character.characterCombatManager.previousPoiseDamageTaken = poiseDamage;
 
         float remainingPoise = character.characterStatsManager.basePoiseDefense + character.characterStatsManager.offensivePoiseBonus + character.characterStatsManager.totalPoiseDamage;
 
@@ -112,7 +115,7 @@ public class TakeDamageEffect : InstantCharacterEffect
     }
 
     // NOVO - GAME FEEL (2026-11-16): roda em todos os clientes, porque o dano chega a todos por ClientRpc.
-    private void PlayHitFeedback(CharacterManager character)
+    protected virtual void PlayHitFeedback(CharacterManager character)
     {
         // HIT-STOP: congela por um instante quem apanhou e quem bateu
         character.characterAnimatorManager.HitStop(hitStopDuration);
@@ -130,12 +133,21 @@ public class TakeDamageEffect : InstantCharacterEffect
             PlayerCamera.instance.Shake(contactPoint, attackerShakeIntensity, 0.12f);
     }
 
-    private void PlayDamageVFX(CharacterManager character)
+    protected virtual void CalculateStanceDamage(CharacterManager character)
+    {
+        if (!character.IsOwner || character.characterNetworkManager.isBeingCriticallyDamaged.Value)
+            return;
+
+        if (character is AICharacterManager aiCharacter)
+            aiCharacter.aiCharacterCombatManager.DamageStance(Mathf.RoundToInt(poiseDamage));
+    }
+
+    protected virtual void PlayDamageVFX(CharacterManager character)
     {
         character.characterEffectsManager.PlayBloodSplatterVFX(contactPoint);
     }
 
-    private void PlayDamageSFX(CharacterManager character)
+    protected virtual void PlayDamageSFX(CharacterManager character)
     {
         // lâmina na carne, no ponto do contato (biblioteca); sem biblioteca, o som antigo no personagem
         AudioClip impacto = AudioDoJogo.Sortear(AudioDoJogo.Sons ? AudioDoJogo.Sons.impactoCarne : null);
@@ -144,7 +156,7 @@ public class TakeDamageEffect : InstantCharacterEffect
         character.characterSoundFXManager.PlayDamageGruntSoundFX();
     }
 
-    private void PlayDirectionalBasedDamageAnimation(CharacterManager character)
+    protected virtual void PlayDirectionalBasedDamageAnimation(CharacterManager character)
     {
         if(!character.IsOwner)
             return;

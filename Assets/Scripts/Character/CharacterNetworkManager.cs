@@ -26,7 +26,11 @@ public class CharacterNetworkManager : NetworkBehaviour
     public NetworkVariable<ulong> currentTargetNetworkObjectID = new NetworkVariable<ulong>(0, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
 
     [Header("Flags")]
+    public NetworkVariable<bool> isRipostable = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
+    public NetworkVariable<bool> isBeingCriticallyDamaged = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
     public NetworkVariable<bool> isBlocking = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
+    public NetworkVariable<bool> isParrying = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
+    public NetworkVariable<bool> isParryable = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
     public NetworkVariable<bool> isAttacking = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
     public NetworkVariable<bool> isInvulnerable = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
     public NetworkVariable<bool> isLockedOn = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
@@ -100,6 +104,11 @@ public class CharacterNetworkManager : NetworkBehaviour
         gameObject.SetActive(isActive.Value);
     }
 
+    public virtual void OnIsDeadChanged(bool oldStatus, bool newStatus)
+    {
+        character.animator.SetBool("isDead", newStatus);
+    }
+
     public virtual void OnIsBlockingChanged(bool oldStatus, bool newStatus)
     {
         character.animator.SetBool("isBlocking", isBlocking.Value);
@@ -142,6 +151,30 @@ public class CharacterNetworkManager : NetworkBehaviour
                 aiCharacter.aiCharacterCombatManager.CloseAllDamageColliders();
         }
 
+    [ServerRpc]
+    public void NotifyTheServerOfInstantActionAnimationServerRpc(ulong clientID, string animationID, bool applyRootMotion)
+    {
+        if (IsServer)
+            PlayInstantActionAnimationForAllClientsClientRpc(clientID, animationID, applyRootMotion);
+    }
+
+    [ClientRpc]
+    public void PlayInstantActionAnimationForAllClientsClientRpc(ulong clientID, string animationID, bool applyRootMotion)
+    {
+        if (IsClient && clientID != NetworkManager.Singleton.LocalClientId)
+            PerformInstantActionAnimationFromServer(animationID, applyRootMotion);
+    }
+
+    private void PerformInstantActionAnimationFromServer(string animationID, bool applyRootMotion)
+    {
+        character.characterAnimatorManager.applyRootMotion = applyRootMotion;
+        character.animator.Play(animationID, -1, 0f);
+
+        // FECHA TAMBÉM NAS CÓPIAS REMOTAS QUANDO A AÇÃO INTERROMPE UM ATAQUE.
+        if (character is AICharacterManager aiCharacter)
+            aiCharacter.aiCharacterCombatManager.CloseAllDamageColliders();
+    }
+
         // ATTACK ---------------------------
 
         [ServerRpc]
@@ -173,6 +206,119 @@ public class CharacterNetworkManager : NetworkBehaviour
             character.characterAnimatorManager.applyRootMotion = applyRootMotion;
             character.animator.CrossFade(animationID, 0.2f, -1, 0f); // início explícito: repetir a mesma ação reinicia o estado
         }
+
+    [ServerRpc(RequireOwnership = false)]
+    public void NotifyTheServerOfParryServerRpc(ulong parriedCharacterID)
+    {
+        if (!IsServer || !NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(
+            parriedCharacterID, out NetworkObject parriedObject))
+            return;
+
+        CharacterManager parriedCharacter = parriedObject.GetComponent<CharacterManager>();
+        if (parriedCharacter == null || parriedCharacter.isDead.Value ||
+            !parriedCharacter.characterNetworkManager.isParryable.Value)
+            return;
+
+        NotifyTheServerOfParryClientRpc(parriedCharacterID);
+    }
+
+    [ClientRpc]
+    public void NotifyTheServerOfParryClientRpc(ulong parriedCharacterID)
+    {
+        ProcessParryFromServer(parriedCharacterID);
+    }
+
+    public void ProcessParryFromServer(ulong parriedCharacterID)
+    {
+        if (!NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(
+            parriedCharacterID, out NetworkObject parriedObject))
+            return;
+
+        CharacterManager parriedCharacter = parriedObject.GetComponent<CharacterManager>();
+        if (parriedCharacter == null || parriedCharacter.isDead.Value)
+            return;
+
+        if (parriedCharacter.IsOwner)
+        {
+            parriedCharacter.characterNetworkManager.isParryable.Value = false;
+            parriedCharacter.characterAnimatorManager.PlayTargetActionAnimationInstantly("Parried_01", true);
+        }
+
+        // FECHA AS HITBOXES TAMBEM NAS COPIAS REMOTAS.
+        if (parriedCharacter is AICharacterManager aiCharacter)
+            aiCharacter.aiCharacterCombatManager.CloseAllDamageColliders();
+    }
+
+    [ServerRpc(RequireOwnership = false)]
+    public void NotifyTheServerOfRiposteServerRpc(ulong damagedCharacterID, ulong characterCausingDamageID,
+        string criticalDamageAnimation, int weaponID, float physical, float magic, float fire, float eter, float poise)
+    {
+        if (IsServer)
+        {
+            // A RPC PERTENCE À VÍTIMA; NÃO ACEITA UMA VÍTIMA DIFERENTE NESTE OBJETO.
+            if (damagedCharacterID != NetworkObjectId || character.isDead.Value ||
+                !isRipostable.Value || isBeingCriticallyDamaged.Value || isInvulnerable.Value)
+                return;
+
+            NotifyTheServerOfRiposteClientRpc(damagedCharacterID, characterCausingDamageID, criticalDamageAnimation,
+                weaponID, physical, magic, fire, eter, poise);
+        }
+    }
+
+    [ClientRpc]
+    public void NotifyTheServerOfRiposteClientRpc(ulong damagedCharacterID, ulong characterCausingDamageID,
+        string criticalDamageAnimation, int weaponID, float physical, float magic, float fire, float eter, float poise)
+    {
+        ProcessRiposteFromServer(damagedCharacterID, characterCausingDamageID, criticalDamageAnimation,
+            weaponID, physical, magic, fire, eter, poise);
+    }
+
+    public void ProcessRiposteFromServer(ulong damagedCharacterID, ulong characterCausingDamageID,
+        string criticalDamageAnimation, int weaponID, float physical, float magic, float fire, float eter, float poise)
+    {
+        if (!NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(damagedCharacterID, out NetworkObject damagedObject) ||
+            !NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(characterCausingDamageID, out NetworkObject attackingObject))
+            return;
+
+        CharacterManager damagedCharacter = damagedObject.GetComponent<CharacterManager>();
+        CharacterManager characterCausingDamage = attackingObject.GetComponent<CharacterManager>();
+        WeaponItem weapon = WorldItemDatabase.Instance.GetWeaponByID(weaponID);
+        if (damagedCharacter == null || characterCausingDamage == null || damagedCharacter == characterCausingDamage ||
+            weapon == null || WorldCharacterEffectsManager.instance.takeCriticalDamageEffect == null ||
+            !WorldUtilityManager.Instance.CanIDamageThisTarget(characterCausingDamage.characterGroup, damagedCharacter.characterGroup))
+            return;
+
+        // SÓ O DONO VALIDA AS FLAGS; NOS REMOTOS ELAS PODEM CHEGAR ANTES DA RPC.
+        if (damagedCharacter.IsOwner && (damagedCharacter.isDead.Value ||
+            damagedCharacter.characterNetworkManager.isBeingCriticallyDamaged.Value ||
+            damagedCharacter.characterNetworkManager.isInvulnerable.Value))
+            return;
+
+        TakeCriticalDamageEffect damageEffect = Instantiate(WorldCharacterEffectsManager.instance.takeCriticalDamageEffect);
+        damageEffect.physicalDamage = physical;
+        damageEffect.magicDamage = magic;
+        damageEffect.fireDamage = fire;
+        damageEffect.eterDamage = eter;
+        damageEffect.poiseDamage = poise;
+        damageEffect.characterCausingDamage = characterCausingDamage;
+        damagedCharacter.characterEffectsManager.ProcessInstantEffect(damageEffect);
+        Destroy(damageEffect);
+
+        if (damagedCharacter.IsOwner)
+        {
+            damagedCharacter.characterNetworkManager.isBeingCriticallyDamaged.Value = true;
+            damagedCharacter.characterNetworkManager.isRipostable.Value = false;
+            damagedCharacter.characterAnimatorManager.PlayTargetActionAnimationInstantly(criticalDamageAnimation, true);
+        }
+
+        // A VÍTIMA GIRA NO SEU DONO; O ATACANTE É REPOSICIONADO NO DONO DELE.
+        if (damagedCharacter.IsOwner || characterCausingDamage.IsOwner)
+        {
+            damagedCharacter.characterCombatManager.StartCoroutine(
+                damagedCharacter.characterCombatManager.ForceMoveEnemyCharacterToRipostePosition(characterCausingDamage,
+                    WorldUtilityManager.Instance.GetRipostingPositionBasedOnWeaponClass(weapon.weaponClass)));
+        }
+    }
 
     [ServerRpc(RequireOwnership = false)]
     public void NotifyTheServerOfCharacterDamageServerRpc(

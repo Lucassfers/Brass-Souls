@@ -9,8 +9,8 @@ public class PlayerEquipmentManager : CharacterEquipmentManager
     public WeaponModelInstantiationSlot leftHandWeaponSlot;
     public WeaponModelInstantiationSlot leftHandShieldSlot;
 
-    [SerializeField] WeaponManager rightWeaponManager;
-    [SerializeField] WeaponManager leftWeaponManager;
+    public WeaponManager rightWeaponManager;
+    public WeaponManager leftWeaponManager;
 
 
     public GameObject rightHandWeaponModel;
