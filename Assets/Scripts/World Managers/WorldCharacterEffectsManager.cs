@@ -9,11 +9,13 @@ public class WorldCharacterEffectsManager : MonoBehaviour
     [Header("Damage")]
     public TakeDamageEffect takeDamageEffect;
     public TakeBlockedDamageEffect takeBlockedDamageEffect;
+    public TakeCriticalDamageEffect takeCriticalDamageEffect;
 
     [SerializeField] List<InstantCharacterEffect> instantEffects;
 
     [Header("VFX")]
     public GameObject bloodSplatterVFX;
+    public GameObject criticalBloodSplatterVFX;
 
     private void Awake()
     {
@@ -31,6 +33,13 @@ public class WorldCharacterEffectsManager : MonoBehaviour
 
     private void GenerateEffectIDs()
     {
+        if (instantEffects == null)
+            instantEffects = new List<InstantCharacterEffect>();
+
+        // PRESERVA OS IDS EXISTENTES E REGISTRA O NOVO EFEITO AO FINAL.
+        if (takeCriticalDamageEffect != null && !instantEffects.Contains(takeCriticalDamageEffect))
+            instantEffects.Add(takeCriticalDamageEffect);
+
         for (int i = 0; i < instantEffects.Count; i++)
         {
             instantEffects[i].instantEffectID = i;

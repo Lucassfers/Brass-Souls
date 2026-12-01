@@ -46,8 +46,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   takeDamageEffect: {fileID: 11400000, guid: 3fb3f1385967ae44e8a162fb08e6c848, type: 2}
   takeBlockedDamageEffect: {fileID: 11400000, guid: 74dbe14e38bd4424992937dd24f02d06, type: 2}
+  takeCriticalDamageEffect: {fileID: 11400000, guid: fe46b5d36cfdcc24c8d15308af5817b8, type: 2}
   instantEffects:
   - {fileID: 11400000, guid: df36c1a3dbfad074fae89788b77711ef, type: 2}
   - {fileID: 11400000, guid: 3fb3f1385967ae44e8a162fb08e6c848, type: 2}
   - {fileID: 11400000, guid: 74dbe14e38bd4424992937dd24f02d06, type: 2}
   bloodSplatterVFX: {fileID: 1074357138739190420, guid: 45ba667293facdd43aca87cb4157590d, type: 3}
+  criticalBloodSplatterVFX: {fileID: 1074357138739190420, guid: b5cea19b026b9c2448de05f3aea3eb34, type: 3}

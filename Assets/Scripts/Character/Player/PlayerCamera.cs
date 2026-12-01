@@ -89,7 +89,10 @@ public class PlayerCamera : MonoBehaviour
     private void HandleRotations()
     {
         // SE TRAVAR A CAMERA EM ALGO, FORÇAR A ROTAÇÃO PARA O ALVO
-        if (player.playerNetworkManager.isLockedOn.Value)
+        // ANTES: if (player.playerNetworkManager.isLockedOn.Value)
+        // O alvo pode ter sido destruído (inimigos são despawnados ao renascer/descansar) com o lock-on ainda ligado:
+        // o acesso ao alvo lançava exceção todo frame e o mouse deixava de girar a câmera.
+        if (player.playerNetworkManager.isLockedOn.Value && player.playerCombatManager.currentTarget != null)
         {
             // ISSO ROTACIONA O GAME OBJECT
             Vector3 rotationDirection = player.playerCombatManager.currentTarget.characterCombatManager.lockOnTransform.position - transform.position;

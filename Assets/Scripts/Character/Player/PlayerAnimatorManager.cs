@@ -93,6 +93,13 @@ public class PlayerAnimatorManager : CharacterAnimatorManager
 
     public int AtaquesIniciados { get; private set; }
 
+    public override void PlayTargetActionAnimationInstantly(string targetAnimation, bool isPerformingAction,
+        bool applyRootMotion = true, bool canRotate = false, bool canMove = false)
+    {
+        isPerformingAttackAction = false;
+        base.PlayTargetActionAnimationInstantly(targetAnimation, isPerformingAction, applyRootMotion, canRotate, canMove);
+    }
+
     public override void PlayTargetAttackActionAnimation(WeaponItem weapon, AttackType attackType, string targetAnimation, bool isPerformingAction, bool applyRootMotion = true, bool canRotate = false, bool canMove = false)
     {
         AtaquesIniciados++;

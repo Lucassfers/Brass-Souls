@@ -19,4 +19,14 @@ public class BrassSoulsItem : Item
     {
         return false;   
     }
+
+    protected virtual void DeductStaminaCost(PlayerManager p)
+    {
+        p.playerNetworkManager.currentStamina.Value -= staminaCost;
+    }
+
+    protected virtual void DeductFocusPointsCost(PlayerManager p)
+    {
+        // AINDA NAO TEMOS FP.
+    }
 }

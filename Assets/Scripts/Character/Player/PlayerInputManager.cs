@@ -44,6 +44,7 @@ public class PlayerInputManager : MonoBehaviour
     const float DuracaoDoToqueDeDefesa = 0.25f;
     private bool defesaSegurada = false;
     private float defesaToqueAte = 0f;
+    private bool parryInput = false;
 
     [Header("LOCK ON INPUT")]
     [SerializeField] bool lockOn_Input = false;
@@ -155,6 +156,7 @@ public class PlayerInputManager : MonoBehaviour
             playerControls.PlayerActions.HoldM1Heavy.canceled += i => Hold_M1Heavy_Input = false;
             playerControls.PlayerActions.M2.performed += i =>
             {
+                parryInput = true;
                 defesaSegurada = true;
                 defesaToqueAte = Time.time + DuracaoDoToqueDeDefesa;
             };
@@ -247,6 +249,7 @@ public class PlayerInputManager : MonoBehaviour
         HandleSwitchLeftWeaponInput();
         HandleQuedInputs();
         HandleInteractionInput();
+        HandleParryInput();
         HandleM2Input();
     }
 
@@ -262,6 +265,7 @@ public class PlayerInputManager : MonoBehaviour
         dodgeBufferTimer = 0f;
         defesaSegurada = false;
         defesaToqueAte = 0f;
+        parryInput = false;
         LimparFilaDeAtaques();
         M1Heavy_Input = Hold_M1Heavy_Input = false;
         switch_Right_Weapon_Input = switch_Left_Weapon_Input = false;
@@ -280,9 +284,16 @@ public class PlayerInputManager : MonoBehaviour
     {
         if (player.playerNetworkManager.isLockedOn.Value)
         {
-            if (player.playerCombatManager.currentTarget == null) 
+            // ANTES: if (currentTarget == null) return;  -> com o alvo despawnado o lock-on ficava ligado para sempre
+            // (nem o botão de lock-on desligava, porque o return vinha antes) e a câmera não girava mais.
+            if (player.playerCombatManager.currentTarget == null)
+            {
+                PlayerCamera.instance.ClearLockOnTargets();
+                player.playerNetworkManager.isLockedOn.Value = false;
+                lockOn_Input = false;
                 return;
-            
+            }
+
             if (player.playerCombatManager.currentTarget.isDead.Value)
             {
                 player.playerNetworkManager.isLockedOn.Value = false;
@@ -557,6 +568,20 @@ public class PlayerInputManager : MonoBehaviour
 
             player.playerCombatManager.PerformWeaponBasedAction(weapon.oh_M1_Action, weapon);
         }
+    }
+
+    private void HandleParryInput()
+    {
+        if (!parryInput)
+            return;
+
+        parryInput = false;
+        WeaponItem weapon = player.playerInventoryManager.currentLeftHandWeapon;
+        if (weapon == null || weapon.BrassSoulsAction == null)
+            return;
+
+        player.playerNetworkManager.SetCharacterActionHand(false);
+        weapon.BrassSoulsAction.AttemptToPerformAction(player);
     }
 
      private void HandleM2Input()

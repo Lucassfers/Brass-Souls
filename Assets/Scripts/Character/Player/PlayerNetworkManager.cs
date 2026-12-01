@@ -130,6 +130,43 @@ public class PlayerNetworkManager : CharacterNetworkManager
         }
     }
 
+    // OBJETOS QUEBRÁVEIS (BARRIS, CAIXAS): QUEM QUEBROU JÁ QUEBROU LOCALMENTE; O SERVIDOR CONFIRMA E REPASSA A TODOS
+    [ServerRpc]
+    public void NotifyServerOfBreakableBrokenServerRpc(int breakableID, Vector3 origin)
+    {
+        if (BreakableObject.ServerTryMarkBroken(breakableID))
+        {
+            BreakBreakableClientRpc(breakableID, origin);
+        }
+    }
+
+    [ClientRpc]
+    private void BreakBreakableClientRpc(int breakableID, Vector3 origin)
+    {
+        BreakableObject.ApplyBreakFromNetwork(breakableID, origin);
+    }
+
+    // QUEM ENTRA NA SESSÃO PEDE A LISTA DO QUE JÁ FOI QUEBRADO; A RESPOSTA VAI SÓ PARA ELE
+    [ServerRpc]
+    public void RequestBrokenBreakablesServerRpc(ServerRpcParams serverRpcParams = default)
+    {
+        ClientRpcParams clientRpcParams = new ClientRpcParams
+        {
+            Send = new ClientRpcSendParams
+            {
+                TargetClientIds = new ulong[] { serverRpcParams.Receive.SenderClientId }
+            }
+        };
+
+        SyncBrokenBreakablesClientRpc(BreakableObject.GetConfirmedBrokenIds(), clientRpcParams);
+    }
+
+    [ClientRpc]
+    private void SyncBrokenBreakablesClientRpc(int[] breakableIDs, ClientRpcParams clientRpcParams = default)
+    {
+        BreakableObject.ApplyBrokenSync(breakableIDs);
+    }
+
     private void PerformWeaponBasedAction(int actionID, int weaponID)
     {
         WeaponItemAction weaponAction = WorldActionManager.instance.GetWeaponItemActionByID(actionID);

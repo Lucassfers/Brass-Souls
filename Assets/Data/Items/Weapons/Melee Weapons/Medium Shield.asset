@@ -30,6 +30,7 @@ MonoBehaviour:
   lightningDamage: 0
   eterDamage: 0
   poiseDamage: 20
+  riposte_Attack_01_Modifier: 3.3
   light_Attack_01_Modifier: 1
   light_Attack_02_Modifier: 1.2
   heavy_Attack_01_Modifier: 1.4
@@ -55,5 +56,5 @@ MonoBehaviour:
   oh_M1_Action: {fileID: 11400000, guid: df50ad9b96675ba4987084fde133a087, type: 2}
   oh_M1Heavy_Action: {fileID: 11400000, guid: f0ccf71fed5da0442be944c223597410, type: 2}
   oh_M2_Action: {fileID: 11400000, guid: 84974dfd916094c4e9f573a65176da42, type: 2}
-  BrassSoulsAction: {fileID: 0}
+  BrassSoulsAction: {fileID: 11400000, guid: 38929bb4bdb6c9d4db8a857bebc03b0a, type: 2}
   swordSwingSounds: []

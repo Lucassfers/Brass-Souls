@@ -244,3 +244,6 @@ MonoBehaviour:
   bossLoopPlayer: {fileID: -1490682554758116822}
   physicalDamageSFX: []
   rollSFX: {fileID: 8300000, guid: 87807f3bd273e6b4fa062b4eb8c64151, type: 3}
+  stanceBreakSFX: {fileID: 8300000, guid: 13ab71b1338584b4b8031373d7fdeacf, type: 3}
+  parrySFX: {fileID: 8300000, guid: 7b444d2c823e4b744a7999d99588ad09, type: 3}
+  criticalStrikeSFX: {fileID: 8300000, guid: 4dd20440a9131d04d944f5157569169d, type: 3}
