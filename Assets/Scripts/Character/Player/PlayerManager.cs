@@ -196,6 +196,7 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
         if (IsOwner)
         {
             PlayerUIManager.instance.playerUIPopUpManager.SendYouDiedPopUp();
+            SoltarLockOn();
         }
 
         // ANIMAÇÃO DE MORTE + 5 s DO "VOCÊ MORREU"
@@ -241,7 +242,27 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
             // PLAY REBIRTH EFFECTS
             // CAMINHO COMPLETO: SÓ "Empty" TOCARIA O DA UPPERBODY E O Dead_01 (ACTION OVERRIDE) CONTINUARIA
             playerAnimatorManager.PlayTargetActionAnimation("Action Override.Empty", false);
+
+            // O lock-on pode ter sido ligado durante a morte; os inimigos são despawnados logo depois do renascer.
+            SoltarLockOn();
         }
+    }
+
+    // SOLTA O LOCK-ON (SÓ O DONO ESCREVE O isLockedOn). SEM ISSO, AO RENASCER O ALVO ERA DESPAWNADO COM O
+    // LOCK-ON AINDA LIGADO E A CÂMERA PARAVA DE GIRAR COM O MOUSE.
+    private void SoltarLockOn()
+    {
+        if (!IsOwner)
+            return;
+
+        if (PlayerCamera.instance != null)
+            PlayerCamera.instance.ClearLockOnTargets();
+
+        if (playerNetworkManager.isLockedOn.Value)
+            playerNetworkManager.isLockedOn.Value = false;
+
+        // VOLTA A ALTURA DA CÂMERA PARA A DE SEM LOCK-ON
+        playerCombatManager.SetTarget(null);
     }
 
     public void SaveGameDataToCurrentCharacterData(ref CharacterSaveData currentCharacterData)

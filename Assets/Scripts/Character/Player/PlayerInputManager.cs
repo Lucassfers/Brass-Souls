@@ -280,9 +280,16 @@ public class PlayerInputManager : MonoBehaviour
     {
         if (player.playerNetworkManager.isLockedOn.Value)
         {
-            if (player.playerCombatManager.currentTarget == null) 
+            // ANTES: if (currentTarget == null) return;  -> com o alvo despawnado o lock-on ficava ligado para sempre
+            // (nem o botão de lock-on desligava, porque o return vinha antes) e a câmera não girava mais.
+            if (player.playerCombatManager.currentTarget == null)
+            {
+                PlayerCamera.instance.ClearLockOnTargets();
+                player.playerNetworkManager.isLockedOn.Value = false;
+                lockOn_Input = false;
                 return;
-            
+            }
+
             if (player.playerCombatManager.currentTarget.isDead.Value)
             {
                 player.playerNetworkManager.isLockedOn.Value = false;
