@@ -187,4 +187,10 @@ public class AICharacterCombatManager : CharacterCombatManager
             }
         }
     }
+
+    // STUN POR GOLPE (2026-12-01): quando uma animação de dano interrompe um ataque, o evento de animação
+    // que fecharia o colisor da arma nunca dispara. Chamado pela reação de dano em TODOS os clientes.
+    public virtual void CloseAllDamageColliders()
+    {
+    }
 }

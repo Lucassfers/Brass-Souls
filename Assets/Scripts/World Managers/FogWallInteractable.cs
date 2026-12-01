@@ -25,14 +25,37 @@ public class FogWallInteractable : Interactable
     {
         base.Awake();
 
+        // O PREFAB NÃO REFERENCIA O COLLIDER DE INTERAÇÃO (FICA NUM FILHO): PEGA O PRIMEIRO TRIGGER DOS FILHOS
+        if (interactableCollider == null)
+        {
+            foreach (Collider col in GetComponentsInChildren<Collider>(true))
+            {
+                if (col.isTrigger)
+                {
+                    interactableCollider = col;
+                    break;
+                }
+            }
+        }
+
+        if (string.IsNullOrEmpty(interactableText))
+            interactableText = "Atravessar a névoa";
+
         fogWallAudioSource = gameObject.GetComponent<AudioSource>();
+
+        if (fogWallAudioSource == null)
+        {
+            fogWallAudioSource = gameObject.AddComponent<AudioSource>();
+            fogWallAudioSource.spatialBlend = 1f;
+            fogWallAudioSource.playOnAwake = false;
+        }
     }
 
     public override void Interact(PlayerManager player)
     {
         base.Interact(player);
 
-        Quaternion targetRotation = Quaternion.LookRotation(Vector3.forward);
+        Quaternion targetRotation = Quaternion.LookRotation(transform.forward);
         player.transform.rotation = targetRotation;
 
         AllowPlayerThroughFogWallCollidersServerRpc(player.NetworkObjectId);
@@ -64,6 +87,10 @@ public class FogWallInteractable : Interactable
             {
                 fogObject.SetActive(true);
             }
+
+            // RELIGA A INTERAÇÃO (ELA É DESLIGADA AO ATRAVESSAR) PARA PODER ATRAVESSAR DE NOVO
+            if (interactableCollider != null)
+                interactableCollider.enabled = true;
         }
         else
         {
@@ -71,7 +98,27 @@ public class FogWallInteractable : Interactable
             {
                 fogObject.SetActive(false);
             }
+
+            // SEM NÉVOA NÃO HÁ O QUE ATRAVESSAR: DESLIGA O TRIGGER (TAMBÉM NO ESTADO INICIAL, CHAMADO PELO OnNetworkSpawn)
+            if (interactableCollider != null)
+                interactableCollider.enabled = false;
+
+            // DESATIVAR O OBJETO NÃO DISPARA OnTriggerExit: TIRA A NÉVOA DA LISTA DO JOGADOR LOCAL PARA O PROMPT NÃO FICAR PRESO
+            RemoveFromLocalPlayerInteractions();
         }
+    }
+
+    private void RemoveFromLocalPlayerInteractions()
+    {
+        NetworkManager networkManager = NetworkManager.Singleton;
+
+        if (networkManager == null || networkManager.LocalClient == null || networkManager.LocalClient.PlayerObject == null)
+            return;
+
+        PlayerManager localPlayer = networkManager.LocalClient.PlayerObject.GetComponent<PlayerManager>();
+
+        if (localPlayer != null && localPlayer.playerInteractionManager != null && localPlayer.playerInteractionManager.RemoveInteractionFromList(this) && PlayerUIManager.instance != null)
+            PlayerUIManager.instance.playerUIPopUpManager.CloseAllPopUpWindows();
     }
 
     // QUANDO UM SERVER RPC NÃO RECEBE O REQUIREOWNERSHIP, O CLIENTE PODE CHAMAR O SERVER RPC MESMO SEM SER O DONO DO OBJETO, 
@@ -91,9 +138,14 @@ public class FogWallInteractable : Interactable
 
     private void AllowPlayerThroughFogWallCollidersClientRpc(ulong playerObjectID)
     {
-        PlayerManager player = NetworkManager.Singleton.SpawnManager.SpawnedObjects[playerObjectID].GetComponent<PlayerManager>();
+        // O JOGADOR PODE TER SAÍDO/DESPAWNADO ENTRE O ServerRpc E O ClientRpc
+        if (!NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(playerObjectID, out NetworkObject playerObject))
+            return;
 
-        fogWallAudioSource.PlayOneShot(fogWallSFX);
+        PlayerManager player = playerObject.GetComponent<PlayerManager>();
+
+        if (fogWallAudioSource != null && fogWallSFX != null)
+            fogWallAudioSource.PlayOneShot(fogWallSFX);
 
         if (player != null)
             StartCoroutine(DisableCollisionForTime(player));
@@ -101,8 +153,19 @@ public class FogWallInteractable : Interactable
 
     private IEnumerator DisableCollisionForTime (PlayerManager player)
     {
-        Physics.IgnoreCollision(player.characterController, fogWallCollider, true);
-        yield return new WaitForSeconds(3f);
-        Physics.IgnoreCollision(player.characterController, fogWallCollider, false);
+        Collider playerCollider = player.characterController;
+
+        if (playerCollider != null && fogWallCollider != null)
+            Physics.IgnoreCollision(playerCollider, fogWallCollider, true);
+
+        // A ANIMAÇÃO Pass_Through_Fog_01 DURA ~3,07s: UMA FOLGA PARA O JOGADOR TERMINAR DE ATRAVESSAR ANTES DA PAREDE VOLTAR
+        yield return new WaitForSeconds(3.5f);
+
+        if (playerCollider != null && fogWallCollider != null)
+            Physics.IgnoreCollision(playerCollider, fogWallCollider, false);
+
+        // RELIGA O TRIGGER DE INTERAÇÃO PARA QUE O JOGADOR CONSIGA ATRAVESSAR DE NOVO (SÓ SE A NÉVOA AINDA ESTIVER ATIVA)
+        if (interactableCollider != null && isActive.Value)
+            interactableCollider.enabled = true;
     }
 }

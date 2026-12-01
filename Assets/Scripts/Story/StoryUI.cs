@@ -22,6 +22,8 @@ public class StoryUI : MonoBehaviour
     [SerializeField] Color speakerColor = new Color32(232, 201, 140, 255);
     [SerializeField] int sortingOrder = 90;
     [SerializeField] float charactersPerSecond = 40f;
+    // Falas de NPC/legendas revelam mais rápido que o cartão de tela cheia (que segue charactersPerSecond).
+    [SerializeField] float caracteresPorSegundoLegenda = 65f;
     [SerializeField] BrassUIPalette palette;
     [SerializeField] AudioClip letterTick;
     [SerializeField, Range(0, 1)] float letterTickVolume = .5f;
@@ -39,6 +41,12 @@ public class StoryUI : MonoBehaviour
     Coroutine cardRoutine, subtitleRoutine;
     float cardStarted;
     bool skipCard;
+    // E/Enter durante uma legenda: completa a revelação ou avança para a próxima fala.
+    const float AtrasoParaAvancar = .2f; // o mesmo E que abriu o diálogo não pula a primeira fala
+    float tempoDaLinha; // só conta tempo com o jogo rodando (fora da pausa e do cartão)
+    int ultimoFramePausado = -10;
+    bool avancarLegenda;
+    CanvasGroup dicaContinuar;
 
     void Awake()
     {
@@ -90,6 +98,14 @@ public class StoryUI : MonoBehaviour
         subtitleText.fontSizeMin = 22;
         subtitleText.fontSizeMax = 28;
         textGroup = AddGroup(subtitleText.rectTransform);
+        TextMeshProUGUI dica = CreateText("Continue Hint", subtitles, 17, new Color(textColor.r, textColor.g, textColor.b, .45f), new Vector2(1, 0), new Vector2(1, 0));
+        dica.rectTransform.pivot = new Vector2(1, 0);
+        dica.rectTransform.sizeDelta = new Vector2(260, 22);
+        dica.rectTransform.anchoredPosition = new Vector2(-48, 4);
+        dica.alignment = TextAlignmentOptions.BottomRight;
+        dica.textWrappingMode = TextWrappingModes.NoWrap;
+        dica.text = "E — continuar";
+        dicaContinuar = AddGroup(dica.rectTransform);
 
         RectTransform card = CreateRect("Card", canvasRect, Vector2.zero, Vector2.one);
         cardGroup = AddGroup(card);
@@ -105,7 +121,11 @@ public class StoryUI : MonoBehaviour
 
     void Update()
     {
-        if (!IsPlayingCard) return;
+        if (!IsPlayingCard)
+        {
+            LerAvancoDaLegenda();
+            return;
+        }
         cardText.rectTransform.sizeDelta = new Vector2(Mathf.Max(1, Mathf.Min(1200, canvasRect.rect.width - 120)), 650);
         if (Time.unscaledTime - cardStarted < 1) return;
         Keyboard keyboard = Keyboard.current;
@@ -113,6 +133,26 @@ public class StoryUI : MonoBehaviour
         if ((keyboard != null && (keyboard.enterKey.wasPressedThisFrame || keyboard.escapeKey.wasPressedThisFrame)) ||
             (gamepad != null && gamepad.startButton.wasPressedThisFrame))
             skipCard = true;
+    }
+
+    // Pausa (Esc) ou Configurações abertas: as legendas congelam e retomam de onde pararam.
+    static bool JogoPausado => MenuDoJogo.Aberto || Time.timeScale == 0;
+
+    void LerAvancoDaLegenda()
+    {
+        if (!IsPlayingSubtitles) return;
+        if (JogoPausado || (PlayerUIManager.instance && PlayerUIManager.instance.menuWindowsIsOpen))
+        {
+            ultimoFramePausado = Time.frameCount;
+            return;
+        }
+        // a tecla que fechou o menu (Enter no "Continuar") não avança a fala no mesmo frame nem no seguinte
+        if (Time.frameCount - ultimoFramePausado <= 1) return;
+        tempoDaLinha += Time.unscaledDeltaTime;
+        if (avancarLegenda || tempoDaLinha < AtrasoParaAvancar) return;
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard != null && (keyboard.eKey.wasPressedThisFrame || keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame))
+            avancarLegenda = true;
     }
 
     public Coroutine PlayCard(IList<string> lines, string footer = null, bool startBlack = false)
@@ -188,6 +228,9 @@ public class StoryUI : MonoBehaviour
         if (subtitleRoutine != null) StopCoroutine(subtitleRoutine);
         subtitleGroup.alpha = 0;
         subtitles.anchoredPosition = new Vector2(0, 24);
+        avancarLegenda = false;
+        tempoDaLinha = 0;
+        dicaContinuar.alpha = 1; // aparece e some junto com a faixa
         IsPlayingSubtitles = lines != null && lines.Count > 0;
         subtitleRoutine = IsPlayingSubtitles ? StartCoroutine(SubtitleSequence(lines)) : null;
     }
@@ -213,18 +256,26 @@ public class StoryUI : MonoBehaviour
                     subtitles.anchoredPosition = new Vector2(0, Mathf.Lerp(14, 24, t));
                 });
             textGroup.alpha = 1;
+            avancarLegenda = false;
+            tempoDaLinha = 0;
             // Advance both iterators here so replacing this sequence also stops its header animation.
-            IEnumerator reveal = Reveal(subtitleText, () => false, true);
+            IEnumerator reveal = Reveal(subtitleText, () => avancarLegenda, true, caracteresPorSegundoLegenda);
             IEnumerator header = speakerChanged ? AnimateSpeaker() : null;
             bool revealing = true, animating = header != null;
             while (revealing || animating)
             {
-                if (revealing) revealing = reveal.MoveNext();
+                if (revealing)
+                {
+                    revealing = reveal.MoveNext();
+                    // O aperto que completou a fala não conta também como avanço.
+                    if (!revealing) avancarLegenda = false;
+                }
                 if (animating) animating = header.MoveNext();
                 if (revealing || animating) yield return null;
             }
-            float hold = line.seconds > 0 ? line.seconds : Mathf.Clamp(2 + .055f * subtitleText.text.Length, 3, 9);
-            yield return SubtitleStep(hold, null);
+            float hold = line.seconds > 0 ? line.seconds : Mathf.Clamp(1.2f + .035f * subtitleText.text.Length, 2.5f, 6);
+            yield return SubtitleStep(hold, null, true, () => avancarLegenda);
+            avancarLegenda = false;
             previousSpeaker = speaker;
             first = false;
         }
@@ -234,6 +285,7 @@ public class StoryUI : MonoBehaviour
             subtitles.anchoredPosition = new Vector2(0, Mathf.Lerp(24, 18, t));
         });
         subtitleGroup.alpha = 0;
+        dicaContinuar.alpha = 0;
         subtitles.anchoredPosition = new Vector2(0, 24);
         IsPlayingSubtitles = false;
         subtitleRoutine = null;
@@ -275,8 +327,9 @@ public class StoryUI : MonoBehaviour
         ornament.rectTransform.localScale = new Vector3(EaseOutCubic(Mathf.Clamp01(elapsed / .5f)), 1, 1);
     }
 
-    IEnumerator Reveal(TextMeshProUGUI text, System.Func<bool> stop, bool pauseDuringCard)
+    IEnumerator Reveal(TextMeshProUGUI text, System.Func<bool> stop, bool pauseDuringCard, float speed = 0)
     {
+        if (speed <= 0) speed = charactersPerSecond;
         text.ForceMeshUpdate(true);
         int characterCount = text.textInfo.characterCount;
         float[] starts = new float[characterCount];
@@ -284,7 +337,7 @@ public class StoryUI : MonoBehaviour
         for (int i = 0; i < characterCount; i++)
         {
             starts[i] = scheduled;
-            scheduled += 1 / Mathf.Max(.01f, charactersPerSecond);
+            scheduled += 1 / Mathf.Max(.01f, speed);
             if (i + 1 == characterCount || char.IsWhiteSpace(text.textInfo.characterInfo[i + 1].character))
             {
                 switch (text.textInfo.characterInfo[i].character)
@@ -319,7 +372,9 @@ public class StoryUI : MonoBehaviour
                 }
             }
             text.UpdateVertexData(TMP_VertexDataUpdateFlags.Colors32 | TMP_VertexDataUpdateFlags.Vertices);
-            if (!pauseDuringCard || !IsPlayingCard)
+            // Legendas (pauseDuringCard) congelam durante o cartão e a pausa; o cartão segue como antes.
+            bool frozen = pauseDuringCard && (IsPlayingCard || JogoPausado);
+            if (!frozen)
             {
                 while (nextSound < characterCount && starts[nextSound] <= elapsed)
                 {
@@ -334,7 +389,7 @@ public class StoryUI : MonoBehaviour
                 }
             }
             yield return null;
-            if (!pauseDuringCard || !IsPlayingCard) elapsed += Time.unscaledDeltaTime;
+            if (!(pauseDuringCard && (IsPlayingCard || JogoPausado))) elapsed += Time.unscaledDeltaTime;
         }
         text.ForceMeshUpdate(true);
     }
@@ -344,19 +399,20 @@ public class StoryUI : MonoBehaviour
         return 1 - (1 - t) * (1 - t) * (1 - t);
     }
 
-    IEnumerator SubtitleStep(float duration, System.Action<float> apply, bool ease = true)
+    IEnumerator SubtitleStep(float duration, System.Action<float> apply, bool ease = true, System.Func<bool> skip = null)
     {
         float elapsed = 0;
         while (elapsed < duration)
         {
-            // Cartões suspendem também o relógio da legenda.
-            while (IsPlayingCard) yield return null;
+            // Cartões e a pausa suspendem também o relógio da legenda.
+            while (IsPlayingCard || JogoPausado) yield return null;
+            if (skip != null && skip()) break;
             float progress = elapsed / duration;
             apply?.Invoke(ease ? EaseOutCubic(progress) : progress);
             yield return null;
-            if (!IsPlayingCard) elapsed += Time.unscaledDeltaTime;
+            if (!IsPlayingCard && !JogoPausado) elapsed += Time.unscaledDeltaTime;
         }
-        while (IsPlayingCard) yield return null;
+        while (IsPlayingCard || JogoPausado) yield return null;
         apply?.Invoke(1);
     }
 

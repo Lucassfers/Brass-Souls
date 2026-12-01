@@ -59,6 +59,13 @@ public class AIOrcCombatManager : AICharacterCombatManager
         orcAxDamageCollider.DisableDamageCollider();
     }
 
+    // O golpe de área (orcStrikeCollider) é instantâneo e não fica aberto; só o machado precisa fechar.
+    public override void CloseAllDamageColliders()
+    {
+        if (orcAxDamageCollider != null)
+            orcAxDamageCollider.DisableDamageCollider();
+    }
+
     public void ActivateAxeStrike()
     {
         // CÓDIGO ANTIGO (BASEADO NO VÍDEO, ONDE O FX ERA APLICADO NO PÉ DO BOSS):

@@ -77,4 +77,6 @@ public class BibliotecaDeSons : ScriptableObject
     [Header("Mundo")]
     public AudioClip pegarItem;
     public AudioClip portaoAbrindo;
+    [Tooltip("Barris e caixas quebrando (BreakableObject sem sons próprios).")]
+    public AudioClip[] quebraMadeira;
 }

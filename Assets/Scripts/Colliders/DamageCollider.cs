@@ -34,7 +34,8 @@ public class DamageCollider : MonoBehaviour
     // A VARREDURA TAMBÉM ENXERGA OS COLISORES DO CORPO DO ALVO, QUE NÃO GERAM EVENTO DE TRIGGER POR NÃO TEREM RIGIDBODY
     [SerializeField] LayerMask sweepLayers = ~0;
     [SerializeField] float sweepStepDistance = 0.05f;
-    [SerializeField] int maxSweepSteps = 16;
+    // 32 PASSOS DE 5 cm COBREM 1,6 m DE PERCURSO DA PONTA POR QUADRO (ATAQUES COM INVESTIDA EM FPS BAIXO)
+    [SerializeField] int maxSweepSteps = 32;
 
     private bool hasPreviousBladePose = false;
     private Vector3 previousBladeCenter;

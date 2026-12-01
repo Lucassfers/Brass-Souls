@@ -38,7 +38,19 @@ public class PlayerInteractionManager : MonoBehaviour
         }
 
         if (currentInteractableActions[0] != null)
-            PlayerUIManager.instance.playerUIPopUpManager.SendPlayerMessagePopUp(currentInteractableActions[0].interactableText);
+            PlayerUIManager.instance.playerUIPopUpManager.SendPlayerMessagePopUp(FormatInteractionPrompt(currentInteractableActions[0].interactableText));
+    }
+
+    // MOSTRA A TECLA DE INTERAÇÃO (Interact = <Keyboard>/e) EM TODO PROMPT, SEM DUPLICAR SE O TEXTO JÁ TIVER
+    private static string FormatInteractionPrompt(string text)
+    {
+        if (string.IsNullOrWhiteSpace(text))
+            return "Interagir (E)";
+
+        if (text.Contains("(E)"))
+            return text;
+
+        return text.Trim() + " (E)";
     }
 
     public void RefreshInteractionList()
@@ -60,16 +72,24 @@ public class PlayerInteractionManager : MonoBehaviour
             currentInteractableActions.Add(interactableObject);
     }
 
-    public void RemoveInteractionFromList(Interactable interactableObject)
+    public bool RemoveInteractionFromList(Interactable interactableObject)
     {
-        if (currentInteractableActions.Contains(interactableObject))
-            currentInteractableActions.Remove(interactableObject);
+        if (currentInteractableActions == null)
+            return false;
+
+        bool removed = currentInteractableActions.Remove(interactableObject);
 
         RefreshInteractionList();
+
+        return removed;
     }
 
     public void Interact()
     {
+        // O E TAMBÉM AVANÇA A LEGENDA: ENQUANTO ELA ROLA, NÃO ACIONA OUTRO INTERAGÍVEL
+        if (StoryUI.instance != null && StoryUI.instance.IsPlayingSubtitles)
+            return;
+
         if (currentInteractableActions.Count == 0)
             return;
             

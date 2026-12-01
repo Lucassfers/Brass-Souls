@@ -72,14 +72,14 @@ ModelImporter:
         floatParameter: 0
         intParameter: 0
         messageOptions: 0
-      - time: 0.38056934
+      - time: 0.49302325
         functionName: EnableCanDoCombo
         data: 
         objectReferenceParameter: {instanceID: 0}
         floatParameter: 0
         intParameter: 0
         messageOptions: 0
-      - time: 0.3810187
+      - time: 0.4883721
         functionName: CloseDamageCollider
         data: 
         objectReferenceParameter: {instanceID: 0}

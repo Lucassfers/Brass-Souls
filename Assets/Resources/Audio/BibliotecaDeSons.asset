@@ -206,3 +206,6 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 3739ea2df45d85f4ea0b87d0f1cbb403, type: 3}
   pegarItem: {fileID: 8300000, guid: 2fafc0a0572094916b47ba98081760ea, type: 3}
   portaoAbrindo: {fileID: 8300000, guid: 70b9d75266a94b2e8291f447e935cb4b, type: 3}
+  quebraMadeira:
+  - {fileID: 8300000, guid: 997f0fa80323936418c0eb14871d553e, type: 3}
+  - {fileID: 8300000, guid: f8aedd800bb10544fa78a15b9f6d86ed, type: 3}

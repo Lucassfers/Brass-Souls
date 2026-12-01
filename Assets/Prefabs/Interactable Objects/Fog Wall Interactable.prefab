@@ -222,7 +222,7 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   interactableText: 
   interactableCollider: {fileID: 0}
-  hostOnlyInteractable: 1
+  hostOnlyInteractable: 0
   fogGameObjects:
   - {fileID: 1268334919549805734}
   - {fileID: 151135220020140789}

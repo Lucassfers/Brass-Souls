@@ -98,8 +98,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 0
   serializedVersion: 3
-  m_Size: {x: 0.045, y: 0.9665409, z: 0.085}
-  m_Center: {x: 0, y: 0.42327043, z: 0}
+  m_Size: {x: 0.045, y: 0.92, z: 0.085}
+  m_Center: {x: 0, y: 0.52, z: 0}
 --- !u!114 &5235060795427823310
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -132,7 +132,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   sweepStepDistance: 0.05
-  maxSweepSteps: 16
+  maxSweepSteps: 32
 --- !u!1 &6684246028840658079
 GameObject:
   m_ObjectHideFlags: 0
