@@ -83,4 +83,26 @@ public class WorldUtilityManager : MonoBehaviour
 
         return damageIntensity;
     }
+
+    public Vector3 GetRipostingPositionBasedOnWeaponClass(WeaponClass weaponClass)
+    {
+        Vector3 position = new Vector3(0.1f, 0, 0.7f);
+        switch (weaponClass)
+        {
+            case WeaponClass.StraightSword:
+                // AJUSTE AQUI SE A ANIMAÇÃO DESTA CLASSE PEDIR OUTRA POSIÇÃO.
+                break;
+            case WeaponClass.Spear:
+                // AJUSTE AQUI SE A ANIMAÇÃO DESTA CLASSE PEDIR OUTRA POSIÇÃO.
+                break;
+            case WeaponClass.MediumShield:
+                // AJUSTE AQUI SE A ANIMAÇÃO DESTA CLASSE PEDIR OUTRA POSIÇÃO.
+                break;
+            case WeaponClass.Fist:
+                // AJUSTE AQUI SE A ANIMAÇÃO DESTA CLASSE PEDIR OUTRA POSIÇÃO.
+                break;
+        }
+
+        return position;
+    }
 }

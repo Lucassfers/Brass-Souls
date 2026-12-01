@@ -44,6 +44,7 @@ public class PlayerInputManager : MonoBehaviour
     const float DuracaoDoToqueDeDefesa = 0.25f;
     private bool defesaSegurada = false;
     private float defesaToqueAte = 0f;
+    private bool parryInput = false;
 
     [Header("LOCK ON INPUT")]
     [SerializeField] bool lockOn_Input = false;
@@ -155,6 +156,7 @@ public class PlayerInputManager : MonoBehaviour
             playerControls.PlayerActions.HoldM1Heavy.canceled += i => Hold_M1Heavy_Input = false;
             playerControls.PlayerActions.M2.performed += i =>
             {
+                parryInput = true;
                 defesaSegurada = true;
                 defesaToqueAte = Time.time + DuracaoDoToqueDeDefesa;
             };
@@ -247,6 +249,7 @@ public class PlayerInputManager : MonoBehaviour
         HandleSwitchLeftWeaponInput();
         HandleQuedInputs();
         HandleInteractionInput();
+        HandleParryInput();
         HandleM2Input();
     }
 
@@ -262,6 +265,7 @@ public class PlayerInputManager : MonoBehaviour
         dodgeBufferTimer = 0f;
         defesaSegurada = false;
         defesaToqueAte = 0f;
+        parryInput = false;
         LimparFilaDeAtaques();
         M1Heavy_Input = Hold_M1Heavy_Input = false;
         switch_Right_Weapon_Input = switch_Left_Weapon_Input = false;
@@ -564,6 +568,20 @@ public class PlayerInputManager : MonoBehaviour
 
             player.playerCombatManager.PerformWeaponBasedAction(weapon.oh_M1_Action, weapon);
         }
+    }
+
+    private void HandleParryInput()
+    {
+        if (!parryInput)
+            return;
+
+        parryInput = false;
+        WeaponItem weapon = player.playerInventoryManager.currentLeftHandWeapon;
+        if (weapon == null || weapon.BrassSoulsAction == null)
+            return;
+
+        player.playerNetworkManager.SetCharacterActionHand(false);
+        weapon.BrassSoulsAction.AttemptToPerformAction(player);
     }
 
      private void HandleM2Input()

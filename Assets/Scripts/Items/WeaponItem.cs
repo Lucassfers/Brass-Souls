@@ -38,6 +38,7 @@ public class WeaponItem : Item
     public float poiseDamage = 10;
 
     [Header("Attack Modifiers")]
+    public float riposte_Attack_01_Modifier = 3.3f;
     public float light_Attack_01_Modifier = 1f; // aumento do dano
     public float light_Attack_02_Modifier = 1.2f; // aumento do dano
     public float heavy_Attack_01_Modifier = 1.4f; // aumento do dano

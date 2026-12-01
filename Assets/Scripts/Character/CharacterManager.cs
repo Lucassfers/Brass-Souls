@@ -102,10 +102,12 @@ public class CharacterManager : NetworkBehaviour
         base.OnNetworkSpawn();
 
         animator.SetBool("isMoving", characterNetworkManager.isMoving.Value);
+        characterNetworkManager.OnIsDeadChanged(false, isDead.Value);
         characterNetworkManager.OnIsActiveChanged(false, characterNetworkManager.isActive.Value);
 
         characterNetworkManager.isMoving.OnValueChanged += characterNetworkManager.OnIsMovingChanged;
         characterNetworkManager.isActive.OnValueChanged += characterNetworkManager.OnIsActiveChanged;
+        isDead.OnValueChanged += characterNetworkManager.OnIsDeadChanged;
     }
 
     public override void OnNetworkDespawn()
@@ -114,6 +116,7 @@ public class CharacterManager : NetworkBehaviour
 
         characterNetworkManager.isMoving.OnValueChanged -= characterNetworkManager.OnIsMovingChanged;
         characterNetworkManager.isActive.OnValueChanged -= characterNetworkManager.OnIsActiveChanged;
+        isDead.OnValueChanged -= characterNetworkManager.OnIsDeadChanged;
     }
 
     public virtual IEnumerator ProcessDeathEvent(bool manuallySelectDeathAnimation = false)
@@ -134,7 +137,7 @@ public class CharacterManager : NetworkBehaviour
 
             // SE NÃO ESTIVERMOS NO CHÃO, TOQUE UMA ANIMAÇÃO DE MORTE AÉREA
 
-            if (!manuallySelectDeathAnimation)
+            if (!manuallySelectDeathAnimation && !characterNetworkManager.isBeingCriticallyDamaged.Value)
             {
                 characterAnimatorManager.PlayTargetActionAnimation("Dead_01", true);
             }

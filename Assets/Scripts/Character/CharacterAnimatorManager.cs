@@ -221,6 +221,23 @@ public class CharacterAnimatorManager : MonoBehaviour
         
     }
 
+    public virtual void PlayTargetActionAnimationInstantly(string targetAnimation, bool isPerformingAction,
+        bool applyRootMotion = true, bool canRotate = false, bool canMove = false)
+    {
+        this.applyRootMotion = applyRootMotion;
+        character.animator.Play(targetAnimation, -1, 0f);
+        character.isPerformingAction = isPerformingAction;
+        character.characterLocomotionManager.canRotate = canRotate;
+        character.characterLocomotionManager.canMove = canMove;
+
+        // A INTERRUPÇÃO NÃO PASSA PELO EVENTO QUE FECHA A ARMA.
+        if (character is AICharacterManager aiCharacter)
+            aiCharacter.aiCharacterCombatManager.CloseAllDamageColliders();
+
+        character.characterNetworkManager.NotifyTheServerOfInstantActionAnimationServerRpc(
+            NetworkManager.Singleton.LocalClientId, targetAnimation, applyRootMotion);
+    }
+
       public virtual void PlayTargetAttackActionAnimation(
         WeaponItem weapon,
         AttackType attackType,

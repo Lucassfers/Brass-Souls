@@ -21,3 +21,4 @@ MonoBehaviour:
   maximumAttackAngle: 35
   minimumAttackDistance: 0
   maximumAttackDistance: 5
+  isParryable: 0

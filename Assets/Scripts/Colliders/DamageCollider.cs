@@ -105,6 +105,10 @@ public class DamageCollider : MonoBehaviour
 
     protected virtual void OnTriggerEnter(Collider other)
     {
+        // O PARRY PODE FECHAR A ARMA DURANTE A VARREDURA DESTE QUADRO.
+        if (damageCollider != null && !damageCollider.enabled)
+            return;
+
         CharacterManager damageTarget = other.GetComponentInParent<CharacterManager>();
 
         if (damageTarget != null)
@@ -120,9 +124,35 @@ public class DamageCollider : MonoBehaviour
             if (damageTarget.characterNetworkManager.isInvulnerable.Value)
                 return;
 
+            if (CheckForParry(damageTarget))
+                return;
+
             CheckForBlock(damageTarget);
             DamageTarget(damageTarget);
         }
+    }
+
+    protected virtual bool CheckForParry(CharacterManager damageTarget)
+    {
+        // TODO: parry PvP. ARMAS DO JOGADOR NAO PUBLICAM isParryable.
+        if (owningCharacter == null || charactersDamaged.Contains(damageTarget) ||
+            !owningCharacter.characterNetworkManager.isParryable.Value ||
+            !damageTarget.characterNetworkManager.isParrying.Value)
+            return false;
+
+        GetBlockingDotValue(damageTarget);
+        if (dotValueFromAttackToDamageTarget <= 0.3f)
+            return false;
+
+        // CONSOME O CONTATO EM TODAS AS COPIAS, SEM BLOQUEIO, DANO OU SANGUE.
+        charactersDamaged.Add(damageTarget);
+        if (damageTarget.IsOwner)
+        {
+            damageTarget.characterNetworkManager.NotifyTheServerOfParryServerRpc(owningCharacter.NetworkObjectId);
+            damageTarget.GetComponent<PlayerCombatManager>()?.OnParrySuccess();
+        }
+
+        return true;
     }
 
     protected virtual void CheckForBlock(CharacterManager damageTarget)

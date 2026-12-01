@@ -20,8 +20,14 @@ public class AICharacterAttackAction : ScriptableObject
     public float minimumAttackDistance = 0f;
     public float maximumAttackDistance = 3f;
 
+    [Header("Parry")]
+    public bool isParryable = true;
+
     public void AttemptToPerformAction(AICharacterManager aiCharacter)
     {
+        if (aiCharacter.IsOwner)
+            aiCharacter.characterNetworkManager.isParryable.Value = isParryable;
+
         aiCharacter.characterAnimatorManager.PlayTargetAttackActionAnimation(null, attackType, attackAnimation, true);
     }
     

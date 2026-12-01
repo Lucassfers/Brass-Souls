@@ -23,6 +23,18 @@ using UnityEngine.Serialization;
 public class AICharacterCombatManager : CharacterCombatManager
 {
     protected AICharacterManager aiCharacter;
+
+    [Header("Stance")]
+    public float maxStance = 150;
+    public float currentStance = 150;
+    [SerializeField] float stanceRegeneratedPerSecond = 15;
+    [SerializeField] bool ignoreStanceBreak = false;
+
+    [Header("Stance Timer")]
+    [SerializeField] float stanceRegenerationTimer = 0;
+    private float stanceTickTimer = 0;
+    [SerializeField] float defaultTimeUntilStanceRegenerationBegins = 15;
+
     [Header("Action Recovery")]
     public float actionRevoryTimer = 0f;
 
@@ -49,6 +61,60 @@ public class AICharacterCombatManager : CharacterCombatManager
 
         aiCharacter = GetComponent<AICharacterManager>();
         lockOnTransform = GetComponentInChildren<LockOnTransform>().transform;
+    }
+
+    protected virtual void FixedUpdate()
+    {
+        HandleStanceBreak();
+    }
+
+    private void HandleStanceBreak()
+    {
+        if (!aiCharacter.IsOwner || aiCharacter.isDead.Value)
+            return;
+
+        // RESOLVE A QUEBRA ANTES QUE UM TICK DE REGENERAÇÃO POSSA ESCONDÊ-LA.
+        if (currentStance <= 0)
+        {
+            if (WorldUtilityManager.Instance.GetDamageIntensityBasedOnPoiseDamage(previousPoiseDamageTaken) == DamageIntensity.Colossal ||
+                aiCharacter.characterNetworkManager.isBeingCriticallyDamaged.Value)
+            {
+                currentStance = 1;
+                return;
+            }
+
+            currentStance = maxStance;
+            if (ignoreStanceBreak)
+                return;
+
+            aiCharacter.characterAnimatorManager.PlayTargetActionAnimationInstantly("Stance_Break_01", true);
+        }
+
+        if (stanceRegenerationTimer > 0)
+        {
+            stanceRegenerationTimer = Mathf.Max(0, stanceRegenerationTimer - Time.deltaTime);
+        }
+        else
+        {
+            stanceRegenerationTimer = 0;
+            stanceTickTimer += Time.deltaTime;
+            if (stanceTickTimer >= 1)
+            {
+                stanceTickTimer -= 1;
+                currentStance = Mathf.Min(maxStance, currentStance + stanceRegeneratedPerSecond);
+            }
+        }
+    }
+
+    public void DamageStance(int stanceDamage)
+    {
+        if (!aiCharacter.IsOwner || aiCharacter.isDead.Value || aiCharacter.characterNetworkManager.isBeingCriticallyDamaged.Value)
+            return;
+
+        // CADA GOLPE REINICIA O TIMER; ATAQUES CONSTANTES IMPEDEM A REGENERAÇÃO.
+        stanceRegenerationTimer = defaultTimeUntilStanceRegenerationBegins;
+        stanceTickTimer = 0;
+        currentStance -= stanceDamage;
     }
 
     public void FindATargetViaLineOfSight(AICharacterManager aiCharacter)

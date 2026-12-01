@@ -15,6 +15,9 @@ public class WorldSoundFXManager : MonoBehaviour
 
     [Header("Action Sounds")]
     public AudioClip rollSFX;
+    public AudioClip stanceBreakSFX;
+    public AudioClip parrySFX;
+    public AudioClip criticalStrikeSFX;
 
     private void Awake()
     {

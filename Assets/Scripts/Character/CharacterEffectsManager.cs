@@ -8,6 +8,7 @@ public class CharacterEffectsManager : MonoBehaviour
 
     [Header("VFX")]
     [SerializeField] GameObject bloodSplatterVFX;
+    [SerializeField] GameObject criticalBloodSplatterVFX;
 
     protected virtual void Awake()
     {
@@ -29,5 +30,13 @@ public class CharacterEffectsManager : MonoBehaviour
         {
             GameObject bloodSplatter = Instantiate(WorldCharacterEffectsManager.instance.bloodSplatterVFX, contactPoint, Quaternion.identity);
         }
+    }
+
+    public void PlayCriticalBloodSplatterVFX(Vector3 position)
+    {
+        GameObject effect = criticalBloodSplatterVFX != null ? criticalBloodSplatterVFX :
+            WorldCharacterEffectsManager.instance.criticalBloodSplatterVFX;
+        if (effect != null)
+            Instantiate(effect, position, Quaternion.identity);
     }
 }
