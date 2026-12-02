@@ -45,6 +45,9 @@ public class DamageCollider : MonoBehaviour
     // QUEM EMPUNHA ESTE COLISOR (INIMIGOS); A VARREDURA ENXERGA O PRÓPRIO CORPO DELE
     private CharacterManager owningCharacter;
 
+    // RASTRO DA LÂMINA (CRIADO NA PRIMEIRA VEZ QUE O COLISOR ABRE)
+    private WeaponTrail weaponTrail;
+
 
     protected virtual void Awake()
     {
@@ -218,11 +221,26 @@ public class DamageCollider : MonoBehaviour
         charactersDamaged.Clear();
         hasPreviousBladePose = false;
         damageCollider.enabled = true;
+        SetTrail(true);
     }
 
     public virtual void DisableDamageCollider()
     {
         damageCollider.enabled = false;
+        SetTrail(false);
         charactersDamaged.Clear(); // Possibilita causar dano a um mesmo alvo em ataques diferentes, mas não no mesmo ataque
+    }
+
+    private void SetTrail(bool emitindo)
+    {
+        if (weaponTrail == null)
+        {
+            WorldCharacterEffectsManager effects = WorldCharacterEffectsManager.instance;
+            if (!emitindo || effects == null || effects.weaponTrailMaterial == null || !(damageCollider is BoxCollider box))
+                return;
+            weaponTrail = WeaponTrail.Criar(box, effects.weaponTrailMaterial, effects.weaponTrailColor);
+        }
+
+        weaponTrail.SetEmitindo(emitindo);
     }
 }

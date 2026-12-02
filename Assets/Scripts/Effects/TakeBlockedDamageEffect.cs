@@ -120,7 +120,7 @@ public class TakeBlockedDamageEffect : InstantCharacterEffect
 
     private void PlayDamageVFX(CharacterManager character)
     {
-        character.characterEffectsManager.PlayBloodSplatterVFX(contactPoint);
+        character.characterEffectsManager.PlayBlockSparksVFX(contactPoint);
     }
 
     private void PlayDamageSFX(CharacterManager character)

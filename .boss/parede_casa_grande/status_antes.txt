@@ -1,0 +1,165 @@
+﻿ M "Assets/Addons/Sherbbs Particle Collection/Materials/VertexUnlitGlowCircle.mat"
+ M Assets/Art/Environment/Props/Caldeira/Materials/Caldeira_Vapor_Volume.mat
+ M Assets/Art/Environment/Shaders/VaporVolumetrico.shader
+ M Assets/Art/Models/Vilarejo/Materiais/Cortina_Tecido_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Fumaca_Cidadela_Volume.mat
+ M Assets/Art/Models/Vilarejo/Materiais/Fumaca_Incendio_Volume.mat
+ M Assets/Art/Models/Vilarejo/Materiais/Pedra_Tanque_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vaso_Madeira_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vaso_Terra_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_BasaltoClaro_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_BasaltoMedio_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Basalto_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_BronzeVelho_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Cera_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Cobre_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Domo_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Estandarte_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_FerroPortao_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Ferro_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Ferrugem_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Folha2_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Folha_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Latao_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Lona_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_MadeiraClara_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_MadeiraQueimada_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Madeira_B_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Madeira_C_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Madeira_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Musgo_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Patina_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_PedraEntalhe_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_PedraEscura_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Pedra_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_PortaEscura_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Porta_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_RebocoSujo_B_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_RebocoSujo_C_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_RebocoSujo_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Reboco_B_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Reboco_C_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Reboco_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Rejunte_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Telhado_B_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Telhado_C_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Telhado_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Terra_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Tronco_Normal.png.meta
+ M "Assets/Art/UI/BrassSouls/Fonts/Cinzel HUD SDF.asset"
+ M Assets/CaldeiraDaOrdemInteractable.cs
+ M "Assets/Data/AI Attack Actions/Enemy/Attack 01.asset"
+ M "Assets/Data/AI Attack Actions/Enemy/Attack 02.asset"
+ M "Assets/Data/AI States/Enemy/Enemy Combat Stance State.asset"
+ M "Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab"
+ M "Assets/Prefabs/Visual FX/HitBlood Critical.prefab"
+ M "Assets/Prefabs/Visual FX/HitBlood.prefab"
+ M "Assets/Prefabs/World Managers/World Character Effects Manager.prefab"
+ M Assets/Scenes/Scene_World_02.unity
+ M Assets/Scripts/Character/CharacterEffectsManager.cs
+ M Assets/Scripts/Character/Player/PlayerManager.cs
+ M Assets/Scripts/Character/Player/PlayerNetworkManager.cs
+ M Assets/Scripts/Effects/TakeBlockedDamageEffect.cs
+ M Assets/Scripts/Environment/CaldeiraVisual.cs
+ D "Assets/Scripts/World Managers/FumacaSomeDePerto.cs"
+ D "Assets/Scripts/World Managers/FumacaSomeDePerto.cs.meta"
+ M "Assets/Scripts/World Managers/WorldCharacterEffectsManager.cs"
+ M Assets/Settings/PC_RPAsset.asset
+ M Assets/Settings/PC_RPAsset_Baixo.asset
+ M Assets/Settings/PC_RPAsset_Medio.asset
+ M Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
+ M BrassSouls.slnx
+ M ProjectSettings/GraphicsSettings.asset
+ M ProjectSettings/ProjectSettings.asset
+?? .boss/02-stamina.log
+?? .boss/10-codigo.log
+?? .boss/11-assets.log
+?? .boss/12-parry.log
+?? .boss/20-renascer.log
+?? .boss/21-sangue.log
+?? .boss/22-fogos.log
+?? .boss/23-fogueiras.log
+?? .boss/23b-constantes.log
+?? .boss/24-vapor.log
+?? .boss/25-perto.log
+?? .boss/26-fumaca.log
+?? .boss/26b.log
+?? .boss/26c.log
+?? .boss/27b.log
+?? .boss/27c.log
+?? .boss/28-parede.log
+?? .boss/briefs/01-props-e-mina.md
+?? .boss/briefs/10-stance-riposte-codigo.md
+?? .boss/briefs/11-stance-riposte-assets.md
+?? .boss/briefs/12-parry.md
+?? .boss/briefs/20-renascer-fade-vapor.md
+?? .boss/briefs/21-sangue-e-faiscas.md
+?? .boss/briefs/22-comparar-fogos.md
+?? .boss/briefs/23-fogueiras-cfxr.md
+?? .boss/briefs/24-vapor-performance.md
+?? .boss/briefs/25-fumaca-perto-e-normais.md
+?? .boss/briefs/26-fumaca-nas-fogueiras.md
+?? .boss/briefs/27-luz-cfxr-e-fumaca-perto.md
+?? .boss/briefs/28-parede-dupla-casa-grande.md
+?? .boss/briefs/build-v0.18.4.md
+?? .boss/build-v0.18.4.log
+?? .boss/parede_casa_grande/gerar_vilarejo_antes.py
+?? .boss/props/01-props-mina.log
+?? .claude/settings.local.json
+?? ArtSource/Pincel/__pycache__/pincel.cpython-314.pyc
+?? Assets/Art/Environment/Shaders/Textures.meta
+?? Assets/Art/Environment/Shaders/Textures/Vapor_Worley3D.asset
+?? Assets/Art/Environment/Shaders/Textures/Vapor_Worley3D.asset.meta
+?? Assets/Art/Environment/Textures/__pycache__.meta
+?? Assets/Art/Environment/Textures/__pycache__/generate_anime_textures.cpython-314.pyc
+?? Assets/Art/Environment/Textures/__pycache__/generate_anime_textures.cpython-314.pyc.meta
+?? Assets/Art/Models/Vilarejo/Fonte~/__pycache__/gerar_texturas_vaso.cpython-314.pyc
+?? Assets/Art/Models/Vilarejo/Materiais/Fumaca_Fogueira_Volume.mat
+?? Assets/Art/Models/Vilarejo/Materiais/Fumaca_Fogueira_Volume.mat.meta
+?? Assets/Scenes/Testes.meta
+?? Assets/Scenes/Testes/Comparar_Fogos.unity
+?? Assets/Scenes/Testes/Comparar_Fogos.unity.meta
+?? "Assets/Scripts/Character/Player/Player UI/TelaDeRenascimento.cs"
+?? "Assets/Scripts/Character/Player/Player UI/TelaDeRenascimento.cs.meta"
+?? Assets/Scripts/Editor.meta
+?? Assets/Scripts/Editor/ComparadorDeFogos.cs
+?? Assets/Scripts/Editor/ComparadorDeFogos.cs.meta
+?? Assets/Scripts/Editor/FumacaNasFogueiras.cs
+?? Assets/Scripts/Editor/FumacaNasFogueiras.cs.meta
+?? Assets/Scripts/Editor/GeradorRuidoVapor.cs
+?? Assets/Scripts/Editor/GeradorRuidoVapor.cs.meta
+?? Assets/Scripts/Editor/TrocarFogoPorCFXR.cs
+?? Assets/Scripts/Editor/TrocarFogoPorCFXR.cs.meta
+?? Captures/fogo_acampamento.png
+?? Captures/fogo_braseiro_arena.png
+?? Captures/fogo_portao.png
+?? Captures/fogo_residual.png
+?? Captures/fumaca_acampamento.png
+?? Captures/fumaca_braseiro_arena.png
+?? Captures/fumaca_braseiro_arena2.png
+?? Captures/fumaca_portao.png
+?? Captures/fumaca_portao2.png
+?? Captures/fumaca_residual.png
+?? Captures/fumaca_v2_acampamento.png
+?? Captures/fumaca_v2_portao.png
+?? Captures/fumaca_v2_residual.png
+?? Captures/parede_a.png
+?? Captures/parede_diff.png
+?? Captures/parede_q1.png
+?? Captures/parede_q2.png
+?? Captures/parede_q3.png
+?? Captures/parede_s1.png
+?? Captures/parede_sem_normal.png
+?? Captures/screenshot-20261201-202022.png
+?? Captures/vapor_Caldeira_Vapor_Volume_0.9m_antigo.png
+?? Captures/vapor_Caldeira_Vapor_Volume_0.9m_novo.png
+?? Captures/vapor_Caldeira_Vapor_Volume_2.5m_antigo.png
+?? Captures/vapor_Caldeira_Vapor_Volume_2.5m_novo.png
+?? Captures/vapor_Caldeira_Vapor_Volume_8m_antigo.png
+?? Captures/vapor_Caldeira_Vapor_Volume_8m_novo.png
+?? Captures/vapor_Fumaca_Incendio_Volume_0.9m_antigo.png
+?? Captures/vapor_Fumaca_Incendio_Volume_0.9m_novo.png
+?? Captures/vapor_Fumaca_Incendio_Volume_2.5m_antigo.png
+?? Captures/vapor_Fumaca_Incendio_Volume_2.5m_novo.png
+?? Captures/vapor_Fumaca_Incendio_Volume_8m_antigo.png
+?? Captures/vapor_Fumaca_Incendio_Volume_8m_novo.png

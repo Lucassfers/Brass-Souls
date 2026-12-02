@@ -146,6 +146,19 @@ public class PlayerNetworkManager : CharacterNetworkManager
         BreakableObject.ApplyBreakFromNetwork(breakableID, origin);
     }
 
+    [ServerRpc]
+    public void NotifyServerOfRenascerNaCaldeiraServerRpc(int caldeiraID)
+    {
+        RenascerNaCaldeiraClientRpc(caldeiraID);
+    }
+
+    [ClientRpc]
+    private void RenascerNaCaldeiraClientRpc(int caldeiraID)
+    {
+        if (CaldeiraDaOrdemInteractable.TentarPegarCaldeira(caldeiraID, out var c))
+            c.TocarEfeitoDeRenascimento();
+    }
+
     // QUEM ENTRA NA SESSÃO PEDE A LISTA DO QUE JÁ FOI QUEBRADO; A RESPOSTA VAI SÓ PARA ELE
     [ServerRpc]
     public void RequestBrokenBreakablesServerRpc(ServerRpcParams serverRpcParams = default)

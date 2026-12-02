@@ -1,0 +1,46 @@
+AUTORIZACAO: branch feat/stance-break-e-riposte (criada pelo chefe). Alterações preexistentes não commitadas (assets de IA Enemy Attack 01/02 e Combat Stance, RP assets, fontes, GraphicsSettings, Sherbbs .mat, .boss/, __pycache__, e todo o trabalho de stance/riposte dos briefs 10/11) são conhecidas: preserve sem tocar, salvo os arquivos listados abaixo. Prossiga sem perguntar. Você NÃO tem acesso ao Editor da Unity (não tente refresh/menu): o chefe compila e roda o menu.
+
+Goal: Implementar o PARRY dos episódios EP.74/EP.75 ("Ashes of War: Parry", série Create Elden Ring in Unity, Sebastian Graves), adaptado ao Brass Souls: TOQUE no botão direito do mouse (M2) com ESCUDO na mão esquerda abre uma janela curta de parry; segurar M2 continua sendo o bloqueio que já existe. Se um ataque PARRYABLE de inimigo acerta o jogador dentro da janela, não há dano: o atacante toca "Parried_01" (fica riposteável, usando o riposte já implementado) e tem as hitboxes fechadas.
+
+Leia antes: Assets/Scripts/Items/Brass Souls/{BrassSoulsItem,Parry}.cs (é a base "Ash of War" do EP.74 já portada; o Parry.cs atual é código morto que só liga bloqueio), Items/WeaponItem.cs (campo BrassSoulsAction), World Managers/WorldItemDatabase.cs, Character/Player/PlayerInputManager.cs (HandleM2Input, defesaSegurada/defesaToqueAte, M2.performed/canceled), Character/Player/PlayerCombatManager.cs, Character/CharacterNetworkManager.cs (RPCs de riposte e instant action recém-criadas), Character/CharacterCombatManager.cs (EnableIsRipostable etc.), Character/AI Character/AICharacterCombatManager.cs (CloseAllDamageColliders), AI Character/Actions/AICharacterAttackAction.cs, Animator/ResetActionFlag.cs, Colliders/*.cs, Effects/TakeBlockedDamageEffect.cs (feedback de bloqueio: VFX/SFX que dá para reaproveitar), Scripts/Combat/Editor/StanceRiposteSetup.cs.
+
+Files (só estes):
+- Assets/Scripts/Items/Brass Souls/Parry.cs, BrassSoulsItem.cs
+- Assets/Scripts/Character/Player/PlayerInputManager.cs, PlayerCombatManager.cs
+- Assets/Scripts/Character/CharacterNetworkManager.cs, CharacterCombatManager.cs, CharacterSoundFXManager.cs
+- Assets/Scripts/Character/AI Character/Actions/AICharacterAttackAction.cs
+- Assets/Scripts/Animator/ResetActionFlag.cs
+- Assets/Scripts/Colliders/DamageCollider.cs
+- Assets/Scripts/World Managers/WorldSoundFXManager.cs
+- Assets/Scripts/Combat/Editor/StanceRiposteSetup.cs (estender o menu)
+
+=== Código ===
+1. CharacterNetworkManager: `isParrying` e `isParryable` (NetworkVariable<bool>, Everyone/Owner, false), perto de isBlocking. ResetActionFlag (bloco IsOwner): isParryable = false. (isParrying NÃO é resetado lá, porque o parry do jogador não é uma action animation — ele é controlado pelo timer do item 3.)
+2. BrassSoulsItem (Ash of War base): adicionar `protected virtual void DeductStaminaCost(PlayerManager p)` (currentStamina -= staminaCost) e `protected virtual void DeductFocusPointsCost(PlayerManager p)` (vazio com comentário: ainda não temos FP), como no EP.74.
+3. Parry.cs vira o Ash of War de parry de verdade (mantenha nome da classe, CreateAssetMenu e o GUID — não renomeie o arquivo):
+   - CanIUseThisAbility: false (com Debug.Log do motivo) se: não owner, isPerformingAction, isJumping, !isGrounded, stamina <= 0, mão esquerda não é escudo (WeaponClass de escudo: use os valores de escudo que existem no enum, ex. MediumShield), ou se `PlayerCombatManager.CanStartParry()` for false (cooldown). Senão true.
+   - AttemptToPerformAction: se !CanIUseThisAbility return; DeductStaminaCost; DeductFocusPointsCost; player.playerCombatManager.StartParryWindow().
+4. PlayerCombatManager:
+   - `[Header("Parry")] [SerializeField] float parryWindowDuration = 0.22f; [SerializeField] float parryCooldown = 0.6f;` + timers privados.
+   - `public bool CanStartParry()` (cooldown zerado e não está em janela).
+   - `public void StartParryWindow()`: só owner; isParrying.Value = true; timer = duration; cooldown = parryCooldown.
+   - No Update (ou no lugar onde esta classe já atualiza timers), só owner: decrementa; ao zerar a janela, isParrying.Value = false. Se morrer, rolar ou tomar dano/stagger (isPerformingAction e não está bloqueando), fecha a janela.
+   - `public void OnParrySuccess()` (roda no owner do jogador que aparou): fecha a janela, toca character.characterSoundFXManager.PlayParrySoundFX(), reaproveita o VFX/faísca de bloqueio se existir (veja o TakeBlockedDamageEffect), e `PlayerCamera.instance?.Shake(transform.position, 0.12f, 0.2f)` (o método já existe, veja AIOrcSoundFXManager). NÃO toca animação de corpo inteiro (o toque no M2 já levanta a guarda pelo bloqueio).
+5. PlayerInputManager: no `M2.performed` (o momento do clique), além do que já faz, setar uma flag `parryInput = true`. Em HandleAllInputs (antes de HandleM2Input) um `HandleParryInput()`: se parryInput, zera; pega currentLeftHandWeapon; se weapon != null e weapon.BrassSoulsAction != null, SetCharacterActionHand(false) e weapon.BrassSoulsAction.AttemptToPerformAction(player). Não mude o comportamento do bloqueio segurado nem do toque de defesa existente. Limpe parryInput onde o código já limpa defesaSegurada/defesaToqueAte (linha ~263).
+6. AICharacterAttackAction: `[Header("Parry")] public bool isParryable = true;` e no momento em que o ataque é executado (onde ele toca a animação de ataque), se owner: aiCharacter.characterNetworkManager.isParryable.Value = isParryable.
+7. DamageCollider (base, usada pelos colliders dos inimigos):
+   - `protected virtual bool CheckForParry(CharacterManager damageTarget)` chamada no OnTriggerEnter base DEPOIS do friendly fire e do invulnerável e ANTES de CheckForBlock; se retornar true, `return` (sem bloqueio nem dano).
+   - Lógica: return false se owningCharacter == null, se charactersDamaged contém o alvo, se !owningCharacter.characterNetworkManager.isParryable.Value, se !damageTarget.characterNetworkManager.isParrying.Value, ou se o ataque vem de trás do alvo (use GetBlockingDotValue / dot > 0.3 como o bloqueio). Passou: charactersDamaged.Add(damageTarget) (em TODAS as máquinas, para nenhuma cópia remota tocar dano/sangue) e return true. Só se damageTarget.IsOwner: damageTarget.characterNetworkManager.NotifyTheServerOfParryServerRpc(owningCharacter.NetworkObjectId) e damageTarget.GetComponent<PlayerCombatManager>()?.OnParrySuccess() (ou via characterCombatManager virtual — escolha o mais limpo).
+   - MeleeWeaponDamageCollider (armas do jogador) NÃO entra (ataques de jogador não são parryable por enquanto — o isParryable do jogador fica sempre false; deixe `// TODO: parry PvP`). OrcStrikeCollider idem (o Orc não é parryable).
+8. CharacterNetworkManager, trio de parry espelhando o padrão das RPCs de riposte: `[ServerRpc(RequireOwnership = false)] NotifyTheServerOfParryServerRpc(ulong parriedCharacterID)` (só servidor; valida que o objeto existe e está vivo e isParryable ainda true) → `[ClientRpc] NotifyTheServerOfParryClientRpc(ulong)` → `ProcessParryFromServer(ulong)`: pega o CharacterManager; se null/morto return; se parriedCharacter.IsOwner: isParryable.Value = false; parriedCharacter.characterAnimatorManager.PlayTargetActionAnimationInstantly("Parried_01", true). Em todas as máquinas: se for AICharacterManager, aiCharacterCombatManager.CloseAllDamageColliders(). (O Parried_01 tem os eventos EnableIsRipostable + PlayStanceBreakSoundFX, então o riposte já funciona depois.)
+9. CharacterSoundFXManager: `public virtual void PlayParrySoundFX()` tocando WorldSoundFXManager.instance.parrySFX; WorldSoundFXManager: `public AudioClip parrySFX;`.
+
+=== Menu de editor (StanceRiposteSetup.cs, mesmo menu, idempotente) ===
+10. Enemy.controller: estado `Parried_01` na mesma camada/state machine de Stance_Break_01, usando o MESMO clipe provisório do Stance_Break_01 (StunnedLoop, que já tem os eventos EnableIsRipostable e PlayStanceBreakSoundFX), mesma speed e mesma transição de saída. (O EP.75 diz que dá para usar a animação de stance break aqui.)
+11. Orc não é parryable: para todo AICharacterAttackAction em Assets/Data/AI Attack Actions/Orc/ (recursivo), setar isParryable = false via SerializedObject e logar. NÃO tocar nos assets em Assets/Data/AI Attack Actions/Enemy/ (o default true já vale para eles e esses arquivos têm mudanças do usuário).
+12. World Sound FX Manager.prefab: preencher parrySFX só se vazio, com AudioClip existente; preferência por nome: "parry","deflect","clang","metal_hit","sword_clash","shield","block","metal". Ignorar música. Logar o escolhido.
+13. Weapons: garantir que os WeaponItem de escudo (weaponClass de escudo) tenham BrassSoulsAction apontando para o asset Assets/Data/Items/BrassSouls/Parry Brass Souls.asset; só preencher se vazio; logar. Logar também o staminaCost desse asset (não mude se já existir valor; se for 0, ponha 15).
+
+Rules: estilo do arquivo (comentários curtos em português MAIÚSCULAS como no projeto); Netcode: NetworkVariables write Owner, RPCs no padrão existente; não renomear campos serializados; não mexer em cenas; não rodar git add/commit; remover nada além do necessário. Não mexa no Debug.Log temporário do CheckForBlock.
+
+Done when: tudo escrito; relate arquivos alterados, onde o CheckForParry entrou, e as suposições (classes de escudo do enum, onde o AICharacterAttackAction executa o ataque).

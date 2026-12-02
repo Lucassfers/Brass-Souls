@@ -1,0 +1,3023 @@
+﻿codex : OpenAI Codex v0.169.0
+At line:1 char:628
++ ... -Raw); $b | codex exec -m gpt-6.1-sol -c model_reasoning_effort=mediu ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (OpenAI Codex v0.169.0:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+--------
+workdir: D:\Programacao\BrassSouls
+model: gpt-6.1-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a233d1-072c-7c13-9a64-31391b03431d
+--------
+user
+Contexto: ja estamos na branch feat/renascimento-na-caldeira (criada da dev atualizada). As alteracoes preexistentes 
+(materiais, settings, AI assets, .boss, __pycache__) sao do usuario: NAO toque nelas, nao as inclua, nao reverta. Pode 
+implementar.
+
+Goal: Ao morrer, depois do "VOCÃŠ MORREU", a tela do jogador que morreu escurece atÃ© o preto, ele Ã© 
+teleportado/revivido no escuro, a Caldeira da Ordem solta uma rajada de vapor com flash de Ã‰ter e som de vapor (visÃ
+vel/audÃvel para todos), e a tela clareia.
+
+Files (sÃ³ estes):
+- Assets/Scripts/Character/Player/PlayerManager.cs (ProcessDeathEvent / RenascerNaCaldeira, linhas ~190-229)
+- Assets/Scripts/Character/Player/PlayerNetworkManager.cs (novo par de RPC)
+- Assets/CaldeiraDaOrdemInteractable.cs
+- Assets/Scripts/Environment/CaldeiraVisual.cs
+- NOVO: Assets/Scripts/Character/Player/Player UI/TelaDeRenascimento.cs
+- Prefab/cena que contÃ©m o CaldeiraDaOrdemInteractable: SÃ“ para atribuir o novo campo de som (ver abaixo). Mais nada 
+em prefab/cena.
+
+Interface / comportamento:
+1. TelaDeRenascimento (MonoBehaviour, singleton preguiÃ§oso `TelaDeRenascimento.Instancia`): na primeira chamada cria 
+por cÃ³digo um GameObject DontDestroyOnLoad com Canvas ScreenSpaceOverlay (sortingOrder 900), Image preta full-screen 
+(raycastTarget=false) e CanvasGroup (blocksRaycasts=false). Nada de prefab.
+   - `public IEnumerator Escurecer(float duracao)` alfa atual -> 1; `public IEnumerator Clarear(float duracao)` alfa 
+atual -> 0, e desativa o canvas ao terminar. Usar Time.unscaledDeltaTime e curva smoothstep.
+   - Ao trocar de cena ativa (SceneManager.activeSceneChanged), alfa = 0 imediatamente (nunca deixar tela presa no 
+preto).
+2. PlayerManager.ProcessDeathEvent: depois do `yield return base.ProcessDeathEvent(...)`, se IsOwner: `yield return 
+TelaDeRenascimento.Instancia.Escurecer(1.0f)`; chamar RenascerNaCaldeira(); `yield return new 
+WaitForSecondsRealtime(0.35f)`; `yield return TelaDeRenascimento.Instancia.Clarear(1.4f)`. Manter a guarda de isDead e 
+o resto como estÃ¡.
+3. RenascerNaCaldeira: quando achar a caldeira, alÃ©m de PosicionarJogador, chamar 
+`playerNetworkManager.NotifyServerOfRenascerNaCaldeiraServerRpc(idCaldeira)`. Fallback (posicaoInicial) nÃ£o toca 
+efeito.
+4. PlayerNetworkManager: `[ServerRpc] public void NotifyServerOfRenascerNaCaldeiraServerRpc(int caldeiraID)` -> 
+`[ClientRpc] RenascerNaCaldeiraClientRpc(int caldeiraID)` que, em TODOS os clientes, faz `if 
+(CaldeiraDaOrdemInteractable.TentarPegarCaldeira(caldeiraID, out var c)) c.TocarEfeitoDeRenascimento();`. Seguir 
+exatamente o padrÃ£o de NotifyServerOfBreakableBrokenServerRpc jÃ¡ existente no arquivo.
+5. CaldeiraDaOrdemInteractable: `[Header("Renascimento")] [SerializeField] AudioClip somRenascimento; [SerializeField] 
+float volumeRenascimento = 0.8f; [SerializeField] float duracaoSomRenascimento = 1.8f;` e `public void 
+TocarEfeitoDeRenascimento()` que chama `caldeiraVisual?.RajadaDeRenascimento()` (checar null do jeito Unity, nÃ£o 
+`?.`) e, se houver clip, cria AudioSource temporÃ¡rio na posiÃ§Ã£o da caldeira (spatialBlend 1, minDistance 3, 
+maxDistance 30), toca, faz fade de volume atÃ© 0 em duracaoSomRenascimento e destrÃ³i (coroutine na prÃ³pria caldeira).
+6. CaldeiraVisual: `public void RajadaDeRenascimento()`: vaporApito.Emit(40) e vaporChamine.Emit(25) (checar null); 
+flash de luz: multiplicador extra na intensidade de luzEter que comeÃ§a em 4 e decai exponencialmente atÃ© 1 em ~1.2 s 
+(aplicado onde a intensidade da luz jÃ¡ Ã© calculada em Aplicar; se a caldeira estiver apagada, ligar a luz sÃ³ 
+durante o flash e voltar ao estado anterior). NÃ£o alterar o comportamento existente fora do flash.
+7. Atribuir `Assets/Art/Audio/Sound FX/Gerados/Vapor_Loop.wav` em `somRenascimento` no prefab da Caldeira da Ordem 
+(procure onde CaldeiraDaOrdemInteractable estÃ¡ serializado; se for prefab, sÃ³ no prefab; se sÃ³ existir em cenas, 
+atribuir nas instÃ¢ncias da Scene_World_01 e Scene_World_02). Pode usar o unityMCP para isso; NÃƒO entrar em Play mode 
+e NÃƒO recompilar com o editor em Play.
+
+Rules:
+- ComentÃ¡rios em portuguÃªs, no estilo do arquivo (MAIÃšSCULAS nos comentÃ¡rios do PlayerManager).
+- Preservar Netcode: sÃ³ o dono escreve NetworkVariables; RPC segue o padrÃ£o do arquivo.
+- NÃ£o renomear nada existente, nÃ£o reformatar arquivos, nÃ£o mexer em outros sistemas.
+- NÃ£o commitar.
+
+Done when:
+- Unity compila sem erros (read_console via unityMCP, filtro Error) apÃ³s refresh.
+- `git diff --stat` mostra sÃ³ os arquivos listados (+ o .meta do novo script + o prefab/cena da caldeira com sÃ³ a 
+referÃªncia do clip).
+
+
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (C:\Users\Rick\.codex\config.toml): `features.rmcp_client` is ignored.
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (C:\Users\Rick\.codex\config.toml): `features.rmcp_client` is ignored.
+2026-12-01T22:54:28.842496Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when 
+Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (http://127.0.0.1:7337/mcp)")))
+codex
+Vou conferir os scripts e a serialização da caldeira, implementar o renascimento e validar a compilação pelo Unity MCP 
+sem entrar em Play. Vou preservar as alterações preexistentes e não criar commit.
+
+2026-12-01T22:54:31.160667Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when 
+Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (http://127.0.0.1:7337/mcp)")))
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "git status --short; git branch 
+--show-current; Get-Content 'C:/Users/Rick/.codex/skills/unity-mcp-skill/SKILL.md'" in D:\Programacao\BrassSouls
+ succeeded in 262ms:
+warning: unable to access 'C:\Users\Rick/.config/git/ignore': Permission denied
+warning: unable to access 'C:\Users\Rick/.config/git/ignore': Permission denied
+ M "Assets/Addons/Sherbbs Particle Collection/Materials/VertexUnlitGlowCircle.mat"
+ M "Assets/Art/UI/BrassSouls/Fonts/Cinzel HUD SDF.asset"
+ M "Assets/Data/AI Attack Actions/Enemy/Attack 01.asset"
+ M "Assets/Data/AI Attack Actions/Enemy/Attack 02.asset"
+ M "Assets/Data/AI States/Enemy/Enemy Combat Stance State.asset"
+ M Assets/Settings/PC_RPAsset.asset
+ M Assets/Settings/PC_RPAsset_Baixo.asset
+ M Assets/Settings/PC_RPAsset_Medio.asset
+ M Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
+ M ProjectSettings/GraphicsSettings.asset
+ M ProjectSettings/ProjectSettings.asset
+?? .boss/02-stamina.log
+?? .boss/10-codigo.log
+?? .boss/11-assets.log
+?? .boss/12-parry.log
+?? .boss/20-renascer.log
+?? .boss/briefs/01-props-e-mina.md
+?? .boss/briefs/10-stance-riposte-codigo.md
+?? .boss/briefs/11-stance-riposte-assets.md
+?? .boss/briefs/12-parry.md
+?? .boss/briefs/20-renascer-fade-vapor.md
+?? .boss/briefs/build-v0.18.4.md
+?? .boss/build-v0.18.4.log
+?? .boss/props/01-props-mina.log
+?? .claude/settings.local.json
+?? ArtSource/Pincel/__pycache__/
+?? Assets/Art/Environment/Textures/__pycache__.meta
+?? Assets/Art/Environment/Textures/__pycache__/
+?? Assets/Art/Models/Vilarejo/Fonte~/__pycache__/
+feat/renascimento-na-caldeira
+---
+name: unity-mcp-orchestrator
+description: Orchestrate Unity Editor via MCP (Model Context Protocol) tools and resources. Use when working with 
+Unity projects through MCP for Unity - creating/modifying GameObjects, editing scripts, managing scenes, running 
+tests, or any Unity Editor automation. Provides best practices, tool schemas, and workflow patterns for effective 
+Unity-MCP integration.
+---
+
+# Unity-MCP Operator Guide
+
+This skill helps you effectively use the Unity Editor with MCP tools and resources.
+
+## Template Notice
+
+Examples in `references/workflows.md` and `references/tools-reference.md` are reusable templates. They may be 
+inaccurate across Unity versions, package setups (UGUI/TMP/Input System), and project-specific conventions. Please 
+check console, compilation errors, or use screenshot after implementation.
+
+Before applying a template:
+- Validate targets/components first via resources and `find_gameobjects`.
+- Treat names, enum values, and property payloads as placeholders to adapt.
+
+## Quick Start: Resource-First Workflow
+
+**Always read relevant resources before using tools.** This prevents errors and provides the necessary context.
+
+```
+1. Check editor state     â†’ mcpforunity://editor/state
+2. Understand the scene   â†’ mcpforunity://scene/gameobject-api
+3. Find what you need     â†’ find_gameobjects or resources
+4. Take action            â†’ tools (manage_gameobject, create_script, script_apply_edits, apply_text_edits, 
+validate_script, delete_script, get_sha, etc.)
+5. Verify results         â†’ read_console, manage_camera(action="screenshot"), resources
+```
+
+## Critical Best Practices
+
+### 1. After Writing/Editing Scripts: Wait for Compilation and Check Console
+
+```python
+# After create_script or script_apply_edits:
+# Both tools already trigger AssetDatabase.ImportAsset + RequestScriptCompilation automatically.
+# No need to call refresh_unity â€” just wait for compilation to finish, then check console.
+
+# 1. Poll editor state until compilation completes
+# Read mcpforunity://editor/state â†’ wait until is_compiling == false
+
+# 2. Check for compilation errors
+read_console(types=["error"], count=10, include_stacktrace=True)
+```
+
+**Why:** Unity must compile scripts before they're usable. `create_script` and `script_apply_edits` already trigger 
+import and compilation automatically â€” calling `refresh_unity` afterward is redundant.
+
+### 2. Use `batch_execute` for Multiple Operations
+
+```python
+# 10-100x faster than sequential calls
+batch_execute(
+    commands=[
+        {"tool": "manage_gameobject", "params": {"action": "create", "name": "Cube1", "primitive_type": "Cube"}},
+        {"tool": "manage_gameobject", "params": {"action": "create", "name": "Cube2", "primitive_type": "Cube"}},
+        {"tool": "manage_gameobject", "params": {"action": "create", "name": "Cube3", "primitive_type": "Cube"}}
+    ],
+    parallel=True  # Hint only: Unity may still execute sequentially
+)
+```
+
+**Max 25 commands per batch by default (configurable in Unity MCP Tools window, max 100).** Use `fail_fast=True` for 
+dependent operations.
+
+**Tip:** Also use `batch_execute` for discovery â€” batch multiple `find_gameobjects` calls instead of calling them 
+one at a time:
+```python
+batch_execute(commands=[
+    {"tool": "find_gameobjects", "params": {"search_term": "Camera", "search_method": "by_component"}},
+    {"tool": "find_gameobjects", "params": {"search_term": "Player", "search_method": "by_tag"}},
+    {"tool": "find_gameobjects", "params": {"search_term": "GameManager", "search_method": "by_name"}}
+])
+```
+
+### 3. Use Screenshots to Verify Visual Results
+
+```python
+# Basic screenshot (saves to Assets/, returns file path only)
+manage_camera(action="screenshot")
+
+# Inline screenshot (returns base64 PNG directly to the AI)
+manage_camera(action="screenshot", include_image=True)
+
+# Use a specific camera and cap resolution for smaller payloads
+manage_camera(action="screenshot", camera="MainCamera", include_image=True, max_resolution=512)
+
+# Batch surround: captures front/back/left/right/top/bird_eye around the scene
+manage_camera(action="screenshot", batch="surround", max_resolution=256)
+
+# Batch surround centered on a specific object
+manage_camera(action="screenshot", batch="surround", view_target="Player", max_resolution=256)
+
+# Positioned screenshot: place a temp camera and capture in one call
+manage_camera(action="screenshot", view_target="Player", view_position=[0, 10, -10], max_resolution=512)
+
+# Scene View screenshot: capture what the developer sees in the editor
+manage_camera(action="screenshot", capture_source="scene_view", include_image=True)
+
+# Scene View framed on a specific object
+manage_camera(action="screenshot", capture_source="scene_view", view_target="Canvas", include_image=True)
+```
+
+**Best practices for AI scene understanding:**
+- Use `include_image=True` when you need to *see* the scene, not just save a file.
+- Use `batch="surround"` for a comprehensive overview (6 angles, one command).
+- Use `view_target`/`view_position` to capture from a specific viewpoint without needing a scene camera.
+- Use `capture_source="scene_view"` to see the editor viewport (gizmos, wireframes, grid).
+- Keep `max_resolution` at 256â€“512 to balance quality vs. token cost.
+
+```python
+# Agentic camera loop: point, shoot, analyze
+manage_gameobject(action="look_at", target="MainCamera", look_at_target="Player")
+manage_camera(action="screenshot", camera="MainCamera", include_image=True, max_resolution=512)
+# â†’ Analyze image, decide next action
+
+# Multi-view screenshot (6-angle contact sheet)
+manage_camera(action="screenshot_multiview", max_resolution=480)
+
+# Scene View for editor-level inspection (shows gizmos, debug overlays, etc.)
+manage_camera(action="screenshot", capture_source="scene_view", view_target="Player", include_image=True)
+```
+
+### 4. Check Console After Major Changes
+
+```python
+read_console(
+    action="get",
+    types=["error", "warning"],  # Focus on problems
+    count=10,
+    format="detailed"
+)
+```
+
+### 5. Always Check `editor_state` Before Complex Operations
+
+```python
+# Read mcpforunity://editor/state to check:
+# - is_compiling: Wait if true
+# - is_domain_reload_pending: Wait if true  
+# - ready_for_tools: Only proceed if true
+# - blocking_reasons: Why tools might fail
+```
+
+## Parameter Type Conventions
+
+These are common patterns, not strict guarantees. `manage_components.set_property` payload shapes can vary by 
+component/property; if a template fails, inspect the component resource payload and adjust.
+
+### Vectors (position, rotation, scale, color)
+```python
+# Both forms accepted:
+position=[1.0, 2.0, 3.0]        # List
+position="[1.0, 2.0, 3.0]"     # JSON string
+```
+
+### Booleans
+```python
+# Both forms accepted:
+include_inactive=True           # Boolean
+include_inactive="true"         # String
+```
+
+### Colors
+```python
+# Auto-detected format:
+color=[255, 0, 0, 255]         # 0-255 range
+color=[1.0, 0.0, 0.0, 1.0]    # 0.0-1.0 normalized (auto-converted)
+```
+
+### Paths
+```python
+# Assets-relative (default):
+path="Assets/Scripts/MyScript.cs"
+
+# URI forms:
+uri="mcpforunity://path/Assets/Scripts/MyScript.cs"
+uri="file:///full/path/to/file.cs"
+```
+
+## Core Tool Categories
+
+| Category | Key Tools | Use For |
+|----------|-----------|---------|
+| **Scene** | `manage_scene`, `find_gameobjects` | Scene operations, finding objects. Multi-scene editing (additive 
+load, close, set active, move GO between scenes), scene templates (`3d_basic`, `2d_basic`, `empty`, `default`), scene 
+validation with `auto_repair`. For build settings, use `manage_build(action="scenes")`. |
+| **Objects** | `manage_gameobject`, `manage_components` | Creating/modifying GameObjects |
+| **Scripts** | `create_script`, `script_apply_edits`, `validate_script` | C# code management (auto-refreshes on 
+create/edit) |
+| **Assets** | `manage_asset`, `manage_prefabs` | Asset operations. **Prefab instantiation** is done via 
+`manage_gameobject(action="create", prefab_path="...")`, not `manage_prefabs`. |
+| **Editor** | `manage_editor`, `execute_menu_item`, `read_console` | Editor control, package deployment 
+(`deploy_package`/`restore_package`), undo/redo (`undo`/`redo` actions) |
+| **Testing** | `run_tests`, `get_test_job` | Unity Test Framework |
+| **Batch** | `batch_execute` | Parallel/bulk operations |
+| **Camera** | `manage_camera` | Camera management (Unity Camera + Cinemachine). **Tier 1** (always available): 
+create, target, lens, priority, list, screenshot. **Tier 2** (requires `com.unity.cinemachine`): brain, body/aim/noise 
+pipeline, extensions, blending, force/release. 7 presets: follow, third_person, freelook, dolly, static, top_down, 
+side_scroller. Resource: `mcpforunity://scene/cameras`. Use `ping` to check Cinemachine availability. See 
+[tools-reference.md](references/tools-reference.md#camera-tools). |
+| **Graphics** | `manage_graphics` | Rendering and post-processing management. 33 actions across 5 groups: **Volume** 
+(create/configure volumes and effects, URP/HDRP), **Bake** (lightmaps, light probes, reflection probes, Edit mode 
+only), **Stats** (draw calls, batches, memory), **Pipeline** (quality levels, pipeline settings), **Features** (URP 
+renderer features: add, remove, toggle, reorder). Resources: `mcpforunity://scene/volumes`, 
+`mcpforunity://rendering/stats`, `mcpforunity://pipeline/renderer-features`. Use `ping` to check pipeline status. See 
+[tools-reference.md](references/tools-reference.md#graphics-tools). |
+| **Packages** | `manage_packages` | Install, remove, search, and manage Unity packages and scoped registries. Query 
+actions: list installed, search registry, get info, ping, poll status. Mutating actions: add/remove packages, embed 
+for editing, add/remove scoped registries, force resolve. Validates identifiers, warns on git URLs, checks dependents 
+before removal (`force=true` to override). See [tools-reference.md](references/tools-reference.md#package-tools). |
+| **ProBuilder** | `manage_probuilder` | 3D modeling, mesh editing, complex geometry. **When `com.unity.probuilder` is 
+installed, prefer ProBuilder shapes over primitive GameObjects** for editable geometry, multi-material faces, or 
+complex shapes. Supports 12 shape types, face/edge/vertex editing, smoothing, and per-face materials. See [ProBuilder 
+Guide](references/probuilder-guide.md). |
+| **UI** | `manage_ui`, `batch_execute` with `manage_gameobject` + `manage_components` | **UI Toolkit**: Use 
+`manage_ui` to create UXML/USS files, attach UIDocument, inspect visual trees. **uGUI (Canvas)**: Use `batch_execute` 
+for Canvas, Panel, Button, Text, Slider, Toggle, Input Field. **Read `mcpforunity://project/info` first** to detect 
+uGUI/TMP/Input System/UI Toolkit availability. (see [UI workflows](references/workflows.md#ui-creation-workflows)) |
+| **Docs** | `unity_reflect`, `unity_docs` | API verification and documentation lookup. **`unity_reflect`** inspects 
+live C# APIs via reflection (requires Unity connection): `search` types across assemblies, `get_type` for member 
+summary, `get_member` for full signatures. **`unity_docs`** fetches official docs from docs.unity3d.com (no Unity 
+connection needed): `get_doc` (ScriptReference), `get_manual` (Manual pages), `get_package_doc` (package docs), 
+`lookup` (parallel search all sources + project assets). **Trust hierarchy: reflection > project assets > docs.** 
+Workflow: `unity_reflect` search -> get_type -> get_member -> `unity_docs` lookup. See 
+[tools-reference.md](references/tools-reference.md#docs-tools). |
+
+## Common Workflows
+
+### Creating a New Script and Using It
+
+```python
+# 1. Create the script (automatically triggers import + compilation)
+create_script(
+    path="Assets/Scripts/PlayerController.cs",
+    contents="using UnityEngine;\n\npublic class PlayerController : MonoBehaviour\n{\n    void Update() { }\n}"
+)
+
+# 2. Wait for compilation to finish
+# Read mcpforunity://editor/state â†’ wait until is_compiling == false
+
+# 3. Check for compilation errors
+read_console(types=["error"], count=10)
+
+# 4. Only then attach to GameObject
+manage_gameobject(action="modify", target="Player", components_to_add=["PlayerController"])
+```
+
+### Finding and Modifying GameObjects
+
+```python
+# 1. Find by name/tag/component (returns IDs only)
+result = find_gameobjects(search_term="Enemy", search_method="by_tag", page_size=50)
+
+# 2. Get full data via resource
+# mcpforunity://scene/gameobject/{instance_id}
+
+# 3. Modify using the ID
+manage_gameobject(action="modify", target=instance_id, position=[10, 0, 0])
+```
+
+### Running and Monitoring Tests
+
+```python
+# 1. Start test run (async)
+result = run_tests(mode="EditMode", test_names=["MyTests.TestSomething"])
+job_id = result["job_id"]
+
+# 2. Poll for completion
+result = get_test_job(job_id=job_id, wait_timeout=60, include_failed_tests=True)
+```
+
+## Pagination Pattern
+
+Large queries return paginated results. Always follow `next_cursor`:
+
+```python
+cursor = 0
+all_items = []
+while True:
+    result = manage_scene(action="get_hierarchy", page_size=50, cursor=cursor)
+    all_items.extend(result["data"]["items"])
+    if not result["data"].get("next_cursor"):
+        break
+    cursor = result["data"]["next_cursor"]
+```
+
+## Multi-Instance Workflow
+
+When multiple Unity Editors are running:
+
+```python
+# 1. List instances via resource: mcpforunity://instances
+# 2. Set active instance
+set_active_instance(instance="MyProject@abc123")
+# 3. All subsequent calls route to that instance
+```
+
+## Error Recovery
+
+| Symptom | Cause | Solution |
+|---------|-------|----------|
+| Tools return "busy" | Compilation in progress | Wait, check `editor_state` |
+| "stale_file" error | File changed since SHA | Re-fetch SHA with `get_sha`, retry |
+| Connection lost | Domain reload | Wait ~5s, reconnect |
+| Commands fail silently | Wrong instance | Check `set_active_instance` |
+
+## Reference Files
+
+For detailed schemas and examples:
+
+- **[tools-reference.md](references/tools-reference.md)**: Complete tool documentation with all parameters
+- **[resources-reference.md](references/resources-reference.md)**: All available resources and their data
+- **[workflows.md](references/workflows.md)**: Extended workflow examples and patterns
+
+2026-12-01T22:54:34.212043Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when 
+Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (http://127.0.0.1:7337/mcp)")))
+mcp: unityMCP/read_mcp_resource started
+mcp: unityMCP/read_mcp_resource started
+mcp: unityMCP/read_mcp_resource (completed)
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content 
+'Assets/Scripts/Character/Player/PlayerManager.cs'; Get-Content 'Assets/CaldeiraDaOrdemInteractable.cs'; Get-Content 
+'Assets/Scripts/Environment/CaldeiraVisual.cs'" in D:\Programacao\BrassSouls
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n -A 28 -B 8 
+'NotifyServerOfBreakableBrokenServerRpc' Assets/Scripts/Character/Player/PlayerNetworkManager.cs; Get-Content 
+Assets/CaldeiraDaOrdemInteractable.cs.meta; Get-Content 'Assets/Art/Audio/Sound FX/Gerados/Vapor_Loop.wav.meta'; rg 
+--files -g AGENTS.md -g '*Tela*.cs' Assets; Get-Content ProjectSettings/ProjectVersion.txt" in 
+D:\Programacao\BrassSouls
+ succeeded in 225ms:
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+using Unity.Netcode;
+using System.Collections;
+
+
+public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
+{
+    [HideInInspector] public PlayerAnimatorManager playerAnimatorManager;
+    [HideInInspector] public PlayerLocomotionManager playerLocomotionManager;
+    [HideInInspector] public PlayerNetworkManager playerNetworkManager;
+    [HideInInspector] public PlayerStatsManager playerStatsManager;
+    [HideInInspector] public PlayerInventoryManager playerInventoryManager;
+    [HideInInspector] public PlayerEquipmentManager playerEquipmentManager;
+    [HideInInspector] public PlayerCombatManager playerCombatManager;
+    [HideInInspector] public PlayerInteractionManager playerInteractionManager;
+
+    // ONDE O JOGADOR ENTROU NO MUNDO NESTA SESSÃƒO; RENASCE AQUI SE AINDA NÃƒO USOU NENHUMA CALDEIRA
+    Vector3 posicaoInicial;
+
+    protected override void Awake()
+    {
+        base.Awake();
+
+        // FAZER MAIS COISAS APENAS PARA O PLAYER AQUI
+
+        playerLocomotionManager = GetComponent<PlayerLocomotionManager>();
+        playerAnimatorManager = GetComponent<PlayerAnimatorManager>();
+        playerNetworkManager = GetComponent<PlayerNetworkManager>();
+        playerStatsManager = GetComponent<PlayerStatsManager>();
+        playerInventoryManager = GetComponent<PlayerInventoryManager>();
+        playerEquipmentManager = GetComponent<PlayerEquipmentManager>();
+        playerCombatManager = GetComponent<PlayerCombatManager>();
+        playerInteractionManager = GetComponent<PlayerInteractionManager>();
+    }
+
+    protected override void Update()
+    {
+        base.Update();
+
+        // TROCAR O runtimeAnimatorController (ARMA/ATAQUE) ZERA OS PARÃ‚METROS: REAPLICA TODO FRAME, EM TODOS OS 
+CLIENTES
+        WeaponItem leftWeapon = playerInventoryManager.currentLeftHandWeapon;
+        animator.SetBool("hasShield", leftWeapon != null && leftWeapon.weaponClass == WeaponClass.MediumShield);
+        animator.SetBool("isBlocking", playerNetworkManager.isBlocking.Value);
+
+        if (!IsOwner) return;
+
+        // PEGA TODO O MOVIMENTO DO PLAYER AQUI
+        playerLocomotionManager.HandleAllMovement();
+
+        // REGENERA A STAMINA DO PLAYER AQUI
+        playerStatsManager.RegenerateStamina();
+
+    }
+
+    protected override void LateUpdate()
+    {
+        if (!IsOwner) return;
+
+        base.LateUpdate();
+
+        PlayerCamera.instance.HandleAllCameraActions();
+    }
+
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+    }
+
+    protected override void OnDisable()
+    {
+        base.OnDisable();
+    }
+
+    public override void OnNetworkSpawn()
+    {
+        base.OnNetworkSpawn();
+        NetworkManager.Singleton.OnClientConnectedCallback += OnClientConnectedCallback;
+
+        // SE ESSE Ã‰ O PLAYER OBJECT CONTROLADO POR ESSE CLIENT
+        if (IsOwner)
+        {
+            posicaoInicial = transform.position; // o load do save abaixo sobrescreve, se houver
+            PlayerCamera.instance.player = this;
+            PlayerInputManager.instance.player = this;
+            WorldSaveGameManager.instance.player = this;
+
+            // UPDATE THE TOTAL AMOUNT OF HEALTH OR STAMINA WHEN THE STAT LINKED TO EITHER CHANGES
+            playerNetworkManager.vitality.OnValueChanged += playerNetworkManager.SetNewMaxHealthValue;
+            playerNetworkManager.endurance.OnValueChanged += playerNetworkManager.SetNewMaxStaminaValue;
+
+            // ATUALIZA A BARRA DE ESTATÃSTICAS DA UI QUANDO UMA ESTATÃSTICA MUDA (SAÃšDE OU STAMINA)
+            playerNetworkManager.currentHealth.OnValueChanged += 
+PlayerUIManager.instance.playerUIHudManager.SetNewHealthValue;
+            playerNetworkManager.currentStamina.OnValueChanged += 
+PlayerUIManager.instance.playerUIHudManager.SetNewStaminaValue;
+            playerNetworkManager.currentStamina.OnValueChanged += playerStatsManager.ResetStaminaRegenTimer;
+
+            // CLIENTE QUE ENTROU: RECEBE OS BARRIS E CAIXAS QUE JÃ FORAM QUEBRADOS NA SESSÃƒO
+            if (!IsServer)
+                playerNetworkManager.RequestBrokenBreakablesServerRpc();
+        }
+
+        if (!IsOwner)
+            characterNetworkManager.currentHealth.OnValueChanged += characterUIManager.OnHPChanged;
+
+        // STATUS
+        playerNetworkManager.currentHealth.OnValueChanged += playerNetworkManager.CheckHP;
+
+        // LOCK ON
+        playerNetworkManager.isLockedOn.OnValueChanged += playerNetworkManager.OnIsLockedOnChanged;
+        playerNetworkManager.currentTargetNetworkObjectID.OnValueChanged += 
+playerNetworkManager.OnLockOnTargetIDChange;
+
+        // ATUALIZA A ARMA EQUIPADA QUANDO O ID DA ARMA MUDAR
+        playerNetworkManager.currentRightHandWeaponID.OnValueChanged += 
+playerNetworkManager.OnCurrentRightHandWeaponIDChange;
+        playerNetworkManager.currentLeftHandWeaponID.OnValueChanged += 
+playerNetworkManager.OnCurrentLeftHandWeaponIDChange;
+        playerNetworkManager.currentWeaponBeingUsed.OnValueChanged += 
+playerNetworkManager.OnCurrentWeaponBeingUsedIDChange;
+        playerNetworkManager.isBlocking.OnValueChanged += playerNetworkManager.OnIsBlockingChanged;
+
+        // NASCE COM O EQUIPAMENTO INICIAL DO PREFAB (ESPADA NA DIREITA, ESCUDO NA ESQUERDA)
+        if (IsOwner)
+        {
+            playerNetworkManager.currentRightHandWeaponID.Value = playerInventoryManager.currentRightHandWeapon.itemID;
+            playerNetworkManager.currentLeftHandWeaponID.Value = playerInventoryManager.currentLeftHandWeapon.itemID;
+        }
+
+        // FLAGS
+        playerNetworkManager.isChargingAttack.OnValueChanged += playerNetworkManager.OnIsChargingAttackChaged;
+
+        if (IsOwner && !IsServer)
+        {
+            LoadGameDataFromCurrentCharacterData(ref WorldSaveGameManager.instance.currentCharacterData);
+        }
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        base.OnNetworkDespawn();
+
+        NetworkManager.Singleton.OnClientConnectedCallback -= OnClientConnectedCallback;
+
+        // SE ESSE Ã‰ O PLAYER OBJECT CONTROLADO POR ESSE CLIENT
+        if (IsOwner)
+        {
+            // UPDATE THE TOTAL AMOUNT OF HEALTH OR STAMINA WHEN THE STAT LINKED TO EITHER CHANGES
+            playerNetworkManager.vitality.OnValueChanged -= playerNetworkManager.SetNewMaxHealthValue;
+            playerNetworkManager.endurance.OnValueChanged -= playerNetworkManager.SetNewMaxStaminaValue;
+
+            // ATUALIZA A BARRA DE ESTATÃSTICAS DA UI QUANDO UMA ESTATÃSTICA MUDA (SAÃšDE OU STAMINA)
+            playerNetworkManager.currentHealth.OnValueChanged -= 
+PlayerUIManager.instance.playerUIHudManager.SetNewHealthValue;
+            playerNetworkManager.currentStamina.OnValueChanged -= 
+PlayerUIManager.instance.playerUIHudManager.SetNewStaminaValue;
+            playerNetworkManager.currentStamina.OnValueChanged -= playerStatsManager.ResetStaminaRegenTimer;
+        }
+
+        if (!IsOwner)
+            characterNetworkManager.currentHealth.OnValueChanged -= characterUIManager.OnHPChanged;
+
+        // STATUS
+        playerNetworkManager.currentHealth.OnValueChanged -= playerNetworkManager.CheckHP;
+
+        // LOCK ON
+        playerNetworkManager.isLockedOn.OnValueChanged -= playerNetworkManager.OnIsLockedOnChanged;
+        playerNetworkManager.currentTargetNetworkObjectID.OnValueChanged -= 
+playerNetworkManager.OnLockOnTargetIDChange;
+
+        // ATUALIZA A ARMA EQUIPADA QUANDO O ID DA ARMA MUDAR
+        playerNetworkManager.currentRightHandWeaponID.OnValueChanged -= 
+playerNetworkManager.OnCurrentRightHandWeaponIDChange;
+        playerNetworkManager.currentLeftHandWeaponID.OnValueChanged -= 
+playerNetworkManager.OnCurrentLeftHandWeaponIDChange;
+        playerNetworkManager.currentWeaponBeingUsed.OnValueChanged -= 
+playerNetworkManager.OnCurrentWeaponBeingUsedIDChange;
+
+        // FLAGS
+        playerNetworkManager.isChargingAttack.OnValueChanged -= playerNetworkManager.OnIsChargingAttackChaged;
+    }
+
+    private void OnClientConnectedCallback(ulong clientID)
+    {
+        WorldGameSessionManager.instance.AddPlayerToSession(this);
+
+        // SE SOMOS O HOST NÃƒO PRECISAMOS CARREGAR OS PLAYERS PARA SINCRONIZAR
+        if (!IsServer && IsOwner)
+        {
+            foreach (var player in WorldGameSessionManager.instance.players)
+            {
+                if (player != this)
+                {
+                    player.LoadOtherPlayerCharacterWhenJoiningServer();
+                }
+            }
+        }
+    }
+
+    public override IEnumerator ProcessDeathEvent(bool manuallySelectDeathAnimation = false)
+    {
+        // JÃ MORTO: OUTRA CHAMADA DA MESMA MORTE, NÃƒO RENASCE DUAS VEZES
+        if (isDead.Value)
+            yield break;
+
+        if (IsOwner)
+        {
+            PlayerUIManager.instance.playerUIPopUpManager.SendYouDiedPopUp();
+            SoltarLockOn();
+        }
+
+        // ANIMAÃ‡ÃƒO DE MORTE + 5 s DO "VOCÃŠ MORREU"
+        yield return base.ProcessDeathEvent(manuallySelectDeathAnimation);
+
+        if (IsOwner)
+            RenascerNaCaldeira();
+    }
+
+    // RENASCE NA ÃšLTIMA CALDEIRA USADA (OU ONDE COMEÃ‡OU) E, NO HOST, RESETA OS INIMIGOS COMO NO DESCANSO
+    private void RenascerNaCaldeira()
+    {
+        int idCaldeira = WorldSaveGameManager.instance.currentCharacterData.ultimaCaldeiraDaOrdemID;
+
+        if (CaldeiraDaOrdemInteractable.TentarPegarCaldeira(idCaldeira, out var caldeira))
+        {
+            caldeira.PosicionarJogador(this);
+        }
+        else
+        {
+            characterController.enabled = false;
+            transform.SetPositionAndRotation(posicaoInicial, Quaternion.identity);
+            characterController.enabled = true;
+        }
+
+        ReviveCharacter();
+
+        if (IsServer && WorldAIManager.instance != null)
+            WorldAIManager.instance.ResetAllCharacters();
+    }
+
+    public override void ReviveCharacter()
+    {
+        base.ReviveCharacter();
+
+        if (IsOwner)
+        {
+            isDead.Value = false;
+            playerNetworkManager.currentHealth.Value = playerNetworkManager.maxHealth.Value;
+            playerNetworkManager.currentStamina.Value = playerNetworkManager.maxStamina.Value;
+            // RESTAURAR PONTOS DE FOCO
+
+            // PLAY REBIRTH EFFECTS
+            // CAMINHO COMPLETO: SÃ“ "Empty" TOCARIA O DA UPPERBODY E O Dead_01 (ACTION OVERRIDE) CONTINUARIA
+            playerAnimatorManager.PlayTargetActionAnimation("Action Override.Empty", false);
+
+            // O lock-on pode ter sido ligado durante a morte; os inimigos sÃ£o despawnados logo depois do renascer.
+            SoltarLockOn();
+        }
+    }
+
+    // SOLTA O LOCK-ON (SÃ“ O DONO ESCREVE O isLockedOn). SEM ISSO, AO RENASCER O ALVO ERA DESPAWNADO COM O
+    // LOCK-ON AINDA LIGADO E A CÃ‚MERA PARAVA DE GIRAR COM O MOUSE.
+    private void SoltarLockOn()
+    {
+        if (!IsOwner)
+            return;
+
+        if (PlayerCamera.instance != null)
+            PlayerCamera.instance.ClearLockOnTargets();
+
+        if (playerNetworkManager.isLockedOn.Value)
+            playerNetworkManager.isLockedOn.Value = false;
+
+        // VOLTA A ALTURA DA CÃ‚MERA PARA A DE SEM LOCK-ON
+        playerCombatManager.SetTarget(null);
+    }
+
+    public void SaveGameDataToCurrentCharacterData(ref CharacterSaveData currentCharacterData)
+    {
+        currentCharacterData.sceneIndex = SceneManager.GetActiveScene().buildIndex;
+
+        currentCharacterData.characterName = playerNetworkManager.characterName.Value.ToString();
+        currentCharacterData.xPosition = transform.position.x;
+        currentCharacterData.yPosition = transform.position.y;
+        currentCharacterData.zPosition = transform.position.z;
+
+        currentCharacterData.currentHealth = playerNetworkManager.currentHealth.Value;
+        currentCharacterData.currentStamina = playerNetworkManager.currentStamina.Value;
+
+        currentCharacterData.vitality = playerNetworkManager.vitality.Value;
+        currentCharacterData.endurance = playerNetworkManager.endurance.Value;
+    }
+
+    public void LoadGameDataFromCurrentCharacterData(ref CharacterSaveData currentCharacterData)
+    {
+        playerNetworkManager.characterName.Value = currentCharacterData.characterName;
+        Vector3 myPosition = new Vector3(currentCharacterData.xPosition, currentCharacterData.yPosition, 
+currentCharacterData.zPosition);
+        transform.position = myPosition;
+        posicaoInicial = myPosition;
+        // O prefab fica girado 180Â° para aparecer de frente na tela de tÃtulo; no mundo o jogador comeÃ§a olhando 
+para +Z, como a cÃ¢mera.
+        transform.rotation = Quaternion.identity;
+
+        playerNetworkManager.vitality.Value = currentCharacterData.vitality;
+        playerNetworkManager.endurance.Value = currentCharacterData.endurance;
+
+        // ISSO SERÃ MOVIDO QUANDO SALVAR E CARREGAR FOR ADICIONADO
+        playerNetworkManager.maxHealth.Value = 
+playerStatsManager.CalculateHealthBasedOnVitalityLevel(playerNetworkManager.vitality.Value); 
+        playerNetworkManager.maxStamina.Value = 
+playerStatsManager.CalculateStaminaBasedOnEnduranceLevel(playerNetworkManager.endurance.Value);
+        playerNetworkManager.currentHealth.Value = currentCharacterData.currentHealth;
+        playerNetworkManager.currentStamina.Value = currentCharacterData.currentStamina;
+        PlayerUIManager.instance.playerUIHudManager.SetMaxStaminaValue(playerNetworkManager.maxStamina.Value);
+    }
+
+    private void LoadOtherPlayerCharacterWhenJoiningServer()
+    {
+        playerNetworkManager.OnCurrentRightHandWeaponIDChange(0, playerNetworkManager.currentRightHandWeaponID.Value);
+        playerNetworkManager.OnCurrentLeftHandWeaponIDChange(0, playerNetworkManager.currentLeftHandWeaponID.Value);
+        
+        playerNetworkManager.OnIsBlockingChanged(false, playerNetworkManager.isBlocking.Value);
+
+        if (playerNetworkManager.isLockedOn.Value)
+        {
+            playerNetworkManager.OnLockOnTargetIDChange(0, playerNetworkManager.currentTargetNetworkObjectID.Value);
+        }
+    }
+}
+using UnityEngine;
+using System.Collections;
+using System.Collections.Generic;
+using Unity.Netcode;
+
+public class CaldeiraDaOrdemInteractable : Interactable
+{
+    [Header("Caldeira Da Ordem Info")]
+    [SerializeField] int caldeiraDaOrdemID;
+    public NetworkVariable<bool> isActivated = new NetworkVariable<bool>(false, 
+NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
+
+    [Header("VFX")]
+    [SerializeField] GameObject activatedParticles;
+    [SerializeField] CaldeiraVisual caldeiraVisual;
+
+    [SerializeField] Vector3 pontoDeAtivacaoLocal = new Vector3(0.213056f, 0f, 1.009177f);
+    [SerializeField] float yawDeAtivacaoLocal = 181f;
+
+    // caldeiras presentes na cena, por ID, para o respawn achar a Ãºltima usada
+    static readonly Dictionary<int, CaldeiraDaOrdemInteractable> caldeirasNaCena = new Dictionary<int, 
+CaldeiraDaOrdemInteractable>();
+
+    [Header("Interaction Text")]
+    [SerializeField] string unactivatedInteractionText = "Restaurar a Ordem";
+    [SerializeField] string activatedInteractionText = "Descansar";
+
+    protected override void Awake()
+    {
+        base.Awake();
+
+        if (caldeiraVisual == null)
+            caldeiraVisual = GetComponentInChildren<CaldeiraVisual>();
+    }
+
+    protected override void Start()
+    {
+        base.Start();
+
+        if (IsOwner)
+        {
+            if 
+(WorldSaveGameManager.instance.currentCharacterData.caldeirasDaOrdemActivated.ContainsKey(caldeiraDaOrdemID))
+            {
+                isActivated.Value = 
+WorldSaveGameManager.instance.currentCharacterData.caldeirasDaOrdemActivated[caldeiraDaOrdemID];
+            }
+            else
+            {
+                isActivated.Value = false;
+            }
+
+            if (caldeiraVisual != null) caldeiraVisual.SetLit(isActivated.Value, true);
+            if (activatedParticles != null) activatedParticles.SetActive(isActivated.Value);
+        }
+    }
+
+    public override void OnNetworkSpawn()
+    {
+        base.OnNetworkSpawn();
+
+        if (!IsOwner)
+        {
+            if (caldeiraVisual != null) caldeiraVisual.SetLit(isActivated.Value, true);
+            if (activatedParticles != null) activatedParticles.SetActive(isActivated.Value);
+        }
+        
+        isActivated.OnValueChanged += OnIsActivatedChanged;
+        caldeirasNaCena[caldeiraDaOrdemID] = this;
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        base.OnNetworkDespawn();
+
+        if (caldeirasNaCena.TryGetValue(caldeiraDaOrdemID, out var registrada) && registrada == this)
+            caldeirasNaCena.Remove(caldeiraDaOrdemID);
+
+        isActivated.OnValueChanged -= OnIsActivatedChanged;
+    }
+
+    private void RestaurarCaldeiraDaOrdem(PlayerManager player)
+    {
+        isActivated.Value = true;
+
+        if 
+(WorldSaveGameManager.instance.currentCharacterData.caldeirasDaOrdemActivated.ContainsKey(caldeiraDaOrdemID))
+            WorldSaveGameManager.instance.currentCharacterData.caldeirasDaOrdemActivated.Remove(caldeiraDaOrdemID);
+
+        WorldSaveGameManager.instance.currentCharacterData.caldeirasDaOrdemActivated.Add(caldeiraDaOrdemID, true);
+        WorldSaveGameManager.instance.currentCharacterData.ultimaCaldeiraDaOrdemID = caldeiraDaOrdemID;
+
+        PosicionarJogador(player);
+
+        player.playerAnimatorManager.PlayTargetActionAnimation("Activate_Caldeira_Da_Ordem_01", true);
+        PlayerUIManager.instance.playerUIPopUpManager.SendCaldeiraRestoredPopUp("CALDEIRA DA ORDEM RESTAURADA");
+
+        StartCoroutine(WaitForAnimationAndPopUpThenRestoreCollider());
+    }
+
+    private void DescansarAtCaldeiraDaOrdem(PlayerManager player)
+    {
+        Debug.Log("Descansando na Caldeira da Ordem");
+
+        interactableCollider.enabled = true; //TEMPORARIO
+        WorldSaveGameManager.instance.currentCharacterData.ultimaCaldeiraDaOrdemID = caldeiraDaOrdemID;
+        player.playerNetworkManager.currentHealth.Value = player.playerNetworkManager.maxHealth.Value;
+        player.playerNetworkManager.currentStamina.Value = player.playerNetworkManager.maxStamina.Value;
+
+        WorldAIManager.instance.ResetAllCharacters();
+    }
+
+    // Coloca o jogador em frente Ã  caldeira, no ponto da animaÃ§Ã£o de ativaÃ§Ã£o.
+    public void PosicionarJogador(PlayerManager player)
+    {
+        player.characterController.enabled = false;
+        player.transform.SetPositionAndRotation(transform.TransformPoint(pontoDeAtivacaoLocal),
+            transform.rotation * Quaternion.Euler(0f, yawDeAtivacaoLocal, 0f));
+        player.characterController.enabled = true;
+    }
+
+    public static bool TentarPegarCaldeira(int id, out CaldeiraDaOrdemInteractable caldeira)
+    {
+        return caldeirasNaCena.TryGetValue(id, out caldeira) && caldeira != null;
+    }
+
+    private IEnumerator WaitForAnimationAndPopUpThenRestoreCollider()
+    {
+        yield return new WaitForSeconds(2f);
+        interactableCollider.enabled = true;
+    }
+
+    private void OnIsActivatedChanged(bool oldStatus, bool newStatus)
+    {
+        if (caldeiraVisual != null) caldeiraVisual.SetLit(newStatus);
+        if (activatedParticles != null) activatedParticles.SetActive(newStatus);
+
+        if (isActivated.Value)
+        {
+            interactableText = activatedInteractionText;
+        }
+        else
+        {
+            interactableText = unactivatedInteractionText;
+        }
+    }
+
+    public override void Interact(PlayerManager player)
+    {
+        base.Interact(player);
+
+        if (!isActivated.Value)
+        {
+            RestaurarCaldeiraDaOrdem(player);
+        }
+        else
+        {
+            DescansarAtCaldeiraDaOrdem(player);
+        }
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        Vector3 ponto = transform.TransformPoint(pontoDeAtivacaoLocal);
+        Quaternion rotacao = transform.rotation * Quaternion.Euler(0f, yawDeAtivacaoLocal, 0f);
+        Vector3 direcao = rotacao * Vector3.forward;
+        Gizmos.color = Color.cyan;
+        Gizmos.DrawWireSphere(ponto, 0.15f);
+        Gizmos.DrawLine(ponto, ponto + direcao * 0.75f);
+        Gizmos.DrawLine(ponto + direcao * 0.75f, ponto + rotacao * new Vector3(-0.12f, 0f, 0.55f));
+        Gizmos.DrawLine(ponto + direcao * 0.75f, ponto + rotacao * new Vector3(0.12f, 0f, 0.55f));
+    }
+}
+using UnityEngine;
+
+/// <summary>
+/// Anima localmente a pressÃ£o, o Ã‰ter e o vapor da Caldeira da Ordem.
+/// O sistema que interage com a caldeira decide quando chamar SetLit.
+/// </summary>
+[DisallowMultipleComponent]
+public class CaldeiraVisual : MonoBehaviour
+{
+    [Header("Estado inicial")]
+    [SerializeField] bool startLit;
+
+    [Header("ReferÃªncias")]
+    [SerializeField] Renderer corpo;
+    [SerializeField, Min(0)] int eterSubmeshIndex = 1;
+    [SerializeField] Transform ponteiro;
+    [SerializeField] Transform valvula;
+    [SerializeField] ParticleSystem vaporChamine;
+    [SerializeField] ParticleSystem vaporApito;
+    [SerializeField] Renderer vaporVolume;
+    [SerializeField] Light luzEter;
+
+    [Header("Eixos locais e sentido")]
+    [SerializeField] Vector3 eixoPonteiro = new Vector3(0f, 0f, -1f);
+    [SerializeField] float sinalPonteiro = 1f;
+    [SerializeField] Vector3 eixoValvula = new Vector3(-0.099776f, 0.688453f, 0.718386f);
+    [SerializeField] float sinalValvula = 1f;
+
+    [Header("Ã‰ter")]
+    [SerializeField, ColorUsage(false, true)] Color corEter = new Color(46f / 255f, 230f / 255f, 240f / 255f);
+    [SerializeField] Color corApagada = new Color(0.075f, 0.15f, 0.17f, 1f);
+    [SerializeField, Min(0f)] float intensidadeEmissao = 3f;
+    [SerializeField, Min(0f)] float intensidadeLuz = 2.5f;
+
+    static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
+    static readonly int EmissionColorId = Shader.PropertyToID("_EmissionColor");
+    static readonly int FillId = Shader.PropertyToID("_Fill");
+    static readonly int BurstId = Shader.PropertyToID("_Burst");
+    static readonly int FadeId = Shader.PropertyToID("_Fade");
+    MaterialPropertyBlock propriedades;
+    Quaternion rotacaoPonteiroInicial;
+    Quaternion rotacaoValvulaInicial;
+    Transform ponteiroGuardado;
+    Transform valvulaGuardada;
+    bool inicializado;
+    bool emTransicao;
+    bool alvoLigado;
+    float relogio;
+    float tempoTransicao;
+    float nivel;
+    float anguloPonteiro;
+    float anguloValvula;
+    float nivelPartida;
+    float ponteiroPartida;
+    float valvulaPartida;
+    float proximoCoice;
+    float proximoApito;
+    float tempoCoice = 1f;
+    float forcaCoice;
+    float ruidoSeed;
+    float vaporFill;
+    float vaporBurst;
+    float vaporFade;
+    float vaporFadePartida;
+    float tempoVapor;
+    bool vaporSubindo;
+
+    public bool IsLit { get; private set; }
+
+    void Awake()
+    {
+        Preparar();
+        ruidoSeed = Random.Range(0f, 1000f);
+        SetLit(startLit, true);
+    }
+
+    void OnEnable()
+    {
+        // Ao reativar, restaura tambÃ©m os emissores contÃ­nuos.
+        if (Application.isPlaying && inicializado && IsLit && vaporChamine != null)
+            vaporChamine.Play(true);
+    }
+
+    void OnDisable()
+    {
+        PararVapor();
+        if (luzEter != null) luzEter.enabled = false;
+    }
+
+    void Preparar()
+    {
+        if (propriedades == null) propriedades = new MaterialPropertyBlock();
+        // Nunca recapturar uma rotaÃ§Ã£o jÃ¡ animada como repouso.
+        if (!inicializado || ponteiroGuardado != ponteiro)
+        {
+            ponteiroGuardado = ponteiro;
+            if (ponteiro != null) rotacaoPonteiroInicial = ponteiro.localRotation;
+        }
+        if (!inicializado || valvulaGuardada != valvula)
+        {
+            valvulaGuardada = valvula;
+            if (valvula != null) rotacaoValvulaInicial = valvula.localRotation;
+        }
+        inicializado = true;
+    }
+
+    public void SetLit(bool lit, bool instant = false)
+    {
+        Preparar();
+        if (!instant && (emTransicao ? alvoLigado == lit : IsLit == lit)) return;
+        alvoLigado = lit;
+        IsLit = lit;
+        nivelPartida = nivel;
+        ponteiroPartida = anguloPonteiro;
+        valvulaPartida = anguloValvula;
+        tempoTransicao = 0f;
+        tempoCoice = 1f;
+        emTransicao = !instant;
+        vaporSubindo = false;
+        tempoVapor = 0f;
+        vaporFadePartida = vaporFade;
+        proximoCoice = relogio + Random.Range(3f, 7f);
+        proximoApito = relogio + Random.Range(6f, 12f);
+
+        if (instant)
+        {
+            nivel = lit ? 1f : 0f;
+            anguloPonteiro = lit ? 270f : 0f;
+            anguloValvula = lit ? 240f : 0f;
+            if (lit) vaporFill = 1f;
+            vaporFade = lit ? 1f : 0f;
+            vaporBurst = 0f;
+        }
+        if (lit)
+        {
+            if (vaporChamine != null)
+            {
+                if (instant) vaporChamine.Play(true);
+            }
+        }
+        else PararVapor();
+        Aplicar();
+    }
+
+    void Update()
+    {
+        float dt = Time.deltaTime;
+        relogio += dt;
+        AtualizarVapor(dt);
+        if (emTransicao)
+        {
+            float tempoAnterior = tempoTransicao;
+            tempoTransicao += dt;
+            if (alvoLigado)
+            {
+                float primeiroPuxao = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.55f, 1f, tempoTransicao));
+                float segundoPuxao = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(1.15f, 1.6f, tempoTransicao));
+                float puxoes = (primeiroPuxao + segundoPuxao) * 0.5f;
+                anguloValvula = Mathf.Lerp(valvulaPartida, 240f, puxoes);
+                anguloPonteiro = Mathf.Lerp(ponteiroPartida, 30f, puxoes);
+
+                if (tempoTransicao >= 1.6f)
+                {
+                    // A pressÃ£o dispara depois do segundo puxÃ£o, com o ease-out-back original.
+                    float u = Mathf.Clamp01((tempoTransicao - 1.6f) / 1f) - 1f;
+                    float pressao = 1f + 2.2f * u * u * u + 1.2f * u * u;
+                    anguloPonteiro = Mathf.LerpUnclamped(30f, 270f, pressao);
+                }
+
+                float partida = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(1.6f, 2.4f, tempoTransicao));
+                float flicker = 0.85f + 0.15f * Mathf.Sin(tempoTransicao * 31f) * Mathf.Sin(tempoTransicao * 17f);
+                // O flicker se dissipa atÃ© 2,40 s, chegando ao nÃ­vel ligado sem salto.
+                nivel = Mathf.Lerp(nivelPartida, 1f, partida) * Mathf.Lerp(flicker, 1f, partida);
+
+                if (tempoAnterior < 2f && tempoTransicao >= 2f)
+                {
+                    vaporFill = 0f;
+                    vaporFade = 1f;
+                    vaporBurst = 1f;
+                    tempoVapor = 0f;
+                    vaporSubindo = true;
+                    AtualizarVapor(tempoTransicao - 2f);
+                    if (vaporChamine != null)
+                    {
+                        vaporChamine.Play(true);
+                        vaporChamine.Emit(24);
+                    }
+                }
+                if (tempoAnterior < 2.6f && tempoTransicao >= 2.6f && vaporApito != null)
+                    vaporApito.Emit(10);
+
+                // Assenta no mesmo pulso e tremor do loop antes de entregar o controle.
+                float assentamento = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(2.6f, 2.8f, tempoTransicao));
+                float nivelLigado = 1f + 0.2f * Mathf.Sin(relogio * (2f * Mathf.PI * 0.3f));
+                float ponteiroLigado = Mathf.Clamp(262f
+                    + (Mathf.PerlinNoise(ruidoSeed, relogio * 0.7f) * 2f - 1f) * 4f
+                    + Mathf.Sin(relogio * 87f) * 1.2f, 255f, 270f);
+                nivel = Mathf.Lerp(nivel, nivelLigado, assentamento);
+                anguloPonteiro = Mathf.Lerp(anguloPonteiro, ponteiroLigado, assentamento);
+                if (tempoTransicao >= 2.8f) emTransicao = false;
+            }
+            else
+            {
+                float t = Mathf.Clamp01(tempoTransicao / 1f);
+                float suave = t * t * (3f - 2f * t);
+                nivel = Mathf.Lerp(nivelPartida, 0f, suave);
+                anguloValvula = Mathf.Lerp(valvulaPartida, 0f, suave);
+                anguloPonteiro = Mathf.Lerp(ponteiroPartida, 0f, suave);
+                if (t >= 1f)
+                {
+                    emTransicao = false;
+                    nivel = 0f;
+                    anguloPonteiro = 0f;
+                }
+            }
+        }
+        else if (IsLit)
+        {
+            nivel = 1f + 0.2f * Mathf.Sin(relogio * (2f * Mathf.PI * 0.3f));
+            if (relogio >= proximoCoice)
+            {
+                tempoCoice = 0f;
+                forcaCoice = Random.Range(6f, 10f);
+                proximoCoice = relogio + Random.Range(3f, 7f);
+            }
+            tempoCoice += dt;
+            float coice = tempoCoice < 0.4f
+                ? forcaCoice * Mathf.Sin(0.5f * Mathf.PI * Mathf.Clamp01(tempoCoice / 0.065f)) * Mathf.Exp(-tempoCoice 
+* 9f)
+                : 0f;
+            // O coice sobe em 65 ms e regressa suavemente, sem ultrapassar o batente.
+            if (tempoCoice >= 0.065f && tempoCoice < 0.4f)
+                coice = forcaCoice * Mathf.Exp(-(tempoCoice - 0.065f) * 15f);
+            anguloPonteiro = Mathf.Clamp(262f
+                + (Mathf.PerlinNoise(ruidoSeed, relogio * 0.7f) * 2f - 1f) * 4f
+                + Mathf.Sin(relogio * 87f) * 1.2f + coice, 255f, 270f);
+            if (relogio >= proximoApito)
+            {
+                if (vaporApito != null) vaporApito.Emit(10);
+                proximoApito = relogio + Random.Range(6f, 12f);
+            }
+        }
+        Aplicar();
+    }
+
+    void AtualizarVapor(float dt)
+    {
+        // A subida e a dissipacao continuam depois da transicao mecanica.
+        if (vaporSubindo)
+        {
+            tempoVapor += dt;
+            float u = Mathf.Clamp01(tempoVapor / 1.4f);
+            vaporFill = 1f - Mathf.Pow(1f - u, 3f);
+            vaporBurst = Mathf.Exp(-tempoVapor * 2.2f);
+            if (vaporBurst < 0.001f)
+            {
+                vaporBurst = 0f;
+                vaporSubindo = false;
+            }
+        }
+        else if (!IsLit && vaporFade > 0f)
+        {
+            tempoVapor += dt;
+            vaporFade = Mathf.SmoothStep(vaporFadePartida, 0f, Mathf.Clamp01(tempoVapor / 1.5f));
+        }
+    }
+
+    void Aplicar()
+    {
+        if (ponteiro != null)
+            ponteiro.localRotation = rotacaoPonteiroInicial * Quaternion.AngleAxis(anguloPonteiro * sinalPonteiro, 
+eixoPonteiro.normalized);
+        if (valvula != null)
+            valvula.localRotation = rotacaoValvulaInicial * Quaternion.AngleAxis(anguloValvula * sinalValvula, 
+eixoValvula.normalized);
+        if (corpo != null && eterSubmeshIndex >= 0)
+        {
+            corpo.GetPropertyBlock(propriedades, eterSubmeshIndex);
+            propriedades.SetColor(BaseColorId, Color.Lerp(corApagada, Color.white, Mathf.Clamp01(nivel)));
+            propriedades.SetColor(EmissionColorId, corEter * (intensidadeEmissao * nivel));
+            corpo.SetPropertyBlock(propriedades, eterSubmeshIndex);
+        }
+        if (vaporVolume != null)
+        {
+            vaporVolume.GetPropertyBlock(propriedades);
+            propriedades.SetFloat(FillId, vaporFill);
+            propriedades.SetFloat(BurstId, vaporBurst);
+            propriedades.SetFloat(FadeId, vaporFade);
+            vaporVolume.SetPropertyBlock(propriedades);
+            vaporVolume.enabled = vaporFade > 0.001f;
+        }
+        if (luzEter != null)
+        {
+            luzEter.color = corEter;
+            luzEter.intensity = intensidadeLuz * nivel;
+            luzEter.enabled = nivel > 0.001f;
+        }
+    }
+
+    void PararVapor()
+    {
+        if (vaporChamine != null) vaporChamine.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        if (vaporApito != null) vaporApito.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+    }
+
+#if UNITY_EDITOR
+    void OnValidate()
+    {
+        // Sem ExecuteAlways: fora do Play aplica sÃ³ o estado escolhido no Inspector.
+        if (!Application.isPlaying) SetLit(startLit, true);
+    }
+#endif
+
+    [ContextMenu("Acender")]
+    void Acender() { SetLit(true); }
+
+    [ContextMenu("Apagar")]
+    void Apagar() { SetLit(false); }
+}
+
+ succeeded in 434ms:
+127-        if (clientID != NetworkManager.Singleton.LocalClientId)
+128-        {
+129-            PerformWeaponBasedAction(actionID, weaponID);
+130-        }
+131-    }
+132-
+133-    // OBJETOS QUEBRÁVEIS (BARRIS, CAIXAS): QUEM QUEBROU JÁ QUEBROU LOCALMENTE; O SERVIDOR CONFIRMA E REPASSA A 
+TODOS
+134-    [ServerRpc]
+135:    public void NotifyServerOfBreakableBrokenServerRpc(int breakableID, Vector3 origin)
+136-    {
+137-        if (BreakableObject.ServerTryMarkBroken(breakableID))
+138-        {
+139-            BreakBreakableClientRpc(breakableID, origin);
+140-        }
+141-    }
+142-
+143-    [ClientRpc]
+144-    private void BreakBreakableClientRpc(int breakableID, Vector3 origin)
+145-    {
+146-        BreakableObject.ApplyBreakFromNetwork(breakableID, origin);
+147-    }
+148-
+149-    // QUEM ENTRA NA SESSÃO PEDE A LISTA DO QUE JÁ FOI QUEBRADO; A RESPOSTA VAI SÓ PARA ELE
+150-    [ServerRpc]
+151-    public void RequestBrokenBreakablesServerRpc(ServerRpcParams serverRpcParams = default)
+152-    {
+153-        ClientRpcParams clientRpcParams = new ClientRpcParams
+154-        {
+155-            Send = new ClientRpcSendParams
+156-            {
+157-                TargetClientIds = new ulong[] { serverRpcParams.Receive.SenderClientId }
+158-            }
+159-        };
+160-
+161-        SyncBrokenBreakablesClientRpc(BreakableObject.GetConfirmedBrokenIds(), clientRpcParams);
+162-    }
+163-
+fileFormatVersion: 2
+guid: 0b61367612ba2414a9e4e9bafaf3f8c9
+fileFormatVersion: 2
+guid: a54516a1fb7e9064e81b33881114a109
+AudioImporter:
+  externalObjects: {}
+  serializedVersion: 8
+  defaultSettings:
+    serializedVersion: 2
+    loadType: 0
+    sampleRateSetting: 0
+    sampleRateOverride: 44100
+    compressionFormat: 1
+    quality: 1
+    conversionMode: 0
+    preloadAudioData: 0
+  platformSettingOverrides: {}
+  forceToMono: 0
+  normalize: 1
+  loadInBackground: 0
+  ambisonic: 0
+  3D: 1
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+Assets\Scripts\Story\TelaDeCreditos.cs
+m_EditorVersion: 6000.0.70f1
+m_EditorVersionWithRevision: 6000.0.70f1 (0d9e1a373c8b)
+
+mcp: unityMCP/read_mcp_resource (completed)
+codex
+A Unity está fora do Play, e a branch está correta. Vou usar a skill `unity-mcp-orchestrator` para validar o editor. O 
+respawn já restringe as mudanças ao dono do jogador; vou manter isso e transmitir apenas o efeito da caldeira aos 
+demais clientes.
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Encoding UTF8 
+Assets/Scripts/Environment/CaldeiraVisual.cs; Get-Content -Encoding UTF8 Assets/CaldeiraDaOrdemInteractable.cs | 
+Select-Object -Last 85; rg -l '0b61367612ba2414a9e4e9bafaf3f8c9' Assets -g '*.prefab' -g '*.unity'; Get-Content 
+'Assets/Scripts/Character/Player/Player UI/PlayerUIManager.cs.meta'" in D:\Programacao\BrassSouls
+mcp: unityMCP/unity_reflect started
+mcp: unityMCP/unity_reflect (completed)
+ succeeded in 16621ms:
+using UnityEngine;
+
+/// <summary>
+/// Anima localmente a pressão, o Éter e o vapor da Caldeira da Ordem.
+/// O sistema que interage com a caldeira decide quando chamar SetLit.
+/// </summary>
+[DisallowMultipleComponent]
+public class CaldeiraVisual : MonoBehaviour
+{
+    [Header("Estado inicial")]
+    [SerializeField] bool startLit;
+
+    [Header("Referências")]
+    [SerializeField] Renderer corpo;
+    [SerializeField, Min(0)] int eterSubmeshIndex = 1;
+    [SerializeField] Transform ponteiro;
+    [SerializeField] Transform valvula;
+    [SerializeField] ParticleSystem vaporChamine;
+    [SerializeField] ParticleSystem vaporApito;
+    [SerializeField] Renderer vaporVolume;
+    [SerializeField] Light luzEter;
+
+    [Header("Eixos locais e sentido")]
+    [SerializeField] Vector3 eixoPonteiro = new Vector3(0f, 0f, -1f);
+    [SerializeField] float sinalPonteiro = 1f;
+    [SerializeField] Vector3 eixoValvula = new Vector3(-0.099776f, 0.688453f, 0.718386f);
+    [SerializeField] float sinalValvula = 1f;
+
+    [Header("Éter")]
+    [SerializeField, ColorUsage(false, true)] Color corEter = new Color(46f / 255f, 230f / 255f, 240f / 255f);
+    [SerializeField] Color corApagada = new Color(0.075f, 0.15f, 0.17f, 1f);
+    [SerializeField, Min(0f)] float intensidadeEmissao = 3f;
+    [SerializeField, Min(0f)] float intensidadeLuz = 2.5f;
+
+    static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
+    static readonly int EmissionColorId = Shader.PropertyToID("_EmissionColor");
+    static readonly int FillId = Shader.PropertyToID("_Fill");
+    static readonly int BurstId = Shader.PropertyToID("_Burst");
+    static readonly int FadeId = Shader.PropertyToID("_Fade");
+    MaterialPropertyBlock propriedades;
+    Quaternion rotacaoPonteiroInicial;
+    Quaternion rotacaoValvulaInicial;
+    Transform ponteiroGuardado;
+    Transform valvulaGuardada;
+    bool inicializado;
+    bool emTransicao;
+    bool alvoLigado;
+    float relogio;
+    float tempoTransicao;
+    float nivel;
+    float anguloPonteiro;
+    float anguloValvula;
+    float nivelPartida;
+    float ponteiroPartida;
+    float valvulaPartida;
+    float proximoCoice;
+    float proximoApito;
+    float tempoCoice = 1f;
+    float forcaCoice;
+    float ruidoSeed;
+    float vaporFill;
+    float vaporBurst;
+    float vaporFade;
+    float vaporFadePartida;
+    float tempoVapor;
+    bool vaporSubindo;
+
+    public bool IsLit { get; private set; }
+
+    void Awake()
+    {
+        Preparar();
+        ruidoSeed = Random.Range(0f, 1000f);
+        SetLit(startLit, true);
+    }
+
+    void OnEnable()
+    {
+        // Ao reativar, restaura também os emissores contínuos.
+        if (Application.isPlaying && inicializado && IsLit && vaporChamine != null)
+            vaporChamine.Play(true);
+    }
+
+    void OnDisable()
+    {
+        PararVapor();
+        if (luzEter != null) luzEter.enabled = false;
+    }
+
+    void Preparar()
+    {
+        if (propriedades == null) propriedades = new MaterialPropertyBlock();
+        // Nunca recapturar uma rotação já animada como repouso.
+        if (!inicializado || ponteiroGuardado != ponteiro)
+        {
+            ponteiroGuardado = ponteiro;
+            if (ponteiro != null) rotacaoPonteiroInicial = ponteiro.localRotation;
+        }
+        if (!inicializado || valvulaGuardada != valvula)
+        {
+            valvulaGuardada = valvula;
+            if (valvula != null) rotacaoValvulaInicial = valvula.localRotation;
+        }
+        inicializado = true;
+    }
+
+    public void SetLit(bool lit, bool instant = false)
+    {
+        Preparar();
+        if (!instant && (emTransicao ? alvoLigado == lit : IsLit == lit)) return;
+        alvoLigado = lit;
+        IsLit = lit;
+        nivelPartida = nivel;
+        ponteiroPartida = anguloPonteiro;
+        valvulaPartida = anguloValvula;
+        tempoTransicao = 0f;
+        tempoCoice = 1f;
+        emTransicao = !instant;
+        vaporSubindo = false;
+        tempoVapor = 0f;
+        vaporFadePartida = vaporFade;
+        proximoCoice = relogio + Random.Range(3f, 7f);
+        proximoApito = relogio + Random.Range(6f, 12f);
+
+        if (instant)
+        {
+            nivel = lit ? 1f : 0f;
+            anguloPonteiro = lit ? 270f : 0f;
+            anguloValvula = lit ? 240f : 0f;
+            if (lit) vaporFill = 1f;
+            vaporFade = lit ? 1f : 0f;
+            vaporBurst = 0f;
+        }
+        if (lit)
+        {
+            if (vaporChamine != null)
+            {
+                if (instant) vaporChamine.Play(true);
+            }
+        }
+        else PararVapor();
+        Aplicar();
+    }
+
+    void Update()
+    {
+        float dt = Time.deltaTime;
+        relogio += dt;
+        AtualizarVapor(dt);
+        if (emTransicao)
+        {
+            float tempoAnterior = tempoTransicao;
+            tempoTransicao += dt;
+            if (alvoLigado)
+            {
+                float primeiroPuxao = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.55f, 1f, tempoTransicao));
+                float segundoPuxao = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(1.15f, 1.6f, tempoTransicao));
+                float puxoes = (primeiroPuxao + segundoPuxao) * 0.5f;
+                anguloValvula = Mathf.Lerp(valvulaPartida, 240f, puxoes);
+                anguloPonteiro = Mathf.Lerp(ponteiroPartida, 30f, puxoes);
+
+                if (tempoTransicao >= 1.6f)
+                {
+                    // A pressão dispara depois do segundo puxão, com o ease-out-back original.
+                    float u = Mathf.Clamp01((tempoTransicao - 1.6f) / 1f) - 1f;
+                    float pressao = 1f + 2.2f * u * u * u + 1.2f * u * u;
+                    anguloPonteiro = Mathf.LerpUnclamped(30f, 270f, pressao);
+                }
+
+                float partida = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(1.6f, 2.4f, tempoTransicao));
+                float flicker = 0.85f + 0.15f * Mathf.Sin(tempoTransicao * 31f) * Mathf.Sin(tempoTransicao * 17f);
+                // O flicker se dissipa até 2,40 s, chegando ao nível ligado sem salto.
+                nivel = Mathf.Lerp(nivelPartida, 1f, partida) * Mathf.Lerp(flicker, 1f, partida);
+
+                if (tempoAnterior < 2f && tempoTransicao >= 2f)
+                {
+                    vaporFill = 0f;
+                    vaporFade = 1f;
+                    vaporBurst = 1f;
+                    tempoVapor = 0f;
+                    vaporSubindo = true;
+                    AtualizarVapor(tempoTransicao - 2f);
+                    if (vaporChamine != null)
+                    {
+                        vaporChamine.Play(true);
+                        vaporChamine.Emit(24);
+                    }
+                }
+                if (tempoAnterior < 2.6f && tempoTransicao >= 2.6f && vaporApito != null)
+                    vaporApito.Emit(10);
+
+                // Assenta no mesmo pulso e tremor do loop antes de entregar o controle.
+                float assentamento = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(2.6f, 2.8f, tempoTransicao));
+                float nivelLigado = 1f + 0.2f * Mathf.Sin(relogio * (2f * Mathf.PI * 0.3f));
+                float ponteiroLigado = Mathf.Clamp(262f
+                    + (Mathf.PerlinNoise(ruidoSeed, relogio * 0.7f) * 2f - 1f) * 4f
+                    + Mathf.Sin(relogio * 87f) * 1.2f, 255f, 270f);
+                nivel = Mathf.Lerp(nivel, nivelLigado, assentamento);
+                anguloPonteiro = Mathf.Lerp(anguloPonteiro, ponteiroLigado, assentamento);
+                if (tempoTransicao >= 2.8f) emTransicao = false;
+            }
+            else
+            {
+                float t = Mathf.Clamp01(tempoTransicao / 1f);
+                float suave = t * t * (3f - 2f * t);
+                nivel = Mathf.Lerp(nivelPartida, 0f, suave);
+                anguloValvula = Mathf.Lerp(valvulaPartida, 0f, suave);
+                anguloPonteiro = Mathf.Lerp(ponteiroPartida, 0f, suave);
+                if (t >= 1f)
+                {
+                    emTransicao = false;
+                    nivel = 0f;
+                    anguloPonteiro = 0f;
+                }
+            }
+        }
+        else if (IsLit)
+        {
+            nivel = 1f + 0.2f * Mathf.Sin(relogio * (2f * Mathf.PI * 0.3f));
+            if (relogio >= proximoCoice)
+            {
+                tempoCoice = 0f;
+                forcaCoice = Random.Range(6f, 10f);
+                proximoCoice = relogio + Random.Range(3f, 7f);
+            }
+            tempoCoice += dt;
+            float coice = tempoCoice < 0.4f
+                ? forcaCoice * Mathf.Sin(0.5f * Mathf.PI * Mathf.Clamp01(tempoCoice / 0.065f)) * Mathf.Exp(-tempoCoice 
+* 9f)
+                : 0f;
+            // O coice sobe em 65 ms e regressa suavemente, sem ultrapassar o batente.
+            if (tempoCoice >= 0.065f && tempoCoice < 0.4f)
+                coice = forcaCoice * Mathf.Exp(-(tempoCoice - 0.065f) * 15f);
+            anguloPonteiro = Mathf.Clamp(262f
+                + (Mathf.PerlinNoise(ruidoSeed, relogio * 0.7f) * 2f - 1f) * 4f
+                + Mathf.Sin(relogio * 87f) * 1.2f + coice, 255f, 270f);
+            if (relogio >= proximoApito)
+            {
+                if (vaporApito != null) vaporApito.Emit(10);
+                proximoApito = relogio + Random.Range(6f, 12f);
+            }
+        }
+        Aplicar();
+    }
+
+    void AtualizarVapor(float dt)
+    {
+        // A subida e a dissipacao continuam depois da transicao mecanica.
+        if (vaporSubindo)
+        {
+            tempoVapor += dt;
+            float u = Mathf.Clamp01(tempoVapor / 1.4f);
+            vaporFill = 1f - Mathf.Pow(1f - u, 3f);
+            vaporBurst = Mathf.Exp(-tempoVapor * 2.2f);
+            if (vaporBurst < 0.001f)
+            {
+                vaporBurst = 0f;
+                vaporSubindo = false;
+            }
+        }
+        else if (!IsLit && vaporFade > 0f)
+        {
+            tempoVapor += dt;
+            vaporFade = Mathf.SmoothStep(vaporFadePartida, 0f, Mathf.Clamp01(tempoVapor / 1.5f));
+        }
+    }
+
+    void Aplicar()
+    {
+        if (ponteiro != null)
+            ponteiro.localRotation = rotacaoPonteiroInicial * Quaternion.AngleAxis(anguloPonteiro * sinalPonteiro, 
+eixoPonteiro.normalized);
+        if (valvula != null)
+            valvula.localRotation = rotacaoValvulaInicial * Quaternion.AngleAxis(anguloValvula * sinalValvula, 
+eixoValvula.normalized);
+        if (corpo != null && eterSubmeshIndex >= 0)
+        {
+            corpo.GetPropertyBlock(propriedades, eterSubmeshIndex);
+            propriedades.SetColor(BaseColorId, Color.Lerp(corApagada, Color.white, Mathf.Clamp01(nivel)));
+            propriedades.SetColor(EmissionColorId, corEter * (intensidadeEmissao * nivel));
+            corpo.SetPropertyBlock(propriedades, eterSubmeshIndex);
+        }
+        if (vaporVolume != null)
+        {
+            vaporVolume.GetPropertyBlock(propriedades);
+            propriedades.SetFloat(FillId, vaporFill);
+            propriedades.SetFloat(BurstId, vaporBurst);
+            propriedades.SetFloat(FadeId, vaporFade);
+            vaporVolume.SetPropertyBlock(propriedades);
+            vaporVolume.enabled = vaporFade > 0.001f;
+        }
+        if (luzEter != null)
+        {
+            luzEter.color = corEter;
+            luzEter.intensity = intensidadeLuz * nivel;
+            luzEter.enabled = nivel > 0.001f;
+        }
+    }
+
+    void PararVapor()
+    {
+        if (vaporChamine != null) vaporChamine.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        if (vaporApito != null) vaporApito.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+    }
+
+#if UNITY_EDITOR
+    void OnValidate()
+    {
+        // Sem ExecuteAlways: fora do Play aplica só o estado escolhido no Inspector.
+        if (!Application.isPlaying) SetLit(startLit, true);
+    }
+#endif
+
+    [ContextMenu("Acender")]
+    void Acender() { SetLit(true); }
+
+    [ContextMenu("Apagar")]
+    void Apagar() { SetLit(false); }
+}
+
+        WorldSaveGameManager.instance.currentCharacterData.caldeirasDaOrdemActivated.Add(caldeiraDaOrdemID, true);
+        WorldSaveGameManager.instance.currentCharacterData.ultimaCaldeiraDaOrdemID = caldeiraDaOrdemID;
+
+        PosicionarJogador(player);
+
+        player.playerAnimatorManager.PlayTargetActionAnimation("Activate_Caldeira_Da_Ordem_01", true);
+        PlayerUIManager.instance.playerUIPopUpManager.SendCaldeiraRestoredPopUp("CALDEIRA DA ORDEM RESTAURADA");
+
+        StartCoroutine(WaitForAnimationAndPopUpThenRestoreCollider());
+    }
+
+    private void DescansarAtCaldeiraDaOrdem(PlayerManager player)
+    {
+        Debug.Log("Descansando na Caldeira da Ordem");
+
+        interactableCollider.enabled = true; //TEMPORARIO
+        WorldSaveGameManager.instance.currentCharacterData.ultimaCaldeiraDaOrdemID = caldeiraDaOrdemID;
+        player.playerNetworkManager.currentHealth.Value = player.playerNetworkManager.maxHealth.Value;
+        player.playerNetworkManager.currentStamina.Value = player.playerNetworkManager.maxStamina.Value;
+
+        WorldAIManager.instance.ResetAllCharacters();
+    }
+
+    // Coloca o jogador em frente à caldeira, no ponto da animação de ativação.
+    public void PosicionarJogador(PlayerManager player)
+    {
+        player.characterController.enabled = false;
+        player.transform.SetPositionAndRotation(transform.TransformPoint(pontoDeAtivacaoLocal),
+            transform.rotation * Quaternion.Euler(0f, yawDeAtivacaoLocal, 0f));
+        player.characterController.enabled = true;
+    }
+
+    public static bool TentarPegarCaldeira(int id, out CaldeiraDaOrdemInteractable caldeira)
+    {
+        return caldeirasNaCena.TryGetValue(id, out caldeira) && caldeira != null;
+    }
+
+    private IEnumerator WaitForAnimationAndPopUpThenRestoreCollider()
+    {
+        yield return new WaitForSeconds(2f);
+        interactableCollider.enabled = true;
+    }
+
+    private void OnIsActivatedChanged(bool oldStatus, bool newStatus)
+    {
+        if (caldeiraVisual != null) caldeiraVisual.SetLit(newStatus);
+        if (activatedParticles != null) activatedParticles.SetActive(newStatus);
+
+        if (isActivated.Value)
+        {
+            interactableText = activatedInteractionText;
+        }
+        else
+        {
+            interactableText = unactivatedInteractionText;
+        }
+    }
+
+    public override void Interact(PlayerManager player)
+    {
+        base.Interact(player);
+
+        if (!isActivated.Value)
+        {
+            RestaurarCaldeiraDaOrdem(player);
+        }
+        else
+        {
+            DescansarAtCaldeiraDaOrdem(player);
+        }
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        Vector3 ponto = transform.TransformPoint(pontoDeAtivacaoLocal);
+        Quaternion rotacao = transform.rotation * Quaternion.Euler(0f, yawDeAtivacaoLocal, 0f);
+        Vector3 direcao = rotacao * Vector3.forward;
+        Gizmos.color = Color.cyan;
+        Gizmos.DrawWireSphere(ponto, 0.15f);
+        Gizmos.DrawLine(ponto, ponto + direcao * 0.75f);
+        Gizmos.DrawLine(ponto + direcao * 0.75f, ponto + rotacao * new Vector3(-0.12f, 0f, 0.55f));
+        Gizmos.DrawLine(ponto + direcao * 0.75f, ponto + rotacao * new Vector3(0.12f, 0f, 0.55f));
+    }
+}
+Assets\Prefabs\Interactable Objects\Caldeira da Ordem.prefab
+Assets\Scenes\Scene_World_02.unity
+fileFormatVersion: 2
+guid: 4206937e0024aca4b80400b328fcac40
+
+apply patch
+patch: completed
+D:\Programacao\BrassSouls\Assets\CaldeiraDaOrdemInteractable.cs
+D:\Programacao\BrassSouls\Assets\Scripts\Character\Player\Player UI\TelaDeRenascimento.cs
+D:\Programacao\BrassSouls\Assets\Scripts\Character\Player\PlayerManager.cs
+D:\Programacao\BrassSouls\Assets\Scripts\Character\Player\PlayerNetworkManager.cs
+D:\Programacao\BrassSouls\Assets\Scripts\Environment\CaldeiraVisual.cs
+diff --git a/Assets/CaldeiraDaOrdemInteractable.cs b/Assets/CaldeiraDaOrdemInteractable.cs
+index 21bb9029103c41e2ae027b42b4c98682b4ea93a2..b7690701c9a4d9c654ea61768ce93b374eb5f8c2
+--- a/Assets/CaldeiraDaOrdemInteractable.cs
++++ b/Assets/CaldeiraDaOrdemInteractable.cs
+@@ -16,6 +16,11 @@
+     [SerializeField] Vector3 pontoDeAtivacaoLocal = new Vector3(0.213056f, 0f, 1.009177f);
+     [SerializeField] float yawDeAtivacaoLocal = 181f;
+ 
++    [Header("Renascimento")]
++    [SerializeField] AudioClip somRenascimento;
++    [SerializeField] float volumeRenascimento = 0.8f;
++    [SerializeField] float duracaoSomRenascimento = 1.8f;
++
+     // caldeiras presentes na cena, por ID, para o respawn achar a última usada
+     static readonly Dictionary<int, CaldeiraDaOrdemInteractable> caldeirasNaCena = new Dictionary<int, 
+CaldeiraDaOrdemInteractable>();
+ 
+@@ -119,6 +124,38 @@
+         return caldeirasNaCena.TryGetValue(id, out caldeira) && caldeira != null;
+     }
+ 
++    public void TocarEfeitoDeRenascimento()
++    {
++        if (caldeiraVisual != null) caldeiraVisual.RajadaDeRenascimento();
++        if (somRenascimento != null) StartCoroutine(TocarSomDeRenascimento());
++    }
++
++    private IEnumerator TocarSomDeRenascimento()
++    {
++        GameObject objetoSom = new GameObject("Vapor de renascimento");
++        objetoSom.transform.position = transform.position;
++        AudioSource fonte = objetoSom.AddComponent<AudioSource>();
++        fonte.playOnAwake = false;
++        fonte.clip = somRenascimento;
++        fonte.spatialBlend = 1f;
++        fonte.minDistance = 3f;
++        fonte.maxDistance = 30f;
++        fonte.volume = Mathf.Clamp01(volumeRenascimento);
++        fonte.Play();
++
++        // Garante a limpeza mesmo se a caldeira sair da cena durante o som.
++        float duracao = Mathf.Max(0f, duracaoSomRenascimento);
++        Destroy(objetoSom, duracao);
++        float tempo = 0f;
++        while (tempo < duracao && fonte != null)
++        {
++            fonte.volume = Mathf.Clamp01(volumeRenascimento) * (1f - tempo / duracao);
++            tempo += Time.deltaTime;
++            yield return null;
++        }
++        if (objetoSom != null) Destroy(objetoSom);
++    }
++
+     private IEnumerator WaitForAnimationAndPopUpThenRestoreCollider()
+     {
+         yield return new WaitForSeconds(2f);
+diff --git a/Assets/Scripts/Character/Player/Player UI/TelaDeRenascimento.cs b/Assets/Scripts/Character/Player/Player 
+UI/TelaDeRenascimento.cs
+new file mode 100644
+index 0000000000000000000000000000000000000000..fc0377fab6501f3d88feb094876e3c13251bfdf6
+--- /dev/null
++++ b/Assets/Scripts/Character/Player/Player UI/TelaDeRenascimento.cs
+@@ -0,0 +1,99 @@
++using System.Collections;
++using UnityEngine;
++using UnityEngine.SceneManagement;
++using UnityEngine.UI;
++
++public class TelaDeRenascimento : MonoBehaviour
++{
++    static TelaDeRenascimento instancia;
++    Canvas canvas;
++    CanvasGroup grupo;
++    int versaoCena;
++
++    public static TelaDeRenascimento Instancia
++    {
++        get
++        {
++            if (instancia == null)
++            {
++                GameObject objeto = new GameObject("Tela de renascimento");
++                instancia = objeto.AddComponent<TelaDeRenascimento>();
++            }
++            return instancia;
++        }
++    }
++
++    void Awake()
++    {
++        if (instancia != null && instancia != this)
++        {
++            Destroy(gameObject);
++            return;
++        }
++        instancia = this;
++        DontDestroyOnLoad(gameObject);
++        canvas = gameObject.AddComponent<Canvas>();
++        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
++        canvas.sortingOrder = 900;
++        grupo = gameObject.AddComponent<CanvasGroup>();
++        grupo.alpha = 0f;
++        grupo.blocksRaycasts = false;
++        grupo.interactable = false;
++
++        GameObject fundo = new GameObject("Fundo preto", typeof(RectTransform), typeof(Image));
++        fundo.transform.SetParent(transform, false);
++        RectTransform retangulo = fundo.GetComponent<RectTransform>();
++        retangulo.anchorMin = Vector2.zero;
++        retangulo.anchorMax = Vector2.one;
++        retangulo.offsetMin = Vector2.zero;
++        retangulo.offsetMax = Vector2.zero;
++        Image imagem = fundo.GetComponent<Image>();
++        imagem.color = Color.black;
++        imagem.raycastTarget = false;
++        canvas.enabled = false;
++        SceneManager.activeSceneChanged += AoTrocarCena;
++    }
++
++    void OnDestroy()
++    {
++        SceneManager.activeSceneChanged -= AoTrocarCena;
++        if (instancia == this) instancia = null;
++    }
++
++    void AoTrocarCena(Scene anterior, Scene atual)
++    {
++        // Invalida também um fade que esteja sendo executado pelo jogador.
++        versaoCena++;
++        grupo.alpha = 0f;
++        canvas.enabled = false;
++    }
++
++    public IEnumerator Escurecer(float duracao)
++    {
++        yield return AlterarAlfa(1f, duracao);
++    }
++
++    public IEnumerator Clarear(float duracao)
++    {
++        yield return AlterarAlfa(0f, duracao);
++    }
++
++    IEnumerator AlterarAlfa(float destino, float duracao)
++    {
++        int cena = versaoCena;
++        float inicio = grupo.alpha;
++        float tempo = 0f;
++        canvas.enabled = true;
++        while (tempo < duracao)
++        {
++            if (cena != versaoCena) yield break;
++            float t = Mathf.Clamp01(tempo / duracao);
++            grupo.alpha = Mathf.Lerp(inicio, destino, t * t * (3f - 2f * t));
++            tempo += Time.unscaledDeltaTime;
++            yield return null;
++        }
++        if (cena != versaoCena) yield break;
++        grupo.alpha = destino;
++        if (destino == 0f) canvas.enabled = false;
++    }
++}
+diff --git a/Assets/Scripts/Character/Player/PlayerManager.cs b/Assets/Scripts/Character/Player/PlayerManager.cs
+index 9f404e8161a8f6c75d79c5291187d90778693b2a..41c0d37a58957613777bc067fddf618faf9be7a3
+--- a/Assets/Scripts/Character/Player/PlayerManager.cs
++++ b/Assets/Scripts/Character/Player/PlayerManager.cs
+@@ -203,7 +203,12 @@
+         yield return base.ProcessDeathEvent(manuallySelectDeathAnimation);
+ 
+         if (IsOwner)
++        {
++            yield return TelaDeRenascimento.Instancia.Escurecer(1.0f);
+             RenascerNaCaldeira();
++            yield return new WaitForSecondsRealtime(0.35f);
++            yield return TelaDeRenascimento.Instancia.Clarear(1.4f);
++        }
+     }
+ 
+     // RENASCE NA ÚLTIMA CALDEIRA USADA (OU ONDE COMEÇOU) E, NO HOST, RESETA OS INIMIGOS COMO NO DESCANSO
+@@ -214,6 +219,7 @@
+         if (CaldeiraDaOrdemInteractable.TentarPegarCaldeira(idCaldeira, out var caldeira))
+         {
+             caldeira.PosicionarJogador(this);
++            playerNetworkManager.NotifyServerOfRenascerNaCaldeiraServerRpc(idCaldeira);
+         }
+         else
+         {
+diff --git a/Assets/Scripts/Character/Player/PlayerNetworkManager.cs 
+b/Assets/Scripts/Character/Player/PlayerNetworkManager.cs
+index 793d07bd5228dfae5477d59b1d38da71596230e1..690d1ff4e2396169e7c96c983c314217749d545c
+--- a/Assets/Scripts/Character/Player/PlayerNetworkManager.cs
++++ b/Assets/Scripts/Character/Player/PlayerNetworkManager.cs
+@@ -146,6 +146,19 @@
+         BreakableObject.ApplyBreakFromNetwork(breakableID, origin);
+     }
+ 
++    [ServerRpc]
++    public void NotifyServerOfRenascerNaCaldeiraServerRpc(int caldeiraID)
++    {
++        RenascerNaCaldeiraClientRpc(caldeiraID);
++    }
++
++    [ClientRpc]
++    private void RenascerNaCaldeiraClientRpc(int caldeiraID)
++    {
++        if (CaldeiraDaOrdemInteractable.TentarPegarCaldeira(caldeiraID, out var c))
++            c.TocarEfeitoDeRenascimento();
++    }
++
+     // QUEM ENTRA NA SESSÃO PEDE A LISTA DO QUE JÁ FOI QUEBRADO; A RESPOSTA VAI SÓ PARA ELE
+     [ServerRpc]
+     public void RequestBrokenBreakablesServerRpc(ServerRpcParams serverRpcParams = default)
+diff --git a/Assets/Scripts/Environment/CaldeiraVisual.cs b/Assets/Scripts/Environment/CaldeiraVisual.cs
+index 7464f7c903f1965fa68122b00094d6dcc9d49c06..466810607108e25683bf232715bac83468f2ad9e
+--- a/Assets/Scripts/Environment/CaldeiraVisual.cs
++++ b/Assets/Scripts/Environment/CaldeiraVisual.cs
+@@ -64,6 +64,7 @@
+     float vaporFadePartida;
+     float tempoVapor;
+     bool vaporSubindo;
++    float tempoFlashRenascimento = 1.2f;
+ 
+     public bool IsLit { get; private set; }
+ 
+@@ -145,6 +146,7 @@
+     void Update()
+     {
+         float dt = Time.deltaTime;
++        tempoFlashRenascimento = Mathf.Min(1.2f, tempoFlashRenascimento + dt);
+         relogio += dt;
+         AtualizarVapor(dt);
+         if (emTransicao)
+@@ -242,6 +244,14 @@
+         Aplicar();
+     }
+ 
++    public void RajadaDeRenascimento()
++    {
++        if (vaporApito != null) vaporApito.Emit(40);
++        if (vaporChamine != null) vaporChamine.Emit(25);
++        tempoFlashRenascimento = 0f;
++        Aplicar();
++    }
++
+     void AtualizarVapor(float dt)
+     {
+         // A subida e a dissipacao continuam depois da transicao mecanica.
+@@ -289,8 +299,12 @@
+         if (luzEter != null)
+         {
+             luzEter.color = corEter;
+-            luzEter.intensity = intensidadeLuz * nivel;
+-            luzEter.enabled = nivel > 0.001f;
++            bool emFlash = tempoFlashRenascimento < 1.2f;
++            float multiplicador = emFlash ? 1f + 3f * Mathf.Exp(-tempoFlashRenascimento * 6f) : 1f;
++            // Apagada, a luz aparece só no flash, sem alterar o estado da caldeira.
++            float nivelLuz = emFlash && !IsLit ? Mathf.Max(nivel, multiplicador - 1f) : nivel;
++            luzEter.intensity = intensidadeLuz * nivelLuz * (IsLit ? multiplicador : 1f);
++            luzEter.enabled = nivel > 0.001f || emFlash;
+         }
+     }
+ 
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n -A 16 -B 4 
+'0b61367612ba2414a9e4e9bafaf3f8c9' 'Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab' 
+Assets/Scenes/Scene_World_02.unity; rg --files 'Assets/Scripts/Character/Player/Player UI' | Select-Object -First 8" 
+in D:\Programacao\BrassSouls
+ succeeded in 224ms:
+Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab-9973-  m_PrefabAsset: {fileID: 0}
+Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab-9974-  m_GameObject: {fileID: 9182449189112158154}
+Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab-9975-  m_Enabled: 1
+Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab-9976-  m_EditorHideFlags: 0
+Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab:9977:  m_Script: {fileID: 11500000, guid: 
+0b61367612ba2414a9e4e9bafaf3f8c9, type: 3}
+Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab-9978-  m_Name: 
+Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab-9979-  m_EditorClassIdentifier: 
+Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab-9980-  ShowTopMostFoldoutHeaderGroup: 1
+Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab-9981-  interactableText: Checkpoint
+Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab-9982-  interactableCollider: {fileID: 9109866987172805289}
+Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab-9983-  hostOnlyInteractable: 1
+Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab-9984-  caldeiraDaOrdemID: 0
+Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab-9985-  isActivated:
+Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab-9986-    UpdateTraits:
+Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab-9987-      MinSecondsBetweenUpdates: 0
+Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab-9988-      MaxSecondsBetweenUpdates: 0
+Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab-9989-    m_InternalValue: 0
+Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab-9990-  activatedParticles: {fileID: 0}
+Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab-9991-  caldeiraVisual: {fileID: 0}
+Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab-9992-  pontoDeAtivacaoLocal: {x: 0.213056, y: 0, z: 
+1.009177}
+Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab-9993-  yawDeAtivacaoLocal: 181
+--
+Assets/Scenes/Scene_World_02.unity-72593-  m_PrefabAsset: {fileID: 0}
+Assets/Scenes/Scene_World_02.unity-72594-  m_GameObject: {fileID: 0}
+Assets/Scenes/Scene_World_02.unity-72595-  m_Enabled: 1
+Assets/Scenes/Scene_World_02.unity-72596-  m_EditorHideFlags: 0
+Assets/Scenes/Scene_World_02.unity:72597:  m_Script: {fileID: 11500000, guid: 0b61367612ba2414a9e4e9bafaf3f8c9, type: 
+3}
+Assets/Scenes/Scene_World_02.unity-72598-  m_Name: 
+Assets/Scenes/Scene_World_02.unity-72599-  m_EditorClassIdentifier: 
+Assets/Scenes/Scene_World_02.unity-72600---- !u!1001 &775971349
+Assets/Scenes/Scene_World_02.unity-72601-PrefabInstance:
+Assets/Scenes/Scene_World_02.unity-72602-  m_ObjectHideFlags: 0
+Assets/Scenes/Scene_World_02.unity-72603-  serializedVersion: 2
+Assets/Scenes/Scene_World_02.unity-72604-  m_Modification:
+Assets/Scenes/Scene_World_02.unity-72605-    serializedVersion: 3
+Assets/Scenes/Scene_World_02.unity-72606-    m_TransformParent: {fileID: 1947812852}
+Assets/Scenes/Scene_World_02.unity-72607-    m_Modifications:
+Assets/Scenes/Scene_World_02.unity-72608-    - target: {fileID: -8679921383154817045, guid: 
+d4b43f3b8f1e15540853e913735d853e, type: 3}
+Assets/Scenes/Scene_World_02.unity-72609-      propertyPath: m_LocalScale.z
+Assets/Scenes/Scene_World_02.unity-72610-      value: 0.9555556
+Assets/Scenes/Scene_World_02.unity-72611-      objectReference: {fileID: 0}
+Assets/Scenes/Scene_World_02.unity-72612-    - target: {fileID: -8679921383154817045, guid: 
+d4b43f3b8f1e15540853e913735d853e, type: 3}
+Assets/Scenes/Scene_World_02.unity-72613-      propertyPath: m_LocalPosition.x
+Assets/Scripts/Character/Player/Player UI\TelaDeRenascimento.cs
+Assets/Scripts/Character/Player/Player UI\PlayerUIPopUpManager.cs.meta
+Assets/Scripts/Character/Player/Player UI\PlayerUIPopUpManager.cs
+Assets/Scripts/Character/Player/Player UI\PlayerUIManager.cs.meta
+Assets/Scripts/Character/Player/Player UI\PlayerUIManager.cs
+Assets/Scripts/Character/Player/Player UI\PlayerUIHudManager.cs.meta
+Assets/Scripts/Character/Player/Player UI\PlayerUIHudManager.cs
+
+codex
+Localizei a caldeira em um prefab; vou atribuir o áudio somente nele. O fade, os RPCs e a rajada já estão 
+implementados. Na troca de cena, a tela zera o alfa e invalida o fade em andamento para evitar que ele volte a 
+escurecê-la.
+
+apply patch
+patch: completed
+D:\Programacao\BrassSouls\Assets\Prefabs\Interactable Objects\Caldeira da Ordem.prefab
+D:\Programacao\BrassSouls\Assets\Scripts\Environment\CaldeiraVisual.cs
+diff --git a/Assets/CaldeiraDaOrdemInteractable.cs b/Assets/CaldeiraDaOrdemInteractable.cs
+index 21bb9029103c41e2ae027b42b4c98682b4ea93a2..b7690701c9a4d9c654ea61768ce93b374eb5f8c2
+--- a/Assets/CaldeiraDaOrdemInteractable.cs
++++ b/Assets/CaldeiraDaOrdemInteractable.cs
+@@ -16,6 +16,11 @@
+     [SerializeField] Vector3 pontoDeAtivacaoLocal = new Vector3(0.213056f, 0f, 1.009177f);
+     [SerializeField] float yawDeAtivacaoLocal = 181f;
+ 
++    [Header("Renascimento")]
++    [SerializeField] AudioClip somRenascimento;
++    [SerializeField] float volumeRenascimento = 0.8f;
++    [SerializeField] float duracaoSomRenascimento = 1.8f;
++
+     // caldeiras presentes na cena, por ID, para o respawn achar a última usada
+     static readonly Dictionary<int, CaldeiraDaOrdemInteractable> caldeirasNaCena = new Dictionary<int, 
+CaldeiraDaOrdemInteractable>();
+ 
+@@ -119,6 +124,38 @@
+         return caldeirasNaCena.TryGetValue(id, out caldeira) && caldeira != null;
+     }
+ 
++    public void TocarEfeitoDeRenascimento()
++    {
++        if (caldeiraVisual != null) caldeiraVisual.RajadaDeRenascimento();
++        if (somRenascimento != null) StartCoroutine(TocarSomDeRenascimento());
++    }
++
++    private IEnumerator TocarSomDeRenascimento()
++    {
++        GameObject objetoSom = new GameObject("Vapor de renascimento");
++        objetoSom.transform.position = transform.position;
++        AudioSource fonte = objetoSom.AddComponent<AudioSource>();
++        fonte.playOnAwake = false;
++        fonte.clip = somRenascimento;
++        fonte.spatialBlend = 1f;
++        fonte.minDistance = 3f;
++        fonte.maxDistance = 30f;
++        fonte.volume = Mathf.Clamp01(volumeRenascimento);
++        fonte.Play();
++
++        // Garante a limpeza mesmo se a caldeira sair da cena durante o som.
++        float duracao = Mathf.Max(0f, duracaoSomRenascimento);
++        Destroy(objetoSom, duracao);
++        float tempo = 0f;
++        while (tempo < duracao && fonte != null)
++        {
++            fonte.volume = Mathf.Clamp01(volumeRenascimento) * (1f - tempo / duracao);
++            tempo += Time.deltaTime;
++            yield return null;
++        }
++        if (objetoSom != null) Destroy(objetoSom);
++    }
++
+     private IEnumerator WaitForAnimationAndPopUpThenRestoreCollider()
+     {
+         yield return new WaitForSeconds(2f);
+diff --git a/Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab b/Assets/Prefabs/Interactable 
+Objects/Caldeira da Ordem.prefab
+index 9f1cd5c6fa565db2e7447ce2f9c4ac46d75490a3..0a0c67c59cf9976370b7be2c1471c2b3e9a27981
+--- a/Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab
++++ b/Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab
+@@ -9991,6 +9991,7 @@
+   caldeiraVisual: {fileID: 0}
+   pontoDeAtivacaoLocal: {x: 0.213056, y: 0, z: 1.009177}
+   yawDeAtivacaoLocal: 181
++  somRenascimento: {fileID: 8300000, guid: a54516a1fb7e9064e81b33881114a109, type: 3}
+   unactivatedInteractionText: Restaurar a Ordem
+   activatedInteractionText: Descansar
+ --- !u!114 &2245525532328442787
+diff --git a/Assets/Scripts/Character/Player/Player UI/TelaDeRenascimento.cs b/Assets/Scripts/Character/Player/Player 
+UI/TelaDeRenascimento.cs
+new file mode 100644
+index 0000000000000000000000000000000000000000..fc0377fab6501f3d88feb094876e3c13251bfdf6
+--- /dev/null
++++ b/Assets/Scripts/Character/Player/Player UI/TelaDeRenascimento.cs
+@@ -0,0 +1,99 @@
++using System.Collections;
++using UnityEngine;
++using UnityEngine.SceneManagement;
++using UnityEngine.UI;
++
++public class TelaDeRenascimento : MonoBehaviour
++{
++    static TelaDeRenascimento instancia;
++    Canvas canvas;
++    CanvasGroup grupo;
++    int versaoCena;
++
++    public static TelaDeRenascimento Instancia
++    {
++        get
++        {
++            if (instancia == null)
++            {
++                GameObject objeto = new GameObject("Tela de renascimento");
++                instancia = objeto.AddComponent<TelaDeRenascimento>();
++            }
++            return instancia;
++        }
++    }
++
++    void Awake()
++    {
++        if (instancia != null && instancia != this)
++        {
++            Destroy(gameObject);
++            return;
++        }
++        instancia = this;
++        DontDestroyOnLoad(gameObject);
++        canvas = gameObject.AddComponent<Canvas>();
++        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
++        canvas.sortingOrder = 900;
++        grupo = gameObject.AddComponent<CanvasGroup>();
++        grupo.alpha = 0f;
++        grupo.blocksRaycasts = false;
++        grupo.interactable = false;
++
++        GameObject fundo = new GameObject("Fundo preto", typeof(RectTransform), typeof(Image));
++        fundo.transform.SetParent(transform, false);
++        RectTransform retangulo = fundo.GetComponent<RectTransform>();
++        retangulo.anchorMin = Vector2.zero;
++        retangulo.anchorMax = Vector2.one;
++        retangulo.offsetMin = Vector2.zero;
++        retangulo.offsetMax = Vector2.zero;
++        Image imagem = fundo.GetComponent<Image>();
++        imagem.color = Color.black;
++        imagem.raycastTarget = false;
++        canvas.enabled = false;
++        SceneManager.activeSceneChanged += AoTrocarCena;
++    }
++
++    void OnDestroy()
++    {
++        SceneManager.activeSceneChanged -= AoTrocarCena;
++        if (instancia == this) instancia = null;
++    }
++
++    void AoTrocarCena(Scene anterior, Scene atual)
++    {
++        // Invalida também um fade que esteja sendo executado pelo jogador.
++        versaoCena++;
++        grupo.alpha = 0f;
++        canvas.enabled = false;
++    }
++
++    public IEnumerator Escurecer(float duracao)
++    {
++        yield return AlterarAlfa(1f, duracao);
++    }
++
++    public IEnumerator Clarear(float duracao)
++    {
++        yield return AlterarAlfa(0f, duracao);
++    }
++
++    IEnumerator AlterarAlfa(float destino, float duracao)
++    {
++        int cena = versaoCena;
++        float inicio = grupo.alpha;
++        float tempo = 0f;
++        canvas.enabled = true;
++        while (tempo < duracao)
++        {
++            if (cena != versaoCena) yield break;
++            float t = Mathf.Clamp01(tempo / duracao);
++            grupo.alpha = Mathf.Lerp(inicio, destino, t * t * (3f - 2f * t));
++            tempo += Time.unscaledDeltaTime;
++            yield return null;
++        }
++        if (cena != versaoCena) yield break;
++        grupo.alpha = destino;
++        if (destino == 0f) canvas.enabled = false;
++    }
++}
+diff --git a/Assets/Scripts/Character/Player/PlayerManager.cs b/Assets/Scripts/Character/Player/PlayerManager.cs
+index 9f404e8161a8f6c75d79c5291187d90778693b2a..41c0d37a58957613777bc067fddf618faf9be7a3
+--- a/Assets/Scripts/Character/Player/PlayerManager.cs
++++ b/Assets/Scripts/Character/Player/PlayerManager.cs
+@@ -203,7 +203,12 @@
+         yield return base.ProcessDeathEvent(manuallySelectDeathAnimation);
+ 
+         if (IsOwner)
++        {
++            yield return TelaDeRenascimento.Instancia.Escurecer(1.0f);
+             RenascerNaCaldeira();
++            yield return new WaitForSecondsRealtime(0.35f);
++            yield return TelaDeRenascimento.Instancia.Clarear(1.4f);
++        }
+     }
+ 
+     // RENASCE NA ÚLTIMA CALDEIRA USADA (OU ONDE COMEÇOU) E, NO HOST, RESETA OS INIMIGOS COMO NO DESCANSO
+@@ -214,6 +219,7 @@
+         if (CaldeiraDaOrdemInteractable.TentarPegarCaldeira(idCaldeira, out var caldeira))
+         {
+             caldeira.PosicionarJogador(this);
++            playerNetworkManager.NotifyServerOfRenascerNaCaldeiraServerRpc(idCaldeira);
+         }
+         else
+         {
+diff --git a/Assets/Scripts/Character/Player/PlayerNetworkManager.cs 
+b/Assets/Scripts/Character/Player/PlayerNetworkManager.cs
+index 793d07bd5228dfae5477d59b1d38da71596230e1..690d1ff4e2396169e7c96c983c314217749d545c
+--- a/Assets/Scripts/Character/Player/PlayerNetworkManager.cs
++++ b/Assets/Scripts/Character/Player/PlayerNetworkManager.cs
+@@ -146,6 +146,19 @@
+         BreakableObject.ApplyBreakFromNetwork(breakableID, origin);
+     }
+ 
++    [ServerRpc]
++    public void NotifyServerOfRenascerNaCaldeiraServerRpc(int caldeiraID)
++    {
++        RenascerNaCaldeiraClientRpc(caldeiraID);
++    }
++
++    [ClientRpc]
++    private void RenascerNaCaldeiraClientRpc(int caldeiraID)
++    {
++        if (CaldeiraDaOrdemInteractable.TentarPegarCaldeira(caldeiraID, out var c))
++            c.TocarEfeitoDeRenascimento();
++    }
++
+     // QUEM ENTRA NA SESSÃO PEDE A LISTA DO QUE JÁ FOI QUEBRADO; A RESPOSTA VAI SÓ PARA ELE
+     [ServerRpc]
+     public void RequestBrokenBreakablesServerRpc(ServerRpcParams serverRpcParams = default)
+diff --git a/Assets/Scripts/Environment/CaldeiraVisual.cs b/Assets/Scripts/Environment/CaldeiraVisual.cs
+index 7464f7c903f1965fa68122b00094d6dcc9d49c06..294a71777919ffc38dc170af6cc606604b683b82
+--- a/Assets/Scripts/Environment/CaldeiraVisual.cs
++++ b/Assets/Scripts/Environment/CaldeiraVisual.cs
+@@ -64,6 +64,7 @@
+     float vaporFadePartida;
+     float tempoVapor;
+     bool vaporSubindo;
++    float tempoFlashRenascimento = 1.2f;
+ 
+     public bool IsLit { get; private set; }
+ 
+@@ -145,6 +146,7 @@
+     void Update()
+     {
+         float dt = Time.deltaTime;
++        tempoFlashRenascimento = Mathf.Min(1.2f, tempoFlashRenascimento + dt);
+         relogio += dt;
+         AtualizarVapor(dt);
+         if (emTransicao)
+@@ -242,6 +244,14 @@
+         Aplicar();
+     }
+ 
++    public void RajadaDeRenascimento()
++    {
++        if (vaporApito != null) vaporApito.Emit(40);
++        if (vaporChamine != null) vaporChamine.Emit(25);
++        tempoFlashRenascimento = 0f;
++        Aplicar();
++    }
++
+     void AtualizarVapor(float dt)
+     {
+         // A subida e a dissipacao continuam depois da transicao mecanica.
+@@ -289,8 +299,12 @@
+         if (luzEter != null)
+         {
+             luzEter.color = corEter;
+-            luzEter.intensity = intensidadeLuz * nivel;
+-            luzEter.enabled = nivel > 0.001f;
++            bool emFlash = tempoFlashRenascimento < 1.2f;
++            float multiplicador = emFlash ? 1f + 3f * Mathf.Exp(-tempoFlashRenascimento * 6f) : 1f;
++            // Apagada, a luz aparece só no flash, sem alterar o estado da caldeira.
++            float nivelLuz = emFlash && !IsLit ? Mathf.Max(nivel, (multiplicador - 1f) * (4f / 3f)) : nivel;
++            luzEter.intensity = intensidadeLuz * nivelLuz * (IsLit ? multiplicador : 1f);
++            luzEter.enabled = nivel > 0.001f || emFlash;
+         }
+     }
+ 
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "git diff --check; git diff --stat; git diff 
+-- Assets/Scripts/Character/Player/PlayerManager.cs Assets/Scripts/Character/Player/PlayerNetworkManager.cs 
+Assets/CaldeiraDaOrdemInteractable.cs Assets/Scripts/Environment/CaldeiraVisual.cs 'Assets/Prefabs/Interactable 
+Objects/Caldeira da Ordem.prefab'; Get-Content 'Assets/Scripts/Character/Player/Player UI/TelaDeRenascimento.cs.meta' 
+-ErrorAction SilentlyContinue" in D:\Programacao\BrassSouls
+ exited 1 in 967ms:
+warning: in the working copy of 'Assets/Addons/Sherbbs Particle Collection/Materials/VertexUnlitGlowCircle.mat', LF 
+will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Assets/Art/UI/BrassSouls/Fonts/Cinzel HUD SDF.asset', LF will be replaced by CRLF the 
+next time Git touches it
+warning: in the working copy of 'Assets/Data/AI States/Enemy/Enemy Combat Stance State.asset', LF will be replaced by 
+CRLF the next time Git touches it
+warning: in the working copy of 'Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab', LF will be replaced by 
+CRLF the next time Git touches it
+warning: in the working copy of 'Assets/Settings/PC_RPAsset.asset', LF will be replaced by CRLF the next time Git 
+touches it
+warning: in the working copy of 'Assets/Settings/PC_RPAsset_Baixo.asset', LF will be replaced by CRLF the next time 
+Git touches it
+warning: in the working copy of 'Assets/Settings/PC_RPAsset_Medio.asset', LF will be replaced by CRLF the next time 
+Git touches it
+warning: in the working copy of 'Assets/Settings/UniversalRenderPipelineGlobalSettings.asset', LF will be replaced by 
+CRLF the next time Git touches it
+warning: in the working copy of 'ProjectSettings/GraphicsSettings.asset', LF will be replaced by CRLF the next time 
+Git touches it
+warning: in the working copy of 'ProjectSettings/ProjectSettings.asset', LF will be replaced by CRLF the next time Git 
+touches it
+Assets/Addons/Sherbbs Particle Collection/Materials/VertexUnlitGlowCircle.mat:25: trailing whitespace.
++  m_LockedProperties: 
+warning: in the working copy of 'Assets/Addons/Sherbbs Particle Collection/Materials/VertexUnlitGlowCircle.mat', LF 
+will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Assets/Art/UI/BrassSouls/Fonts/Cinzel HUD SDF.asset', LF will be replaced by CRLF the 
+next time Git touches it
+warning: in the working copy of 'Assets/Data/AI States/Enemy/Enemy Combat Stance State.asset', LF will be replaced by 
+CRLF the next time Git touches it
+warning: in the working copy of 'Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab', LF will be replaced by 
+CRLF the next time Git touches it
+warning: in the working copy of 'Assets/Settings/PC_RPAsset.asset', LF will be replaced by CRLF the next time Git 
+touches it
+warning: in the working copy of 'Assets/Settings/PC_RPAsset_Baixo.asset', LF will be replaced by CRLF the next time 
+Git touches it
+warning: in the working copy of 'Assets/Settings/PC_RPAsset_Medio.asset', LF will be replaced by CRLF the next time 
+Git touches it
+warning: in the working copy of 'Assets/Settings/UniversalRenderPipelineGlobalSettings.asset', LF will be replaced by 
+CRLF the next time Git touches it
+warning: in the working copy of 'ProjectSettings/GraphicsSettings.asset', LF will be replaced by CRLF the next time 
+Git touches it
+warning: in the working copy of 'ProjectSettings/ProjectSettings.asset', LF will be replaced by CRLF the next time Git 
+touches it
+ .../Materials/VertexUnlitGlowCircle.mat            |   14 +-
+ .../Art/UI/BrassSouls/Fonts/Cinzel HUD SDF.asset   | 1746 +++++++++++++++++++-
+ Assets/CaldeiraDaOrdemInteractable.cs              |   37 +
+ .../Data/AI Attack Actions/Enemy/Attack 01.asset   |    2 +-
+ .../Data/AI Attack Actions/Enemy/Attack 02.asset   |    2 +-
+ .../Enemy/Enemy Combat Stance State.asset          |    1 +
+ .../Interactable Objects/Caldeira da Ordem.prefab  |    1 +
+ Assets/Scripts/Character/Player/PlayerManager.cs   |    6 +
+ .../Character/Player/PlayerNetworkManager.cs       |   13 +
+ Assets/Scripts/Environment/CaldeiraVisual.cs       |   18 +-
+ 10 files changed, 1823 insertions(+), 17 deletions(-)
+warning: in the working copy of 'Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab', LF will be replaced by 
+CRLF the next time Git touches it
+diff --git a/Assets/CaldeiraDaOrdemInteractable.cs b/Assets/CaldeiraDaOrdemInteractable.cs
+index 37827e93..4ab46ba0 100644
+--- a/Assets/CaldeiraDaOrdemInteractable.cs
++++ b/Assets/CaldeiraDaOrdemInteractable.cs
+@@ -16,6 +16,11 @@ public class CaldeiraDaOrdemInteractable : Interactable
+     [SerializeField] Vector3 pontoDeAtivacaoLocal = new Vector3(0.213056f, 0f, 1.009177f);
+     [SerializeField] float yawDeAtivacaoLocal = 181f;
+ 
++    [Header("Renascimento")]
++    [SerializeField] AudioClip somRenascimento;
++    [SerializeField] float volumeRenascimento = 0.8f;
++    [SerializeField] float duracaoSomRenascimento = 1.8f;
++
+     // caldeiras presentes na cena, por ID, para o respawn achar a última usada
+     static readonly Dictionary<int, CaldeiraDaOrdemInteractable> caldeirasNaCena = new Dictionary<int, 
+CaldeiraDaOrdemInteractable>();
+ 
+@@ -119,6 +124,38 @@ public class CaldeiraDaOrdemInteractable : Interactable
+         return caldeirasNaCena.TryGetValue(id, out caldeira) && caldeira != null;
+     }
+ 
++    public void TocarEfeitoDeRenascimento()
++    {
++        if (caldeiraVisual != null) caldeiraVisual.RajadaDeRenascimento();
++        if (somRenascimento != null) StartCoroutine(TocarSomDeRenascimento());
++    }
++
++    private IEnumerator TocarSomDeRenascimento()
++    {
++        GameObject objetoSom = new GameObject("Vapor de renascimento");
++        objetoSom.transform.position = transform.position;
++        AudioSource fonte = objetoSom.AddComponent<AudioSource>();
++        fonte.playOnAwake = false;
++        fonte.clip = somRenascimento;
++        fonte.spatialBlend = 1f;
++        fonte.minDistance = 3f;
++        fonte.maxDistance = 30f;
++        fonte.volume = Mathf.Clamp01(volumeRenascimento);
++        fonte.Play();
++
++        // Garante a limpeza mesmo se a caldeira sair da cena durante o som.
++        float duracao = Mathf.Max(0f, duracaoSomRenascimento);
++        Destroy(objetoSom, duracao);
++        float tempo = 0f;
++        while (tempo < duracao && fonte != null)
++        {
++            fonte.volume = Mathf.Clamp01(volumeRenascimento) * (1f - tempo / duracao);
++            tempo += Time.deltaTime;
++            yield return null;
++        }
++        if (objetoSom != null) Destroy(objetoSom);
++    }
++
+     private IEnumerator WaitForAnimationAndPopUpThenRestoreCollider()
+     {
+         yield return new WaitForSeconds(2f);
+diff --git a/Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab b/Assets/Prefabs/Interactable 
+Objects/Caldeira da Ordem.prefab
+index 9f1cd5c6..0a0c67c5 100644
+--- a/Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab	
++++ b/Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab	
+@@ -9991,6 +9991,7 @@ MonoBehaviour:
+   caldeiraVisual: {fileID: 0}
+   pontoDeAtivacaoLocal: {x: 0.213056, y: 0, z: 1.009177}
+   yawDeAtivacaoLocal: 181
++  somRenascimento: {fileID: 8300000, guid: a54516a1fb7e9064e81b33881114a109, type: 3}
+   unactivatedInteractionText: Restaurar a Ordem
+   activatedInteractionText: Descansar
+ --- !u!114 &2245525532328442787
+diff --git a/Assets/Scripts/Character/Player/PlayerManager.cs b/Assets/Scripts/Character/Player/PlayerManager.cs
+index 1f30cc6b..33f2386f 100644
+--- a/Assets/Scripts/Character/Player/PlayerManager.cs
++++ b/Assets/Scripts/Character/Player/PlayerManager.cs
+@@ -203,7 +203,12 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
+         yield return base.ProcessDeathEvent(manuallySelectDeathAnimation);
+ 
+         if (IsOwner)
++        {
++            yield return TelaDeRenascimento.Instancia.Escurecer(1.0f);
+             RenascerNaCaldeira();
++            yield return new WaitForSecondsRealtime(0.35f);
++            yield return TelaDeRenascimento.Instancia.Clarear(1.4f);
++        }
+     }
+ 
+     // RENASCE NA ÚLTIMA CALDEIRA USADA (OU ONDE COMEÇOU) E, NO HOST, RESETA OS INIMIGOS COMO NO DESCANSO
+@@ -214,6 +219,7 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
+         if (CaldeiraDaOrdemInteractable.TentarPegarCaldeira(idCaldeira, out var caldeira))
+         {
+             caldeira.PosicionarJogador(this);
++            playerNetworkManager.NotifyServerOfRenascerNaCaldeiraServerRpc(idCaldeira);
+         }
+         else
+         {
+diff --git a/Assets/Scripts/Character/Player/PlayerNetworkManager.cs 
+b/Assets/Scripts/Character/Player/PlayerNetworkManager.cs
+index e0d7598e..eaf0ff9d 100644
+--- a/Assets/Scripts/Character/Player/PlayerNetworkManager.cs
++++ b/Assets/Scripts/Character/Player/PlayerNetworkManager.cs
+@@ -146,6 +146,19 @@ public class PlayerNetworkManager : CharacterNetworkManager
+         BreakableObject.ApplyBreakFromNetwork(breakableID, origin);
+     }
+ 
++    [ServerRpc]
++    public void NotifyServerOfRenascerNaCaldeiraServerRpc(int caldeiraID)
++    {
++        RenascerNaCaldeiraClientRpc(caldeiraID);
++    }
++
++    [ClientRpc]
++    private void RenascerNaCaldeiraClientRpc(int caldeiraID)
++    {
++        if (CaldeiraDaOrdemInteractable.TentarPegarCaldeira(caldeiraID, out var c))
++            c.TocarEfeitoDeRenascimento();
++    }
++
+     // QUEM ENTRA NA SESSÃO PEDE A LISTA DO QUE JÁ FOI QUEBRADO; A RESPOSTA VAI SÓ PARA ELE
+     [ServerRpc]
+     public void RequestBrokenBreakablesServerRpc(ServerRpcParams serverRpcParams = default)
+diff --git a/Assets/Scripts/Environment/CaldeiraVisual.cs b/Assets/Scripts/Environment/CaldeiraVisual.cs
+index 17ad96cb..46a11d6b 100644
+--- a/Assets/Scripts/Environment/CaldeiraVisual.cs
++++ b/Assets/Scripts/Environment/CaldeiraVisual.cs
+@@ -64,6 +64,7 @@ public class CaldeiraVisual : MonoBehaviour
+     float vaporFadePartida;
+     float tempoVapor;
+     bool vaporSubindo;
++    float tempoFlashRenascimento = 1.2f;
+ 
+     public bool IsLit { get; private set; }
+ 
+@@ -145,6 +146,7 @@ public class CaldeiraVisual : MonoBehaviour
+     void Update()
+     {
+         float dt = Time.deltaTime;
++        tempoFlashRenascimento = Mathf.Min(1.2f, tempoFlashRenascimento + dt);
+         relogio += dt;
+         AtualizarVapor(dt);
+         if (emTransicao)
+@@ -242,6 +244,14 @@ public class CaldeiraVisual : MonoBehaviour
+         Aplicar();
+     }
+ 
++    public void RajadaDeRenascimento()
++    {
++        if (vaporApito != null) vaporApito.Emit(40);
++        if (vaporChamine != null) vaporChamine.Emit(25);
++        tempoFlashRenascimento = 0f;
++        Aplicar();
++    }
++
+     void AtualizarVapor(float dt)
+     {
+         // A subida e a dissipacao continuam depois da transicao mecanica.
+@@ -289,8 +299,12 @@ public class CaldeiraVisual : MonoBehaviour
+         if (luzEter != null)
+         {
+             luzEter.color = corEter;
+-            luzEter.intensity = intensidadeLuz * nivel;
+-            luzEter.enabled = nivel > 0.001f;
++            bool emFlash = tempoFlashRenascimento < 1.2f;
++            float multiplicador = emFlash ? 1f + 3f * Mathf.Exp(-tempoFlashRenascimento * 6f) : 1f;
++            // Apagada, a luz aparece só no flash, sem alterar o estado da caldeira.
++            float nivelLuz = emFlash && !IsLit ? Mathf.Max(nivel, (multiplicador - 1f) * (4f / 3f)) : nivel;
++            luzEter.intensity = intensidadeLuz * nivelLuz * (IsLit ? multiplicador : 1f);
++            luzEter.enabled = nivel > 0.001f || emFlash;
+         }
+     }
+ 
+
+mcp: unityMCP/refresh_unity started
+mcp: unityMCP/refresh_unity (failed)
+MCP tool call requires approval, but approval policy is never
+mcp: unityMCP/read_console started
+mcp: unityMCP/read_console (completed)
+mcp: unityMCP/read_mcp_resource started
+mcp: unityMCP/read_mcp_resource (completed)
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "git status --short; Test-Path 
+'Assets/Scripts/Character/Player/Player UI/TelaDeRenascimento.cs.meta'; git diff --check -- 
+Assets/CaldeiraDaOrdemInteractable.cs Assets/Scripts/Character/Player/PlayerManager.cs 
+Assets/Scripts/Character/Player/PlayerNetworkManager.cs Assets/Scripts/Environment/CaldeiraVisual.cs 
+'Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab'" in D:\Programacao\BrassSouls
+ succeeded in 305ms:
+warning: unable to access 'C:\Users\Rick/.config/git/ignore': Permission denied
+warning: unable to access 'C:\Users\Rick/.config/git/ignore': Permission denied
+ M "Assets/Addons/Sherbbs Particle Collection/Materials/VertexUnlitGlowCircle.mat"
+ M "Assets/Art/UI/BrassSouls/Fonts/Cinzel HUD SDF.asset"
+ M Assets/CaldeiraDaOrdemInteractable.cs
+ M "Assets/Data/AI Attack Actions/Enemy/Attack 01.asset"
+ M "Assets/Data/AI Attack Actions/Enemy/Attack 02.asset"
+ M "Assets/Data/AI States/Enemy/Enemy Combat Stance State.asset"
+ M "Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab"
+ M Assets/Scripts/Character/Player/PlayerManager.cs
+ M Assets/Scripts/Character/Player/PlayerNetworkManager.cs
+ M Assets/Scripts/Environment/CaldeiraVisual.cs
+ M Assets/Settings/PC_RPAsset.asset
+ M Assets/Settings/PC_RPAsset_Baixo.asset
+ M Assets/Settings/PC_RPAsset_Medio.asset
+ M Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
+ M ProjectSettings/GraphicsSettings.asset
+ M ProjectSettings/ProjectSettings.asset
+?? .boss/02-stamina.log
+?? .boss/10-codigo.log
+?? .boss/11-assets.log
+?? .boss/12-parry.log
+?? .boss/20-renascer.log
+?? .boss/briefs/01-props-e-mina.md
+?? .boss/briefs/10-stance-riposte-codigo.md
+?? .boss/briefs/11-stance-riposte-assets.md
+?? .boss/briefs/12-parry.md
+?? .boss/briefs/20-renascer-fade-vapor.md
+?? .boss/briefs/build-v0.18.4.md
+?? .boss/build-v0.18.4.log
+?? .boss/props/01-props-mina.log
+?? .claude/settings.local.json
+?? ArtSource/Pincel/__pycache__/
+?? Assets/Art/Environment/Textures/__pycache__.meta
+?? Assets/Art/Environment/Textures/__pycache__/
+?? Assets/Art/Models/Vilarejo/Fonte~/__pycache__/
+?? "Assets/Scripts/Character/Player/Player UI/TelaDeRenascimento.cs"
+False
+warning: in the working copy of 'Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab', LF will be replaced by 
+CRLF the next time Git touches it
+
+codex
+A implementação está pronta, e o diff dos arquivos da tarefa passou na verificação de espaços. O prefab ganhou somente 
+a referência de `Vapor_Loop.wav`.
+
+A política da sessão bloqueou o comando `refresh_unity` porque ele exige aprovação e a sessão está configurada como 
+`never`. O `read_console` retornou zero erros, mas o editor ainda não compilou estas alterações; portanto, a validação 
+da compilação segue pendente.
+
+apply patch
+patch: completed
+D:\Programacao\BrassSouls\Assets\Scripts\Character\Player\Player UI\TelaDeRenascimento.cs.meta
+diff --git a/Assets/CaldeiraDaOrdemInteractable.cs b/Assets/CaldeiraDaOrdemInteractable.cs
+index 21bb9029103c41e2ae027b42b4c98682b4ea93a2..b7690701c9a4d9c654ea61768ce93b374eb5f8c2
+--- a/Assets/CaldeiraDaOrdemInteractable.cs
++++ b/Assets/CaldeiraDaOrdemInteractable.cs
+@@ -16,6 +16,11 @@
+     [SerializeField] Vector3 pontoDeAtivacaoLocal = new Vector3(0.213056f, 0f, 1.009177f);
+     [SerializeField] float yawDeAtivacaoLocal = 181f;
+ 
++    [Header("Renascimento")]
++    [SerializeField] AudioClip somRenascimento;
++    [SerializeField] float volumeRenascimento = 0.8f;
++    [SerializeField] float duracaoSomRenascimento = 1.8f;
++
+     // caldeiras presentes na cena, por ID, para o respawn achar a última usada
+     static readonly Dictionary<int, CaldeiraDaOrdemInteractable> caldeirasNaCena = new Dictionary<int, 
+CaldeiraDaOrdemInteractable>();
+ 
+@@ -119,6 +124,38 @@
+         return caldeirasNaCena.TryGetValue(id, out caldeira) && caldeira != null;
+     }
+ 
++    public void TocarEfeitoDeRenascimento()
++    {
++        if (caldeiraVisual != null) caldeiraVisual.RajadaDeRenascimento();
++        if (somRenascimento != null) StartCoroutine(TocarSomDeRenascimento());
++    }
++
++    private IEnumerator TocarSomDeRenascimento()
++    {
++        GameObject objetoSom = new GameObject("Vapor de renascimento");
++        objetoSom.transform.position = transform.position;
++        AudioSource fonte = objetoSom.AddComponent<AudioSource>();
++        fonte.playOnAwake = false;
++        fonte.clip = somRenascimento;
++        fonte.spatialBlend = 1f;
++        fonte.minDistance = 3f;
++        fonte.maxDistance = 30f;
++        fonte.volume = Mathf.Clamp01(volumeRenascimento);
++        fonte.Play();
++
++        // Garante a limpeza mesmo se a caldeira sair da cena durante o som.
++        float duracao = Mathf.Max(0f, duracaoSomRenascimento);
++        Destroy(objetoSom, duracao);
++        float tempo = 0f;
++        while (tempo < duracao && fonte != null)
++        {
++            fonte.volume = Mathf.Clamp01(volumeRenascimento) * (1f - tempo / duracao);
++            tempo += Time.deltaTime;
++            yield return null;
++        }
++        if (objetoSom != null) Destroy(objetoSom);
++    }
++
+     private IEnumerator WaitForAnimationAndPopUpThenRestoreCollider()
+     {
+         yield return new WaitForSeconds(2f);
+diff --git a/Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab b/Assets/Prefabs/Interactable 
+Objects/Caldeira da Ordem.prefab
+index 9f1cd5c6fa565db2e7447ce2f9c4ac46d75490a3..0a0c67c59cf9976370b7be2c1471c2b3e9a27981
+--- a/Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab
++++ b/Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab
+@@ -9991,6 +9991,7 @@
+   caldeiraVisual: {fileID: 0}
+   pontoDeAtivacaoLocal: {x: 0.213056, y: 0, z: 1.009177}
+   yawDeAtivacaoLocal: 181
++  somRenascimento: {fileID: 8300000, guid: a54516a1fb7e9064e81b33881114a109, type: 3}
+   unactivatedInteractionText: Restaurar a Ordem
+   activatedInteractionText: Descansar
+ --- !u!114 &2245525532328442787
+diff --git a/Assets/Scripts/Character/Player/Player UI/TelaDeRenascimento.cs b/Assets/Scripts/Character/Player/Player 
+UI/TelaDeRenascimento.cs
+new file mode 100644
+index 0000000000000000000000000000000000000000..fc0377fab6501f3d88feb094876e3c13251bfdf6
+--- /dev/null
++++ b/Assets/Scripts/Character/Player/Player UI/TelaDeRenascimento.cs
+@@ -0,0 +1,99 @@
++using System.Collections;
++using UnityEngine;
++using UnityEngine.SceneManagement;
++using UnityEngine.UI;
++
++public class TelaDeRenascimento : MonoBehaviour
++{
++    static TelaDeRenascimento instancia;
++    Canvas canvas;
++    CanvasGroup grupo;
++    int versaoCena;
++
++    public static TelaDeRenascimento Instancia
++    {
++        get
++        {
++            if (instancia == null)
++            {
++                GameObject objeto = new GameObject("Tela de renascimento");
++                instancia = objeto.AddComponent<TelaDeRenascimento>();
++            }
++            return instancia;
++        }
++    }
++
++    void Awake()
++    {
++        if (instancia != null && instancia != this)
++        {
++            Destroy(gameObject);
++            return;
++        }
++        instancia = this;
++        DontDestroyOnLoad(gameObject);
++        canvas = gameObject.AddComponent<Canvas>();
++        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
++        canvas.sortingOrder = 900;
++        grupo = gameObject.AddComponent<CanvasGroup>();
++        grupo.alpha = 0f;
++        grupo.blocksRaycasts = false;
++        grupo.interactable = false;
++
++        GameObject fundo = new GameObject("Fundo preto", typeof(RectTransform), typeof(Image));
++        fundo.transform.SetParent(transform, false);
++        RectTransform retangulo = fundo.GetComponent<RectTransform>();
++        retangulo.anchorMin = Vector2.zero;
++        retangulo.anchorMax = Vector2.one;
++        retangulo.offsetMin = Vector2.zero;
++        retangulo.offsetMax = Vector2.zero;
++        Image imagem = fundo.GetComponent<Image>();
++        imagem.color = Color.black;
++        imagem.raycastTarget = false;
++        canvas.enabled = false;
++        SceneManager.activeSceneChanged += AoTrocarCena;
++    }
++
++    void OnDestroy()
++    {
++        SceneManager.activeSceneChanged -= AoTrocarCena;
++        if (instancia == this) instancia = null;
++    }
++
++    void AoTrocarCena(Scene anterior, Scene atual)
++    {
++        // Invalida também um fade que esteja sendo executado pelo jogador.
++        versaoCena++;
++        grupo.alpha = 0f;
++        canvas.enabled = false;
++    }
++
++    public IEnumerator Escurecer(float duracao)
++    {
++        yield return AlterarAlfa(1f, duracao);
++    }
++
++    public IEnumerator Clarear(float duracao)
++    {
++        yield return AlterarAlfa(0f, duracao);
++    }
++
++    IEnumerator AlterarAlfa(float destino, float duracao)
++    {
++        int cena = versaoCena;
++        float inicio = grupo.alpha;
++        float tempo = 0f;
++        canvas.enabled = true;
++        while (tempo < duracao)
++        {
++            if (cena != versaoCena) yield break;
++            float t = Mathf.Clamp01(tempo / duracao);
++            grupo.alpha = Mathf.Lerp(inicio, destino, t * t * (3f - 2f * t));
++            tempo += Time.unscaledDeltaTime;
++            yield return null;
++        }
++        if (cena != versaoCena) yield break;
++        grupo.alpha = destino;
++        if (destino == 0f) canvas.enabled = false;
++    }
++}
+diff --git a/Assets/Scripts/Character/Player/Player UI/TelaDeRenascimento.cs.meta 
+b/Assets/Scripts/Character/Player/Player UI/TelaDeRenascimento.cs.meta
+new file mode 100644
+index 0000000000000000000000000000000000000000..4ae60f8245c8b0f0198ba28fec288d824b9e3b95
+--- /dev/null
++++ b/Assets/Scripts/Character/Player/Player UI/TelaDeRenascimento.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: f70aa8fe33eb4c8da314ed4c66a6cc53
+diff --git a/Assets/Scripts/Character/Player/PlayerManager.cs b/Assets/Scripts/Character/Player/PlayerManager.cs
+index 9f404e8161a8f6c75d79c5291187d90778693b2a..41c0d37a58957613777bc067fddf618faf9be7a3
+--- a/Assets/Scripts/Character/Player/PlayerManager.cs
++++ b/Assets/Scripts/Character/Player/PlayerManager.cs
+@@ -203,7 +203,12 @@
+         yield return base.ProcessDeathEvent(manuallySelectDeathAnimation);
+ 
+         if (IsOwner)
++        {
++            yield return TelaDeRenascimento.Instancia.Escurecer(1.0f);
+             RenascerNaCaldeira();
++            yield return new WaitForSecondsRealtime(0.35f);
++            yield return TelaDeRenascimento.Instancia.Clarear(1.4f);
++        }
+     }
+ 
+     // RENASCE NA ÚLTIMA CALDEIRA USADA (OU ONDE COMEÇOU) E, NO HOST, RESETA OS INIMIGOS COMO NO DESCANSO
+@@ -214,6 +219,7 @@
+         if (CaldeiraDaOrdemInteractable.TentarPegarCaldeira(idCaldeira, out var caldeira))
+         {
+             caldeira.PosicionarJogador(this);
++            playerNetworkManager.NotifyServerOfRenascerNaCaldeiraServerRpc(idCaldeira);
+         }
+         else
+         {
+diff --git a/Assets/Scripts/Character/Player/PlayerNetworkManager.cs 
+b/Assets/Scripts/Character/Player/PlayerNetworkManager.cs
+index 793d07bd5228dfae5477d59b1d38da71596230e1..690d1ff4e2396169e7c96c983c314217749d545c
+--- a/Assets/Scripts/Character/Player/PlayerNetworkManager.cs
++++ b/Assets/Scripts/Character/Player/PlayerNetworkManager.cs
+@@ -146,6 +146,19 @@
+         BreakableObject.ApplyBreakFromNetwork(breakableID, origin);
+     }
+ 
++    [ServerRpc]
++    public void NotifyServerOfRenascerNaCaldeiraServerRpc(int caldeiraID)
++    {
++        RenascerNaCaldeiraClientRpc(caldeiraID);
++    }
++
++    [ClientRpc]
++    private void RenascerNaCaldeiraClientRpc(int caldeiraID)
++    {
++        if (CaldeiraDaOrdemInteractable.TentarPegarCaldeira(caldeiraID, out var c))
++            c.TocarEfeitoDeRenascimento();
++    }
++
+     // QUEM ENTRA NA SESSÃO PEDE A LISTA DO QUE JÁ FOI QUEBRADO; A RESPOSTA VAI SÓ PARA ELE
+     [ServerRpc]
+     public void RequestBrokenBreakablesServerRpc(ServerRpcParams serverRpcParams = default)
+diff --git a/Assets/Scripts/Environment/CaldeiraVisual.cs b/Assets/Scripts/Environment/CaldeiraVisual.cs
+index 7464f7c903f1965fa68122b00094d6dcc9d49c06..294a71777919ffc38dc170af6cc606604b683b82
+--- a/Assets/Scripts/Environment/CaldeiraVisual.cs
++++ b/Assets/Scripts/Environment/CaldeiraVisual.cs
+@@ -64,6 +64,7 @@
+     float vaporFadePartida;
+     float tempoVapor;
+     bool vaporSubindo;
++    float tempoFlashRenascimento = 1.2f;
+ 
+     public bool IsLit { get; private set; }
+ 
+@@ -145,6 +146,7 @@
+     void Update()
+     {
+         float dt = Time.deltaTime;
++        tempoFlashRenascimento = Mathf.Min(1.2f, tempoFlashRenascimento + dt);
+         relogio += dt;
+         AtualizarVapor(dt);
+         if (emTransicao)
+@@ -242,6 +244,14 @@
+         Aplicar();
+     }
+ 
++    public void RajadaDeRenascimento()
++    {
++        if (vaporApito != null) vaporApito.Emit(40);
++        if (vaporChamine != null) vaporChamine.Emit(25);
++        tempoFlashRenascimento = 0f;
++        Aplicar();
++    }
++
+     void AtualizarVapor(float dt)
+     {
+         // A subida e a dissipacao continuam depois da transicao mecanica.
+@@ -289,8 +299,12 @@
+         if (luzEter != null)
+         {
+             luzEter.color = corEter;
+-            luzEter.intensity = intensidadeLuz * nivel;
+-            luzEter.enabled = nivel > 0.001f;
++            bool emFlash = tempoFlashRenascimento < 1.2f;
++            float multiplicador = emFlash ? 1f + 3f * Mathf.Exp(-tempoFlashRenascimento * 6f) : 1f;
++            // Apagada, a luz aparece só no flash, sem alterar o estado da caldeira.
++            float nivelLuz = emFlash && !IsLit ? Mathf.Max(nivel, (multiplicador - 1f) * (4f / 3f)) : nivel;
++            luzEter.intensity = intensidadeLuz * nivelLuz * (IsLit ? multiplicador : 1f);
++            luzEter.enabled = nivel > 0.001f || emFlash;
+         }
+     }
+ 
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "git diff --stat -- 
+Assets/CaldeiraDaOrdemInteractable.cs Assets/Scripts/Character/Player/PlayerManager.cs 
+Assets/Scripts/Character/Player/PlayerNetworkManager.cs Assets/Scripts/Environment/CaldeiraVisual.cs 
+'Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab'; git diff --no-index --stat -- NUL 
+'Assets/Scripts/Character/Player/Player UI/TelaDeRenascimento.cs'; git diff --no-index --stat -- NUL 
+'Assets/Scripts/Character/Player/Player UI/TelaDeRenascimento.cs.meta'" in D:\Programacao\BrassSouls
+ exited 1 in 197ms:
+warning: in the working copy of 'Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab', LF will be replaced by 
+CRLF the next time Git touches it
+ Assets/CaldeiraDaOrdemInteractable.cs              | 37 ++++++++++++++++++++++
+ .../Interactable Objects/Caldeira da Ordem.prefab  |  1 +
+ Assets/Scripts/Character/Player/PlayerManager.cs   |  6 ++++
+ .../Character/Player/PlayerNetworkManager.cs       | 13 ++++++++
+ Assets/Scripts/Environment/CaldeiraVisual.cs       | 18 +++++++++--
+ 5 files changed, 73 insertions(+), 2 deletions(-)
+warning: in the working copy of 'Assets/Scripts/Character/Player/Player UI/TelaDeRenascimento.cs', LF will be replaced 
+by CRLF the next time Git touches it
+ .../Player/Player UI/TelaDeRenascimento.cs         | 99 ++++++++++++++++++++++
+ 1 file changed, 99 insertions(+)
+warning: in the working copy of 'Assets/Scripts/Character/Player/Player UI/TelaDeRenascimento.cs.meta', LF will be 
+replaced by CRLF the next time Git touches it
+ .../Scripts/Character/Player/Player UI/TelaDeRenascimento.cs.meta       | 2 ++
+ 1 file changed, 2 insertions(+)
+
+codex
+Implementado nos cinco scripts solicitados, no `.meta` novo e no prefab da caldeira, que recebeu somente a referência 
+de áudio. Alterações preexistentes preservadas. Sem commit e sem entrar em Play.
+
+Para testar na Unity: após recompilar, morrer como host e cliente; conferir fade apenas no jogador morto e vapor, 
+flash e som para todos. Testar também o fallback sem caldeira e a troca de cena durante o fade.
+
+A validação final está pendente: a política automática bloqueou `refresh_unity` por exigir aprovação numa sessão 
+configurada como `never`. O console retornou zero erros, mas ainda não compilou as alterações.
+tokens used
+50,423
+Implementado nos cinco scripts solicitados, no `.meta` novo e no prefab da caldeira, que recebeu somente a referência de áudio. Alterações preexistentes preservadas. Sem commit e sem entrar em Play.
+
+Para testar na Unity: após recompilar, morrer como host e cliente; conferir fade apenas no jogador morto e vapor, flash e som para todos. Testar também o fallback sem caldeira e a troca de cena durante o fade.
+
+A validação final está pendente: a política automática bloqueou `refresh_unity` por exigir aprovação numa sessão configurada como `never`. O console retornou zero erros, mas ainda não compilou as alterações.

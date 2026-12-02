@@ -203,7 +203,12 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
         yield return base.ProcessDeathEvent(manuallySelectDeathAnimation);
 
         if (IsOwner)
+        {
+            yield return TelaDeRenascimento.Instancia.Escurecer(1.0f);
             RenascerNaCaldeira();
+            yield return new WaitForSecondsRealtime(0.35f);
+            yield return TelaDeRenascimento.Instancia.Clarear(1.4f);
+        }
     }
 
     // RENASCE NA ÚLTIMA CALDEIRA USADA (OU ONDE COMEÇOU) E, NO HOST, RESETA OS INIMIGOS COMO NO DESCANSO
@@ -214,6 +219,7 @@ public class PlayerManager : CharacterManager // HERDA DE CHARACTER MANAGER
         if (CaldeiraDaOrdemInteractable.TentarPegarCaldeira(idCaldeira, out var caldeira))
         {
             caldeira.PosicionarJogador(this);
+            playerNetworkManager.NotifyServerOfRenascerNaCaldeiraServerRpc(idCaldeira);
         }
         else
         {

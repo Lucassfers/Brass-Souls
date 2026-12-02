@@ -265,7 +265,9 @@ public class AudioDoJogo : MonoBehaviour
     // ---------------------------------------------------------------- utilitário
 
     // Toca um som 3D solto num ponto (impactos, bloqueios), roteado para Efeitos.
-    public static void TocarEm(AudioClip clip, Vector3 posicao, float volume = 1f, float variacaoTom = .08f)
+    // duracaoMax > 0 corta o som com fade (clipes de cauda longa); inicioMax sorteia o ponto de partida.
+    public static void TocarEm(AudioClip clip, Vector3 posicao, float volume = 1f, float variacaoTom = .08f,
+                               float duracaoMax = 0f, float inicioMax = 0f)
     {
         if (!clip) return;
         var go = new GameObject("Som " + clip.name);
@@ -279,8 +281,29 @@ public class AudioDoJogo : MonoBehaviour
         fonte.maxDistance = 40;
         fonte.rolloffMode = AudioRolloffMode.Linear;
         if (Sons) fonte.outputAudioMixerGroup = Sons.grupoEfeitos;
+        if (inicioMax > 0) fonte.time = Random.Range(0f, Mathf.Min(inicioMax, clip.length * .5f));
         fonte.Play();
-        Destroy(go, clip.length / Mathf.Max(.1f, fonte.pitch) + .1f);
+
+        float restante = (clip.length - fonte.time) / Mathf.Max(.1f, fonte.pitch);
+        if (duracaoMax > 0 && restante > duracaoMax)
+        {
+            if (Instancia) Instancia.StartCoroutine(Encurtar(fonte, duracaoMax, .3f));
+            Destroy(go, duracaoMax + .05f);
+        }
+        else Destroy(go, restante + .1f);
+    }
+
+    static IEnumerator Encurtar(AudioSource fonte, float duracao, float fade)
+    {
+        yield return new WaitForSeconds(Mathf.Max(0, duracao - fade));
+        if (!fonte) yield break;
+        float inicio = fonte.volume;
+        for (float t = 0; t < fade && fonte; t += Time.deltaTime)
+        {
+            fonte.volume = Mathf.Lerp(inicio, 0, t / fade);
+            yield return null;
+        }
+        if (fonte) fonte.volume = 0;
     }
 
     public static AudioClip Sortear(AudioClip[] clips) =>

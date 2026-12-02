@@ -16,6 +16,12 @@ public class WorldCharacterEffectsManager : MonoBehaviour
     [Header("VFX")]
     public GameObject bloodSplatterVFX;
     public GameObject criticalBloodSplatterVFX;
+    public GameObject blockSparksVFX;
+    public GameObject hitImpactVFX;      // CLARÃO DO GOLPE, JUNTO DO SANGUE
+    public GameObject deathVFX;          // ALMA ESCAPANDO QUANDO UM INIMIGO MORRE
+    public GameObject heavyGroundHitVFX; // POEIRA EXTRA NO GOLPE NO CHÃO DO BOSS
+    public Material weaponTrailMaterial;
+    public Color weaponTrailColor = new Color(1f, 0.97f, 0.9f, 0.85f);
 
     private void Awake()
     {

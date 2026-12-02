@@ -107,6 +107,10 @@ public class CharacterNetworkManager : NetworkBehaviour
     public virtual void OnIsDeadChanged(bool oldStatus, bool newStatus)
     {
         character.animator.SetBool("isDead", newStatus);
+
+        // RODA EM TODOS OS CLIENTES; JOGADOR NÃO SOLTA ALMA (TEM A TELA DE MORTE)
+        if (newStatus && !oldStatus && !(character is PlayerManager))
+            character.characterEffectsManager.PlayDeathVFX();
     }
 
     public virtual void OnIsBlockingChanged(bool oldStatus, bool newStatus)

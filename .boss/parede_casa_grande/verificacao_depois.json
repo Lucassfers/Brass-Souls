@@ -1,0 +1,49 @@
+{
+  "overlap": {
+    "SM_Casa_Grande": {
+      "total_m2": 10.95283189993614,
+      "total_pairs": 1820,
+      "boundary_m2": 0.0,
+      "boundary_pairs": 0,
+      "boundary_materials": {},
+      "largest_boundary_pairs": []
+    },
+    "SM_Casa_Grande_Destruida": {
+      "total_m2": 10.083639337982707,
+      "total_pairs": 1213,
+      "boundary_m2": 0.0,
+      "boundary_pairs": 0,
+      "boundary_materials": {},
+      "largest_boundary_pairs": []
+    }
+  },
+  "fingerprints": {
+    "SM_Casa_Grande": "0d901d8846c2ab5530fd94085ea80ef31f95f31df4748b6f7707e45dc733830b",
+    "SM_Casa_Grande_Destruida": "3ba87a50650744b3c906a3293d00f1dd6d925c61fea33a03d0ba60d765df598c",
+    "SM_Casa_Pequena": "de0246d5c56ecf68a3d55d7a0ae014b87d36d213097502e3cada24dbe96a357c",
+    "SM_Casa_Roda_Dagua": "2aca64690281f1c4a01f9e5fbd97f10a532d7d06669cada45414cf00f99dc5df",
+    "SM_Casa_Pequena_Destruida": "bce47946cb61dff22de9fb1c776f77f694a840e776740883d931c10661004ef5",
+    "SM_Casa_Roda_Dagua_Destruida": "bc9fa5e70bea47c590d574e9ad5640c048ec5a8ad705e5df61ee265c27c52c6f",
+    "SM_Moinho_Vento": "19759eaac8e9f37682c26f0816c00f55c638cd8260dba5f19029aa135ffe5b5a",
+    "SM_Poco": "39a1a8607ba507fc5302c13bc05d6beff04f1e6e9b6f34dcf2f933dccf656ed7",
+    "SM_Ponte_Pedra": "4558fb34e2ddb01874a8413f22047baae520ac5b09efbc0500779a16161304ae",
+    "SM_Lampiao_Cristal": "8fccae058a6d737a196d3daa509483332240215811de0bafaf96f3065eb70f4f",
+    "SM_Cerca_Madeira": "99d2dc8cac108ea2801775d89346c3ba5e2f1c3f17fc84481456841b7155229d",
+    "SM_Barril": "ceb1818507c093c3b04b20c5c032f1f57e8deed1bca37394b9d6b9bf0b977e7e",
+    "SM_Floreira": "dfe67a506b09d05f14f09de11b8a2b8964c01c0d648804b13146adfde90db969",
+    "SM_Pedras": "67c6caf67e6a487375260f8f2a539cd890234af1b23d30674bcbe14b053b1445",
+    "SM_Tanque_Cristal": "cfe5e35d0a4ae62b4dce4a4239505098c7adb62d9d6ef89d5ebd189d622e1bac",
+    "SM_Estrada_Reta": "f029399e30de59b15cfc39175306963e9ff26851cd6c7e0fa2d487a9a789ee43",
+    "SM_Estrada_Reta_Cobre": "2bf0acb606895b1c5a906d9a11a01d70f1b52ea5c3de1cd9d8b3e835928b8a51",
+    "SM_Estrada_Curva45": "7bfd54c0f209caf574f36a52ffbf0bde51660c28a27ac058a60e34973311fad2",
+    "SM_Estrada_Curva45_Cobre": "2a7ab463ea1779e8fc8cba8f390888f1e88b916b59827885f20948eeaf27b773",
+    "SM_Estrada_Fim": "4f55457b3780bba39993ba3b5e46d083ab23e83c397b252b3c2637a7dc47081c",
+    "SM_Estrada_Praca": "e6577a41719bed916b055b58e419a319c0f4dfbc675b3b8ec8342158650d553a",
+    "SM_Estrada_Reta_Destruida": "4cd4cad909241325d8291d18ff68c4863b0cfc8cf7b364ea390b1aca9dd2ecb5",
+    "SM_Estrada_Reta_Cobre_Destruida": "55b24d1604775fefa833aeb28c58901166e0ac4291ec31c56f0e43b542e9782a",
+    "SM_Estrada_Curva45_Destruida": "4bfead3c29dfce893fd253f6b529af24f78ba515e538b79f2456e57607aa0171",
+    "SM_Estrada_Curva45_Cobre_Destruida": "c2eb7a328254e176fa674df65f77e48b820437044c70c4228702d22f8132676e",
+    "SM_Estrada_Fim_Destruida": "23e397952e161f3d910b13f5869d19f679a565a66a82fac96dcecb9187f2c17a",
+    "SM_Estrada_Praca_Destruida": "07954a1bf762321a351d4d5ecb04cb71f6e98e8148c532bb3f2d0c68f59aa1b4"
+  }
+}
