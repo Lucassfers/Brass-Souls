@@ -29,10 +29,66 @@ public class AIBossCharacterManager : AICharacterManager
     [Header("States")]
     [SerializeField] BossSleepState sleepState;
 
+    [Header("Quebráveis pisados")]
+    [Tooltip("Folga além do raio do CharacterController para quebrar velas, caixas e barris por onde o boss passa.")]
+    [SerializeField] float breakableTrampleMargin = 0.4f;
+    [SerializeField] float breakableTrampleInterval = 0.1f;
+    private static readonly Collider[] breakableTrampleResults = new Collider[32];
+    private float nextBreakableTrampleTime;
+
     protected override void Awake()
     {
         base.Awake();
-    }    
+    }
+
+    protected override void Update()
+    {
+        base.Update();
+
+        HandleTrampleBreakables();
+    }
+
+    // SÓ O SERVIDOR DECIDE; DORMINDO NÃO QUEBRA (O BOSS PODE COMEÇAR AO LADO DAS VELAS)
+    private void HandleTrampleBreakables()
+    {
+        if (!IsServer || !IsSpawned || isDead.Value || !hasBeenAwakened.Value)
+            return;
+
+        if (Time.time < nextBreakableTrampleTime)
+            return;
+
+        nextBreakableTrampleTime = Time.time + breakableTrampleInterval;
+
+        CharacterController cc = characterController;
+        Vector3 centro;
+        float raio;
+        float meiaAltura;
+
+        if (cc != null)
+        {
+            centro = transform.TransformPoint(cc.center);
+            raio = cc.radius * transform.lossyScale.x;
+            meiaAltura = Mathf.Max(0f, cc.height * transform.lossyScale.y * 0.5f - raio);
+        }
+        else
+        {
+            centro = transform.position + Vector3.up;
+            raio = 0.8f;
+            meiaAltura = 0.2f;
+        }
+
+        Vector3 pontaDeCima = centro + Vector3.up * meiaAltura;
+        Vector3 pontaDeBaixo = centro - Vector3.up * meiaAltura;
+
+        int quantidade = Physics.OverlapCapsuleNonAlloc(pontaDeBaixo, pontaDeCima, raio + breakableTrampleMargin,
+            breakableTrampleResults, ~0, QueryTriggerInteraction.Ignore);
+
+        for (int i = 0; i < quantidade; i++)
+        {
+            if (BreakableObject.TryGetFromCollider(breakableTrampleResults[i], out BreakableObject breakable))
+                aiCharacterNetworkManager.ServerBreakBreakable(breakable, transform.position);
+        }
+    }
 
     public override void OnNetworkSpawn()
     {
