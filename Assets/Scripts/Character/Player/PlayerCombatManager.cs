@@ -57,6 +57,10 @@ public class PlayerCombatManager : CharacterCombatManager
         player.playerNetworkManager.isParrying.Value = true;
         parryWindowTimer = parryWindowDuration;
         parryCooldownTimer = parryCooldown;
+
+        // GESTO DO PARRY NA CAMADA DE CIMA (AS PERNAS SEGUEM NA LOCOMOÇÃO) E EM TODOS OS CLIENTES.
+        // A TROCA DE CONTROLLER DA GUARDA NO MESMO CLIQUE PRESERVA ESTE ESTADO (UpdateAnimatorController).
+        player.playerAnimatorManager.PlayUpperBodyAnimation("Parry_01");
     }
 
     private void CloseParryWindow()
