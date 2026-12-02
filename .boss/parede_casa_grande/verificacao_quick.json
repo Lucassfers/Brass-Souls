@@ -1,0 +1,24 @@
+{
+  "overlap": {
+    "SM_Casa_Grande": {
+      "total_m2": 11.217034517879359,
+      "total_pairs": 1838,
+      "boundary_m2": 0.0,
+      "boundary_pairs": 0,
+      "boundary_materials": {},
+      "largest_boundary_pairs": []
+    },
+    "SM_Casa_Grande_Destruida": {
+      "total_m2": 10.305141360856503,
+      "total_pairs": 1220,
+      "boundary_m2": 0.0,
+      "boundary_pairs": 0,
+      "boundary_materials": {},
+      "largest_boundary_pairs": []
+    }
+  },
+  "fingerprints": {
+    "SM_Casa_Grande": "66deed76785889276a2ee5fbf486371e54898f8d925a32146ac4700049954ce0",
+    "SM_Casa_Grande_Destruida": "21a4c1b2833b60008a895a7625957fb99dea5dfc446d5902c6e86b9e4ba6bd68"
+  }
+}

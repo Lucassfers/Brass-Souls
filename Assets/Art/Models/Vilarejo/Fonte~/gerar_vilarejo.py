@@ -1,5 +1,6 @@
 import bpy, bmesh, math, random, os, sys, hashlib
 import numpy as np
+from contextlib import contextmanager
 from mathutils import Vector, Matrix, Euler
 
 random.seed(7)
@@ -984,6 +985,8 @@ def apply_damage(exclude=()):
         if o.get("nocut") or o in exclude or o.type != "MESH": continue
         mn, mx = _bb(o)
         for c, (cmn, cmx) in cbb:
+            if c.get("skip_floor") and mx.z <= .11:
+                continue
             if all(mn[i] <= cmx[i] and mx[i] >= cmn[i] for i in range(3)):
                 md = o.modifiers.new("dano", "BOOLEAN"); md.operation = "DIFFERENCE"; md.object = c
                 try: md.solver = SOLVER
@@ -998,83 +1001,136 @@ def cleanup_cutters():
         bpy.data.objects.remove(c)
     CUTTERS.clear()
 
-def walls_hollow(w, d, z0, z1, m, t, cx, cy):
+def walls_hollow(w, d, z0, z1, m, t, cx, cy, skip_walls=()):
     h = z1 - z0; zc = z0 + h / 2
+    # Recuar só a tampa interna da parede adjacente: ela não pode terminar
+    # no mesmo plano da face interna da parede compartilhada.
+    left = .015 if "L" in skip_walls else 0
+    right = .015 if "R" in skip_walls else 0
     for sg in (1, -1):
-        box((w, t, h), (cx, cy + sg * (d / 2 - t / 2), zc), m)
-        box((t, d - 2 * t, h), (cx + sg * (w / 2 - t / 2), cy, zc), m)
+        if ("B" if sg == 1 else "F") not in skip_walls:
+            box((w-left-right, t, h), (cx+(left-right)/2, cy + sg * (d / 2 - t / 2), zc), m)
+        if ("R" if sg == 1 else "L") not in skip_walls:
+            box((t, d - 2 * t, h), (cx + sg * (w / 2 - t / 2), cy, zc), m)
+
+
+def omit_solid_wall_faces(obj, skip_walls):
+    """Nas casas maciças, preservar piso/teto e todas as faces não omitidas."""
+    if not skip_walls:
+        return
+    for md in list(obj.modifiers):
+        bpy.context.view_layer.objects.active = obj
+        bpy.ops.object.modifier_apply(modifier=md.name)
+    normals = {"F": Vector((0, -1, 0)), "B": Vector((0, 1, 0)),
+               "L": Vector((-1, 0, 0)), "R": Vector((1, 0, 0))}
+    bm = bmesh.new(); bm.from_mesh(obj.data)
+    remove = [f for f in bm.faces if abs(f.normal.z) < .01 and
+              any(f.normal.dot(normals[face]) > .5 for face in skip_walls)]
+    bmesh.ops.delete(bm, geom=remove, context="FACES_ONLY")
+    bm.to_mesh(obj.data); bm.free(); obj.data.update()
+
+
+@contextmanager
+def house_face(omit):
+    """Descarta peças da face omitida, mantendo os sorteios históricos do build."""
+    if not omit:
+        yield
+        return
+    groups = (CUR, VEG, HERA, FLORES, FOLHAS_VASO, SOCK, CUTTERS, OPEN)
+    starts = [len(group) for group in groups]
+    try:
+        yield
+    finally:
+        for group, start in zip(groups, starts):
+            if group is not OPEN:
+                for obj in group[start:]:
+                    bpy.data.objects.remove(obj, do_unlink=True)
+            del group[start:]
 
 # ---- casa enxaimel genérica
 def house(w, d, base_h, wall_h, roof_h, cx=0, cy=0, front_windows=(), side_windows=(),
-          gable_window=True, chimney=None, door=None, timber=True):
+          gable_window=True, chimney=None, door=None, timber=True, skip_walls=(), occluded_windows=()):
     hw, hd = w / 2, d / 2
     HOUSE_FP.append((cx, cy, hw, hd, base_h))
     # base de pedra + pedras salientes
     if RUIN:
-        walls_hollow(w + 0.1, d + 0.1, 0, base_h, "Pedra", 0.35, cx, cy)
+        walls_hollow(w + 0.1, d + 0.1, 0, base_h, "Pedra", 0.35, cx, cy, skip_walls)
         # assoalho no chão (topo 0,1 = soleira da porta); em base_h ele flutuava na altura do peito
         box((w - 0.6, d - 0.6, 0.1), (cx, cy, 0.05), "MadeiraQueimada")
     else:
-        box((w + 0.1, d + 0.1, base_h), (cx, cy, base_h / 2), "Pedra", bevel=0.03)
+        base = box((w + 0.1, d + 0.1, base_h), (cx, cy, base_h / 2), "Pedra", bevel=0.03)
+        omit_solid_wall_faces(base, skip_walls)
     for _ in range(int(w * d * 0.8)):
         face = random.choice("FBRL")
         u = random.uniform(-(hw if face in "FB" else hd) + 0.3, (hw if face in "FB" else hd) - 0.3)
         z = random.uniform(0.15, base_h - 0.15)
-        box(face_size(face, random.uniform(0.3, 0.6), 0.08, random.uniform(0.18, 0.3)),
-            face_pt(face, hw + 0.05, hd + 0.05, u, z, 0.0, cx, cy), random.choice(["Pedra", "PedraEscura"]))
+        with house_face(face in skip_walls):
+            box(face_size(face, random.uniform(0.3, 0.6), 0.08, random.uniform(0.18, 0.3)),
+                face_pt(face, hw + 0.05, hd + 0.05, u, z, 0.0, cx, cy), random.choice(["Pedra", "PedraEscura"]))
     # parede de reboco
     if RUIN:
-        walls_hollow(w, d, base_h, wall_h, "Reboco", 0.25, cx, cy)
-        gable_wall(w, wall_h, roof_h, cy - hd, cy - hd + 0.25, cx)
-        gable_wall(w, wall_h, roof_h, cy + hd - 0.25, cy + hd, cx)
+        walls_hollow(w, d, base_h, wall_h, "Reboco", 0.25, cx, cy, skip_walls)
+        if "F" not in skip_walls:
+            gable_wall(w, wall_h, roof_h, cy - hd, cy - hd + 0.25, cx)
+        if "B" not in skip_walls:
+            gable_wall(w, wall_h, roof_h, cy + hd - 0.25, cy + hd, cx)
     else:
-        box((w, d, wall_h - base_h), (cx, cy, base_h + (wall_h - base_h) / 2), "Reboco")
+        wall = box((w, d, wall_h - base_h), (cx, cy, base_h + (wall_h - base_h) / 2), "Reboco")
+        omit_solid_wall_faces(wall, skip_walls)
+        n0 = len(CUR)
         gable_wall(w, wall_h, roof_h, cy - hd, cy + hd, cx)
+        omit_solid_wall_faces(CUR[n0], skip_walls)
     if timber:
         tz = (base_h, wall_h)
         for face in "FBRL":
-            span = hw if face in "FB" else hd
-            for u in (-span, span, 0) if face in "RL" else (-span, span):
-                box(face_size(face, 0.18, 0.1, tz[1] - tz[0]), face_pt(face, hw, hd, u, (tz[0] + tz[1]) / 2, 0.03, cx, cy), "Madeira")
-            box(face_size(face, 2 * span + 0.1, 0.12, 0.18), face_pt(face, hw, hd, 0, base_h + 0.05, 0.04, cx, cy), "Madeira")
-            box(face_size(face, 2 * span + 0.1, 0.12, 0.2), face_pt(face, hw, hd, 0, wall_h, 0.04, cx, cy), "Madeira")
-            # Paired plates meet around each corner; no random material draws.
-            for s in (-1, 1):
-                for zz in (base_h + 0.05, wall_h):
-                    uu = s * (span - 0.01)
-                    box(face_size(face, 0.22, 0.025, 0.24), face_pt(face, hw, hd, uu, zz, 0.09, cx, cy), "Latao")
-                    for du, dz in ((-0.065, -0.07), (0.065, -0.07), (0, 0.07)):
-                        cyl(0.018, 0.018, face_pt(face, hw, hd, uu + du, zz + dz, 0.111, cx, cy), "Ferro",
-                            rot=(math.pi / 2, 0, 0) if face in "FB" else (0, math.pi / 2, 0), verts=6)
+            with house_face(face in skip_walls):
+                span = hw if face in "FB" else hd
+                for u in (-span, span, 0) if face in "RL" else (-span, span):
+                    box(face_size(face, 0.18, 0.1, tz[1] - tz[0]), face_pt(face, hw, hd, u, (tz[0] + tz[1]) / 2, 0.03, cx, cy), "Madeira")
+                box(face_size(face, 2 * span + 0.1, 0.12, 0.18), face_pt(face, hw, hd, 0, base_h + 0.05, 0.04, cx, cy), "Madeira")
+                box(face_size(face, 2 * span + 0.1, 0.12, 0.2), face_pt(face, hw, hd, 0, wall_h, 0.04, cx, cy), "Madeira")
+                # Paired plates meet around each corner; no random material draws.
+                for s in (-1, 1):
+                    for zz in (base_h + 0.05, wall_h):
+                        uu = s * (span - 0.01)
+                        box(face_size(face, 0.22, 0.025, 0.24), face_pt(face, hw, hd, uu, zz, 0.09, cx, cy), "Latao")
+                        for du, dz in ((-0.065, -0.07), (0.065, -0.07), (0, 0.07)):
+                            cyl(0.018, 0.018, face_pt(face, hw, hd, uu + du, zz + dz, 0.111, cx, cy), "Ferro",
+                                rot=(math.pi / 2, 0, 0) if face in "FB" else (0, math.pi / 2, 0), verts=6)
         # madeiramento da empena (frente e fundo)
         for face in "FB":
-            ang = math.atan2(roof_h, hw)
-            L = math.hypot(hw, roof_h)
-            for s in (1, -1):
-                o = box(face_size(face, L, 0.12, 0.18), face_pt(face, hw, hd, s * hw / 2, wall_h + roof_h / 2, 0.05, cx, cy), "Madeira")
-                o.rotation_euler = (0, s * ang if face == "F" else -s * ang, 0)
-            if face == "F" and gable_window:
-                zc = wall_h + roof_h * 0.35
-                bottom_top = zc - 0.7 / 2 - 0.16
-                bottom_h = bottom_top - wall_h
-                baixo = box(face_size(face, 0.16, 0.12, bottom_h), face_pt(face, hw, hd, 0, wall_h + bottom_h / 2, 0.05, cx, cy), "Madeira")
-                top_bottom = zc + 0.7 / 2 + 0.6 / 2 + 0.31
-                top_h = wall_h + roof_h * 0.9 - top_bottom
-                if top_h >= 0.1:
-                    o = box(face_size(face, 0.16, 0.12, top_h), face_pt(face, hw, hd, 0, top_bottom + top_h / 2, 0.05, cx, cy), None)
-                    o.data.materials.append(baixo.data.materials[0])
-            else:
-                box(face_size(face, 0.16, 0.12, roof_h * 0.9), face_pt(face, hw, hd, 0, wall_h + roof_h * 0.45, 0.05, cx, cy), "Madeira")
-            for s in (1, -1):
-                o = box(face_size(face, 0.14, 0.11, roof_h * 0.7), face_pt(face, hw, hd, s * hw * 0.45, wall_h + roof_h * 0.3, 0.05, cx, cy), "Madeira")
-                o.rotation_euler = (0, -s * 0.5 if face == "F" else s * 0.5, 0)
+            with house_face(face in skip_walls):
+                ang = math.atan2(roof_h, hw)
+                L = math.hypot(hw, roof_h)
+                for s in (1, -1):
+                    o = box(face_size(face, L, 0.12, 0.18), face_pt(face, hw, hd, s * hw / 2, wall_h + roof_h / 2, 0.05, cx, cy), "Madeira")
+                    o.rotation_euler = (0, s * ang if face == "F" else -s * ang, 0)
+                if face == "F" and gable_window:
+                    zc = wall_h + roof_h * 0.35
+                    bottom_top = zc - 0.7 / 2 - 0.16
+                    bottom_h = bottom_top - wall_h
+                    baixo = box(face_size(face, 0.16, 0.12, bottom_h), face_pt(face, hw, hd, 0, wall_h + bottom_h / 2, 0.05, cx, cy), "Madeira")
+                    top_bottom = zc + 0.7 / 2 + 0.6 / 2 + 0.31
+                    top_h = wall_h + roof_h * 0.9 - top_bottom
+                    if top_h >= 0.1:
+                        o = box(face_size(face, 0.16, 0.12, top_h), face_pt(face, hw, hd, 0, top_bottom + top_h / 2, 0.05, cx, cy), None)
+                        o.data.materials.append(baixo.data.materials[0])
+                else:
+                    box(face_size(face, 0.16, 0.12, roof_h * 0.9), face_pt(face, hw, hd, 0, wall_h + roof_h * 0.45, 0.05, cx, cy), "Madeira")
+                for s in (1, -1):
+                    o = box(face_size(face, 0.14, 0.11, roof_h * 0.7), face_pt(face, hw, hd, s * hw * 0.45, wall_h + roof_h * 0.3, 0.05, cx, cy), "Madeira")
+                    o.rotation_euler = (0, -s * 0.5 if face == "F" else s * 0.5, 0)
     gable_roof(w, d, wall_h, roof_h, cx=cx, cy=cy)
     for (u, z, fl) in front_windows:
-        window("F", hw, hd, u, z, flowers=fl, cx=cx, cy=cy)
-    for (face, u, z) in side_windows:
-        window(face, hw, hd, u, z, cx=cx, cy=cy)
+        with house_face("F" in skip_walls):
+            window("F", hw, hd, u, z, flowers=fl, cx=cx, cy=cy)
+    # Janelas ocultas consomem os mesmos sorteios, sem deixar malha ou aberturas.
+    for face, u, z in tuple(side_windows) + tuple(occluded_windows):
+        with house_face(face in skip_walls or (face, u, z) in occluded_windows):
+            window(face, hw, hd, u, z, cx=cx, cy=cy)
     if gable_window:
-        window("F", hw, hd, 0, wall_h + roof_h * 0.35, w=0.6, h=0.7, cx=cx, cy=cy)
+        with house_face("F" in skip_walls):
+            window("F", hw, hd, 0, wall_h + roof_h * 0.35, w=0.6, h=0.7, cx=cx, cy=cy)
     if chimney:
         x, y, hgt = chimney
         box((0.8, 0.8, hgt), (cx + x, cy + y, wall_h + hgt / 2), "Pedra", bevel=0.03)
@@ -1083,14 +1139,17 @@ def house(w, d, base_h, wall_h, roof_h, cx=0, cy=0, front_windows=(), side_windo
         cyl(0.3, 0.08, (cx + x, cy + y, wall_h + hgt + 0.52), "Latao", verts=10)
     if door:
         u, dw, dh = door
-        door_at("F", hw, hd, u, dw, dh, cx, cy)
+        with house_face("F" in skip_walls):
+            door_at("F", hw, hd, u, dw, dh, cx, cy)
     for face in "FRL":
-        base_plants(face, hw, hd, hw if face in "FB" else hd, cx, cy, 0.85 if RUIN else 0.4)
+        with house_face(face in skip_walls):
+            base_plants(face, hw, hd, hw if face in "FB" else hd, cx, cy, 0.85 if RUIN else 0.4)
     if RUIN:
         for face in random.sample("FBRL", 2):
             span = hw if face in "FB" else hd
-            veg(random.choice(["Vines_04", "Vines_05"]), face_pt(face, hw, hd, random.uniform(-span + 0.6, span - 0.6), wall_h, 0.12, cx, cy),
-                FACE_ROT[face], random.uniform(0.8, 1.0), anchor="top")
+            with house_face(face in skip_walls):
+                veg(random.choice(["Vines_04", "Vines_05"]), face_pt(face, hw, hd, random.uniform(-span + 0.6, span - 0.6), wall_h, 0.12, cx, cy),
+                    FACE_ROT[face], random.uniform(0.8, 1.0), anchor="top")
 
 def door_at(face, hw, hd, u, dw, dh, cx=0, cy=0, canopy=True):
     _open(face, hw, hd, u, dw / 2 + 0.42, -0.1, dh + 0.6, cx, cy)
@@ -1379,20 +1438,120 @@ def build_casa_pequena(ruin):
     finish_model("Casa_Pequena" + ("_Destruida" if ruin else ""))
     cleanup_cutters(); RUIN = False
 
+def join_partition_structure(main_parts, wing_parts):
+    """Une sólidos da divisa, inclusive pedras/vigas que se cruzam no mesmo plano."""
+    bpy.context.view_layer.update()
+    parts = []
+    structural = {"M_Vil_Pedra", "M_Vil_PedraEscura", "M_Vil_Reboco", "M_Vil_RebocoSujo",
+                  "M_Vil_Madeira", "M_Vil_MadeiraQueimada"}
+    for o in main_parts + wing_parts:
+        if o.type != "MESH" or not o.data.materials:
+            continue
+        material = o.data.materials[0].name
+        if material not in structural or (o in wing_parts and material not in ("M_Vil_Madeira", "M_Vil_MadeiraQueimada")):
+            continue
+        mn, mx = _bb(o)
+        if mn.x > -2.85 or mx.x < -3.45 or mn.z >= 5.3 or mx.z <= .11:
+            continue
+        for md in list(o.modifiers):
+            bpy.context.view_layer.objects.active = o
+            bpy.ops.object.modifier_apply(modifier=md.name)
+        parts.append(o)
+    anchor = parts[0]
+    operands = bpy.data.collections.new("Divisa_Uniao")
+    for o in parts[1:]:
+        operands.objects.link(o)
+    md = anchor.modifiers.new("parede_compartilhada", "BOOLEAN")
+    md.operation = "UNION"; md.solver = SOLVER
+    md.operand_type = "COLLECTION"; md.collection = operands; md.use_self = True
+    bpy.context.view_layer.objects.active = anchor
+    bpy.ops.object.modifier_apply(modifier=md.name)
+    for o in parts[1:]:
+        CUR.remove(o)
+        bpy.data.objects.remove(o, do_unlink=True)
+    bpy.data.collections.remove(operands)
+
+
+def ruined_partition_arch():
+    """Rombo na divisa: arco livre e alvenaria exposta, sem batente de madeira."""
+    x, y, floor, width, height = -3.125, 0.6, 0.1, 1.3, 2.3
+    radius = width / 2
+    spring = floor + height - radius
+    _open("L", 3.25, 3.5, -y, radius + 0.45, floor, floor + height + 0.45)
+    # Contorno lascado, com cerca de 40 cm além do vão. Um só volume de pedra
+    # atravessa a parede: não há fundos de painéis sobrepostos ao reboco.
+    profile = [(-1.06, -.035), (1.05, -.035), (1.03, .52), (1.10, .88),
+               (.97, 1.20), (1.05, 1.62), (.95, 2.03), (.62, 2.39),
+               (.35, 2.60), (-.05, 2.68), (-.45, 2.58), (-.78, 2.32),
+               (-1.02, 2.02), (-1.11, 1.66), (-1.03, 1.30),
+               (-1.13, .93), (-1.03, .55)]
+    n = len(profile)
+    verts = [(x + s * .19, y + u, floor + z) for s in (-1, 1) for u, z in profile]
+    faces = [list(range(n))[::-1], list(range(n, 2*n))]
+    faces += [(i, (i+1)%n, (i+1)%n+n, i+n) for i in range(n)]
+    stone = mesh_obj("reboco_caido_divisa", verts, faces, "PedraEscura")
+    # A base é 10 cm mais grossa que o reboco. Nas duas faces a pedra fica
+    # 1,5 cm saliente; a transição inclinada evita coincidir com o topo da base.
+    bm = bmesh.new(); bm.from_mesh(stone.data)
+    for z in (1.37, 1.43):
+        bmesh.ops.bisect_plane(bm, geom=list(bm.verts)+list(bm.edges)+list(bm.faces),
+                              plane_co=(0, 0, z), plane_no=(0, 0, 1), dist=1e-6)
+    for v in bm.verts:
+        t = min(1, max(0, (v.co.z - 1.37) / .06))
+        v.co.x = x + (-1 if v.co.x < x else 1) * (.19 - .05*t)
+    bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
+    bm.to_mesh(stone.data); bm.free(); stone.data.update()
+    # Substitui a parede nessa área (incluindo o enxaimel e pedras decorativas).
+    # Assim o corte do arco não duplica as faces internas de suas ombreiras.
+    # O cortador local não entra em CUTTERS/apply_damage.
+    timber_cut = stone.copy(); timber_cut.data = stone.data.copy()
+    bpy.context.collection.objects.link(timber_cut)
+    for v in timber_cut.data.vertices:
+        v.co.x = x + (v.co.x-x)*4
+    bpy.context.view_layer.update()
+    cmn, cmx = _bb(timber_cut)
+    for o in CUR:
+        if o == stone or o.type != "MESH":
+            continue
+        mn, mx = _bb(o)
+        if mx.z <= floor + .01 or not all(mn[i] < cmx[i] and mx[i] > cmn[i] for i in range(3)):
+            continue
+        md = o.modifiers.new("reboco_caido", "BOOLEAN")
+        md.operation = "DIFFERENCE"; md.solver = SOLVER; md.object = timber_cut
+        bpy.context.view_layer.objects.active = o
+        bpy.ops.object.modifier_apply(modifier=md.name)
+    bpy.data.objects.remove(timber_cut, do_unlink=True)
+    opening = cutter_box((x, y, (-.02+spring)/2), (1.0, width, spring+.02))
+    opening["skip_floor"] = 1
+    bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=radius, depth=1.0,
+                                       location=(x, y, spring), rotation=(0, math.pi/2, 0))
+    arch = bpy.context.object
+    arch.name = "CUTTER_arco_divisa"; arch.hide_render = True
+    CUTTERS.append(arch)
+    # Fecha apenas a faixa entre os assoalhos, sem sobrepor suas superfícies.
+    threshold = box((.35, width, .1), (x, y, .05), "Pedra")
+    threshold["nocut"] = 1
+
+
 def build_casa_grande(ruin):
     global RUIN
     RUIN = ruin
+    n_main = len(CUR)
     house(6.5, 7, 1.4, 5.2, 3.2,
           front_windows=[(-2.0, 4.1, True), (2.0, 4.1, True)],
-          side_windows=[("R", -2, 2.2), ("R", 1.5, 2.2), ("R", -2, 4.2), ("R", 1.5, 4.2), ("L", 0, 4.2), ("L", -2, 2.2)],
+          side_windows=[("R", -2, 2.2), ("R", 1.5, 2.2), ("R", -2, 4.2), ("R", 1.5, 4.2)],
+          occluded_windows=[("L", 0, 4.2), ("L", -2, 2.2)],
           chimney=(-1.8, 2.0, 3.6), door=(0, 1.3, 2.7))
+    main_parts = list(CUR[n_main:])
     lantern_wall("F", 3.25, 3.5, 1.2, 2.4)
     ivy("F", 3.25, 3.5, -1.0, 0.2, 4.6)
     ivy("F", 3.25, 3.5, -3.1, 0.2, 2.8 if ruin else 3.5)
     # ala lateral baixa (esquerda) com a frente recuada
+    n_wing = len(CUR)
     house(4.0, 5.0, 1.2, 3.2, 2.2, cx=-5.0, cy=0.6,
           front_windows=[(-0.9, 1.8, True), (0.9, 1.8, False)],
-          side_windows=[("L", 0, 1.9)], chimney=(-1.0, 1.0, 2.4))
+          side_windows=[("L", 0, 1.9)], chimney=(-1.0, 1.0, 2.4), skip_walls=("R",))
+    join_partition_structure(main_parts, list(CUR[n_wing:]))
     # lucarna (dormer) virada para o lado, saindo da água do telhado
     n0 = len(CUR)
     box((1.4, 2.4, 1.5), (0, 0, 6.75), "Reboco")
@@ -1413,6 +1572,7 @@ def build_casa_grande(ruin):
         cutter_sphere((-5.6, 1.5, 4.0), 1.2)
         cutter_sphere((-3.25, -3.5, 4.4), 1.1)
         cutter_sphere((2.3, -3.6, 6.4), 1.3)
+        ruined_partition_arch()
         apply_damage()
     finish_model("Casa_Grande" + ("_Destruida" if ruin else ""))
     cleanup_cutters(); RUIN = False
@@ -2396,12 +2556,22 @@ if "--render" in sys.argv:
         print("engine", e)
     scene.render.resolution_x, scene.render.resolution_y = 1600, 800
     scene.render.filepath = os.path.join(sys.argv[sys.argv.index("--render") + 1], "preview_all.png")
-    bpy.ops.render.render(write_still=True)
+    if not SO:
+        bpy.ops.render.render(write_still=True)
     # close-ups
     shots = {"casas": ((-12, -24, 10), (72, 0, 0)), "moinho": ((22, -20, 9), (78, 0, 8)), "props": ((8, -26, 5), (78, 0, 0)), "roda": ((-10, -6, 5), (80, 0, -58)),
              "estrada": ((-12, -38, 8), (58, 0, 0)), "lucarna": ((1, -17, 12), (62, 0, 25)), "praca": ((6, -33, 8), (52, 0, 0)),
              "ruinas": ((-8, -70, 11), (76, 0, 0)), "ruina_perto": ((-17, -58, 9), (70, 0, -20)),
              "estrada_ruina": ((-10, -80, 9), (55, 0, 0))}
+    if SO:
+        shots = {}
+        for o in MODELS:
+            if o.name not in SO:
+                continue
+            x, y = o.location.xy
+            loc = Vector((x-13, y-17, 10))
+            rot = (Vector((x-2, y, 2.7))-loc).to_track_quat("-Z", "Y").to_euler()
+            shots[o.name] = (loc, tuple(math.degrees(a) for a in rot))
     for nm, (loc, rot) in shots.items():
         cam.location = loc; cam.rotation_euler = [math.radians(r) for r in rot]
         scene.render.filepath = os.path.join(sys.argv[sys.argv.index("--render") + 1], f"preview_{nm}.png")

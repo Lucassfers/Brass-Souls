@@ -48,17 +48,28 @@ MonoBehaviour:
   player: {fileID: 0}
   cameraObject: {fileID: 66240865282568788}
   cameraPivotTransform: {fileID: 8306841285704166366}
+  cameraSmoothSpeed: 1
   leftAndRightRotationSpeed: 220
   upAndDownRotationSpeed: 220
   mouseSensitivityMultiplier: 0.0005
   minimumPivot: -30
   maximumPivot: 60
   cameraCollisionRadius: 0.2
-  colliderWithLayers:
+  collideWithLayers:
     serializedVersion: 2
-    m_Bits: 1
+    m_Bits: 0
   leftAndRightLookAngle: 0
   upAndDownLookAngle: 0
+  lockOnRadius: 13
+  minimumViewableAngle: -60
+  maximumViewableAngle: 60
+  lockOnTargetFollowSpeed: 0.2
+  setCameraHeightSpeed: 0.05
+  unlockedCameraHeight: 1.7
+  lockedCameraHeight: 2
+  nearestLockOnTarget: {fileID: 0}
+  leftLockOnTarget: {fileID: 0}
+  rightLockOnTarget: {fileID: 0}
 --- !u!1 &6282097934828611686
 GameObject:
   m_ObjectHideFlags: 0

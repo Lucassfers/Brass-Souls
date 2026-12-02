@@ -9991,6 +9991,9 @@ MonoBehaviour:
   caldeiraVisual: {fileID: 0}
   pontoDeAtivacaoLocal: {x: 0.213056, y: 0, z: 1.009177}
   yawDeAtivacaoLocal: 181
+  somRenascimento: {fileID: 8300000, guid: a54516a1fb7e9064e81b33881114a109, type: 3}
+  volumeRenascimento: 0.8
+  duracaoSomRenascimento: 1.8
   unactivatedInteractionText: Restaurar a Ordem
   activatedInteractionText: Descansar
 --- !u!114 &2245525532328442787

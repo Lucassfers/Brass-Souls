@@ -1,0 +1,1141 @@
+﻿codex : OpenAI Codex v0.169.0
+At line:1 char:355
++ ... s.md -Raw | codex exec -m gpt-6.1-terra -c model_reasoning_effort=med ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (OpenAI Codex v0.169.0:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+--------
+workdir: D:\Programacao\BrassSouls
+model: gpt-6.1-terra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a233e3-bff0-7710-9f1c-b459b80ca18a
+--------
+user
+Contexto: branch feat/renascimento-na-caldeira. HÃ¡ alteraÃ§Ãµes nÃ£o commitadas de outras tarefas e do usuÃ¡rio: NÃƒO 
+toque nelas. NÃƒO abra, carregue nem salve cenas no Editor, NÃƒO entre em Play; o usuÃ¡rio vai rodar a ferramenta ele 
+mesmo.
+
+Goal: ferramenta de Editor que monta uma cena de teste com todos os efeitos de fogo candidatos lado a lado, com o nome 
+de cada um em cima, para o usuÃ¡rio escolher o fogo das fogueiras.
+
+Files (sÃ³ estes):
+- NOVO: Assets/Scripts/Editor/Ferramentas/ComparadorDeFogos.cs (se a pasta Editor existir em outro lugar no padrÃ£o do 
+projeto, use Assets/Scripts/Editor/; precisa estar numa pasta Editor)
+- A cena gerada (Assets/Scenes/Testes/Comparar_Fogos.unity) sÃ³ Ã© criada quando o usuÃ¡rio rodar o menu; nÃ£o a crie 
+agora.
+
+Interface:
+- `[MenuItem("Tools/Brass Souls/VFX/Montar comparaÃ§Ã£o de fogos")] static void Montar()`
+  1. `EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()`; se false, aborta.
+  2. Cria cena nova (NewSceneSetup.DefaultGameObjects), pisa um chÃ£o Plane escuro 60x30, cÃ©u padrÃ£o, Directional 
+Light de fim de tarde suave (intensidade ~0.6) para o fogo aparecer.
+  3. Instancia cada candidato (PrefabUtility.InstantiatePrefab) em grade: 2 fileiras, 3 m entre colunas, 5 m entre 
+fileiras. Embaixo de cada um, um "monte de lenha" simples (3 cubos finos marrons cruzados, 0.6 m) para dar escala de 
+fogueira. Acima de cada um (y = 2.2), TextMeshPro 3D (TextMeshPro, nÃ£o UGUI) com o rÃ³tulo, tamanho legÃvel a 15 m, 
+cor clara, sempre virado para -Z (cÃ¢mera).
+  4. Em cada instÃ¢ncia (sÃ³ na instÃ¢ncia, nunca no prefab do addon), para todo ParticleSystem: main.loop = true, 
+playOnAwake = true, e remover/desligar componentes que destroem o objeto sozinho (ex.: CFXR_Effect com 
+clearBehavior/autodestruct: desative o campo ou o componente se ele destruir; checar por reflexÃ£o um campo/prop 
+"clearBehavior" e setar para None se existir).
+  5. Main Camera posicionada para enquadrar tudo (de frente, levemente de cima).
+  6. Salva em Assets/Scenes/Testes/Comparar_Fogos.unity (cria a pasta) e deixa aberta. NÃƒO adicionar ao Build 
+Settings.
+- Candidatos (rÃ³tulo => caminho). Se algum caminho nÃ£o existir, pula e loga warning; nÃ£o falha.
+  Fileira 1 (referÃªncia + CFXR):
+   "ATUAL Fogo 1" => prefab de GUID cc46b771562eb3e4793292607fc3f72b (AssetDatabase.GUIDToAssetPath)
+   "ATUAL Fogo 2" => prefab de GUID 10c4920ca2e71004db91ab714d902b66
+   CFXR (base Assets/Addons/JMO Assets/Cartoon FX Remaster/CFXR Prefabs/Fire/): "CFXR Fire.prefab", "CFXR Fire 
+Plain.prefab", "CFXR Fire Crisp.prefab", "Variants/CFXR Fire (circle).prefab", "CFXR Flame.prefab", "CFXR Flame 
+Plain.prefab", "CFXR Flame Crisp.prefab", "Variants/CFXR Flame (calm).prefab", "Variants/CFXR Flame Crisp 
+(calm).prefab", "Variants/CFXR Flame (unstable).prefab"
+  Fileira 2:
+   Assets/Addons/Polygonal Particles/Assets/Prefabs/Fire/: Fire01, Fire02, Fire03, Flame
+   Assets/Addons/Low Poly Fire Particles/Prefabs/: Yellow-FireWood, Blue-FireWood
+   Assets/Addons/SimpleFX/Prefabs/FX_Fire
+   Assets/Addons/48 Particle Effect Pack/Effect/: Flame, Flame2, FlameEmission
+   Assets/Addons/Sherbbs Particle Collection/Particles/Atmosphere/Ground Embers
+  RÃ³tulo = "NN  Pack: Nome" com nÃºmero sequencial (01, 02...) para o usuÃ¡rio responder pelo nÃºmero.
+
+Rules: comentÃ¡rios em portuguÃªs; nada de alterar prefabs de addons, cenas existentes ou settings; nÃ£o commitar.
+
+Done when: Unity compila sem erros (refresh pelo unityMCP sÃ³ se o editor estiver fora de Play; read_console Error 
+vazio) e o item de menu existe. NÃƒO execute o menu.
+
+
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (C:\Users\Rick\.codex\config.toml): `features.rmcp_client` is ignored.
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (C:\Users\Rick\.codex\config.toml): `features.rmcp_client` is ignored.
+2026-12-01T23:14:56.076952Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when 
+Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (http://127.0.0.1:7337/mcp)")))
+codex
+Vou conferir a branch, os scripts de Editor e a disponibilidade do Unity MCP antes de criar somente a ferramenta 
+solicitada. Não vou executar o menu nem abrir cenas.
+2026-12-01T23:14:58.385083Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when 
+Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (http://127.0.0.1:7337/mcp)")))
+2026-12-01T23:15:01.431771Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when 
+Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (http://127.0.0.1:7337/mcp)")))
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'git branch --show-current' in 
+D:\Programacao\BrassSouls
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'git status --short --branch' in 
+D:\Programacao\BrassSouls
+ succeeded in 137ms:
+feat/renascimento-na-caldeira
+
+ succeeded in 253ms:
+## feat/renascimento-na-caldeira
+ M "Assets/Addons/Sherbbs Particle Collection/Materials/VertexUnlitGlowCircle.mat"
+ M "Assets/Art/UI/BrassSouls/Fonts/Cinzel HUD SDF.asset"
+ M Assets/CaldeiraDaOrdemInteractable.cs
+ M "Assets/Data/AI Attack Actions/Enemy/Attack 01.asset"
+ M "Assets/Data/AI Attack Actions/Enemy/Attack 02.asset"
+ M "Assets/Data/AI States/Enemy/Enemy Combat Stance State.asset"
+ M "Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab"
+ M "Assets/Prefabs/Visual FX/HitBlood Critical.prefab"
+ M "Assets/Prefabs/Visual FX/HitBlood.prefab"
+ M "Assets/Prefabs/World Managers/World Character Effects Manager.prefab"
+ M Assets/Scripts/Character/CharacterEffectsManager.cs
+ M Assets/Scripts/Character/Player/PlayerManager.cs
+ M Assets/Scripts/Character/Player/PlayerNetworkManager.cs
+ M Assets/Scripts/Effects/TakeBlockedDamageEffect.cs
+ M Assets/Scripts/Environment/CaldeiraVisual.cs
+ M "Assets/Scripts/World Managers/WorldCharacterEffectsManager.cs"
+ M Assets/Settings/PC_RPAsset.asset
+ M Assets/Settings/PC_RPAsset_Baixo.asset
+ M Assets/Settings/PC_RPAsset_Medio.asset
+ M Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
+ M ProjectSettings/GraphicsSettings.asset
+ M ProjectSettings/ProjectSettings.asset
+?? .boss/02-stamina.log
+?? .boss/10-codigo.log
+?? .boss/11-assets.log
+?? .boss/12-parry.log
+?? .boss/20-renascer.log
+?? .boss/21-sangue.log
+?? .boss/22-fogos.log
+?? .boss/briefs/01-props-e-mina.md
+?? .boss/briefs/10-stance-riposte-codigo.md
+?? .boss/briefs/11-stance-riposte-assets.md
+?? .boss/briefs/12-parry.md
+?? .boss/briefs/20-renascer-fade-vapor.md
+?? .boss/briefs/21-sangue-e-faiscas.md
+?? .boss/briefs/22-comparar-fogos.md
+?? .boss/briefs/build-v0.18.4.md
+?? .boss/build-v0.18.4.log
+?? .boss/props/01-props-mina.log
+?? ArtSource/Pincel/__pycache__/
+?? Assets/Art/Environment/Textures/__pycache__.meta
+?? Assets/Art/Environment/Textures/__pycache__/
+?? Assets/Art/Models/Vilarejo/Fonte~/__pycache__/
+?? "Assets/Scripts/Character/Player/Player UI/TelaDeRenascimento.cs"
+?? "Assets/Scripts/Character/Player/Player UI/TelaDeRenascimento.cs.meta"
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content 
+'C:/Users/Rick/.codex/skills/unity-mcp-skill/SKILL.md'" in D:\Programacao\BrassSouls
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg --files Assets/Scripts -g '*Editor*' -g 
+'*.asmdef' -g '*.cs' | Select-Object -First 100" in D:\Programacao\BrassSouls
+ succeeded in 144ms:
+---
+name: unity-mcp-orchestrator
+description: Orchestrate Unity Editor via MCP (Model Context Protocol) tools and resources. Use when working with 
+Unity projects through MCP for Unity - creating/modifying GameObjects, editing scripts, managing scenes, running 
+tests, or any Unity Editor automation. Provides best practices, tool schemas, and workflow patterns for effective 
+Unity-MCP integration.
+---
+
+# Unity-MCP Operator Guide
+
+This skill helps you effectively use the Unity Editor with MCP tools and resources.
+
+## Template Notice
+
+Examples in `references/workflows.md` and `references/tools-reference.md` are reusable templates. They may be 
+inaccurate across Unity versions, package setups (UGUI/TMP/Input System), and project-specific conventions. Please 
+check console, compilation errors, or use screenshot after implementation.
+
+Before applying a template:
+- Validate targets/components first via resources and `find_gameobjects`.
+- Treat names, enum values, and property payloads as placeholders to adapt.
+
+## Quick Start: Resource-First Workflow
+
+**Always read relevant resources before using tools.** This prevents errors and provides the necessary context.
+
+```
+1. Check editor state     â†’ mcpforunity://editor/state
+2. Understand the scene   â†’ mcpforunity://scene/gameobject-api
+3. Find what you need     â†’ find_gameobjects or resources
+4. Take action            â†’ tools (manage_gameobject, create_script, script_apply_edits, apply_text_edits, 
+validate_script, delete_script, get_sha, etc.)
+5. Verify results         â†’ read_console, manage_camera(action="screenshot"), resources
+```
+
+## Critical Best Practices
+
+### 1. After Writing/Editing Scripts: Wait for Compilation and Check Console
+
+```python
+# After create_script or script_apply_edits:
+# Both tools already trigger AssetDatabase.ImportAsset + RequestScriptCompilation automatically.
+# No need to call refresh_unity â€” just wait for compilation to finish, then check console.
+
+# 1. Poll editor state until compilation completes
+# Read mcpforunity://editor/state â†’ wait until is_compiling == false
+
+# 2. Check for compilation errors
+read_console(types=["error"], count=10, include_stacktrace=True)
+```
+
+**Why:** Unity must compile scripts before they're usable. `create_script` and `script_apply_edits` already trigger 
+import and compilation automatically â€” calling `refresh_unity` afterward is redundant.
+
+### 2. Use `batch_execute` for Multiple Operations
+
+```python
+# 10-100x faster than sequential calls
+batch_execute(
+    commands=[
+        {"tool": "manage_gameobject", "params": {"action": "create", "name": "Cube1", "primitive_type": "Cube"}},
+        {"tool": "manage_gameobject", "params": {"action": "create", "name": "Cube2", "primitive_type": "Cube"}},
+        {"tool": "manage_gameobject", "params": {"action": "create", "name": "Cube3", "primitive_type": "Cube"}}
+    ],
+    parallel=True  # Hint only: Unity may still execute sequentially
+)
+```
+
+**Max 25 commands per batch by default (configurable in Unity MCP Tools window, max 100).** Use `fail_fast=True` for 
+dependent operations.
+
+**Tip:** Also use `batch_execute` for discovery â€” batch multiple `find_gameobjects` calls instead of calling them 
+one at a time:
+```python
+batch_execute(commands=[
+    {"tool": "find_gameobjects", "params": {"search_term": "Camera", "search_method": "by_component"}},
+    {"tool": "find_gameobjects", "params": {"search_term": "Player", "search_method": "by_tag"}},
+    {"tool": "find_gameobjects", "params": {"search_term": "GameManager", "search_method": "by_name"}}
+])
+```
+
+### 3. Use Screenshots to Verify Visual Results
+
+```python
+# Basic screenshot (saves to Assets/, returns file path only)
+manage_camera(action="screenshot")
+
+# Inline screenshot (returns base64 PNG directly to the AI)
+manage_camera(action="screenshot", include_image=True)
+
+# Use a specific camera and cap resolution for smaller payloads
+manage_camera(action="screenshot", camera="MainCamera", include_image=True, max_resolution=512)
+
+# Batch surround: captures front/back/left/right/top/bird_eye around the scene
+manage_camera(action="screenshot", batch="surround", max_resolution=256)
+
+# Batch surround centered on a specific object
+manage_camera(action="screenshot", batch="surround", view_target="Player", max_resolution=256)
+
+# Positioned screenshot: place a temp camera and capture in one call
+manage_camera(action="screenshot", view_target="Player", view_position=[0, 10, -10], max_resolution=512)
+
+# Scene View screenshot: capture what the developer sees in the editor
+manage_camera(action="screenshot", capture_source="scene_view", include_image=True)
+
+# Scene View framed on a specific object
+manage_camera(action="screenshot", capture_source="scene_view", view_target="Canvas", include_image=True)
+```
+
+**Best practices for AI scene understanding:**
+- Use `include_image=True` when you need to *see* the scene, not just save a file.
+- Use `batch="surround"` for a comprehensive overview (6 angles, one command).
+- Use `view_target`/`view_position` to capture from a specific viewpoint without needing a scene camera.
+- Use `capture_source="scene_view"` to see the editor viewport (gizmos, wireframes, grid).
+- Keep `max_resolution` at 256â€“512 to balance quality vs. token cost.
+
+```python
+# Agentic camera loop: point, shoot, analyze
+manage_gameobject(action="look_at", target="MainCamera", look_at_target="Player")
+manage_camera(action="screenshot", camera="MainCamera", include_image=True, max_resolution=512)
+# â†’ Analyze image, decide next action
+
+# Multi-view screenshot (6-angle contact sheet)
+manage_camera(action="screenshot_multiview", max_resolution=480)
+
+# Scene View for editor-level inspection (shows gizmos, debug overlays, etc.)
+manage_camera(action="screenshot", capture_source="scene_view", view_target="Player", include_image=True)
+```
+
+### 4. Check Console After Major Changes
+
+```python
+read_console(
+    action="get",
+    types=["error", "warning"],  # Focus on problems
+    count=10,
+    format="detailed"
+)
+```
+
+### 5. Always Check `editor_state` Before Complex Operations
+
+```python
+# Read mcpforunity://editor/state to check:
+# - is_compiling: Wait if true
+# - is_domain_reload_pending: Wait if true  
+# - ready_for_tools: Only proceed if true
+# - blocking_reasons: Why tools might fail
+```
+
+## Parameter Type Conventions
+
+These are common patterns, not strict guarantees. `manage_components.set_property` payload shapes can vary by 
+component/property; if a template fails, inspect the component resource payload and adjust.
+
+### Vectors (position, rotation, scale, color)
+```python
+# Both forms accepted:
+position=[1.0, 2.0, 3.0]        # List
+position="[1.0, 2.0, 3.0]"     # JSON string
+```
+
+### Booleans
+```python
+# Both forms accepted:
+include_inactive=True           # Boolean
+include_inactive="true"         # String
+```
+
+### Colors
+```python
+# Auto-detected format:
+color=[255, 0, 0, 255]         # 0-255 range
+color=[1.0, 0.0, 0.0, 1.0]    # 0.0-1.0 normalized (auto-converted)
+```
+
+### Paths
+```python
+# Assets-relative (default):
+path="Assets/Scripts/MyScript.cs"
+
+# URI forms:
+uri="mcpforunity://path/Assets/Scripts/MyScript.cs"
+uri="file:///full/path/to/file.cs"
+```
+
+## Core Tool Categories
+
+| Category | Key Tools | Use For |
+|----------|-----------|---------|
+| **Scene** | `manage_scene`, `find_gameobjects` | Scene operations, finding objects. Multi-scene editing (additive 
+load, close, set active, move GO between scenes), scene templates (`3d_basic`, `2d_basic`, `empty`, `default`), scene 
+validation with `auto_repair`. For build settings, use `manage_build(action="scenes")`. |
+| **Objects** | `manage_gameobject`, `manage_components` | Creating/modifying GameObjects |
+| **Scripts** | `create_script`, `script_apply_edits`, `validate_script` | C# code management (auto-refreshes on 
+create/edit) |
+| **Assets** | `manage_asset`, `manage_prefabs` | Asset operations. **Prefab instantiation** is done via 
+`manage_gameobject(action="create", prefab_path="...")`, not `manage_prefabs`. |
+| **Editor** | `manage_editor`, `execute_menu_item`, `read_console` | Editor control, package deployment 
+(`deploy_package`/`restore_package`), undo/redo (`undo`/`redo` actions) |
+| **Testing** | `run_tests`, `get_test_job` | Unity Test Framework |
+| **Batch** | `batch_execute` | Parallel/bulk operations |
+| **Camera** | `manage_camera` | Camera management (Unity Camera + Cinemachine). **Tier 1** (always available): 
+create, target, lens, priority, list, screenshot. **Tier 2** (requires `com.unity.cinemachine`): brain, body/aim/noise 
+pipeline, extensions, blending, force/release. 7 presets: follow, third_person, freelook, dolly, static, top_down, 
+side_scroller. Resource: `mcpforunity://scene/cameras`. Use `ping` to check Cinemachine availability. See 
+[tools-reference.md](references/tools-reference.md#camera-tools). |
+| **Graphics** | `manage_graphics` | Rendering and post-processing management. 33 actions across 5 groups: **Volume** 
+(create/configure volumes and effects, URP/HDRP), **Bake** (lightmaps, light probes, reflection probes, Edit mode 
+only), **Stats** (draw calls, batches, memory), **Pipeline** (quality levels, pipeline settings), **Features** (URP 
+renderer features: add, remove, toggle, reorder). Resources: `mcpforunity://scene/volumes`, 
+`mcpforunity://rendering/stats`, `mcpforunity://pipeline/renderer-features`. Use `ping` to check pipeline status. See 
+[tools-reference.md](references/tools-reference.md#graphics-tools). |
+| **Packages** | `manage_packages` | Install, remove, search, and manage Unity packages and scoped registries. Query 
+actions: list installed, search registry, get info, ping, poll status. Mutating actions: add/remove packages, embed 
+for editing, add/remove scoped registries, force resolve. Validates identifiers, warns on git URLs, checks dependents 
+before removal (`force=true` to override). See [tools-reference.md](references/tools-reference.md#package-tools). |
+| **ProBuilder** | `manage_probuilder` | 3D modeling, mesh editing, complex geometry. **When `com.unity.probuilder` is 
+installed, prefer ProBuilder shapes over primitive GameObjects** for editable geometry, multi-material faces, or 
+complex shapes. Supports 12 shape types, face/edge/vertex editing, smoothing, and per-face materials. See [ProBuilder 
+Guide](references/probuilder-guide.md). |
+| **UI** | `manage_ui`, `batch_execute` with `manage_gameobject` + `manage_components` | **UI Toolkit**: Use 
+`manage_ui` to create UXML/USS files, attach UIDocument, inspect visual trees. **uGUI (Canvas)**: Use `batch_execute` 
+for Canvas, Panel, Button, Text, Slider, Toggle, Input Field. **Read `mcpforunity://project/info` first** to detect 
+uGUI/TMP/Input System/UI Toolkit availability. (see [UI workflows](references/workflows.md#ui-creation-workflows)) |
+| **Docs** | `unity_reflect`, `unity_docs` | API verification and documentation lookup. **`unity_reflect`** inspects 
+live C# APIs via reflection (requires Unity connection): `search` types across assemblies, `get_type` for member 
+summary, `get_member` for full signatures. **`unity_docs`** fetches official docs from docs.unity3d.com (no Unity 
+connection needed): `get_doc` (ScriptReference), `get_manual` (Manual pages), `get_package_doc` (package docs), 
+`lookup` (parallel search all sources + project assets). **Trust hierarchy: reflection > project assets > docs.** 
+Workflow: `unity_reflect` search -> get_type -> get_member -> `unity_docs` lookup. See 
+[tools-reference.md](references/tools-reference.md#docs-tools). |
+
+## Common Workflows
+
+### Creating a New Script and Using It
+
+```python
+# 1. Create the script (automatically triggers import + compilation)
+create_script(
+    path="Assets/Scripts/PlayerController.cs",
+    contents="using UnityEngine;\n\npublic class PlayerController : MonoBehaviour\n{\n    void Update() { }\n}"
+)
+
+# 2. Wait for compilation to finish
+# Read mcpforunity://editor/state â†’ wait until is_compiling == false
+
+# 3. Check for compilation errors
+read_console(types=["error"], count=10)
+
+# 4. Only then attach to GameObject
+manage_gameobject(action="modify", target="Player", components_to_add=["PlayerController"])
+```
+
+### Finding and Modifying GameObjects
+
+```python
+# 1. Find by name/tag/component (returns IDs only)
+result = find_gameobjects(search_term="Enemy", search_method="by_tag", page_size=50)
+
+# 2. Get full data via resource
+# mcpforunity://scene/gameobject/{instance_id}
+
+# 3. Modify using the ID
+manage_gameobject(action="modify", target=instance_id, position=[10, 0, 0])
+```
+
+### Running and Monitoring Tests
+
+```python
+# 1. Start test run (async)
+result = run_tests(mode="EditMode", test_names=["MyTests.TestSomething"])
+job_id = result["job_id"]
+
+# 2. Poll for completion
+result = get_test_job(job_id=job_id, wait_timeout=60, include_failed_tests=True)
+```
+
+## Pagination Pattern
+
+Large queries return paginated results. Always follow `next_cursor`:
+
+```python
+cursor = 0
+all_items = []
+while True:
+    result = manage_scene(action="get_hierarchy", page_size=50, cursor=cursor)
+    all_items.extend(result["data"]["items"])
+    if not result["data"].get("next_cursor"):
+        break
+    cursor = result["data"]["next_cursor"]
+```
+
+## Multi-Instance Workflow
+
+When multiple Unity Editors are running:
+
+```python
+# 1. List instances via resource: mcpforunity://instances
+# 2. Set active instance
+set_active_instance(instance="MyProject@abc123")
+# 3. All subsequent calls route to that instance
+```
+
+## Error Recovery
+
+| Symptom | Cause | Solution |
+|---------|-------|----------|
+| Tools return "busy" | Compilation in progress | Wait, check `editor_state` |
+| "stale_file" error | File changed since SHA | Re-fetch SHA with `get_sha`, retry |
+| Connection lost | Domain reload | Wait ~5s, reconnect |
+| Commands fail silently | Wrong instance | Check `set_active_instance` |
+
+## Reference Files
+
+For detailed schemas and examples:
+
+- **[tools-reference.md](references/tools-reference.md)**: Complete tool documentation with all parameters
+- **[resources-reference.md](references/resources-reference.md)**: All available resources and their data
+- **[workflows.md](references/workflows.md)**: Extended workflow examples and patterns
+
+ succeeded in 192ms:
+Assets/Scripts\WorldAIManager.cs
+Assets/Scripts\World Managers\WorldUtilityManager.cs
+Assets/Scripts\World Managers\WorldSoundFXManager.cs
+Assets/Scripts\World Managers\WorldSaveGameManager.cs
+Assets/Scripts\World Managers\WorldObjectManager.cs
+Assets/Scripts\World Managers\WorldItemDatabase.cs
+Assets/Scripts\World Managers\WorldGameSessionManager.cs
+Assets/Scripts\World Managers\WorldCharacterEffectsManager.cs
+Assets/Scripts\World Managers\WorldActionManager.cs
+Assets/Scripts\World Managers\NetworkObjectSpawner.cs
+Assets/Scripts\World Managers\LanternaDeEterPickup.cs
+Assets/Scripts\World Managers\FumacaSomeDePerto.cs
+Assets/Scripts\World Managers\FogWallInteractable.cs
+Assets/Scripts\World Managers\BreakableObject.cs
+Assets/Scripts\World Managers\ArenaGateInteractable.cs
+Assets/Scripts\World Managers\AICharacterSpawner.cs
+Assets/Scripts\Weapon Actions\WeaponItemAction.cs
+Assets/Scripts\Weapon Actions\OffHandMeleeAction.cs
+Assets/Scripts\Weapon Actions\LightAttackWeaponItemAction.cs
+Assets/Scripts\Weapon Actions\HeavyAttackWeaponItemAction.cs
+Assets/Scripts\Audio\SomAmbienteLocal.cs
+Assets/Scripts\Environment\ZonaAtmosferica.cs
+Assets/Scripts\Audio\BibliotecaDeSons.cs
+Assets/Scripts\Audio\AudioDoJogo.cs
+Assets/Scripts\Environment\WorldAtmosphere.cs
+Assets/Scripts\Environment\WaterRippleSystem.cs
+Assets/Scripts\Environment\GiroContinuo.cs
+Assets/Scripts\Environment\Editor.meta
+Assets/Scripts\Animator\ResetActionFlag.cs
+Assets/Scripts\Animator\ResetIsJumping.cs
+Assets/Scripts\Animator\ToggleAttackType.cs
+Assets/Scripts\Story\TelaDeCreditos.cs
+Assets/Scripts\Story\StoryUI.cs
+Assets/Scripts\Story\StoryTrigger.cs
+Assets/Scripts\Story\StoryNote.cs
+Assets/Scripts\Story\StoryDirector.cs
+Assets/Scripts\Story\CreditosDoJogo.cs
+Assets/Scripts\Utility\Utility_DestroyAfterTime.cs
+Assets/Scripts\Utility\PerformanceOverlay.cs
+Assets/Scripts\Utility\GraphicsQualityManager.cs
+Assets/Scripts\Enums.cs
+Assets/Scripts\Combat\Editor.meta
+Assets/Scripts\Environment\Editor\WorldFinishWindow.cs
+Assets/Scripts\Environment\Editor\WorldFinishMenu.cs
+Assets/Scripts\Environment\Editor\GeradorCaminhoCurvo.cs
+Assets/Scripts\Environment\Editor\BreakableObjectMenu.cs
+Assets/Scripts\Environment\CaldeiraVisual.cs
+Assets/Scripts\Combat\Editor\StanceRiposteSetup.cs
+Assets/Scripts\Effects\TakeStaminaDamageEffect.cs
+Assets/Scripts\Effects\TakeDamageEffect.cs
+Assets/Scripts\Effects\TakeCriticalDamageEffect.cs
+Assets/Scripts\Effects\TakeBlockedDamageEffect.cs
+Assets/Scripts\Effects\InstantCharacterScript.cs
+Assets/Scripts\UI\UI_StatBar.cs
+Assets/Scripts\UI\UI_Select_On_Hover.cs
+Assets/Scripts\UI\UI_Save_Slot_Delete_Button.cs
+Assets/Scripts\UI\UI_Match_Scroll_Wheel_To_Selected_Button.cs
+Assets/Scripts\UI\UI_Load_Game_Menu.cs
+Assets/Scripts\UI\UI_Character_Save_Slot.cs
+Assets/Scripts\UI\MenuDoJogo.cs
+Assets/Scripts\UI\LinhaDeOpcao.cs
+Assets/Scripts\UI\FluxoDoJogo.cs
+Assets/Scripts\UI\EstiloDosMenus.cs
+Assets/Scripts\Menu Scene\TittleScreenManager.cs
+Assets/Scripts\UI\ConfiguracoesDoJogo.cs
+Assets/Scripts\Menu Scene\TitleScreenMusic.cs
+Assets/Scripts\Menu Scene\TitleScreenLoadMenuInputManager.cs
+Assets/Scripts\Game Saving\SerializableDictionary.cs
+Assets/Scripts\Game Saving\SaveFileDataWriter.cs
+Assets/Scripts\Game Saving\CharacterSaveData.cs
+Assets/Scripts\Colliders\OrcStrikeCollider.cs
+Assets/Scripts\Colliders\OrcAxDamageCollider.cs
+Assets/Scripts\Colliders\MeleeWeaponDamageCollider.cs
+Assets/Scripts\Colliders\EnemySwordDamageCollider.cs
+Assets/Scripts\Colliders\DamageCollider.cs
+Assets/Scripts\Items\Item.cs
+Assets/Scripts\Items\WeaponManager.cs
+Assets/Scripts\Items\WeaponItem.cs
+Assets/Scripts\Cinematics\IntroCinematicPlayer.cs
+Assets/Scripts\Character\CharacterAnimatorManager.cs
+Assets/Scripts\Items\Brass Souls\Parry.cs
+Assets/Scripts\Items\MeleeWeaponItem.cs
+Assets/Scripts\Items\Brass Souls\BrassSoulsItem.cs
+Assets/Scripts\Items\LanternaNaCintura.cs
+Assets/Scripts\Character\CharacterFootStepSFXMaker.cs
+Assets/Scripts\Character\CharacterEquipmentManager.cs
+Assets/Scripts\Character\CharacterEffectsManager.cs
+Assets/Scripts\Character\CharacterLocomotionManager.cs
+Assets/Scripts\Character\CharacterCombatManager.cs
+Assets/Scripts\Character\CharacterInventoryManager.cs
+Assets/Scripts\Character\CharacterManager.cs
+Assets/Scripts\Character\CharacterNetworkManager.cs
+Assets/Scripts\Character\WeaponModelInstantiationSlot.cs
+Assets/Scripts\Character\SkinnedMeshMerger.cs
+Assets/Scripts\Character\CharacterStatsManager.cs
+Assets/Scripts\Character\LockOnTransform.cs
+Assets/Scripts\Character\CharacterSoundFXManager.cs
+Assets/Scripts\Character\Player\PlayerStatsManager.cs
+Assets/Scripts\Character\Player\PlayerSoundFXManager.cs
+Assets/Scripts\Character\Player\PlayerNetworkManager.cs
+
+codex
+A branch está correta e há alterações preexistentes, que vou preservar. Vou usar a skill unity-mcp-orchestrator para 
+verificar o estado do Editor e a compilação, sem interagir com a cena.
+mcp: unityMCP/list_mcp_resources started
+mcp: unityMCP/list_mcp_resources (completed)
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Test-Path 'Assets/Scripts/Editor'; 
+Get-Content 'ProjectSettings/ProjectVersion.txt'" in D:\Programacao\BrassSouls
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg --files 'Assets/Addons' | rg '(CFXR_Effec
+t\\.cs|Fire01\\.prefab|Fire02\\.prefab|Fire03\\.prefab|Flame\\.prefab|Yellow-FireWood\\.prefab|Blue-FireWood\\.prefab|F
+X_Fire\\.prefab|Flame2\\.prefab|FlameEmission\\.prefab|Ground Embers\\.prefab)'" in D:\Programacao\BrassSouls
+ succeeded in 138ms:
+False
+m_EditorVersion: 6000.0.70f1
+m_EditorVersionWithRevision: 6000.0.70f1 (0d9e1a373c8b)
+
+ succeeded in 386ms:
+Assets/Addons\48 Particle Effect Pack\Effect\Flame2.prefab.meta
+Assets/Addons\48 Particle Effect Pack\Effect\Flame2.prefab
+Assets/Addons\48 Particle Effect Pack\Effect\Flame.prefab.meta
+Assets/Addons\48 Particle Effect Pack\Effect\Flame.prefab
+Assets/Addons\48 Particle Effect Pack\Effect\FlameEmission.prefab.meta
+Assets/Addons\48 Particle Effect Pack\Effect\FlameEmission.prefab
+Assets/Addons\SimpleFX\Prefabs\FX_Fire.prefab.meta
+Assets/Addons\SimpleFX\Prefabs\FX_Fire.prefab
+Assets/Addons\Low Poly Fire Particles\Prefabs\Yellow-FireWood.prefab.meta
+Assets/Addons\Low Poly Fire Particles\Prefabs\Yellow-FireWood.prefab
+Assets/Addons\Low Poly Fire Particles\Prefabs\Blue-FireWood.prefab.meta
+Assets/Addons\Low Poly Fire Particles\Prefabs\Blue-FireWood.prefab
+Assets/Addons\Sherbbs Particle Collection\Particles\Atmosphere\Ground Embers.prefab.meta
+Assets/Addons\Sherbbs Particle Collection\Particles\Atmosphere\Ground Embers.prefab
+Assets/Addons\Polygonal Particles\Assets\Prefabs\Fire\Flame.prefab.meta
+Assets/Addons\Polygonal Particles\Assets\Prefabs\Fire\Flame.prefab
+Assets/Addons\Polygonal Particles\Assets\Prefabs\Fire\Fire03.prefab.meta
+Assets/Addons\Polygonal Particles\Assets\Prefabs\Fire\Fire03.prefab
+Assets/Addons\Polygonal Particles\Assets\Prefabs\Fire\Fire02.prefab.meta
+Assets/Addons\Polygonal Particles\Assets\Prefabs\Fire\Fire02.prefab
+Assets/Addons\Polygonal Particles\Assets\Prefabs\Fire\Fire01.prefab.meta
+Assets/Addons\Polygonal Particles\Assets\Prefabs\Fire\Fire01.prefab
+Assets/Addons\JMO Assets\Cartoon FX Remaster\CFXR Assets\Scripts\CFXR_Effect.cs.meta
+Assets/Addons\JMO Assets\Cartoon FX Remaster\CFXR Assets\Scripts\CFXR_Effect.cs
+Assets/Addons\JMO Assets\Cartoon FX Remaster\CFXR Prefabs\Fire\CFXR Flame.prefab.meta
+Assets/Addons\JMO Assets\Cartoon FX Remaster\CFXR Prefabs\Fire\CFXR Flame.prefab
+
+mcp: unityMCP/read_mcp_resource started
+mcp: unityMCP/read_mcp_resource started
+mcp: unityMCP/read_mcp_resource (completed)
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n 
+'clearBehavior|enum|Destroy\\(|autodestruct|AutoDestruct' 'Assets/Addons/JMO Assets/Cartoon FX Remaster/CFXR 
+Assets/Scripts/CFXR_Effect.cs' 'Assets/Addons/Polygonal Particles' 'Assets/Addons/Low Poly Fire Particles' 
+'Assets/Addons/SimpleFX' 'Assets/Addons/48 Particle Effect Pack' 'Assets/Addons/Sherbbs Particle Collection' -g 
+'*.cs'" in D:\Programacao\BrassSouls
+ succeeded in 104ms:
+Assets/Addons/JMO Assets/Cartoon FX Remaster/CFXR Assets/Scripts/CFXR_Effect.cs:42:		public enum ClearBehavior
+Assets/Addons/JMO Assets/Cartoon FX Remaster/CFXR Assets/Scripts/CFXR_Effect.cs:447:		public ClearBehavior 
+clearBehavior = ClearBehavior.Destroy;
+Assets/Addons/JMO Assets/Cartoon FX Remaster/CFXR Assets/Scripts/CFXR_Effect.cs:544:			if (clearBehavior != 
+ClearBehavior.None)
+Assets/Addons/JMO Assets/Cartoon FX Remaster/CFXR Assets/Scripts/CFXR_Effect.cs:556:						if (clearBehavior == 
+ClearBehavior.Destroy)
+Assets/Addons/JMO Assets/Cartoon FX Remaster/CFXR Assets/Scripts/CFXR_Effect.cs:558:							
+GameObject.Destroy(this.gameObject);
+Assets/Addons/JMO Assets/Cartoon FX Remaster/CFXR Assets/Scripts/CFXR_Effect.cs:650:		void OnDestroy()
+Assets/Addons/48 Particle Effect Pack\Script\csDestroyEffect.cs:9:            Destroy(gameObject);
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg --files 
+'Assets/Scripts/Environment/Editor'" in D:\Programacao\BrassSouls
+ succeeded in 84ms:
+Assets/Scripts/Environment/Editor\WorldFinishWindow.cs.meta
+Assets/Scripts/Environment/Editor\WorldFinishWindow.cs
+Assets/Scripts/Environment/Editor\WorldFinishMenu.cs.meta
+Assets/Scripts/Environment/Editor\WorldFinishMenu.cs
+Assets/Scripts/Environment/Editor\GeradorCaminhoCurvo.cs.meta
+Assets/Scripts/Environment/Editor\GeradorCaminhoCurvo.cs
+Assets/Scripts/Environment/Editor\BreakableObjectMenu.cs.meta
+Assets/Scripts/Environment/Editor\BreakableObjectMenu.cs
+
+mcp: unityMCP/read_mcp_resource (completed)
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content 'Assets/Addons/48 Particle 
+Effect Pack/Script/csDestroyEffect.cs'; Get-Content 'Assets/Addons/JMO Assets/Cartoon FX Remaster/CFXR 
+Assets/Scripts/CFXR_Effect.cs' | Select-Object -Skip 40 -First 12" in D:\Programacao\BrassSouls
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg --files Assets | rg '\\.mat"'$'"' | rg 
+-i '(wood|madeira|ground|dirt|brown)' | Select-Object -First 25" in D:\Programacao\BrassSouls
+ succeeded in 217ms:
+using UnityEngine;
+using System.Collections;
+
+public class csDestroyEffect : MonoBehaviour {
+	
+	void Update () {
+        if (Input.GetKeyDown(KeyCode.X) || Input.GetKeyDown(KeyCode.Z) || Input.GetKeyDown(KeyCode.C))
+        {
+            Destroy(gameObject);
+        }
+    }
+}
+
+		public enum ClearBehavior
+		{
+			None,
+			Disable,
+			Destroy
+		}
+
+		[System.Serializable]
+		public class AnimatedLight
+		{
+			static public bool editorPreview = true;
+
+ exited 1 in 651ms:
+codex
+Encontrei os prefabs dos pacotes e confirmei que o CFXR usa `clearBehavior` para destruir ou desativar efeitos. A 
+ferramenta também tratará sistemas de partículas configurados para destruir o objeto ao terminar, sempre nas 
+instâncias da cena.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg --files --no-ignore Assets -g '*.mat' | 
+rg -i '(wood|madeira|ground|dirt|brown)' | Select-Object -First 30" in D:\Programacao\BrassSouls
+ succeeded in 367ms:
+Assets\Blink\Art\Weapons\LowPoly\FreeSwords\Sword10\Sword10_Material_Brown.mat
+Assets\Blink\Art\Weapons\LowPoly\FreeSwords\Demo\Ground2.mat
+Assets\Blink\Art\Weapons\LowPoly\FreeSwords\Demo\Ground.mat
+Assets\Art\Environment\Materials\Grass Ground.mat
+Assets\Art\Models\Vilarejo\Materiais\M_Vil_Madeira_C.mat
+Assets\Art\Models\Vilarejo\Materiais\M_Vil_Madeira_B.mat
+Assets\Art\Models\Vilarejo\Materiais\M_Vil_MadeiraVaso.mat
+Assets\Art\Models\Vilarejo\Materiais\M_Vil_MadeiraQueimada.mat
+Assets\Art\Models\Vilarejo\Materiais\M_Vil_MadeiraClara.mat
+Assets\Art\Models\Vilarejo\Materiais\M_Vil_Madeira.mat
+Assets\Art\Models\Vilarejo\Materiais\Marcos\M_Marco_MadeiraQueimada.mat
+Assets\Art\Models\Vilarejo\Materiais\Marcos\M_Marco_Madeira.mat
+Assets\Synty\PolygonGeneric\Materials\Generic_Wood.mat
+Assets\Synty\PolygonGeneric\Materials\Generic_Overview_Map_Ground.mat
+Assets\Synty\PolygonGeneric\Materials\Generic_Dirt.mat
+Assets\Addons\Low Poly Fire Particles\Materials\Fire Wood.mat
+Assets\Addons\ParticleShadersVol1\SampleSceneAssets\Materials\Ground.mat
+Assets\Addons\Feel\MMFeedbacks\Demos\SequencingDemo\Materials\SequencerWood.mat
+Assets\Addons\Feel\FeelDemos\Wheel\Materials\FeelWheelGround.mat
+Assets\Addons\Feel\MMFeedbacks\Demos\MMFeedbacksDemo\Materials\FeedbacksDemoGroundRocks.mat
+Assets\Addons\Feel\MMFeedbacks\Demos\MMFeedbacksDemo\Materials\FeedbacksDemoGroundDust.mat
+Assets\Addons\Feel\MMFeedbacks\Demos\MMFeedbacksDemo\Materials\FeedbacksDemoGround.mat
+Assets\Addons\Feel\MMFeedbacks\Demos\MMFeedbacksDemo\Materials\FeedbacksDemoBackgroundCube.mat
+Assets\Addons\Feel\FeelDemos\SquashAndStretch\Materials\FeelSquashAndStretchGround.mat
+Assets\Addons\Rain Particles\Materials\Rain Ground Hit.mat
+Assets\Addons\Rain Particles\Materials\Demo-Ground.mat
+Assets\Addons\Feel\FeelDemos\Springs\Materials\FeelSpringsTalkingTreesGround.mat
+Assets\Addons\Feel\FeelDemos\Springs\Materials\FeelSpringsBarbariansGround.mat
+Assets\Addons\Feel\FeelDemos\Brass\Materials\FeelBrassGround3.mat
+Assets\Addons\Feel\FeelDemos\Brass\Materials\FeelBrassGround2.mat
+
+apply patch
+patch: completed
+D:\Programacao\BrassSouls\Assets\Scripts\Editor\ComparadorDeFogos.cs
+diff --git a/Assets/Scripts/Editor/ComparadorDeFogos.cs b/Assets/Scripts/Editor/ComparadorDeFogos.cs
+new file mode 100644
+index 0000000000000000000000000000000000000000..563819f1c7ffd8dbbc51a517ec06a98a17890794
+--- /dev/null
++++ b/Assets/Scripts/Editor/ComparadorDeFogos.cs
+@@ -0,0 +1,175 @@
++using System;
++using System.IO;
++using System.Reflection;
++using TMPro;
++using UnityEditor;
++using UnityEditor.SceneManagement;
++using UnityEngine;
++
++public static class ComparadorDeFogos
++{
++    private const string PastaCFXR = "Assets/Addons/JMO Assets/Cartoon FX Remaster/CFXR Prefabs/Fire/";
++    private const string PastaPolygonal = "Assets/Addons/Polygonal Particles/Assets/Prefabs/Fire/";
++    private const string PastaLowPoly = "Assets/Addons/Low Poly Fire Particles/Prefabs/";
++    private const string Cena = "Assets/Scenes/Testes/Comparar_Fogos.unity";
++
++    private struct Candidato
++    {
++        public string Nome, Caminho;
++        public Candidato(string nome, string caminho) { Nome = nome; Caminho = caminho; }
++    }
++
++    [MenuItem("Tools/Brass Souls/VFX/Montar comparação de fogos")]
++    private static void Montar()
++    {
++        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
++
++        var fileiras = new[]
++        {
++            new[] {
++                new Candidato("Atual: Fogo 1", AssetDatabase.GUIDToAssetPath("cc46b771562eb3e4793292607fc3f72b")),
++                new Candidato("Atual: Fogo 2", AssetDatabase.GUIDToAssetPath("10c4920ca2e71004db91ab714d902b66")),
++                new Candidato("CFXR: Fire", PastaCFXR + "CFXR Fire.prefab"),
++                new Candidato("CFXR: Fire Plain", PastaCFXR + "CFXR Fire Plain.prefab"),
++                new Candidato("CFXR: Fire Crisp", PastaCFXR + "CFXR Fire Crisp.prefab"),
++                new Candidato("CFXR: Fire (circle)", PastaCFXR + "Variants/CFXR Fire (circle).prefab"),
++                new Candidato("CFXR: Flame", PastaCFXR + "CFXR Flame.prefab"),
++                new Candidato("CFXR: Flame Plain", PastaCFXR + "CFXR Flame Plain.prefab"),
++                new Candidato("CFXR: Flame Crisp", PastaCFXR + "CFXR Flame Crisp.prefab"),
++                new Candidato("CFXR: Flame (calm)", PastaCFXR + "Variants/CFXR Flame (calm).prefab"),
++                new Candidato("CFXR: Flame Crisp (calm)", PastaCFXR + "Variants/CFXR Flame Crisp (calm).prefab"),
++                new Candidato("CFXR: Flame (unstable)", PastaCFXR + "Variants/CFXR Flame (unstable).prefab")
++            },
++            new[] {
++                new Candidato("Polygonal: Fire01", PastaPolygonal + "Fire01.prefab"),
++                new Candidato("Polygonal: Fire02", PastaPolygonal + "Fire02.prefab"),
++                new Candidato("Polygonal: Fire03", PastaPolygonal + "Fire03.prefab"),
++                new Candidato("Polygonal: Flame", PastaPolygonal + "Flame.prefab"),
++                new Candidato("Low Poly: Yellow-FireWood", PastaLowPoly + "Yellow-FireWood.prefab"),
++                new Candidato("Low Poly: Blue-FireWood", PastaLowPoly + "Blue-FireWood.prefab"),
++                new Candidato("SimpleFX: FX_Fire", "Assets/Addons/SimpleFX/Prefabs/FX_Fire.prefab"),
++                new Candidato("48 Effects: Flame", "Assets/Addons/48 Particle Effect Pack/Effect/Flame.prefab"),
++                new Candidato("48 Effects: Flame2", "Assets/Addons/48 Particle Effect Pack/Effect/Flame2.prefab"),
++                new Candidato("48 Effects: FlameEmission", "Assets/Addons/48 Particle Effect 
+Pack/Effect/FlameEmission.prefab"),
++                new Candidato("Sherbbs: Ground Embers", "Assets/Addons/Sherbbs Particle 
+Collection/Particles/Atmosphere/Ground Embers.prefab")
++            }
++        };
++
++        var cena = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
++        var chao = GameObject.CreatePrimitive(PrimitiveType.Plane);
++        chao.name = "Chão";
++        chao.transform.localScale = new Vector3(6, 1, 3);
++        AplicarMaterial(chao, "Assets/Synty/PolygonGeneric/Materials/Generic_Dirt.mat");
++
++        var luz = UnityEngine.Object.FindFirstObjectByType<Light>();
++        if (luz != null)
++        {
++            luz.intensity = 0.6f;
++            luz.color = new Color(1f, 0.83f, 0.68f);
++            luz.transform.rotation = Quaternion.Euler(35, -35, 0);
++        }
++
++        int numero = 0;
++        for (int linha = 0; linha < fileiras.Length; linha++)
++        {
++            for (int coluna = 0; coluna < fileiras[linha].Length; coluna++)
++            {
++                var candidato = fileiras[linha][coluna];
++                string rotulo = string.Format("{0:00}  {1}", ++numero, candidato.Nome);
++                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(candidato.Caminho);
++                if (prefab == null)
++                {
++                    Debug.LogWarning("Comparador de fogos: prefab ausente para " + rotulo + ": " + candidato.Caminho);
++                    continue;
++                }
++
++                var posicao = new Vector3((coluna - 5.5f) * 3f, 0, linha == 0 ? 2.5f : -2.5f);
++                var instancia = (GameObject)PrefabUtility.InstantiatePrefab(prefab, cena);
++                instancia.name = rotulo;
++                instancia.transform.position = posicao;
++                PrepararEfeito(instancia);
++                CriarLenha(posicao);
++                CriarRotulo(rotulo, posicao + Vector3.up * 2.2f);
++            }
++        }
++
++        var camera = Camera.main;
++        if (camera != null)
++        {
++            camera.transform.position = new Vector3(0, 15, -39);
++            camera.transform.LookAt(new Vector3(0, 1, 0));
++            camera.fieldOfView = 50;
++            camera.farClipPlane = 200;
++        }
++
++        Directory.CreateDirectory("Assets/Scenes/Testes");
++        AssetDatabase.Refresh();
++        if (!EditorSceneManager.SaveScene(cena, Cena))
++            Debug.LogError("Comparador de fogos: não foi possível salvar a cena em " + Cena);
++    }
++
++    private static void PrepararEfeito(GameObject instancia)
++    {
++        foreach (var particulas in instancia.GetComponentsInChildren<ParticleSystem>(true))
++        {
++            var main = particulas.main;
++            main.loop = true;
++            main.playOnAwake = true;
++            main.stopAction = ParticleSystemStopAction.None;
++        }
++
++        foreach (var componente in instancia.GetComponentsInChildren<MonoBehaviour>(true))
++        {
++            if (componente == null) continue;
++            var tipo = componente.GetType();
++            const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
++            var campo = tipo.GetField("clearBehavior", flags);
++            var propriedade = tipo.GetProperty("clearBehavior", flags);
++            Type tipoValor = campo != null ? campo.FieldType : propriedade != null ? propriedade.PropertyType : null;
++            if (tipoValor != null && tipoValor.IsEnum && Array.IndexOf(Enum.GetNames(tipoValor), "None") >= 0)
++            {
++                var nenhum = Enum.Parse(tipoValor, "None");
++                if (campo != null) campo.SetValue(componente, nenhum);
++                else if (propriedade.CanWrite) propriedade.SetValue(componente, nenhum, null);
++                else componente.enabled = false;
++            }
++            if (tipo.Name == "csDestroyEffect") componente.enabled = false;
++        }
++    }
++
++    private static void CriarLenha(Vector3 posicao)
++    {
++        var monte = new GameObject("Monte de lenha");
++        monte.transform.position = posicao;
++        for (int i = 0; i < 3; i++)
++        {
++            var lenha = GameObject.CreatePrimitive(PrimitiveType.Cube);
++            lenha.name = "Lenha " + (i + 1);
++            lenha.transform.SetParent(monte.transform, false);
++            lenha.transform.localPosition = new Vector3(0, 0.07f + i * 0.06f, 0);
++            lenha.transform.localRotation = Quaternion.Euler(0, i * 60, 0);
++            lenha.transform.localScale = new Vector3(0.6f, 0.12f, 0.12f);
++            AplicarMaterial(lenha, "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Madeira.mat");
++        }
++    }
++
++    private static void CriarRotulo(string texto, Vector3 posicao)
++    {
++        var objeto = new GameObject("Rótulo " + texto);
++        objeto.transform.position = posicao;
++        var rotulo = objeto.AddComponent<TextMeshPro>();
++        rotulo.text = texto;
++        rotulo.fontSize = 3;
++        rotulo.alignment = TextAlignmentOptions.Center;
++        rotulo.color = new Color(1, 0.95f, 0.8f);
++        rotulo.enableWordWrapping = true;
++        rotulo.rectTransform.sizeDelta = new Vector2(2.8f, 1.2f);
++    }
++
++    private static void AplicarMaterial(GameObject objeto, string caminho)
++    {
++        var material = AssetDatabase.LoadAssetAtPath<Material>(caminho);
++        if (material != null) objeto.GetComponent<Renderer>().sharedMaterial = material;
++        else Debug.LogWarning("Comparador de fogos: material ausente: " + caminho);
++    }
++}
+
+mcp: unityMCP/read_mcp_resource started
+mcp: unityMCP/read_mcp_resource (completed)
+codex
+O script está criado com os 23 candidatos e numeração fixa, inclusive quando algum prefab faltar. O Editor está fora 
+do Play; vou solicitar a atualização e conferir a compilação e o registro do menu.
+mcp: unityMCP/refresh_unity started
+mcp: unityMCP/refresh_unity (failed)
+MCP tool call requires approval, but approval policy is never
+mcp: unityMCP/read_mcp_resource started
+mcp: unityMCP/read_mcp_resource (completed)
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'git status --short -- Assets/Scripts/Editor 
+Assets/Scenes/Testes/Comparar_Fogos.unity' in D:\Programacao\BrassSouls
+ succeeded in 126ms:
+warning: unable to access 'C:\Users\Rick/.config/git/ignore': Permission denied
+warning: unable to access 'C:\Users\Rick/.config/git/ignore': Permission denied
+?? Assets/Scripts/Editor/
+
+mcp: unityMCP/read_console started
+mcp: unityMCP/read_console (completed)
+mcp: unityMCP/read_mcp_resource started
+mcp: unityMCP/read_mcp_resource (completed)
+apply patch
+patch: completed
+D:\Programacao\BrassSouls\Assets\Scripts\Editor\ComparadorDeFogos.cs
+diff --git a/Assets/Scripts/Editor/ComparadorDeFogos.cs b/Assets/Scripts/Editor/ComparadorDeFogos.cs
+new file mode 100644
+index 0000000000000000000000000000000000000000..29afa5094f171e2e63ddeda591b6645d79fc1edb
+--- /dev/null
++++ b/Assets/Scripts/Editor/ComparadorDeFogos.cs
+@@ -0,0 +1,175 @@
++using System;
++using System.IO;
++using System.Reflection;
++using TMPro;
++using UnityEditor;
++using UnityEditor.SceneManagement;
++using UnityEngine;
++
++public static class ComparadorDeFogos
++{
++    private const string PastaCFXR = "Assets/Addons/JMO Assets/Cartoon FX Remaster/CFXR Prefabs/Fire/";
++    private const string PastaPolygonal = "Assets/Addons/Polygonal Particles/Assets/Prefabs/Fire/";
++    private const string PastaLowPoly = "Assets/Addons/Low Poly Fire Particles/Prefabs/";
++    private const string Cena = "Assets/Scenes/Testes/Comparar_Fogos.unity";
++
++    private struct Candidato
++    {
++        public string Nome, Caminho;
++        public Candidato(string nome, string caminho) { Nome = nome; Caminho = caminho; }
++    }
++
++    [MenuItem("Tools/Brass Souls/VFX/Montar comparação de fogos")]
++    private static void Montar()
++    {
++        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
++
++        var fileiras = new[]
++        {
++            new[] {
++                new Candidato("ATUAL: Fogo 1", AssetDatabase.GUIDToAssetPath("cc46b771562eb3e4793292607fc3f72b")),
++                new Candidato("ATUAL: Fogo 2", AssetDatabase.GUIDToAssetPath("10c4920ca2e71004db91ab714d902b66")),
++                new Candidato("CFXR: Fire", PastaCFXR + "CFXR Fire.prefab"),
++                new Candidato("CFXR: Fire Plain", PastaCFXR + "CFXR Fire Plain.prefab"),
++                new Candidato("CFXR: Fire Crisp", PastaCFXR + "CFXR Fire Crisp.prefab"),
++                new Candidato("CFXR: Fire (circle)", PastaCFXR + "Variants/CFXR Fire (circle).prefab"),
++                new Candidato("CFXR: Flame", PastaCFXR + "CFXR Flame.prefab"),
++                new Candidato("CFXR: Flame Plain", PastaCFXR + "CFXR Flame Plain.prefab"),
++                new Candidato("CFXR: Flame Crisp", PastaCFXR + "CFXR Flame Crisp.prefab"),
++                new Candidato("CFXR: Flame (calm)", PastaCFXR + "Variants/CFXR Flame (calm).prefab"),
++                new Candidato("CFXR: Flame Crisp (calm)", PastaCFXR + "Variants/CFXR Flame Crisp (calm).prefab"),
++                new Candidato("CFXR: Flame (unstable)", PastaCFXR + "Variants/CFXR Flame (unstable).prefab")
++            },
++            new[] {
++                new Candidato("Polygonal: Fire01", PastaPolygonal + "Fire01.prefab"),
++                new Candidato("Polygonal: Fire02", PastaPolygonal + "Fire02.prefab"),
++                new Candidato("Polygonal: Fire03", PastaPolygonal + "Fire03.prefab"),
++                new Candidato("Polygonal: Flame", PastaPolygonal + "Flame.prefab"),
++                new Candidato("Low Poly: Yellow-FireWood", PastaLowPoly + "Yellow-FireWood.prefab"),
++                new Candidato("Low Poly: Blue-FireWood", PastaLowPoly + "Blue-FireWood.prefab"),
++                new Candidato("SimpleFX: FX_Fire", "Assets/Addons/SimpleFX/Prefabs/FX_Fire.prefab"),
++                new Candidato("48 Effects: Flame", "Assets/Addons/48 Particle Effect Pack/Effect/Flame.prefab"),
++                new Candidato("48 Effects: Flame2", "Assets/Addons/48 Particle Effect Pack/Effect/Flame2.prefab"),
++                new Candidato("48 Effects: FlameEmission", "Assets/Addons/48 Particle Effect 
+Pack/Effect/FlameEmission.prefab"),
++                new Candidato("Sherbbs: Ground Embers", "Assets/Addons/Sherbbs Particle 
+Collection/Particles/Atmosphere/Ground Embers.prefab")
++            }
++        };
++
++        var cena = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
++        var chao = GameObject.CreatePrimitive(PrimitiveType.Plane);
++        chao.name = "Chão";
++        chao.transform.localScale = new Vector3(6, 1, 3);
++        AplicarMaterial(chao, "Assets/Synty/PolygonGeneric/Materials/Generic_Dirt.mat");
++
++        var luz = UnityEngine.Object.FindFirstObjectByType<Light>();
++        if (luz != null)
++        {
++            luz.intensity = 0.6f;
++            luz.color = new Color(1f, 0.83f, 0.68f);
++            luz.transform.rotation = Quaternion.Euler(35, -35, 0);
++        }
++
++        int numero = 0;
++        for (int linha = 0; linha < fileiras.Length; linha++)
++        {
++            for (int coluna = 0; coluna < fileiras[linha].Length; coluna++)
++            {
++                var candidato = fileiras[linha][coluna];
++                string rotulo = string.Format("{0:00}  {1}", ++numero, candidato.Nome);
++                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(candidato.Caminho);
++                if (prefab == null)
++                {
++                    Debug.LogWarning("Comparador de fogos: prefab ausente para " + rotulo + ": " + candidato.Caminho);
++                    continue;
++                }
++
++                var posicao = new Vector3((coluna - 5.5f) * 3f, 0, linha == 0 ? 2.5f : -2.5f);
++                var instancia = (GameObject)PrefabUtility.InstantiatePrefab(prefab, cena);
++                instancia.name = rotulo;
++                instancia.transform.position = posicao;
++                PrepararEfeito(instancia);
++                CriarLenha(posicao);
++                CriarRotulo(rotulo, posicao + Vector3.up * 2.2f);
++            }
++        }
++
++        var camera = Camera.main;
++        if (camera != null)
++        {
++            camera.transform.position = new Vector3(0, 15, -39);
++            camera.transform.LookAt(new Vector3(0, 1, 0));
++            camera.fieldOfView = 50;
++            camera.farClipPlane = 200;
++        }
++
++        Directory.CreateDirectory("Assets/Scenes/Testes");
++        AssetDatabase.Refresh();
++        if (!EditorSceneManager.SaveScene(cena, Cena))
++            Debug.LogError("Comparador de fogos: não foi possível salvar a cena em " + Cena);
++    }
++
++    private static void PrepararEfeito(GameObject instancia)
++    {
++        foreach (var particulas in instancia.GetComponentsInChildren<ParticleSystem>(true))
++        {
++            var main = particulas.main;
++            main.loop = true;
++            main.playOnAwake = true;
++            main.stopAction = ParticleSystemStopAction.None;
++        }
++
++        foreach (var componente in instancia.GetComponentsInChildren<MonoBehaviour>(true))
++        {
++            if (componente == null) continue;
++            var tipo = componente.GetType();
++            const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
++            var campo = tipo.GetField("clearBehavior", flags);
++            var propriedade = tipo.GetProperty("clearBehavior", flags);
++            Type tipoValor = campo != null ? campo.FieldType : propriedade != null ? propriedade.PropertyType : null;
++            if (tipoValor != null && tipoValor.IsEnum && Array.IndexOf(Enum.GetNames(tipoValor), "None") >= 0)
++            {
++                var nenhum = Enum.Parse(tipoValor, "None");
++                if (campo != null) campo.SetValue(componente, nenhum);
++                else if (propriedade.CanWrite) propriedade.SetValue(componente, nenhum, null);
++                else componente.enabled = false;
++            }
++            if (tipo.Name == "csDestroyEffect") componente.enabled = false;
++        }
++    }
++
++    private static void CriarLenha(Vector3 posicao)
++    {
++        var monte = new GameObject("Monte de lenha");
++        monte.transform.position = posicao;
++        for (int i = 0; i < 3; i++)
++        {
++            var lenha = GameObject.CreatePrimitive(PrimitiveType.Cube);
++            lenha.name = "Lenha " + (i + 1);
++            lenha.transform.SetParent(monte.transform, false);
++            lenha.transform.localPosition = new Vector3(0, 0.07f + i * 0.06f, 0);
++            lenha.transform.localRotation = Quaternion.Euler(0, i * 60, 0);
++            lenha.transform.localScale = new Vector3(0.6f, 0.12f, 0.12f);
++            AplicarMaterial(lenha, "Assets/Art/Models/Vilarejo/Materiais/M_Vil_Madeira.mat");
++        }
++    }
++
++    private static void CriarRotulo(string texto, Vector3 posicao)
++    {
++        var objeto = new GameObject("Rótulo " + texto);
++        objeto.transform.position = posicao;
++        var rotulo = objeto.AddComponent<TextMeshPro>();
++        rotulo.text = texto;
++        rotulo.fontSize = 3;
++        rotulo.alignment = TextAlignmentOptions.Center;
++        rotulo.color = new Color(1, 0.95f, 0.8f);
++        rotulo.enableWordWrapping = true;
++        rotulo.rectTransform.sizeDelta = new Vector2(2.8f, 1.2f);
++    }
++
++    private static void AplicarMaterial(GameObject objeto, string caminho)
++    {
++        var material = AssetDatabase.LoadAssetAtPath<Material>(caminho);
++        if (material != null) objeto.GetComponent<Renderer>().sharedMaterial = material;
++        else Debug.LogWarning("Comparador de fogos: material ausente: " + caminho);
++    }
++}
+
+codex
+Criei [ComparadorDeFogos.cs](D:/Programacao/BrassSouls/Assets/Scripts/Editor/ComparadorDeFogos.cs), com os 23 
+candidatos numerados, montagem da cena e tratamento dos efeitos nas instâncias.
+
+A cena não foi criada e o menu não foi executado. Para testar, atualize os assets na Unity, confira a compilação e 
+execute **Tools → Brass Souls → VFX → Montar comparação de fogos**. A ferramenta pedirá confirmação para salvar cenas 
+modificadas e criará a cena de comparação.
+
+**Validação pendente:** o console consultado estava sem erros, mas a Unity ainda não havia importado o script; 
+portanto, não foi possível confirmar a compilação nem a presença do item de menu.
+
+A revisão automática recusou a atualização de assets pelo Unity MCP porque essa ação exige aprovação, enquanto a 
+política atual não permite solicitá-la.
+tokens used
+41,909
+Criei [ComparadorDeFogos.cs](D:/Programacao/BrassSouls/Assets/Scripts/Editor/ComparadorDeFogos.cs), com os 23 candidatos numerados, montagem da cena e tratamento dos efeitos nas instâncias.
+
+A cena não foi criada e o menu não foi executado. Para testar, atualize os assets na Unity, confira a compilação e execute **Tools → Brass Souls → VFX → Montar comparação de fogos**. A ferramenta pedirá confirmação para salvar cenas modificadas e criará a cena de comparação.
+
+**Validação pendente:** o console consultado estava sem erros, mas a Unity ainda não havia importado o script; portanto, não foi possível confirmar a compilação nem a presença do item de menu.
+
+A revisão automática recusou a atualização de assets pelo Unity MCP porque essa ação exige aprovação, enquanto a política atual não permite solicitá-la.

@@ -64,6 +64,7 @@ public class CaldeiraVisual : MonoBehaviour
     float vaporFadePartida;
     float tempoVapor;
     bool vaporSubindo;
+    float tempoFlashRenascimento = 1.2f;
 
     public bool IsLit { get; private set; }
 
@@ -145,6 +146,7 @@ public class CaldeiraVisual : MonoBehaviour
     void Update()
     {
         float dt = Time.deltaTime;
+        tempoFlashRenascimento = Mathf.Min(1.2f, tempoFlashRenascimento + dt);
         relogio += dt;
         AtualizarVapor(dt);
         if (emTransicao)
@@ -242,6 +244,14 @@ public class CaldeiraVisual : MonoBehaviour
         Aplicar();
     }
 
+    public void RajadaDeRenascimento()
+    {
+        if (vaporApito != null) vaporApito.Emit(40);
+        if (vaporChamine != null) vaporChamine.Emit(25);
+        tempoFlashRenascimento = 0f;
+        Aplicar();
+    }
+
     void AtualizarVapor(float dt)
     {
         // A subida e a dissipacao continuam depois da transicao mecanica.
@@ -289,8 +299,12 @@ public class CaldeiraVisual : MonoBehaviour
         if (luzEter != null)
         {
             luzEter.color = corEter;
-            luzEter.intensity = intensidadeLuz * nivel;
-            luzEter.enabled = nivel > 0.001f;
+            bool emFlash = tempoFlashRenascimento < 1.2f;
+            float multiplicador = emFlash ? 1f + 3f * Mathf.Exp(-tempoFlashRenascimento * 6f) : 1f;
+            // Apagada, a luz aparece só no flash, sem alterar o estado da caldeira.
+            float nivelLuz = emFlash && !IsLit ? Mathf.Max(nivel, (multiplicador - 1f) * (4f / 3f)) : nivel;
+            luzEter.intensity = intensidadeLuz * nivelLuz * (IsLit ? multiplicador : 1f);
+            luzEter.enabled = nivel > 0.001f || emFlash;
         }
     }
 

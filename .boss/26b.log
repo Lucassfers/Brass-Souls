@@ -1,0 +1,516 @@
+﻿codex : OpenAI Codex v0.169.0
+At line:6 char:6
++ '@ | codex exec -m gpt-6-luna -c model_reasoning_effort=low --skip-gi ...
++      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (OpenAI Codex v0.169.0:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+--------
+workdir: D:\Programacao\BrassSouls
+model: gpt-6-luna
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: low
+reasoning summaries: none
+session id: 01a2340b-0545-74d1-8f3e-3edbd9b3a918
+--------
+user
+Edite SOMENTE Assets/Scripts/Editor/FumacaNasFogueiras.cs. Nao use unityMCP. Nao commite.
+1. Em Ajuste, mude o padrao de tamanhoBraseiro para new(1.8f, 4.5f, 1.8f).
+2. No laco de Aplicar, quando o tipo for fogueira (pai.name == "Fogueira"), procure o filho "Fumaca" do pai 
+(pai.Find("Fumaca")); se existir e tiver ParticleSystem, desative-o com Undo.RecordObject(gameObject, NomeUndo), 
+SetActive(false) e PrefabUtility.RecordPrefabInstancePropertyModifications(gameObject), com um comentario em 
+portugues: a fumaca antiga da Synty seria duplicada pela volumetrica.
+Nada mais.
+
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (C:\Users\Rick\.codex\config.toml): `features.rmcp_client` is ignored.
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (C:\Users\Rick\.codex\config.toml): `features.rmcp_client` is ignored.
+2026-12-01T23:57:49.620960Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when 
+Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (http://127.0.0.1:7337/mcp)")))
+codex
+Vou conferir o estado do arquivo e da branch, depois farei apenas as duas alterações solicitadas em 
+`FumacaNasFogueiras.cs`.
+2026-12-01T23:57:51.926899Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when 
+Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (http://127.0.0.1:7337/mcp)")))
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'git status --short; git branch 
+--show-current; rg -n "tamanhoBraseiro|Aplicar|Fogueira|ParticleSystem|NomeUndo" 
+Assets/Scripts/Editor/FumacaNasFogueiras.cs' in D:\Programacao\BrassSouls
+ succeeded in 316ms:
+ M "Assets/Addons/Sherbbs Particle Collection/Materials/VertexUnlitGlowCircle.mat"
+ M Assets/Art/Environment/Props/Caldeira/Materials/Caldeira_Vapor_Volume.mat
+ M Assets/Art/Environment/Shaders/VaporVolumetrico.shader
+ M Assets/Art/Models/Vilarejo/Materiais/Cortina_Tecido_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Fumaca_Cidadela_Volume.mat
+ M Assets/Art/Models/Vilarejo/Materiais/Fumaca_Incendio_Volume.mat
+ M Assets/Art/Models/Vilarejo/Materiais/Pedra_Tanque_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vaso_Madeira_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vaso_Terra_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_BasaltoClaro_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_BasaltoMedio_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Basalto_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_BronzeVelho_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Cera_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Cobre_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Domo_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Estandarte_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_FerroPortao_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Ferro_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Ferrugem_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Folha2_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Folha_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Latao_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Lona_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_MadeiraClara_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_MadeiraQueimada_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Madeira_B_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Madeira_C_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Madeira_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Musgo_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Patina_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_PedraEntalhe_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_PedraEscura_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Pedra_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_PortaEscura_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Porta_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_RebocoSujo_B_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_RebocoSujo_C_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_RebocoSujo_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Reboco_B_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Reboco_C_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Reboco_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Rejunte_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Telhado_B_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Telhado_C_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Telhado_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Terra_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Tronco_Normal.png.meta
+ M "Assets/Art/UI/BrassSouls/Fonts/Cinzel HUD SDF.asset"
+ M Assets/CaldeiraDaOrdemInteractable.cs
+ M "Assets/Data/AI Attack Actions/Enemy/Attack 01.asset"
+ M "Assets/Data/AI Attack Actions/Enemy/Attack 02.asset"
+ M "Assets/Data/AI States/Enemy/Enemy Combat Stance State.asset"
+ M "Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab"
+ M "Assets/Prefabs/Visual FX/HitBlood Critical.prefab"
+ M "Assets/Prefabs/Visual FX/HitBlood.prefab"
+ M "Assets/Prefabs/World Managers/World Character Effects Manager.prefab"
+ M Assets/Scenes/Scene_World_02.unity
+ M Assets/Scripts/Character/CharacterEffectsManager.cs
+ M Assets/Scripts/Character/Player/PlayerManager.cs
+ M Assets/Scripts/Character/Player/PlayerNetworkManager.cs
+ M Assets/Scripts/Effects/TakeBlockedDamageEffect.cs
+ M Assets/Scripts/Environment/CaldeiraVisual.cs
+ M "Assets/Scripts/World Managers/WorldCharacterEffectsManager.cs"
+ M Assets/Settings/PC_RPAsset.asset
+ M Assets/Settings/PC_RPAsset_Baixo.asset
+ M Assets/Settings/PC_RPAsset_Medio.asset
+ M Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
+ M BrassSouls.slnx
+ M ProjectSettings/GraphicsSettings.asset
+ M ProjectSettings/ProjectSettings.asset
+?? .boss/02-stamina.log
+?? .boss/10-codigo.log
+?? .boss/11-assets.log
+?? .boss/12-parry.log
+?? .boss/20-renascer.log
+?? .boss/21-sangue.log
+?? .boss/22-fogos.log
+?? .boss/23-fogueiras.log
+?? .boss/23b-constantes.log
+?? .boss/24-vapor.log
+?? .boss/25-perto.log
+?? .boss/26-fumaca.log
+?? .boss/26b.log
+?? .boss/briefs/01-props-e-mina.md
+?? .boss/briefs/10-stance-riposte-codigo.md
+?? .boss/briefs/11-stance-riposte-assets.md
+?? .boss/briefs/12-parry.md
+?? .boss/briefs/20-renascer-fade-vapor.md
+?? .boss/briefs/21-sangue-e-faiscas.md
+?? .boss/briefs/22-comparar-fogos.md
+?? .boss/briefs/23-fogueiras-cfxr.md
+?? .boss/briefs/24-vapor-performance.md
+?? .boss/briefs/25-fumaca-perto-e-normais.md
+?? .boss/briefs/26-fumaca-nas-fogueiras.md
+?? .boss/briefs/build-v0.18.4.md
+?? .boss/build-v0.18.4.log
+?? .boss/props/01-props-mina.log
+?? ArtSource/Pincel/__pycache__/
+?? Assets/Art/Environment/Shaders/Textures.meta
+?? Assets/Art/Environment/Shaders/Textures/
+?? Assets/Art/Environment/Textures/__pycache__.meta
+?? Assets/Art/Environment/Textures/__pycache__/
+?? Assets/Art/Models/Vilarejo/Fonte~/__pycache__/
+?? Assets/Art/Models/Vilarejo/Materiais/Fumaca_Fogueira_Volume.mat
+?? Assets/Art/Models/Vilarejo/Materiais/Fumaca_Fogueira_Volume.mat.meta
+?? Assets/Scenes/Testes.meta
+?? Assets/Scenes/Testes/
+?? "Assets/Scripts/Character/Player/Player UI/TelaDeRenascimento.cs"
+?? "Assets/Scripts/Character/Player/Player UI/TelaDeRenascimento.cs.meta"
+?? Assets/Scripts/Editor.meta
+?? Assets/Scripts/Editor/
+?? Captures/fogo_acampamento.png
+?? Captures/fogo_braseiro_arena.png
+?? Captures/fogo_portao.png
+?? Captures/fogo_residual.png
+?? Captures/fumaca_acampamento.png
+?? Captures/fumaca_braseiro_arena.png
+?? Captures/fumaca_braseiro_arena2.png
+?? Captures/fumaca_portao.png
+?? Captures/fumaca_portao2.png
+?? Captures/fumaca_residual.png
+?? Captures/parede_a.png
+?? Captures/parede_sem_normal.png
+?? Captures/screenshot-20261201-202022.png
+?? Captures/vapor_Caldeira_Vapor_Volume_0.9m_antigo.png
+?? Captures/vapor_Caldeira_Vapor_Volume_0.9m_novo.png
+?? Captures/vapor_Caldeira_Vapor_Volume_2.5m_antigo.png
+?? Captures/vapor_Caldeira_Vapor_Volume_2.5m_novo.png
+?? Captures/vapor_Caldeira_Vapor_Volume_8m_antigo.png
+?? Captures/vapor_Caldeira_Vapor_Volume_8m_novo.png
+?? Captures/vapor_Fumaca_Incendio_Volume_0.9m_antigo.png
+?? Captures/vapor_Fumaca_Incendio_Volume_0.9m_novo.png
+?? Captures/vapor_Fumaca_Incendio_Volume_2.5m_antigo.png
+?? Captures/vapor_Fumaca_Incendio_Volume_2.5m_novo.png
+?? Captures/vapor_Fumaca_Incendio_Volume_8m_antigo.png
+?? Captures/vapor_Fumaca_Incendio_Volume_8m_novo.png
+feat/renascimento-na-caldeira
+9:public static class FumacaNasFogueiras
+13:    private const string MaterialDestino = "Assets/Art/Models/Vilarejo/Materiais/Fumaca_Fogueira_Volume.mat";
+15:    private const string NomeUndo = "Fumaça volumétrica nas fogueiras";
+19:        public Vector3 tamanhoBraseiro = new(1.3f, 3.6f, 1.3f);
+20:        public Vector3 tamanhoFogueira = new(2f, 5.5f, 2f);
+65:        Aplicar(Padrao);
+68:    public static void Aplicar(Ajuste a)
+91:        Undo.SetCurrentGroupName(NomeUndo);
+112:                    tamanho = a.tamanhoBraseiro;
+115:                else if (pai != null && pai.name == "Fogueira")
+117:                    tamanho = a.tamanhoFogueira;
+127:                if (smoke != null && smoke.GetComponent<ParticleSystem>() != null)
+129:                    Undo.RecordObject(smoke.gameObject, NomeUndo);
+138:                    Undo.RegisterCreatedObjectUndo(novo, NomeUndo);
+140:                    if (pai != null) Undo.SetTransformParent(fumaca, pai, NomeUndo);
+144:                Undo.RecordObject(fumaca, NomeUndo);
+155:                Undo.RecordObject(fumaca.gameObject, NomeUndo);
+161:                Undo.RecordObject(filtro, NomeUndo);
+167:                Undo.RecordObject(renderer, NomeUndo);
+206:            Undo.RegisterCreatedObjectUndo(material, NomeUndo);
+209:        Undo.RecordObject(material, NomeUndo);
+
+2026-12-01T23:57:54.987827Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when 
+Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (http://127.0.0.1:7337/mcp)")))
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -LiteralPath 
+'Assets/Scripts/Editor/FumacaNasFogueiras.cs'" in D:\Programacao\BrassSouls
+ succeeded in 212ms:
+using System;
+using System.Collections.Generic;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.SceneManagement;
+
+public static class FumacaNasFogueiras
+{
+    private const string CenaAlvo = "Assets/Scenes/Scene_World_02.unity";
+    private const string MaterialOrigem = "Assets/Art/Models/Vilarejo/Materiais/Fumaca_Incendio_Volume.mat";
+    private const string MaterialDestino = "Assets/Art/Models/Vilarejo/Materiais/Fumaca_Fogueira_Volume.mat";
+    private const string NomeFumaca = "FumaÃ§a volumÃ©trica";
+    private const string NomeUndo = "FumaÃ§a volumÃ©trica nas fogueiras";
+
+    public sealed class Ajuste
+    {
+        public Vector3 tamanhoBraseiro = new(1.3f, 3.6f, 1.3f);
+        public Vector3 tamanhoFogueira = new(2f, 5.5f, 2f);
+        public Vector3 tamanhoResidual = new(1.4f, 4f, 1.4f);
+        public float alturaBase = 0.35f;
+        public Dictionary<string, float> floats;
+        public Dictionary<string, Color> cores;
+    }
+
+    public static Ajuste Padrao = new()
+    {
+        floats = new Dictionary<string, float>
+        {
+            { "_MouthRadius", 0.12f },
+            { "_RingRadius", 0.18f },
+            { "_RingMergeStart", 0.05f },
+            { "_RingMergeEnd", 0.35f },
+            { "_CapBrimHeight", 0.01f },
+            { "_CapTipHeight", 0.02f },
+            { "_CapRadius", 0.01f },
+            { "_PuffScale", 2.4f },
+            { "_RiseSpeed", 0.9f },
+            { "_Density", 45f },
+            { "_RadiusBottom", 0.1f },
+            { "_RadiusTop", 0.42f },
+            { "_TopFade", 0.35f },
+            { "_TopThin", 0.5f },
+            { "_Sway", 0.25f },
+            { "_NearFadeStart", 0.15f },
+            { "_NearFadeEnd", 0.5f },
+            { "_FullQualityDistance", 12f },
+            { "_MinSteps", 16f },
+            { "_StepCount", 28f },
+            { "_GlowFalloff", 10f }
+        },
+        cores = new Dictionary<string, Color>
+        {
+            { "_LitColor", new Color(0.68f, 0.66f, 0.64f, 1f) },
+            { "_MidColor", new Color(0.48f, 0.46f, 0.45f, 1f) },
+            { "_ShadowColor", new Color(0.26f, 0.25f, 0.26f, 1f) },
+            { "_GlowColor", new Color(0.75f, 0.32f, 0.08f, 1f) }
+        }
+    };
+
+    [MenuItem("Tools/Brass Souls/VFX/FumaÃ§a volumÃ©trica nas fogueiras")]
+    private static void Menu()
+    {
+        Aplicar(Padrao);
+    }
+
+    public static void Aplicar(Ajuste a)
+    {
+        Scene cena = SceneManager.GetActiveScene();
+        if (cena.path != CenaAlvo)
+        {
+            Debug.LogError("A cena ativa deve ser " + CenaAlvo + ". Nenhuma alteraÃ§Ã£o foi feita.");
+            return;
+        }
+        if (a == null)
+        {
+            Debug.LogError("Informe um ajuste para a fumaÃ§a das fogueiras.");
+            return;
+        }
+
+        Mesh cubo = Resources.GetBuiltinResource<Mesh>("Cube.fbx");
+        if (cubo == null)
+        {
+            Debug.LogError("NÃ£o foi possÃ­vel carregar a malha Cube.fbx.");
+            return;
+        }
+
+        Undo.IncrementCurrentGroup();
+        int grupo = Undo.GetCurrentGroup();
+        Undo.SetCurrentGroupName(NomeUndo);
+        try
+        {
+            Material material = ObterMaterial(a);
+            if (material == null) return;
+
+            // Captura os fogos antes de criar irmÃ£os na hierarquia.
+            var fogos = new List<Transform>();
+            foreach (GameObject raiz in cena.GetRootGameObjects())
+                foreach (Transform candidato in raiz.GetComponentsInChildren<Transform>(false))
+                    if (candidato.name == "Fogo CFXR" && candidato.gameObject.activeInHierarchy)
+                        fogos.Add(candidato);
+
+            var usados = new HashSet<Transform>();
+            int braseiros = 0, fogueiras = 0, residuais = 0;
+            foreach (Transform fogo in fogos)
+            {
+                Transform pai = fogo.parent;
+                Vector3 tamanho;
+                if (pai != null && pai.name.StartsWith("Socket_Fogo", StringComparison.Ordinal))
+                {
+                    tamanho = a.tamanhoBraseiro;
+                    braseiros++;
+                }
+                else if (pai != null && pai.name == "Fogueira")
+                {
+                    tamanho = a.tamanhoFogueira;
+                    fogueiras++;
+                }
+                else
+                {
+                    tamanho = a.tamanhoResidual;
+                    residuais++;
+                }
+
+                Transform smoke = fogo.Find("Smoke");
+                if (smoke != null && smoke.GetComponent<ParticleSystem>() != null)
+                {
+                    Undo.RecordObject(smoke.gameObject, NomeUndo);
+                    smoke.gameObject.SetActive(false);
+                    PrefabUtility.RecordPrefabInstancePropertyModifications(smoke.gameObject);
+                }
+
+                Transform fumaca = EncontrarIrmao(fogo, cena, a.alturaBase, usados);
+                if (fumaca == null)
+                {
+                    var novo = new GameObject(NomeFumaca);
+                    Undo.RegisterCreatedObjectUndo(novo, NomeUndo);
+                    fumaca = novo.transform;
+                    if (pai != null) Undo.SetTransformParent(fumaca, pai, NomeUndo);
+                }
+                usados.Add(fumaca);
+
+                Undo.RecordObject(fumaca, NomeUndo);
+                fumaca.SetPositionAndRotation(
+                    fogo.position + Vector3.up * (a.alturaBase + tamanho.y * 0.5f),
+                    Quaternion.identity);
+                Vector3 escalaPai = pai != null ? pai.lossyScale : Vector3.one;
+                fumaca.localScale = new Vector3(
+                    DividirEscala(tamanho.x, escalaPai.x),
+                    DividirEscala(tamanho.y, escalaPai.y),
+                    DividirEscala(tamanho.z, escalaPai.z));
+                PrefabUtility.RecordPrefabInstancePropertyModifications(fumaca);
+
+                Undo.RecordObject(fumaca.gameObject, NomeUndo);
+                fumaca.gameObject.SetActive(true);
+                PrefabUtility.RecordPrefabInstancePropertyModifications(fumaca.gameObject);
+
+                MeshFilter filtro = fumaca.GetComponent<MeshFilter>();
+                if (filtro == null) filtro = Undo.AddComponent<MeshFilter>(fumaca.gameObject);
+                Undo.RecordObject(filtro, NomeUndo);
+                filtro.sharedMesh = cubo;
+                PrefabUtility.RecordPrefabInstancePropertyModifications(filtro);
+
+                MeshRenderer renderer = fumaca.GetComponent<MeshRenderer>();
+                if (renderer == null) renderer = Undo.AddComponent<MeshRenderer>(fumaca.gameObject);
+                Undo.RecordObject(renderer, NomeUndo);
+                renderer.sharedMaterial = material;
+                renderer.enabled = true;
+                renderer.shadowCastingMode = ShadowCastingMode.Off;
+                renderer.receiveShadows = false;
+                renderer.lightProbeUsage = LightProbeUsage.Off;
+                renderer.reflectionProbeUsage = ReflectionProbeUsage.Off;
+                PrefabUtility.RecordPrefabInstancePropertyModifications(renderer);
+
+                // O volume nÃ£o deve interferir na fÃ­sica, inclusive ao reaproveitar um cubo.
+                foreach (Collider collider in fumaca.GetComponents<Collider>())
+                    Undo.DestroyObjectImmediate(collider);
+            }
+
+            EditorSceneManager.MarkSceneDirty(cena);
+            Debug.Log($"FumaÃ§a volumÃ©trica aplicada a {fogos.Count} fogos: " +
+                $"{braseiros} braseiros, {fogueiras} fogueiras e {residuais} residuais.");
+        }
+        finally
+        {
+            Undo.CollapseUndoOperations(grupo);
+        }
+    }
+
+    private static Material ObterMaterial(Ajuste a)
+    {
+        Material material = AssetDatabase.LoadAssetAtPath<Material>(MaterialDestino);
+        if (material == null)
+        {
+            Material origem = AssetDatabase.LoadAssetAtPath<Material>(MaterialOrigem);
+            if (origem == null)
+            {
+                Debug.LogError("Material de origem nÃ£o encontrado: " + MaterialOrigem);
+                return null;
+            }
+
+            // A cÃ³pia preserva a textura _PuffTex e as demais propriedades da origem.
+            material = new Material(origem);
+            AssetDatabase.CreateAsset(material, MaterialDestino);
+            Undo.RegisterCreatedObjectUndo(material, NomeUndo);
+        }
+
+        Undo.RecordObject(material, NomeUndo);
+        if (a.floats != null)
+            foreach (KeyValuePair<string, float> valor in a.floats)
+                material.SetFloat(valor.Key, valor.Value);
+        if (a.cores != null)
+            foreach (KeyValuePair<string, Color> cor in a.cores)
+                material.SetColor(cor.Key, cor.Value);
+        EditorUtility.SetDirty(material);
+        AssetDatabase.SaveAssetIfDirty(material);
+        return material;
+    }
+
+    private static Transform EncontrarIrmao(Transform fogo, Scene cena, float alturaBase,
+        HashSet<Transform> usados)
+    {
+        Transform melhor = null;
+        float menorDistancia = 1f;
+        if (fogo.parent != null)
+        {
+            foreach (Transform candidato in fogo.parent)
+                Considerar(candidato);
+        }
+        else
+        {
+            foreach (GameObject raiz in cena.GetRootGameObjects())
+                Considerar(raiz.transform);
+        }
+        return melhor;
+
+        void Considerar(Transform candidato)
+        {
+            if (candidato.name != NomeFumaca || usados.Contains(candidato)) return;
+
+            // O centro fica acima de 1 m: tambÃ©m compara a base com a origem da chama.
+            // Usa o tamanho existente para permitir reajustar a altura sem duplicar volumes.
+            Vector3 origemChama = candidato.TransformPoint(Vector3.down * 0.5f)
+                - Vector3.up * alturaBase;
+            float distancia = Mathf.Min((candidato.position - fogo.position).sqrMagnitude,
+                (origemChama - fogo.position).sqrMagnitude);
+            if (distancia >= menorDistancia) return;
+            menorDistancia = distancia;
+            melhor = candidato;
+        }
+    }
+
+    private static float DividirEscala(float tamanho, float escalaPai)
+    {
+        return Mathf.Approximately(escalaPai, 0f) ? tamanho : tamanho / escalaPai;
+    }
+}
+
+apply patch
+patch: completed
+D:\Programacao\BrassSouls\Assets\Scripts\Editor\FumacaNasFogueiras.cs
+diff --git a/Assets/Scripts/Editor/FumacaNasFogueiras.cs b/Assets/Scripts/Editor/FumacaNasFogueiras.cs
+index 6e6d67dcdb3fb005c4b922b21e480ede5ae5b070..47ff1234f9c494b85751b16e8aa6b1be5d7203a6
+--- a/Assets/Scripts/Editor/FumacaNasFogueiras.cs
++++ b/Assets/Scripts/Editor/FumacaNasFogueiras.cs
+@@ -16,7 +16,7 @@
+ 
+     public sealed class Ajuste
+     {
+-        public Vector3 tamanhoBraseiro = new(1.3f, 3.6f, 1.3f);
++        public Vector3 tamanhoBraseiro = new(1.8f, 4.5f, 1.8f);
+         public Vector3 tamanhoFogueira = new(2f, 5.5f, 2f);
+         public Vector3 tamanhoResidual = new(1.4f, 4f, 1.4f);
+         public float alturaBase = 0.35f;
+@@ -116,6 +116,15 @@
+                 {
+                     tamanho = a.tamanhoFogueira;
+                     fogueiras++;
++
++                    Transform fumacaAntiga = pai.Find("Fumaca");
++                    if (fumacaAntiga != null && fumacaAntiga.GetComponent<ParticleSystem>() != null)
++                    {
++                        // A fumaça antiga da Synty seria duplicada pela volumétrica.
++                        Undo.RecordObject(fumacaAntiga.gameObject, NomeUndo);
++                        fumacaAntiga.gameObject.SetActive(false);
++                        PrefabUtility.RecordPrefabInstancePropertyModifications(fumacaAntiga.gameObject);
++                    }
+                 }
+                 else
+                 {
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'git diff --check -- 
+Assets/Scripts/Editor/FumacaNasFogueiras.cs; git diff -- Assets/Scripts/Editor/FumacaNasFogueiras.cs' in 
+D:\Programacao\BrassSouls
+ succeeded in 261ms:
+codex
+Editei somente [FumacaNasFogueiras.cs](/D:/Programacao/BrassSouls/Assets/Scripts/Editor/FumacaNasFogueiras.cs): 
+ajustei o tamanho padrão do braseiro e acrescentei a desativação da fumaça antiga da Synty quando a fogueira tem um 
+`ParticleSystem`, com registro no Undo e no prefab.
+
+`git diff --check` não apontou problemas. Não commitei nem usei unityMCP.
+tokens used
+28,398
+Editei somente [FumacaNasFogueiras.cs](/D:/Programacao/BrassSouls/Assets/Scripts/Editor/FumacaNasFogueiras.cs): ajustei o tamanho padrão do braseiro e acrescentei a desativação da fumaça antiga da Synty quando a fogueira tem um `ParticleSystem`, com registro no Undo e no prefab.
+
+`git diff --check` não apontou problemas. Não commitei nem usei unityMCP.

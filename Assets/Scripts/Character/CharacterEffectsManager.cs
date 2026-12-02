@@ -30,6 +30,30 @@ public class CharacterEffectsManager : MonoBehaviour
         {
             GameObject bloodSplatter = Instantiate(WorldCharacterEffectsManager.instance.bloodSplatterVFX, contactPoint, Quaternion.identity);
         }
+
+        PlayOneShotVFX(WorldCharacterEffectsManager.instance.hitImpactVFX, contactPoint);
+    }
+
+    public void PlayDeathVFX()
+    {
+        Transform ponto = character.characterCombatManager.lockOnTransform;
+        PlayOneShotVFX(WorldCharacterEffectsManager.instance.deathVFX, ponto != null ? ponto.position : transform.position + Vector3.up);
+    }
+
+    public static void PlayOneShotVFX(GameObject prefab, Vector3 position)
+    {
+        if (prefab != null)
+            Destroy(Instantiate(prefab, position, Quaternion.identity), 6f);
+    }
+
+    public void PlayBlockSparksVFX(Vector3 contactPoint)
+    {
+        GameObject effect = WorldCharacterEffectsManager.instance.blockSparksVFX;
+        if (effect != null)
+        {
+            GameObject sparks = Instantiate(effect, contactPoint, Quaternion.identity);
+            Destroy(sparks, 3f);
+        }
     }
 
     public void PlayCriticalBloodSplatterVFX(Vector3 position)

@@ -23,7 +23,7 @@ public class MenuDoJogo : MonoBehaviour
     Color corNormal, corRealce, corTitulo, corApagada;
     CanvasGroup raiz, painelPausa, painelConfig;
     Image cortina, escurecer;
-    Selectable primeiroDaPausa, botaoConfigDaPausa, primeiroDaConfig;
+    Selectable primeiroDaPausa, botaoComoJogarDaPausa, botaoConfigDaPausa, primeiroDaConfig;
     readonly List<LinhaDeOpcao> linhas = new List<LinhaDeOpcao>();
     GameObject selecaoAntesDaConfig;
     bool pausado, configAberta, saindo;
@@ -63,7 +63,7 @@ public class MenuDoJogo : MonoBehaviour
 
     void Update()
     {
-        if (saindo) return;
+        if (ComoJogar.Aberto || saindo) return;
         Keyboard teclado = Keyboard.current;
         Gamepad controle = Gamepad.current;
         bool esc = (teclado != null && teclado.escapeKey.wasPressedThisFrame) || (controle != null && controle.startButton.wasPressedThisFrame);
@@ -94,7 +94,7 @@ public class MenuDoJogo : MonoBehaviour
 
     void LateUpdate()
     {
-        bool livre = !NoMundo() || Aberto || TelaDeCreditos.Tocando || saindo;
+        bool livre = !NoMundo() || Aberto || ComoJogar.Aberto || TelaDeCreditos.Tocando || saindo;
         CursorLockMode modo = livre ? CursorLockMode.None : CursorLockMode.Locked;
         if (Cursor.lockState != modo) Cursor.lockState = modo;
         if (Cursor.visible != livre) Cursor.visible = livre;
@@ -107,7 +107,7 @@ public class MenuDoJogo : MonoBehaviour
 
     static bool PodePausar()
     {
-        if (!NoMundo() || TelaDeCreditos.Tocando || IntroCinematicPlayer.IsPlaying) return false;
+        if (ComoJogar.Aberto || !NoMundo() || TelaDeCreditos.Tocando || IntroCinematicPlayer.IsPlaying) return false;
         return !(StoryUI.instance && StoryUI.instance.IsPlayingCard); // o Esc ali pula o cartão da história
     }
 
@@ -227,13 +227,25 @@ public class MenuDoJogo : MonoBehaviour
         var botoes = new List<Selectable>
         {
             Botao(coluna, "Continuar", Continuar),
+            Botao(coluna, "Como jogar", () =>
+            {
+                Esconder(painelPausa);
+                AudioListener.pause = false;
+                ComoJogar.Abrir(() =>
+                {
+                    if (!pausado) return;
+                    AudioListener.pause = true;
+                    Mostrar(painelPausa, botaoComoJogarDaPausa);
+                });
+            }),
             Botao(coluna, "Configurações", MostrarConfiguracoes),
             Botao(coluna, "Voltar ao menu principal", () => StartCoroutine(VoltarAoMenuPrincipal())),
             Botao(coluna, "Sair do jogo", FluxoDoJogo.SairDoJogo),
         };
         Encadear(botoes);
         primeiroDaPausa = botoes[0];
-        botaoConfigDaPausa = botoes[1];
+        botaoComoJogarDaPausa = botoes[1];
+        botaoConfigDaPausa = botoes[2];
         return Grupo(coluna);
     }
 

@@ -38,7 +38,7 @@ public class PlayerCamera : MonoBehaviour
     private float shakeTimeLeft;
 
     [Header("Lock On Target")]
-    [SerializeField] private float lockOnRadius = 26f;
+    [SerializeField] private float lockOnRadius = 13f;
     [SerializeField] private float minimumViewableAngle = -60f;
     [SerializeField] private float maximumViewableAngle = 60f;
     [SerializeField] float lockOnTargetFollowSpeed = 0.2f;
@@ -67,6 +67,7 @@ public class PlayerCamera : MonoBehaviour
     {
         DontDestroyOnLoad(gameObject);
         cameraZPosition = cameraObject.transform.localPosition.z;
+        if (GetComponent<LockOnMarker>() == null) gameObject.AddComponent<LockOnMarker>();
     }
 
     public void HandleAllCameraActions()

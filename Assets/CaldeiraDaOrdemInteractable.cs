@@ -16,6 +16,11 @@ public class CaldeiraDaOrdemInteractable : Interactable
     [SerializeField] Vector3 pontoDeAtivacaoLocal = new Vector3(0.213056f, 0f, 1.009177f);
     [SerializeField] float yawDeAtivacaoLocal = 181f;
 
+    [Header("Renascimento")]
+    [SerializeField] AudioClip somRenascimento;
+    [SerializeField] float volumeRenascimento = 0.8f;
+    [SerializeField] float duracaoSomRenascimento = 1.8f;
+
     // caldeiras presentes na cena, por ID, para o respawn achar a última usada
     static readonly Dictionary<int, CaldeiraDaOrdemInteractable> caldeirasNaCena = new Dictionary<int, CaldeiraDaOrdemInteractable>();
 
@@ -117,6 +122,38 @@ public class CaldeiraDaOrdemInteractable : Interactable
     public static bool TentarPegarCaldeira(int id, out CaldeiraDaOrdemInteractable caldeira)
     {
         return caldeirasNaCena.TryGetValue(id, out caldeira) && caldeira != null;
+    }
+
+    public void TocarEfeitoDeRenascimento()
+    {
+        if (caldeiraVisual != null) caldeiraVisual.RajadaDeRenascimento();
+        if (somRenascimento != null) StartCoroutine(TocarSomDeRenascimento());
+    }
+
+    private IEnumerator TocarSomDeRenascimento()
+    {
+        GameObject objetoSom = new GameObject("Vapor de renascimento");
+        objetoSom.transform.position = transform.position;
+        AudioSource fonte = objetoSom.AddComponent<AudioSource>();
+        fonte.playOnAwake = false;
+        fonte.clip = somRenascimento;
+        fonte.spatialBlend = 1f;
+        fonte.minDistance = 3f;
+        fonte.maxDistance = 30f;
+        fonte.volume = Mathf.Clamp01(volumeRenascimento);
+        fonte.Play();
+
+        // Garante a limpeza mesmo se a caldeira sair da cena durante o som.
+        float duracao = Mathf.Max(0f, duracaoSomRenascimento);
+        Destroy(objetoSom, duracao);
+        float tempo = 0f;
+        while (tempo < duracao && fonte != null)
+        {
+            fonte.volume = Mathf.Clamp01(volumeRenascimento) * (1f - tempo / duracao);
+            tempo += Time.deltaTime;
+            yield return null;
+        }
+        if (objetoSom != null) Destroy(objetoSom);
     }
 
     private IEnumerator WaitForAnimationAndPopUpThenRestoreCollider()
