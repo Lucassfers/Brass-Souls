@@ -284,6 +284,7 @@ public class CharacterAnimatorManager : MonoBehaviour
         character.characterLocomotionManager.canMove = canMove;
 
         character.characterNetworkManager.NotifyTheServerOFAttackActionAnimationServerRpc(NetworkManager.Singleton.LocalClientId, targetAnimation, applyRootMotion);
+        character.characterEffectsManager.AgendarAvisoDeParry();
 
         
     }

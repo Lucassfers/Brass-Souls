@@ -8,6 +8,7 @@ public class CharacterStatsManager : MonoBehaviour
     private float staminaRegenerationTimer = 0f;
     private float staminaTickTimer = 0f;
     [SerializeField] float staminaRegenerationDelay = 2f;
+    [SerializeField] float blockingRegenerationMultiplier = 0.4f;
     [Header("Blocing Absorptions")]
 
     public float blockingPhysicalAbsorption;
@@ -80,7 +81,9 @@ public class CharacterStatsManager : MonoBehaviour
                 if (staminaTickTimer >= 0.1f) // REGENERA 10 DE STAMINA A CADA 0.1 SEGUNDOS, O QUE É 100 DE STAMINA POR SEGUNDOS
                 {
                     staminaTickTimer = 0f;
-                    character.characterNetworkManager.currentStamina.Value += staminaRegenerationAmount;
+                    // COM O ESCUDO ERGUIDO A STAMINA VOLTA MAIS DEVAGAR (COMO NOS SOULS)
+                    float taxa = character.characterNetworkManager.isBlocking.Value ? blockingRegenerationMultiplier : 1f;
+                    character.characterNetworkManager.currentStamina.Value += staminaRegenerationAmount * taxa;
                 }
             }
         }

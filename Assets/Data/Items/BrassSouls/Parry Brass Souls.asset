@@ -18,4 +18,4 @@ MonoBehaviour:
   itemID: 0
   usableWeaponClasses: 
   focusPointsCost: 20
-  staminaCost: 20
+  staminaCost: 10

@@ -5,7 +5,8 @@ using UnityEngine;
 // CRIADO SOB DEMANDA PELO DamageCollider; A MALHA FICA NUM OBJETO SOLTO NO MUNDO PARA NÃO SEGUIR A ARMA.
 public class WeaponTrail : MonoBehaviour
 {
-    const float duracao = 0.14f; // QUANTO TEMPO CADA PEDAÇO DO RASTRO VIVE
+    const float duracao = 0.22f; // QUANTO TEMPO CADA PEDAÇO DO RASTRO VIVE
+    const float continuacao = 0.08f; // A JANELA DE DANO É CURTA: O RASTRO SEGUE A LÂMINA UM POUCO DEPOIS DELA FECHAR
     const int maxAmostras = 40;
 
     struct Amostra { public Vector3 cabo, ponta; public float tempo; }
@@ -17,6 +18,7 @@ public class WeaponTrail : MonoBehaviour
     Mesh malha;
     Color cor;
     bool emitindo;
+    float emitirAte;
 
     readonly List<Vector3> verts = new List<Vector3>();
     readonly List<Vector2> uvs = new List<Vector2>();
@@ -47,14 +49,18 @@ public class WeaponTrail : MonoBehaviour
         return t;
     }
 
-    public void SetEmitindo(bool valor) => emitindo = valor;
+    public void SetEmitindo(bool valor)
+    {
+        if (valor) emitindo = true;
+        else if (emitindo) { emitindo = false; emitirAte = Time.time + continuacao; }
+    }
 
     void LateUpdate()
     {
         float agora = Time.time;
         amostras.RemoveAll(a => agora - a.tempo > duracao);
 
-        if (emitindo && lamina != null)
+        if ((emitindo || agora < emitirAte) && lamina != null)
         {
             Transform tr = lamina.transform;
             amostras.Add(new Amostra { cabo = tr.TransformPoint(caboLocal), ponta = tr.TransformPoint(pontaLocal), tempo = agora });
@@ -99,6 +105,7 @@ public class WeaponTrail : MonoBehaviour
     void OnDisable()
     {
         emitindo = false;
+        emitirAte = 0f;
         amostras.Clear();
         if (malha != null) malha.Clear();
     }

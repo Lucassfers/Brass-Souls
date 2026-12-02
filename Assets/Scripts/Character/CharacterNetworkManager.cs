@@ -224,6 +224,7 @@ public class CharacterNetworkManager : NetworkBehaviour
         {
             character.characterAnimatorManager.applyRootMotion = applyRootMotion;
             character.animator.CrossFade(animationID, 0.2f, -1, 0f); // início explícito: repetir a mesma ação reinicia o estado
+            character.characterEffectsManager.AgendarAvisoDeParry();
         }
 
     [ServerRpc(RequireOwnership = false)]
@@ -262,6 +263,15 @@ public class CharacterNetworkManager : NetworkBehaviour
             parriedCharacter.characterNetworkManager.isParryable.Value = false;
             parriedCharacter.characterAnimatorManager.PlayTargetActionAnimationInstantly("Parried_01", true);
         }
+
+        // SOM E FAÍSCA EM TODOS OS CLIENTES (ESTE NetworkManager É O DE QUEM DEFENDEU)
+        character.characterSoundFXManager.PlayParrySoundFX();
+        Transform peito = character.characterCombatManager.lockOnTransform;
+        Vector3 origem = peito != null ? peito.position : character.transform.position + Vector3.up * 1.3f;
+        Vector3 rumo = Vector3.ProjectOnPlane(parriedCharacter.transform.position - character.transform.position, Vector3.up).normalized;
+        WorldCharacterEffectsManager efeitos = WorldCharacterEffectsManager.instance;
+        if (efeitos != null)
+            CharacterEffectsManager.PlayOneShotVFX(efeitos.parryVFX, origem + rumo * 0.6f, efeitos.parryVFXScale);
 
         // FECHA AS HITBOXES TAMBEM NAS COPIAS REMOTAS.
         if (parriedCharacter is AICharacterManager aiCharacter)

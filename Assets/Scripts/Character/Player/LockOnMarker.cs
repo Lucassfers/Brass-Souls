@@ -21,7 +21,7 @@ public class LockOnMarker : MonoBehaviour
             for (int x = 0; x < res; x++)
             {
                 float d = Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), new Vector2(res / 2f, res / 2f)) / (res / 2f);
-                float nucleo = 1f - Mathf.SmoothStep(0.22f, 0.3f, d);
+                float nucleo = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.22f, 0.3f, d)); // Mathf.SmoothStep NÃO É O smoothstep DE SHADER
                 float halo = Mathf.Pow(Mathf.Clamp01(1f - d), 2.5f) * 0.55f;
                 textura.SetPixel(x, y, new Color(1f, 1f, 1f, Mathf.Max(nucleo, halo)));
             }
@@ -36,6 +36,8 @@ public class LockOnMarker : MonoBehaviour
     void OnGUI()
     {
         if (Event.current.type != EventType.Repaint || playerCamera == null) return;
+        // OnGUI FICA POR CIMA DE TODO CANVAS: SOME NAS TELAS CHEIAS (CINEMÁTICA, HISTÓRIA, PAUSA, CRÉDITOS)
+        if (IntroCinematicPlayer.IsPlaying || MenuDoJogo.Aberto || ComoJogar.Aberto || TelaDeCreditos.Tocando || (StoryUI.instance != null && StoryUI.instance.IsPlayingCard)) return;
 
         PlayerManager player = playerCamera.player;
         if (player == null || !player.playerNetworkManager.isLockedOn.Value) return;
