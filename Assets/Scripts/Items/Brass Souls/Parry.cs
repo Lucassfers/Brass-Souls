@@ -8,7 +8,8 @@ public class Parry : BrassSoulsItem
         if (!CanIUseThisAbility(PlayerPerfomingAction))
             return;
 
-        // Tentar o parry não gasta stamina: ela só é gasta ao defender golpes (TakeBlockedDamageEffect).
+        // COMO NOS SOULSLIKES (ELDEN RING: 10), TENTAR O PARRY CUSTA STAMINA; ACERTAR NÃO CUSTA NADA A MAIS.
+        DeductStaminaCost(PlayerPerfomingAction);
         DeductFocusPointsCost(PlayerPerfomingAction);
         PlayerPerfomingAction.playerCombatManager.StartParryWindow();
     }

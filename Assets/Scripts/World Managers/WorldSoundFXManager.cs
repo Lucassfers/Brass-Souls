@@ -17,6 +17,8 @@ public class WorldSoundFXManager : MonoBehaviour
     public AudioClip rollSFX;
     public AudioClip stanceBreakSFX;
     public AudioClip parrySFX;
+    public AudioClip parryRingSFX; // ANEL METÁLICO EM CAMADA COM O ESTALO DO parrySFX
+    public AudioClip parryTellSFX; // "SHING" DO AVISO DE PARRY
     public AudioClip criticalStrikeSFX;
 
     private void Awake()
