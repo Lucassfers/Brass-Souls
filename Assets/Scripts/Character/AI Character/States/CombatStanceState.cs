@@ -104,9 +104,7 @@ public class CombatStanceState : AIState
         if (aiCharacter.aiCharacterCombatManager.distanceFromTarget > maximumEngagementDistance)
             return SwitchState(aiCharacter, aiCharacter.pursueTarget);
     
-        NavMeshPath path = new NavMeshPath();
-        aiCharacter.navMeshAgent.CalculatePath(aiCharacter.characterCombatManager.currentTarget.transform.position, path);
-        aiCharacter.navMeshAgent.SetPath(path);
+        aiCharacter.RepathTo(aiCharacter.characterCombatManager.currentTarget.transform.position);
 
         return this;
     }
