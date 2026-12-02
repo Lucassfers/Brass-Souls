@@ -8,8 +8,8 @@ public class Parry : BrassSoulsItem
         if (!CanIUseThisAbility(PlayerPerfomingAction))
             return;
 
-        // COMO NOS SOULSLIKES (ELDEN RING: 10), TENTAR O PARRY CUSTA STAMINA; ACERTAR NÃO CUSTA NADA A MAIS.
-        DeductStaminaCost(PlayerPerfomingAction);
+        // O PARRY É TENTADO TODA VEZ QUE O ESCUDO SOBE (MESMO BOTÃO DA DEFESA): COBRAR AQUI GASTAVA STAMINA SÓ DE ERGUER O ESCUDO.
+        // A STAMINA DA DEFESA SAI SÓ QUANDO UM GOLPE É DEFENDIDO (TakeBlockedDamageEffect).
         DeductFocusPointsCost(PlayerPerfomingAction);
         PlayerPerfomingAction.playerCombatManager.StartParryWindow();
     }

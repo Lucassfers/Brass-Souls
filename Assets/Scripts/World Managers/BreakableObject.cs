@@ -4,7 +4,8 @@ using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// Objeto quebrável do cenário (barris, caixas): o JOGADOR quebra rolando contra ele ou acertando com a arma.
+// Objeto quebrável do cenário (barris, caixas, velas): o JOGADOR quebra rolando contra ele ou acertando com a arma;
+// o BOSS quebra passando por cima (o servidor decide e avisa todos pelo AICharacterNetworkManager).
 // NÃO É UM NetworkObject: CADA MÁQUINA TEM O PRÓPRIO OBJETO DA CENA E TODAS CHEGAM AO MESMO ID
 // (NOME DA CENA + POSIÇÃO NO MUNDO). QUEM QUEBRA AVISA O SERVIDOR PELO PlayerNetworkManager E O SERVIDOR REPASSA A TODOS.
 // O OBJETO NÃO É DESATIVADO NEM DESTRUÍDO: SÓ OS RENDERERS E COLLIDERS DELE SÃO DESLIGADOS.
@@ -15,6 +16,13 @@ public class BreakableObject : MonoBehaviour
     [Header("Como quebra")]
     [SerializeField] bool quebraAoRolar = true;
     [SerializeField] bool quebraComArma = true;
+    [Tooltip("O boss quebra o objeto ao passar por cima dele (decidido no servidor).")]
+    [SerializeField] bool quebraComBoss = true;
+
+    public bool QuebraComBoss => quebraComBoss;
+
+    [Tooltip("Objetos desativados junto com a quebra (ex.: o fogo, a luz e a fumaça de um braseiro).")]
+    [SerializeField] GameObject[] desligarAoQuebrar;
 
     [Header("Efeitos")]
     [SerializeField] GameObject particulasPrefab;
@@ -244,6 +252,15 @@ public class BreakableObject : MonoBehaviour
 
         Bounds limites = CalcularLimites();
 
+        if (desligarAoQuebrar != null)
+        {
+            foreach (GameObject extra in desligarAoQuebrar)
+            {
+                if (extra != null)
+                    extra.SetActive(false);
+            }
+        }
+
         foreach (Renderer r in renderers)
         {
             if (r != null)
@@ -293,7 +310,9 @@ public class BreakableObject : MonoBehaviour
 
         foreach (Renderer r in renderers)
         {
-            if (r == null || !r.enabled || r is ParticleSystemRenderer)
+            // OBJETO DESATIVADO (EX.: O FRASCO QUEBRADO QUE A HISTÓRIA LIGA DEPOIS) NÃO TEM LIMITE VÁLIDO.
+            // RENDERER NO STATIC BATCHING DEVOLVE O LIMITE DA MALHA COMBINADA (DEZENAS DE METROS) E GERAVA PEDAÇOS GIGANTES
+            if (r == null || !r.enabled || !r.gameObject.activeInHierarchy || r is ParticleSystemRenderer || r.isPartOfStaticBatch)
                 continue;
 
             if (!temLimite)
@@ -307,8 +326,31 @@ public class BreakableObject : MonoBehaviour
             }
         }
 
+        // OS COLLIDERS (AINDA LIGADOS AQUI) DÃO O TAMANHO REAL DO OBJETO: ENTRAM NO LIMITE TAMBÉM
+        foreach (Collider c in colliders)
+        {
+            if (c == null || !c.enabled || c.isTrigger || !c.gameObject.activeInHierarchy)
+                continue;
+
+            if (!temLimite)
+            {
+                limites = c.bounds;
+                temLimite = true;
+            }
+            else
+            {
+                limites.Encapsulate(c.bounds);
+            }
+        }
+
+        // TETO DE SEGURANÇA: NENHUM QUEBRÁVEL DA CENA PASSA DISSO; UM LIMITE ERRADO NUNCA MAIS VIRA UM BLOCO GIGANTE
+        Vector3 tamanho = limites.size;
+        limites.size = new Vector3(Mathf.Min(tamanho.x, TamanhoMaximoDoLimite), Mathf.Min(tamanho.y, TamanhoMaximoDoLimite), Mathf.Min(tamanho.z, TamanhoMaximoDoLimite));
+
         return limites;
     }
+
+    const float TamanhoMaximoDoLimite = 4f;
 
     IEnumerator SoltarPedacos(Bounds limites, Vector3 origem)
     {
