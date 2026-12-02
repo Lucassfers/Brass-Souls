@@ -71,6 +71,7 @@ public class PlayerCombatManager : CharacterCombatManager
             return;
 
         CloseParryWindow();
+        player.playerAnimatorManager.PlayUpperBodyAnimation("Parry_Land_01");
         character.characterSoundFXManager.PlayParrySoundFX();
         // O BLOQUEIO ATUAL USA SANGUE; AINDA NAO HA VFX DE FAISCA PARA REUTILIZAR.
         PlayerCamera.instance?.Shake(transform.position, 0.12f, 0.2f);

@@ -8,7 +8,7 @@ public class Parry : BrassSoulsItem
         if (!CanIUseThisAbility(PlayerPerfomingAction))
             return;
 
-        DeductStaminaCost(PlayerPerfomingAction);
+        // Tentar o parry não gasta stamina: ela só é gasta ao defender golpes (TakeBlockedDamageEffect).
         DeductFocusPointsCost(PlayerPerfomingAction);
         PlayerPerfomingAction.playerCombatManager.StartParryWindow();
     }
