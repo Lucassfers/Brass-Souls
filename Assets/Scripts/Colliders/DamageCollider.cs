@@ -165,12 +165,6 @@ public class DamageCollider : MonoBehaviour
 
         GetBlockingDotValue(damageTarget);
 
-        // DEBUG TEMPORÁRIO: REMOVER DEPOIS DE DIAGNOSTICAR O BLOQUEIO
-        Debug.Log("[CheckForBlock] " + GetType().Name + " -> " + damageTarget.name +
-            " | isBlocking: " + damageTarget.characterNetworkManager.isBlocking.Value +
-            " | dot: " + dotValueFromAttackToDamageTarget +
-            " | IsOwner: " + damageTarget.IsOwner);
-
         // O ALVO ESTÁ BLOQUEANDO, REDUZIR DANO OU CANCELAR DANO
         // IMPLEMENTAR LÓGICA DE BLOQUEIO AQUI
         if (damageTarget.characterNetworkManager.isBlocking.Value && dotValueFromAttackToDamageTarget > 0.3f)
