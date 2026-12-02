@@ -42,6 +42,7 @@ public class CharacterSoundFXManager : MonoBehaviour
     public virtual void PlayParrySoundFX()
     {
         PlaySoundFX(WorldSoundFXManager.instance.parrySFX);
+        PlaySoundFX(WorldSoundFXManager.instance.parryRingSFX, .7f, true, .05f);
     }
 
     public virtual void PlayCriticalStrikeSoundFX()

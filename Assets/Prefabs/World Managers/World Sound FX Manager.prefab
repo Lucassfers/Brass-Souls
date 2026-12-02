@@ -245,5 +245,7 @@ MonoBehaviour:
   physicalDamageSFX: []
   rollSFX: {fileID: 8300000, guid: 87807f3bd273e6b4fa062b4eb8c64151, type: 3}
   stanceBreakSFX: {fileID: 8300000, guid: 13ab71b1338584b4b8031373d7fdeacf, type: 3}
-  parrySFX: {fileID: 8300000, guid: 7b444d2c823e4b744a7999d99588ad09, type: 3}
+  parrySFX: {fileID: 8300000, guid: 4e7a9f408abdba8459fdccbeaea95215, type: 3}
+  parryRingSFX: {fileID: 8300000, guid: 8ab4b349319ce674f81208eb0b0c5c19, type: 3}
+  parryTellSFX: {fileID: 8300000, guid: 5822ab5c44f5bb2479b7cee8367d60ee, type: 3}
   criticalStrikeSFX: {fileID: 8300000, guid: 4dd20440a9131d04d944f5157569169d, type: 3}

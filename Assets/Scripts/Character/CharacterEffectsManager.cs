@@ -31,7 +31,7 @@ public class CharacterEffectsManager : MonoBehaviour
             GameObject bloodSplatter = Instantiate(WorldCharacterEffectsManager.instance.bloodSplatterVFX, contactPoint, Quaternion.identity);
         }
 
-        PlayOneShotVFX(WorldCharacterEffectsManager.instance.hitImpactVFX, contactPoint);
+        PlayOneShotVFX(WorldCharacterEffectsManager.instance.hitImpactVFX, contactPoint, WorldCharacterEffectsManager.instance.hitImpactScale);
     }
 
     public void PlayDeathVFX()
@@ -40,10 +40,13 @@ public class CharacterEffectsManager : MonoBehaviour
         PlayOneShotVFX(WorldCharacterEffectsManager.instance.deathVFX, ponto != null ? ponto.position : transform.position + Vector3.up);
     }
 
-    public static void PlayOneShotVFX(GameObject prefab, Vector3 position)
+    public static void PlayOneShotVFX(GameObject prefab, Vector3 position, float scale = 1f)
     {
-        if (prefab != null)
-            Destroy(Instantiate(prefab, position, Quaternion.identity), 6f);
+        if (prefab == null)
+            return;
+        GameObject vfx = Instantiate(prefab, position, Quaternion.identity);
+        vfx.transform.localScale *= scale;
+        Destroy(vfx, 6f);
     }
 
     public void PlayBlockSparksVFX(Vector3 contactPoint)
@@ -54,6 +57,92 @@ public class CharacterEffectsManager : MonoBehaviour
             GameObject sparks = Instantiate(effect, contactPoint, Quaternion.identity);
             Destroy(sparks, 3f);
         }
+    }
+
+    // AVISO DE PARRY (ESTILO SEKIRO): BRILHO + "SHING" NA LÂMINA UM POUCO ANTES DO GOLPE APARÁVEL ACERTAR.
+    // CHAMADO ONDE A ANIMAÇÃO DE ATAQUE TOCA (DONO E CÓPIAS REMOTAS), ENTÃO TODO CLIENTE VÊ.
+    const float antecedenciaDoAviso = 0.4f;
+    const float somAntesDoBrilho = 0.15f; // O "SHING" CRESCE ATÉ O PICO EM ~0,25 s
+    Coroutine avisoDeParry;
+
+    public void AgendarAvisoDeParry()
+    {
+        if (!(character is AICharacterManager) || WorldCharacterEffectsManager.instance == null ||
+            WorldCharacterEffectsManager.instance.parryTellVFX == null)
+            return;
+
+        if (avisoDeParry != null)
+            StopCoroutine(avisoDeParry);
+        avisoDeParry = StartCoroutine(AvisoDeParry());
+    }
+
+    private IEnumerator AvisoDeParry()
+    {
+        // O CrossFade SÓ APARECE NO ANIMATOR NO QUADRO SEGUINTE
+        yield return null;
+
+        int camada = character.animator.GetLayerIndex("Action Override");
+        if (camada < 0)
+            yield break;
+
+        AnimatorClipInfo[] clipes = character.animator.IsInTransition(camada)
+            ? character.animator.GetNextAnimatorClipInfo(camada)
+            : character.animator.GetCurrentAnimatorClipInfo(camada);
+        if (clipes.Length == 0)
+            yield break;
+
+        float momentoDoGolpe = -1f;
+        foreach (AnimationEvent evento in clipes[0].clip.events)
+        {
+            if (evento.functionName.StartsWith("Open") && evento.functionName.EndsWith("DamageCollider"))
+            {
+                momentoDoGolpe = evento.time;
+                break;
+            }
+        }
+        if (momentoDoGolpe < 0f)
+            yield break;
+
+        float brilhoEm = Mathf.Max(0.05f, momentoDoGolpe - antecedenciaDoAviso) - Time.deltaTime;
+        float somEm = Mathf.Max(0f, brilhoEm - somAntesDoBrilho);
+
+        yield return new WaitForSeconds(somEm);
+        if (!AindaAparavel())
+            yield break;
+        character.characterSoundFXManager.PlaySoundFX(WorldSoundFXManager.instance.parryTellSFX, .6f, true, .04f);
+
+        yield return new WaitForSeconds(brilhoEm - somEm);
+        if (!AindaAparavel())
+            yield break;
+
+        WorldCharacterEffectsManager efeitos = WorldCharacterEffectsManager.instance;
+        BoxCollider lamina = null;
+        DamageCollider arma = character.GetComponentInChildren<EnemySwordDamageCollider>(true);
+        if (arma != null)
+            lamina = arma.GetComponent<BoxCollider>();
+
+        GameObject brilho;
+        if (lamina != null)
+        {
+            // PRESO À LÂMINA PARA ACOMPANHAR O MOVIMENTO DA ESPADA
+            brilho = Instantiate(efeitos.parryTellVFX, lamina.transform);
+            brilho.transform.localPosition = lamina.center;
+            brilho.transform.localRotation = Quaternion.identity;
+            float escalaPai = Mathf.Max(0.0001f, lamina.transform.lossyScale.x);
+            brilho.transform.localScale = Vector3.one * (efeitos.parryTellScale / escalaPai);
+        }
+        else
+        {
+            Transform peito = character.characterCombatManager.lockOnTransform;
+            brilho = Instantiate(efeitos.parryTellVFX, peito != null ? peito.position : transform.position + Vector3.up * 1.3f, Quaternion.identity);
+            brilho.transform.localScale *= efeitos.parryTellScale;
+        }
+        Destroy(brilho, 2f);
+    }
+
+    private bool AindaAparavel()
+    {
+        return character != null && !character.isDead.Value && character.characterNetworkManager.isParryable.Value;
     }
 
     public void PlayCriticalBloodSplatterVFX(Vector3 position)
