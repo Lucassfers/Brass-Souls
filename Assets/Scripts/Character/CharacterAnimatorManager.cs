@@ -238,6 +238,30 @@ public class CharacterAnimatorManager : MonoBehaviour
             NetworkManager.Singleton.LocalClientId, targetAnimation, applyRootMotion);
     }
 
+    // CAMADA "Upperbody Override" (MÁSCARA UPPERBODY): AS PERNAS CONTINUAM NA LOCOMOÇÃO.
+    // NÃO ALTERA FLAGS DE AÇÃO; O ESTADO VOLTA SOZINHO PARA "Empty" PELO EXIT TIME.
+    const string UpperBodyLayer = "Upperbody Override";
+    string upperBodyAnimation;
+    float upperBodyStartTime = -100f;
+
+    public void PlayUpperBodyAnimationLocally(string targetAnimation)
+    {
+        int layer = character.animator.GetLayerIndex(UpperBodyLayer);
+        if (layer < 0)
+            return;
+
+        upperBodyAnimation = targetAnimation;
+        upperBodyStartTime = Time.time;
+        character.animator.CrossFade(targetAnimation, 0.05f, layer, 0f);
+    }
+
+    public void PlayUpperBodyAnimation(string targetAnimation)
+    {
+        PlayUpperBodyAnimationLocally(targetAnimation);
+        character.characterNetworkManager.NotifyTheServerOfUpperBodyAnimationServerRpc(
+            NetworkManager.Singleton.LocalClientId, targetAnimation);
+    }
+
       public virtual void PlayTargetAttackActionAnimation(
         WeaponItem weapon,
         AttackType attackType,
@@ -269,7 +293,69 @@ public class CharacterAnimatorManager : MonoBehaviour
         if (weaponController == null)
             return;
 
+        // PARRY (2026-12-01): o clique do Mouse 2 liga o parry e a guarda no mesmo frame; o estado de guarda
+        // (ToggleBlockingController) troca o controller e isso reinicia TODAS as camadas, matando o Parry_01
+        // que acabou de começar. Mesmo controller: não reatribui. Controller diferente: devolve a animação
+        // da camada Upperbody Override no mesmo ponto.
+        if (character.animator.runtimeAnimatorController == weaponController)
+            return;
+
+        int layer = character.animator.GetLayerIndex(UpperBodyLayer);
+        int stateHash = 0;
+        float normalizedTime = 0f;
+        if (layer >= 0)
+            CaptureUpperBodyState(layer, weaponController, out stateHash, out normalizedTime);
+
         character.animator.runtimeAnimatorController = weaponController;
+
+        if (stateHash != 0)
+            character.animator.Play(stateHash, layer, normalizedTime);
+    }
+
+    void CaptureUpperBodyState(int layer, RuntimeAnimatorController next, out int stateHash, out float normalizedTime)
+    {
+        stateHash = 0;
+        normalizedTime = 0f;
+        Animator animator = character.animator;
+        // Pedido feito neste mesmo frame tem prioridade: o StateInfo ainda mostra o estado anterior.
+        bool requestedThisFrame = !string.IsNullOrEmpty(upperBodyAnimation) && upperBodyStartTime == Time.time;
+
+        if (!requestedThisFrame)
+        {
+            bool inTransition = animator.IsInTransition(layer);
+            AnimatorStateInfo info = inTransition
+                ? animator.GetNextAnimatorStateInfo(layer) : animator.GetCurrentAnimatorStateInfo(layer);
+            // Saindo para o Empty: nada a restaurar (não re-toca o estado que está terminando).
+            if (inTransition && info.IsName(UpperBodyLayer + ".Empty"))
+                return;
+            if (!info.IsName(UpperBodyLayer + ".Empty") && info.normalizedTime < 1f && info.length > 0f)
+            {
+                stateHash = info.fullPathHash;
+                normalizedTime = info.normalizedTime;
+                return;
+            }
+        }
+
+        // O CrossFade pedido ainda não aparece no StateInfo: usa o pedido guardado.
+        if (string.IsNullOrEmpty(upperBodyAnimation))
+            return;
+
+        float length = 0f;
+        foreach (AnimationClip clip in next.animationClips)
+        {
+            if (clip != null && clip.name == upperBodyAnimation)
+            {
+                length = clip.length;
+                break;
+            }
+        }
+
+        float elapsed = Time.time - upperBodyStartTime;
+        if (length <= 0f || elapsed >= length)
+            return;
+
+        stateHash = Animator.StringToHash(UpperBodyLayer + "." + upperBodyAnimation);
+        normalizedTime = elapsed / length;
     }
 
      public virtual void EnableCanDoCombo()

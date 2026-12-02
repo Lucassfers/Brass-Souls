@@ -86,7 +86,8 @@ public class WorldUtilityManager : MonoBehaviour
 
     public Vector3 GetRipostingPositionBasedOnWeaponClass(WeaponClass weaponClass)
     {
-        Vector3 position = new Vector3(0.1f, 0, 0.7f);
+        // 1,1 m: distância autorada em Riposte_01/Riposted_01 (ArtSource/ParryRiposte/tools/build_riposte.py, DX/DZ).
+        Vector3 position = new Vector3(0.1f, 0, 1.1f);
         switch (weaponClass)
         {
             case WeaponClass.StraightSword:

@@ -175,6 +175,21 @@ public class CharacterNetworkManager : NetworkBehaviour
             aiCharacter.aiCharacterCombatManager.CloseAllDamageColliders();
     }
 
+    // ANIMAÇÃO SÓ DA PARTE DE CIMA (EX.: PARRY): NÃO MEXE EM isPerformingAction NEM EM applyRootMotion.
+    [ServerRpc]
+    public void NotifyTheServerOfUpperBodyAnimationServerRpc(ulong clientID, string animationID)
+    {
+        if (IsServer)
+            PlayUpperBodyAnimationForAllClientsClientRpc(clientID, animationID);
+    }
+
+    [ClientRpc]
+    public void PlayUpperBodyAnimationForAllClientsClientRpc(ulong clientID, string animationID)
+    {
+        if (IsClient && clientID != NetworkManager.Singleton.LocalClientId)
+            character.characterAnimatorManager.PlayUpperBodyAnimationLocally(animationID);
+    }
+
         // ATTACK ---------------------------
 
         [ServerRpc]
