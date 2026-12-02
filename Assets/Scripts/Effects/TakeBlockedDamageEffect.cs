@@ -25,6 +25,7 @@ public class TakeBlockedDamageEffect : InstantCharacterEffect
     [UnityEngine.Serialization.FormerlySerializedAs("baseStaminaDamage")]
     public float staminaDamage = 0;
     public float finalStaminaDamage = 0;
+    public float minimumStaminaDamage = 5; // TODO GOLPE DEFENDIDO CUSTA ALGO, MESMO SEM DANO DE POISE
 
     [Header("Animation")]
     public bool playDamageAnimation = true;
@@ -97,7 +98,7 @@ public class TakeBlockedDamageEffect : InstantCharacterEffect
         finalStaminaDamage = staminaDamage;
 
         float staminaDamageAbsorption = finalStaminaDamage * (character.characterStatsManager.blockingStability / 100);
-        float staminaDamageAfterAbsorption = finalStaminaDamage - staminaDamageAbsorption;
+        float staminaDamageAfterAbsorption = Mathf.Max(minimumStaminaDamage, finalStaminaDamage - staminaDamageAbsorption);
 
         character.characterNetworkManager.currentStamina.Value -= staminaDamageAfterAbsorption;
     }

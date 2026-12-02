@@ -14,6 +14,8 @@ namespace BrassSouls.UI
         [Header("Stamina trail (unscaled seconds)")]
         [Min(0)] public float staminaHold = .8f;
         [Min(.01f)] public float staminaCatchUp = .6f;
+        // ANTES ERA A COR DA BARRA ESCURECIDA (QUASE INVISÍVEL); AGORA DESTACA O GASTO COMO O RASTRO DA VIDA
+        public Color staminaTrailColor = new Color(.88f, .78f, .42f, .9f);
         [Header("Resource smoothing (response per second)")]
         [Min(.01f)] public float consumptionResponse = 24;
         [Min(.01f)] public float recoveryResponse = 18;
@@ -91,8 +93,9 @@ namespace BrassSouls.UI
             damageTrail.SetParent(source.fillRect.parent,false);
             damageTrail.SetSiblingIndex(source.fillRect.GetSiblingIndex());
             damageTrail.pivot=source.fillRect.pivot;
-            damageTrail.anchorMin=new Vector2(0,source.fillRect.anchorMin.y);
-            damageTrail.anchorMax=source.fillRect.anchorMax;
+            // ALTURA CHEIA COMO O RASTRO DA VIDA: COPIAR AS ÂNCORAS DO FILL NO OnEnable PEGAVA Y=0 (RASTRO INVISÍVEL)
+            damageTrail.anchorMin=Vector2.zero;
+            damageTrail.anchorMax=Vector2.one;
             damageTrail.offsetMin=source.fillRect.offsetMin;
             damageTrail.offsetMax=source.fillRect.offsetMax;
             Image image=trail.GetComponent<Image>();
@@ -100,16 +103,13 @@ namespace BrassSouls.UI
             image.type=fill.type;
             image.material=fill.material;
             image.pixelsPerUnitMultiplier=fill.pixelsPerUnitMultiplier;
-            Color color=Color.Lerp(fill.color,new Color(.12f,.1f,.07f),.55f);
-            color.a=1;
-            image.color=color;
+            image.color=staminaTrailColor;
             image.raycastTarget=false;
         }
         void DrawTrail()
         {
             if(!damageTrail) return;
-            if(health) damageTrail.anchorMax=new Vector2(Mathf.Clamp01(displayed),1);
-            else damageTrail.anchorMax=new Vector2(Mathf.Clamp01(staminaTrail),damageTrail.anchorMax.y);
+            damageTrail.anchorMax=new Vector2(Mathf.Clamp01(health ? displayed : staminaTrail),1);
         }
     }
 }
