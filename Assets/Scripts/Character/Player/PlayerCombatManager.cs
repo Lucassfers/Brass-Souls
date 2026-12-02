@@ -57,6 +57,8 @@ public class PlayerCombatManager : CharacterCombatManager
         player.playerNetworkManager.isParrying.Value = true;
         parryWindowTimer = parryWindowDuration;
         parryCooldownTimer = parryCooldown;
+        // SEM ANIMAÇÃO AQUI: ERGUER O ESCUDO MOSTRA SÓ A GUARDA. A ANIMAÇÃO DE PARRY SAI EM OnParrySuccess,
+        // QUANDO O PARRY ACONTECE DE FATO; GOLPE SÓ DEFENDIDO TOCA Block_* (TakeBlockedDamageEffect).
     }
 
     private void CloseParryWindow()
@@ -175,7 +177,6 @@ public class PlayerCombatManager : CharacterCombatManager
                 break;
         }
 
-        Debug.Log("Stamina reduzida: " + staminaDeducted);
         player.playerNetworkManager.currentStamina.Value -= Mathf.RoundToInt(staminaDeducted);
     }
 

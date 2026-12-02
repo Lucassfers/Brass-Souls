@@ -50,6 +50,9 @@ public class AICharacterCombatManager : CharacterCombatManager
     [SerializeField] float detectionRadius = 15f;
     [FormerlySerializedAs("minimumDetectionAngle")] public float minimumFOV = -35f;
     [FormerlySerializedAs("maximumDetectionAngle")] public float maximumFOV = 35f;
+    [SerializeField] float targetScanInterval = 0.2f;
+    private float nextTargetScanTime;
+    private static readonly Collider[] targetScanResults = new Collider[32];
 
     // GIRO SOULS-LIKE (2026-10-22): graus por segundo na janela canRotate do ataque (antes era fator do Slerp, 25).
     [Header("Attack Rotation Speed")]
@@ -122,9 +125,15 @@ public class AICharacterCombatManager : CharacterCombatManager
         if (currentTarget != null)
             return;
 
-        Collider[] colliders = Physics.OverlapSphere(aiCharacter.transform.position, detectionRadius, WorldUtilityManager.Instance.GetCharacterLayers());
+        // DESEMPENHO: RODAVA EM TODO FixedUpdate (50 Hz) POR INIMIGO PARADO, ALOCANDO UM ARRAY NOVO A CADA VEZ
+        if (Time.time < nextTargetScanTime)
+            return;
+        nextTargetScanTime = Time.time + targetScanInterval;
 
-        for (int i = 0; i < colliders.Length; i++)
+        int found = Physics.OverlapSphereNonAlloc(aiCharacter.transform.position, detectionRadius, targetScanResults, WorldUtilityManager.Instance.GetCharacterLayers());
+        Collider[] colliders = targetScanResults;
+
+        for (int i = 0; i < found; i++)
         {
             CharacterManager targetCharacter = colliders[i].transform.GetComponent<CharacterManager>();
 

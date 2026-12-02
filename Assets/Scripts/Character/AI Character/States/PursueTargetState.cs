@@ -39,9 +39,7 @@ public class PursueTargetState : AIState
 
         //  SE O ALVO NÃO FOR ALCANÇÁVEL E ESTIVER LONGE, VOLTAR PARA CASA
 
-        NavMeshPath path = new NavMeshPath();
-        aiCharacter.navMeshAgent.CalculatePath(aiCharacter.aiCharacterCombatManager.currentTarget.transform.position, path);
-        aiCharacter.navMeshAgent.SetPath(path);
+        aiCharacter.RepathTo(aiCharacter.aiCharacterCombatManager.currentTarget.transform.position);
 
         return this;
     }

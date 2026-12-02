@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bpy
 from mathutils import Vector, Matrix, Quaternion
 from pr_lib import *
-from pr_pose import Kit, KeyClip, ground_ankle, heel_up_ankle, shifted
+from pr_pose import Kit, KeyClip, ground_ankle, heel_up_ankle, shifted, _flatten, _unflatten
 from pr_stances import stunned, guard
 
 ARGS = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
@@ -135,7 +135,58 @@ v_keys = [
                  armL=dict(wrist=V(0.58, 1.14, 0.06)), armR=dict(grip=V(-0.58, 1.10, 0.075)),
                  footL=dict(pos=V(0.19, 0.24, 0.075), pitch=40), footR=dict(pos=V(-0.22, 0.12, 0.075), pitch=55)), 'smooth'),
 ]
-clip_v = KeyClip(v_keys)
+clip_v_poses = KeyClip(v_keys)
+
+# ------------------------------------------------------------------- QUEDA CONTÍNUA
+# De F_OUT ao fim as chaves acima só dão a pose inicial e a final. Com uma pose inteira por chave e easing em cada
+# uma, o corpo parava 6 vezes na queda (36, 40, 46, 52, 55, 61). Aqui cada canal tem as próprias chaves, em tempos
+# diferentes (sobreposição), e a curva atravessa as chaves sem zerar a velocidade; só pé plantado fica parado.
+FALL = {
+    'hips': [(36, V(0, 0.17, 0.80)), (40, V(0, 0.36, 0.775)), (44, V(0, 0.52, 0.72)), (47, V(0, 0.63, 0.62)),
+             (50, V(0, 0.72, 0.44)), (53, V(0, 0.80, 0.21)), (55, V(0, 0.84, 0.135)), (59, V(0, 0.875, 0.115))],
+    'pel': [(36, V(0, -7, -4)), (40, V(0, -11, -2)), (44, V(0, -14, 1)), (47, V(0, -19, 2)), (50, V(0, -28, 1)),
+            (53, V(0, -43, 0)), (56, V(0, -65, 0)), (59, V(0, -83, 0)), (62, V(0, -88, 0))],
+    'spine': [(37, V(0, -14, -6)), (41, V(0, -9, -3)), (46, V(0, 3, 0)), (51, V(0, 14, 0)), (55, V(0, 17, 0)),
+              (60, V(0, 8, 0))],
+    'neck': [(37, V(6, -25, 0)), (41, V(4, -14, 0)), (46, V(1, 4, 0)), (51, V(0, 19, 0)), (55, V(0, 27, 0)),
+             (59, V(2, 10, 0)), (61, V(4, 0, 0))],
+    'clavL': [(37, V(10, -4))], 'clavR': [(37, V(10, -4))],
+    'armR.grip': [(37, V(-0.45, -0.20, 1.02)), (42, V(-0.50, -0.02, 0.93)), (47, V(-0.53, 0.26, 0.72)),
+                  (51, V(-0.55, 0.57, 0.43)), (55, V(-0.57, 0.88, 0.19)), (59, V(-0.58, 1.08, 0.085))],
+    'armR.blade': [(37, V(-0.35, -0.55, 0.40)), (45, V(-0.52, -0.70, 0.05)), (52, V(-0.60, -0.80, 0.05))],
+    # o gume vira 180 graus entre a pose inicial e a final: passa pela vertical, senão inverte num quadro só
+    'armR.edge': [(38, V(-0.70, 0, 0.70)), (46, V(0, 0, 1)), (53, V(0.50, -0.40, 0.75))],
+    'armR.pole': [(37, V(-0.6, 0.6, -0.4)), (45, V(-0.4, 0.5, -0.7)), (52, V(-0.4, 1, 0.2))],
+    'armL.wrist': [(37, V(0.40, -0.13, 1.20)), (42, V(0.45, -0.04, 1.04)), (47, V(0.50, 0.30, 0.74)),
+                   (51, V(0.53, 0.66, 0.42)), (55, V(0.56, 0.94, 0.18)), (59, V(0.58, 1.10, 0.075)),
+                   (62, V(0.585, 1.12, 0.08))],
+    'armL.aim': [(37, V(0.3, -0.8, 0.3)), (45, V(0.6, -0.3, -0.2)), (51, V(0.5, 0.4, -0.6))],
+    'armL.back': [(37, V(0.2, 0.3, 1)), (45, V(0.3, 0.2, 1)), (51, V(0.4, 0.5, 0.4)), (55, V(-0.2, 0.9, 0.0)), (59, V(-0.2, 0.6, -0.7))],
+    'armL.pole': [(37, V(0.7, 0.6, -0.3)), (45, V(0.5, 0.8, -0.2)), (51, V(0.5, 1, 0.2))],
+    'gripL': [(37, 0.2), (58, 0.3)],
+    # passo atrás com o direito, depois com o esquerdo; os dois deslizam quando as costas descem
+    'footR.pos': [(34, V(-0.16, 0.10, ank)), (37, V(-0.18, 0.29, ank + 0.10)), (40, V(-0.19, 0.50, ank)),
+                  (51, V(-0.19, 0.50, ank)), (56, V(-0.20, 0.36, ank)), (61, V(-0.21, 0.19, 0.078))],
+    'footR.pitch': [(34, 0.0), (37, -10.0), (40, 0.0), (51, 0.0), (56, 15.0), (61, 43.0)],
+    'footL.pos': [(40, V(0.15, -0.05, ank)), (43, V(0.16, 0.18, ank + 0.09)), (46, V(0.16, 0.42, ank)),
+                  (51, V(0.16, 0.42, ank)), (56, V(0.17, 0.34, ank)), (61, V(0.18, 0.27, 0.078))],
+    'footL.pitch': [(40, 0.0), (43, -8.0), (46, 0.0), (51, 0.0), (56, 12.0), (61, 33.0)],
+}
+
+
+class FallClip:
+    def __init__(self):
+        a, b = _flatten(clip_v_poses.at(F_OUT)), _flatten(clip_v_poses.at(V_END))
+        assert set(FALL) <= set(a), set(FALL) - set(a)
+        self.tracks = {k: Track([(F_OUT, a[k])] + FALL.get(k, []) + [(V_END, b[k])]) for k in a}
+
+    def at(self, f):
+        if f <= F_OUT:
+            return clip_v_poses.at(f)
+        return _unflatten({k: t(f) for k, t in self.tracks.items()})
+
+
+clip_v = FallClip()
 
 
 def solve_victim():
@@ -200,14 +251,51 @@ def depth_at(f):
     if f <= F_PULL0:
         return DEPTH + 0.02 * math.sin((f - F_DEEP) / (F_PULL0 - F_DEEP) * math.pi)
     t = (f - F_PULL0) / (F_OUT - F_PULL0)
-    return DEPTH + (-0.10 - DEPTH) * smooth(t) if t <= 1 else -0.10 - (f - F_OUT) * 0.06
+    # parte do repouso e SAI do peito ainda em movimento (derivada 1 em t=1), emendando no recuo de depois;
+    # com smooth(t) a lâmina parava exatamente na saída e arrancava de novo (tranco ao tirar).
+    s = t * t * (2 - t)
+    return DEPTH + (-0.10 - DEPTH) * s if t <= 1 else -0.10 - (f - F_OUT) * 0.06
+
+
+# A lâmina acompanha só parte da rotação do peito da vítima e a posição dele suavizada no tempo.
+# Antes ela era rígida no peito: no tranco da vítima (F_IMPACT+2, 'snap') o peito girava ~25° e a
+# empunhadura do atacante (a ~0,9 m da ponta) era arrastada ~0,5 m num quadro: a mão "pulava" ao cravar.
+CHEST_FOLLOW = 0.2
+CHEST_SIGMA = 2.0
+
+
+def _chest_q(f):
+    # média no tempo (nlerp ponderado) das rotações do peito, depois só uma fração dela
+    acc, ws = Quaternion((0, 0, 0, 0)), 0.0
+    for d in range(-4, 5):
+        g = min(max(f + d, F_IMPACT), F_PULL0)
+        q = victim_chest(g)[0].copy()
+        if q.dot(q_imp) < 0:
+            q.negate()
+        w = math.exp(-(d * d) / (2 * CHEST_SIGMA ** 2))
+        acc = Quaternion((acc.w + q.w * w, acc.x + q.x * w, acc.y + q.y * w, acc.z + q.z * w))
+        ws += w
+    acc.normalize()
+    return q_imp.slerp(acc, CHEST_FOLLOW)
+
+
+def _chest_p(f):
+    acc, ws = Vector((0, 0, 0)), 0.0
+    for d in range(-4, 5):
+        g = min(max(f + d, F_IMPACT), F_PULL0)
+        w = math.exp(-(d * d) / (2 * CHEST_SIGMA ** 2))
+        acc += victim_chest(g)[1] * w
+        ws += w
+    return acc / ws
 
 
 def attached_sword(f):
     """Pivot/lâmina do atacante (espaço do atacante) presos ao peito da vítima."""
-    q, p = victim_chest(min(max(f, 4), F_PULL0))
+    fc = min(max(f, 4), F_PULL0)
+    q, p = _chest_q(fc), _chest_p(fc)
     if f < F_IMPACT:
-        q, p = q_imp, victim_chest(f)[1]
+        # antes do toque: mira no ponto de entrada; emenda sem degrau com a posição suavizada do impacto
+        q, p = q_imp, victim_chest(f)[1] + (_chest_p(F_IMPACT) - victim_chest(F_IMPACT)[1]) * smooth(max(0.0, (f - 4) / (F_IMPACT - 4)))
     B = (q @ B_LOCAL).normalized()
     E = (q @ E_LOCAL).normalized()
     tip = p + B * depth_at(f)
@@ -241,16 +329,20 @@ a_keys = [
                    armL=dict(grip=V(0.34, -0.30, 1.05), normal=V(0.35, -0.9, 0.0)))),
     (F_OUT, dict(hips=V(0, -0.17, 0.80), pel=(-8, 4, 0), spine=(-14, 4, 0), neck=(18, -4, 0), clavR=(3, -8),
                  armL=dict(grip=V(0.30, -0.36, 1.10), normal=V(0.3, -0.95, 0.0))), 'snap'),
-    # escudo empurra o ombro direito da vítima enquanto a espada é arrancada
-    (F_BASH, dict(hips=V(0, -0.28, 0.80), pel=(24, 8, 0), spine=(18, 10, 0), neck=(-30, -4, 0), clavL=(4, 12),
+    # escudo empurra o ombro direito da vítima enquanto a espada é arrancada ('in': acelera até o contato em
+    # F_BASH; com 'snap' o tronco explodia no quadro 33 com o braço da espada esticado e a mão dava tranco)
+    # o ombro ESQUERDO (do escudo) vai à frente; antes o tronco girava ao contrário e prendia a mão da espada atrás
+    (F_BASH, dict(hips=V(0, -0.28, 0.80), pel=(-16, 8, 0), spine=(-18, 10, 0), neck=(28, -4, 0), clavL=(4, 12),
                   armL=dict(grip=V(0.10, -0.74, 1.22), normal=V(-0.05, -1, 0.05), pole=V(0.8, 0.3, -0.5)),
-                  armR=dict(grip=V(-0.38, -0.12, 0.98), blade=V(-0.35, -0.90, 0.05), edge=V(0, 0, 1), pole=V(-0.6, 0.6, -0.3))), 'snap'),
-    (F_BASH + 2, dict(hips=V(0, -0.26, 0.81), pel=(14, 6, 0), spine=(8, 8, 0), neck=(-14, -4, 0),
-                     armL=dict(grip=V(0.18, -0.62, 1.15)))),
-    # floreio: sacode a lâmina para o lado e para baixo
+                  armR=dict(grip=V(-0.34, -0.06, 0.96), blade=V(-0.08, -0.98, 0.08), pole=V(-0.6, 0.6, -0.3))), 'in'),
+    # a espada NÃO fica parada de 35 a 37 (antes herdava a chave 35 e depois chicoteava até 41): segue andando
+    (F_BASH + 2, dict(hips=V(0, -0.26, 0.81), pel=(-14, 6, 0), spine=(-16, 8, 0), neck=(24, -4, 0),
+                     armL=dict(grip=V(0.18, -0.62, 1.15)),
+                     armR=dict(grip=V(-0.35, -0.08, 0.95), blade=V(-0.12, -0.97, -0.05), pole=V(-0.6, 0.6, -0.35))), 'lin'),
+    # baixa a lâmina para a guarda, sem floreio lateral (entortava a espada logo depois de sair do peito)
     (41, dict(pel=(-10, 5, 0), spine=(-14, 8, 0), neck=(16, -4, 0),
-              armR=dict(grip=V(-0.52, -0.34, 0.98), blade=V(-0.70, -0.55, -0.45), edge=V(0, 0, 1), pole=V(-0.6, 0.6, -0.4)),
-              armL=dict(grip=V(0.24, -0.38, 1.06), normal=V(0.25, -0.95, 0.1), pole=V(0.7, 0.5, -0.4))), 'snap'),
+              armR=dict(grip=V(-0.34, -0.12, 0.92), blade=V(-0.20, -0.88, -0.35), pole=V(-0.6, 0.7, -0.3)),
+              armL=dict(grip=V(0.24, -0.38, 1.06), normal=V(0.25, -0.95, 0.1), pole=V(0.7, 0.5, -0.4))), 'out'),
     # recua o pé esquerdo e volta à guarda
     (45, dict(footL=dict(pos=V(0.18, -0.26, ankA + 0.07), pitch=5), hips=V(0, -0.16, 0.83),
               footR=dict(pos=V(-0.20, 0.14, ankA), pitch=0))),
@@ -261,12 +353,97 @@ a_keys = [
 clip_a = KeyClip(a_keys)
 
 
+def _deg(q):
+    return math.degrees(2 * math.acos(min(1.0, abs(q.w))))
+
+
+def natural_wrist(frames):
+    """PULSO: a direção da lâmina e a empunhadura são do clipe, mas o GIRO da mão em torno da lâmina (gume) e o
+    lado do cotovelo são livres. Com o gume fixo nas chaves o pulso dobrava 120-170 graus (mão virada para dentro
+    na Unity). Escolhe os dois por programação dinâmica (dobra do pulso, torção do antebraço, cotovelo fora do
+    tronco, continuidade entre quadros), suaviza e refaz os quadros."""
+    import numpy as np
+    v0 = (rig_a.h0['Hand_R'] - rig_a.h0['Elbow_R']).normalized()
+    rolls = [math.radians(k) for k in range(0, 360, 10)]
+    swivels = [math.radians(k) for k in range(-90, 91, 15)]
+    n = len(frames)
+
+    # gume de referência: transportado em paralelo ao longo da lâmina (sem giro próprio)
+    ref, prev = {}, None
+    for f in range(n):
+        b = frames[f][0]['armR']['blade'].normalized()
+        e = UPV.cross(b) if prev is None else prev
+        e = (e - b * e.dot(b)).normalized()
+        ref[f], prev = e, e
+
+    def pose(f, roll, swivel):
+        c, D, hips, _ = frames[f]
+        r = c['armR']
+        b = r['blade'].normalized()
+        edge = Quaternion(b, roll) @ ref[f]
+        hq = kit_a.sword_q(b, edge)
+        wrist = r['grip'] - hq @ (sw['origin'] - rig_a.h0['Hand_R'])
+        S = rig_a.head_of(D, hips, 'Shoulder_R')
+        pole = Quaternion((wrist - S).normalized(), swivel) @ r['pole']
+        D = dict(D)
+        E, W = rig_a.solve_arm(D, hips, 'R', wrist, pole, hq)
+        sw_h, _ = swing_twist(D['Elbow_R'].inverted() @ hq, v0)
+        _, tw_f = swing_twist(D['Shoulder_R'].inverted() @ D['Elbow_R'], v0)
+        # cotovelo no referencial do tronco: x > 0 = para dentro do corpo
+        el = D['Spine_03'].inverted() @ (E - S)
+        return edge, pole, _deg(sw_h), _deg(tw_f), el, (W - wrist).length
+
+    cost = np.zeros((n, len(rolls), len(swivels)))
+    for f in range(n):
+        for i, ro in enumerate(rolls):
+            for j, sv in enumerate(swivels):
+                _, _, bend, twist, el, miss = pose(f, ro, sv)
+                cost[f, i, j] = ((max(0, bend - 20) / 15) ** 2 + (max(0, twist - 60) / 15) ** 2 + (sv / 1.0) ** 2
+                                 + (max(0, el.x + 0.02) / 0.04) ** 2 + (max(0, el.z - 0.02) / 0.05) ** 2 + (miss / 0.02) ** 2)
+    di = np.abs(np.subtract.outer(np.arange(len(rolls)), np.arange(len(rolls))))
+    di = np.minimum(di, len(rolls) - di) * 10.0
+    dj = np.abs(np.subtract.outer(np.arange(len(swivels)), np.arange(len(swivels)))) * 15.0
+    trans = (di[:, None, :, None] / 8) ** 2 + (dj[None, :, None, :] / 10) ** 2
+    m = len(rolls) * len(swivels)
+    trans = trans.reshape(m, m)
+    best, back = cost[0].reshape(m), []
+    for f in range(1, n):
+        t = best[:, None] + trans
+        k = t.argmin(0)
+        back.append(k)
+        best = t[k, np.arange(m)] + cost[f].reshape(m)
+    k = int(best.argmin())
+    path = [k]
+    for b in reversed(back):
+        k = int(b[k])
+        path.append(k)
+    path.reverse()
+    ro = np.unwrap([rolls[k // len(swivels)] for k in path])
+    sv = np.array([swivels[k % len(swivels)] for k in path])
+    ker = np.exp(-np.arange(-6, 7) ** 2 / (2 * 2.0 ** 2))
+    ker /= ker.sum()
+    ro, sv = (np.convolve(np.pad(a, 6, mode='edge'), ker, 'valid') for a in (ro, sv))
+    worst = (0, 0)
+    for f in range(n):
+        edge, pole, bend, twist, el, miss = pose(f, float(ro[f]), float(sv[f]))
+        c = frames[f][0]
+        c['armR']['edge'], c['armR']['pole'] = edge, pole
+        D, hips, out = kit_a.build(c)
+        frames[f] = (c, D, hips, out)
+        worst = max(worst, (bend, f))
+        if '--debug-wrist' in ARGS:
+            print('PULSO f%02d dobra %5.1f torcao %5.1f giro %6.1f cotovelo %6.1f fora_alcance %.3f el %s' % (
+                f, bend, twist, math.degrees(ro[f]), math.degrees(sv[f]), miss, tuple(round(x, 2) for x in el)))
+    print('PULSO dobra máx. %.1f graus no quadro %d' % worst)
+
+
 def solve_attacker():
     frames = {}
     worst = (0.0, -1)
+    cs = {}
     for f in range(A_END + 1):
         c = clip_a.at(f)
-        # peso do encaixe: 0 antes de 4, sobe até 1 em 7..8, mantém até F_OUT, solta até F_OUT+4
+        # peso do encaixe: 0 antes de 4, sobe até 1 em 7..8, mantém até F_OUT, solta até F_OUT+6
         if f <= 4:
             w = 0.0
         elif f <= 8:
@@ -274,13 +451,34 @@ def solve_attacker():
         elif f <= F_OUT:
             w = 1.0
         else:
-            w = 1.0 - smooth((f - F_OUT) / 3.0)
+            # solta em 6 quadros (antes 3): a lâmina girava 60° num quadro logo depois de sair do peito
+            w = 1.0 - smooth(min(1.0, (f - F_OUT) / 6.0))
         if w > 0:
             piv, B, E, tip = attached_sword(f)
             r = c['armR']
             r['grip'] = r['grip'].lerp(piv, w)
             r['blade'] = r['blade'].lerp(B, w)
             r['edge'] = r['edge'].lerp(E, w)
+        cs[f] = (c, w)
+
+    # RETIRADA SEM TRANCOS: depois que a ponta sai do peito (F_OUT) a mira da espada mistura o recuo preso à
+    # vítima com as chaves 'snap' do empurrão; isso dava freada e arrancada (5,4 -> 1,2 -> 3,3 m/s em 33..36).
+    # Suaviza no tempo só a mira da mão da espada de F_OUT+1 a 46 (sem contato com a vítima nesse trecho).
+    raw = {f: {k: cs[f][0]['armR'][k].copy() for k in ('grip', 'blade', 'edge')} for f in cs}
+    for f in range(F_OUT, 47):
+        ramp = smooth(min(1.0, (f - F_OUT + 1) / 4.0))
+        r = cs[f][0]['armR']
+        for k in ('grip', 'blade', 'edge'):
+            acc, ws = Vector((0, 0, 0)), 0.0
+            for d in range(-5, 6):
+                g = min(max(f + d, F_OUT - 2), 50)
+                wg = math.exp(-(d * d) / (2 * 2.0 ** 2))
+                acc += raw[g][k] * wg
+                ws += wg
+            r[k] = raw[f][k].lerp(acc / ws, ramp)
+
+    for f in range(A_END + 1):
+        c, w = cs[f]
         D, hips, out = kit_a.build(c)
         if w > 0.999:
             err = (out['pivotR'] - attached_sword(f)[0]).length
@@ -290,6 +488,23 @@ def solve_attacker():
                 worst = (err, f)
         frames[f] = (c, D, hips, out)
     print('ATACANTE erro máx. do encaixe da lâmina: %.4f m no quadro %d' % worst)
+
+    # ALCANCE: em 32..35 o tronco avança no empurrão e a mão (que recua com a lâmina) sai do alcance; o IK
+    # corta e a mão é arrastada pelo ombro (pico de velocidade em 33). Suaviza a trajetória ALCANÇADA e refaz.
+    for _ in range(3):
+        P = {f: frames[f][3]['pivotR'].copy() for f in frames}
+        for f in range(F_OUT, 47):
+            acc, ws = Vector((0, 0, 0)), 0.0
+            for d in range(-4, 5):
+                g = min(max(f + d, F_OUT - 2), 50)
+                wg = math.exp(-(d * d) / (2 * 1.8 ** 2))
+                acc += P[g] * wg
+                ws += wg
+            c = frames[f][0]
+            c['armR']['grip'] = c['armR']['grip'].lerp(acc / ws, smooth(min(1.0, (f - F_OUT + 1) / 4.0)))
+            D, hips, out = kit_a.build(c)
+            frames[f] = (c, D, hips, out)
+    natural_wrist(frames)
     return frames
 
 
