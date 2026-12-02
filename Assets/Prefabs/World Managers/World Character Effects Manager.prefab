@@ -53,3 +53,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 74dbe14e38bd4424992937dd24f02d06, type: 2}
   bloodSplatterVFX: {fileID: 1074357138739190420, guid: 45ba667293facdd43aca87cb4157590d, type: 3}
   criticalBloodSplatterVFX: {fileID: 1074357138739190420, guid: b5cea19b026b9c2448de05f3aea3eb34, type: 3}
+  blockSparksVFX: {fileID: 8748687995501502678, guid: 62334a566bbfe3945bc7bd0c02ca1c9e, type: 3}
+  hitImpactVFX: {fileID: 8771972552311404799, guid: bbf9e36a48d6c5648a13889afab076fd, type: 3}
+  deathVFX: {fileID: 5642766282230003982, guid: b5c8ca7ed10b61e499cce8ec3b6e2e4c, type: 3}
+  heavyGroundHitVFX: {fileID: 3432958286849152088, guid: 87ee7299dd44ed747af24dbb91bcd33b, type: 3}
+  weaponTrailMaterial: {fileID: 2100000, guid: ecda7c5e4daf18347bb18f7b90e02fd1, type: 2}
+  weaponTrailColor: {r: 1, g: 0.97, b: 0.9, a: 0.85}

@@ -31,6 +31,8 @@ public class OrcStrikeCollider : DamageCollider
         Vector3 impactPoint = transform.position;
         impactPoint.y = orcCharacterManager.transform.position.y;
         GameObject strikeVFX = Instantiate(orcCharacterManager.orcCombatManager.orcImpactVFX, impactPoint, Quaternion.identity);
+        if (WorldCharacterEffectsManager.instance != null)
+            CharacterEffectsManager.PlayOneShotVFX(WorldCharacterEffectsManager.instance.heavyGroundHitVFX, impactPoint);
 
         // NOVO - TREMOR DE IMPACTO (2026-11-16): antes a explosao so tinha VFX e dano.
         if (PlayerCamera.instance != null)
