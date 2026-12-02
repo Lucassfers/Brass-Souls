@@ -1,0 +1,599 @@
+﻿codex : OpenAI Codex v0.169.0
+At line:8 char:6
++ '@ | codex exec -m gpt-6-luna -c model_reasoning_effort=low --skip-gi ...
++      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (OpenAI Codex v0.169.0:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+--------
+workdir: D:\Programacao\BrassSouls
+model: gpt-6-luna
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: low
+reasoning summaries: none
+session id: 01a2346f-03f6-7161-9c4f-406929457772
+--------
+user
+Edite SOMENTE Assets/Scripts/Editor/AssentarMoveisVilaQueimada.cs. Nao use unityMCP. Nao commite.
+1. Assinatura: public static void Assentar(int seed, Vector3? direcaoCadeira = null).
+2. Onde calcula `direcao` (cadeira.PosicaoOriginal - mesa.PosicaoOriginal), use direcaoCadeira quando HasValue (com y 
+= 0), senao mantem o calculo atual.
+3. Menu() passa direcaoCadeira: new Vector3(-1f, 0f, -1f), com comentario em portugues: a cadeira cai do lado oposto 
+aos "Frascos abandonados" e ao "Vestigio de Eter" (a nordeste da mesa), para nao cobrir os itens da historia.
+4. O yaw inicial da cadeira (38 +- 15) passa a ser o angulo da propria direcao 
+(Quaternion.LookRotation(direcao).eulerAngles.y) +- 15 com a mesma seed, para ela tombar para fora da mesa.
+Nada mais.
+
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (C:\Users\Rick\.codex\config.toml): `features.rmcp_client` is ignored.
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (C:\Users\Rick\.codex\config.toml): `features.rmcp_client` is ignored.
+2026-12-02T01:47:02.707304Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when 
+Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (http://127.0.0.1:7337/mcp)")))
+codex
+Vou conferir o estado do repositório e o arquivo alvo, depois faço apenas a alteração solicitada sem usar Unity MCP 
+nem criar commit.
+2026-12-02T01:47:05.010228Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when 
+Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (http://127.0.0.1:7337/mcp)")))
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "git status --short; git branch 
+--show-current; Get-Content -Raw 'Assets/Scripts/Editor/AssentarMoveisVilaQueimada.cs'" in D:\Programacao\BrassSouls
+ succeeded in 238ms:
+warning: unable to access 'C:\Users\Rick/.config/git/ignore': Permission denied
+warning: unable to access 'C:\Users\Rick/.config/git/ignore': Permission denied
+ M "Assets/Addons/Sherbbs Particle Collection/Materials/VertexUnlitGlowCircle.mat"
+ M Assets/Art/Environment/Props/Caldeira/Materials/Caldeira_Vapor_Volume.mat
+ M Assets/Art/Environment/Shaders/VaporVolumetrico.shader
+ M Assets/Art/Models/Vilarejo/Fonte~/Vilarejo_Steampunk.blend
+ M Assets/Art/Models/Vilarejo/Fonte~/gerar_vilarejo.py
+ M Assets/Art/Models/Vilarejo/Materiais/Cortina_Tecido_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Fumaca_Cidadela_Volume.mat
+ M Assets/Art/Models/Vilarejo/Materiais/Fumaca_Incendio_Volume.mat
+ M Assets/Art/Models/Vilarejo/Materiais/Pedra_Tanque_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vaso_Madeira_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vaso_Terra_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_BasaltoClaro_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_BasaltoMedio_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Basalto_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_BronzeVelho_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Cera_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Cobre_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Domo_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Estandarte_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_FerroPortao_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Ferro_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Ferrugem_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Folha2_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Folha_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Latao_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Lona_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_MadeiraClara_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_MadeiraQueimada_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Madeira_B_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Madeira_C_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Madeira_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Musgo_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Patina_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_PedraEntalhe_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_PedraEscura_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Pedra_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_PortaEscura_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Porta_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_RebocoSujo_B_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_RebocoSujo_C_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_RebocoSujo_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Reboco_B_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Reboco_C_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Reboco_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Rejunte_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Telhado_B_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Telhado_C_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Telhado_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Terra_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Tronco_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/SM_Casa_Grande.fbx
+ M Assets/Art/Models/Vilarejo/SM_Casa_Grande_Destruida.fbx
+ M "Assets/Art/UI/BrassSouls/Fonts/Cinzel HUD SDF.asset"
+ M Assets/CaldeiraDaOrdemInteractable.cs
+ M "Assets/Data/AI Attack Actions/Enemy/Attack 01.asset"
+ M "Assets/Data/AI Attack Actions/Enemy/Attack 02.asset"
+ M "Assets/Data/AI States/Enemy/Enemy Combat Stance State.asset"
+ M "Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab"
+ M "Assets/Prefabs/Visual FX/HitBlood Critical.prefab"
+ M "Assets/Prefabs/Visual FX/HitBlood.prefab"
+ M "Assets/Prefabs/World Managers/World Character Effects Manager.prefab"
+ M Assets/Scenes/Scene_World_02.unity
+ M Assets/Scripts/Character/CharacterEffectsManager.cs
+ M Assets/Scripts/Character/Player/PlayerManager.cs
+ M Assets/Scripts/Character/Player/PlayerNetworkManager.cs
+ M Assets/Scripts/Effects/TakeBlockedDamageEffect.cs
+ M Assets/Scripts/Environment/CaldeiraVisual.cs
+ D "Assets/Scripts/World Managers/FumacaSomeDePerto.cs"
+ D "Assets/Scripts/World Managers/FumacaSomeDePerto.cs.meta"
+ M "Assets/Scripts/World Managers/WorldCharacterEffectsManager.cs"
+ M Assets/Settings/PC_RPAsset.asset
+ M Assets/Settings/PC_RPAsset_Baixo.asset
+ M Assets/Settings/PC_RPAsset_Medio.asset
+ M Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
+ M BrassSouls.slnx
+ M ProjectSettings/GraphicsSettings.asset
+ M ProjectSettings/ProjectSettings.asset
+?? .boss/02-stamina.log
+?? .boss/10-codigo.log
+?? .boss/11-assets.log
+?? .boss/12-parry.log
+?? .boss/20-renascer.log
+?? .boss/21-sangue.log
+?? .boss/22-fogos.log
+?? .boss/23-fogueiras.log
+?? .boss/23b-constantes.log
+?? .boss/24-vapor.log
+?? .boss/25-perto.log
+?? .boss/26-fumaca.log
+?? .boss/26b.log
+?? .boss/26c.log
+?? .boss/27b.log
+?? .boss/27c.log
+?? .boss/28-parede.log
+?? .boss/29-props.log
+?? .boss/30-mesa.log
+?? .boss/30b.log
+?? .boss/briefs/01-props-e-mina.md
+?? .boss/briefs/10-stance-riposte-codigo.md
+?? .boss/briefs/11-stance-riposte-assets.md
+?? .boss/briefs/12-parry.md
+?? .boss/briefs/20-renascer-fade-vapor.md
+?? .boss/briefs/21-sangue-e-faiscas.md
+?? .boss/briefs/22-comparar-fogos.md
+?? .boss/briefs/23-fogueiras-cfxr.md
+?? .boss/briefs/24-vapor-performance.md
+?? .boss/briefs/25-fumaca-perto-e-normais.md
+?? .boss/briefs/26-fumaca-nas-fogueiras.md
+?? .boss/briefs/27-luz-cfxr-e-fumaca-perto.md
+?? .boss/briefs/28-parede-dupla-casa-grande.md
+?? .boss/briefs/29-props-vila-queimada.md
+?? .boss/briefs/30-mesa-cadeira.md
+?? .boss/briefs/build-v0.18.4.md
+?? .boss/build-v0.18.4.log
+?? .boss/parede_casa_grande/
+?? .boss/props/01-props-mina.log
+?? .claude/settings.local.json
+?? ArtSource/Pincel/__pycache__/
+?? Assets/Art/Environment/Shaders/Textures.meta
+?? Assets/Art/Environment/Shaders/Textures/
+?? Assets/Art/Environment/Textures/__pycache__.meta
+?? Assets/Art/Environment/Textures/__pycache__/
+?? Assets/Art/Models/Vilarejo/Fonte~/__pycache__/
+?? Assets/Art/Models/Vilarejo/Materiais/Fumaca_Fogueira_Volume.mat
+?? Assets/Art/Models/Vilarejo/Materiais/Fumaca_Fogueira_Volume.mat.meta
+?? Assets/Scenes/Testes.meta
+?? Assets/Scenes/Testes/
+?? "Assets/Scripts/Character/Player/Player UI/TelaDeRenascimento.cs"
+?? "Assets/Scripts/Character/Player/Player UI/TelaDeRenascimento.cs.meta"
+?? Assets/Scripts/Editor.meta
+?? Assets/Scripts/Editor/
+?? Captures/divisa_1.png
+?? Captures/divisa_2.png
+?? Captures/divisa_arco.png
+?? Captures/fogo_acampamento.png
+?? Captures/fogo_braseiro_arena.png
+?? Captures/fogo_portao.png
+?? Captures/fogo_residual.png
+?? Captures/fumaca_acampamento.png
+?? Captures/fumaca_braseiro_arena.png
+?? Captures/fumaca_braseiro_arena2.png
+?? Captures/fumaca_portao.png
+?? Captures/fumaca_portao2.png
+?? Captures/fumaca_residual.png
+?? Captures/fumaca_v2_acampamento.png
+?? Captures/fumaca_v2_portao.png
+?? Captures/fumaca_v2_residual.png
+?? Captures/moveis_a.png
+?? Captures/moveis_b.png
+?? Captures/parede_a.png
+?? Captures/parede_diff.png
+?? Captures/parede_q1.png
+?? Captures/parede_q2.png
+?? Captures/parede_q3.png
+?? Captures/parede_s1.png
+?? Captures/parede_sem_normal.png
+?? Captures/pedra_lado.png
+?? Captures/pedra_rio.png
+?? Captures/screenshot-20261201-202022.png
+?? Captures/vapor_Caldeira_Vapor_Volume_0.9m_antigo.png
+?? Captures/vapor_Caldeira_Vapor_Volume_0.9m_novo.png
+?? Captures/vapor_Caldeira_Vapor_Volume_2.5m_antigo.png
+?? Captures/vapor_Caldeira_Vapor_Volume_2.5m_novo.png
+?? Captures/vapor_Caldeira_Vapor_Volume_8m_antigo.png
+?? Captures/vapor_Caldeira_Vapor_Volume_8m_novo.png
+?? Captures/vapor_Fumaca_Incendio_Volume_0.9m_antigo.png
+?? Captures/vapor_Fumaca_Incendio_Volume_0.9m_novo.png
+?? Captures/vapor_Fumaca_Incendio_Volume_2.5m_antigo.png
+?? Captures/vapor_Fumaca_Incendio_Volume_2.5m_novo.png
+?? Captures/vapor_Fumaca_Incendio_Volume_8m_antigo.png
+?? Captures/vapor_Fumaca_Incendio_Volume_8m_novo.png
+feat/renascimento-na-caldeira
+#if UNITY_EDITOR
+using System;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public static class AssentarMoveisVilaQueimada
+{
+    const string Grupo = "Assentar mesa e cadeira";
+    const string Vila = "HistÃ³ria da Demo/Vila Queimada/";
+    const float Passo = 0.01f;
+    const float LimiteVelocidade = 0.02f;
+
+    sealed class Movel
+    {
+        public Transform Transform;
+        public Mesh Mesh;
+        public Vector3 PosicaoOriginal;
+        public Quaternion RotacaoOriginal;
+        public Vector3 InicioQueda;
+        public float ChaoInicial;
+        public Rigidbody Corpo;
+        public MeshCollider Casco;
+    }
+
+    [MenuItem("Tools/Brass Souls/Cena/Assentar mesa e cadeira da Vila Queimada")]
+    static void Menu() => Assentar(seed: 7);
+
+    public static void Assentar(int seed)
+    {
+        Scene cena = SceneManager.GetActiveScene();
+        if (EditorApplication.isPlayingOrWillChangePlaymode || Application.isPlaying ||
+            cena.name != "Scene_World_02" || !cena.isLoaded ||
+            PrefabStageUtility.GetCurrentPrefabStage() != null)
+        {
+            Debug.LogError("[Vila Queimada] Ative Scene_World_02, fora do Play e do modo Prefab.");
+            return;
+        }
+
+        Movel[] moveis;
+        try
+        {
+            moveis = new[] { Encontrar(cena, "SM_Gen_Prop_Table_01"),
+                Encontrar(cena, "SM_Gen_Prop_Chair_01") };
+            // Physics.Simulate atua globalmente: nÃ£o permite mover corpos de outras tarefas.
+            foreach (Rigidbody corpo in UnityEngine.Object.FindObjectsByType<Rigidbody>(FindObjectsSortMode.None))
+                if (corpo.gameObject.activeInHierarchy && !corpo.isKinematic)
+                    throw new InvalidOperationException($"Rigidbody dinÃ¢mico preexistente: '{corpo.name}'. " +
+                        "A simulaÃ§Ã£o exige que os demais colliders sejam estÃ¡ticos ou cinemÃ¡ticos.");
+            foreach (ArticulationBody corpo in 
+UnityEngine.Object.FindObjectsByType<ArticulationBody>(FindObjectsSortMode.None))
+                if (corpo.gameObject.activeInHierarchy)
+                    throw new InvalidOperationException($"ArticulationBody preexistente: '{corpo.name}'. " +
+                        "A simulaÃ§Ã£o global poderia alterar outros objetos.");
+        }
+        catch (Exception erro)
+        {
+            Debug.LogError($"[Vila Queimada] {erro.Message}");
+            return;
+        }
+
+        SimulationMode modoOriginal = Physics.simulationMode;
+        Undo.IncrementCurrentGroup();
+        int grupo = Undo.GetCurrentGroup();
+        Undo.SetCurrentGroupName(Grupo);
+        bool concluiu = false;
+        try
+        {
+            foreach (Movel movel in moveis)
+                Undo.RecordObject(movel.Transform, Grupo);
+
+            Physics.SyncTransforms();
+            Movel mesa = moveis[0];
+            Movel cadeira = moveis[1];
+            Vector3 posMesa = mesa.PosicaoOriginal;
+            mesa.ChaoInicial = AcharChao(posMesa, moveis, cena);
+            posMesa.y = mesa.ChaoInicial + 0.05f;
+            mesa.Transform.SetPositionAndRotation(posMesa, Quaternion.Euler(0f, 25f, 0f));
+
+            Vector3 direcao = cadeira.PosicaoOriginal - mesa.PosicaoOriginal;
+            direcao.y = 0f;
+            if (direcao.sqrMagnitude < 0.0001f)
+                direcao = new Vector3(2.1f, 0f, 1.3f);
+            Vector3 posCadeira = posMesa + direcao.normalized * 0.9f;
+            cadeira.ChaoInicial = AcharChao(posCadeira, moveis, cena);
+            posCadeira.y = cadeira.ChaoInicial + 0.6f;
+            // Uma fonte local de aleatoriedade preserva UnityEngine.Random.state.
+            float yaw = 38f + (float)new System.Random(seed).NextDouble() * 30f - 15f;
+            cadeira.Transform.SetPositionAndRotation(posCadeira, Quaternion.Euler(55f, yaw, 10f));
+
+            Physics.simulationMode = SimulationMode.Script;
+            for (int i = 0; i < moveis.Length; i++)
+            {
+                Movel movel = moveis[i];
+                movel.InicioQueda = movel.Transform.position;
+                // Componentes temporÃ¡rios nÃ£o entram no Undo nem permanecem no prefab.
+                movel.Casco = movel.Transform.gameObject.AddComponent<MeshCollider>();
+                movel.Casco.convex = true;
+                movel.Casco.sharedMesh = movel.Mesh;
+                movel.Corpo = movel.Transform.gameObject.AddComponent<Rigidbody>();
+                movel.Corpo.mass = i == 0 ? 15f : 4f;
+                movel.Corpo.interpolation = RigidbodyInterpolation.None;
+                movel.Corpo.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
+                movel.Corpo.useGravity = true;
+            }
+            Physics.SyncTransforms();
+
+            int quietos = 0;
+            int passos = 0;
+            for (; passos < 600 && quietos < 30; passos++)
+            {
+                Physics.Simulate(Passo);
+                bool ambosQuietos = true;
+                foreach (Movel movel in moveis)
+                {
+                    Vector3 posicao = movel.Corpo.position;
+                    float chao = AcharChao(posicao, moveis, cena);
+                    if (posicao.y < chao - 0.3f ||
+                        Vector3.Distance(posicao, movel.InicioQueda) > 3f)
+                        throw new InvalidOperationException($"'{movel.Transform.name}' atravessou o chÃ£o " +
+                            "ou se afastou mais de 3 m da posiÃ§Ã£o inicial de queda.");
+                    ambosQuietos &= movel.Corpo.linearVelocity.sqrMagnitude < LimiteVelocidade * LimiteVelocidade &&
+                        movel.Corpo.angularVelocity.sqrMagnitude < LimiteVelocidade * LimiteVelocidade;
+                }
+                quietos = ambosQuietos ? quietos + 1 : 0;
+            }
+
+            // Confere o objetivo visual antes de aceitar o resultado da fÃ­sica.
+            if (Vector3.Angle(mesa.Transform.up, Vector3.up) > 20f ||
+                Vector3.Angle(cadeira.Transform.up, Vector3.up) < 45f)
+                throw new InvalidOperationException("A fÃ­sica nÃ£o deixou a mesa em pÃ© e a cadeira tombada.");
+
+            Physics.SyncTransforms();
+            foreach (Movel movel in moveis)
+                RegistrarResultado(movel, moveis, cena);
+            if (quietos < 30)
+                Debug.LogWarning("[Vila Queimada] Limite de 600 passos atingido antes de 30 passos consecutivos de 
+repouso.");
+            Debug.Log($"[Vila Queimada] SimulaÃ§Ã£o: {passos} passos de {Passo:F2} s; seed {seed}.");
+            concluiu = true;
+        }
+        catch (Exception erro)
+        {
+            Debug.LogError($"[Vila Queimada] Assentamento cancelado; poses originais restauradas. {erro.Message}");
+        }
+        finally
+        {
+            // Cada limpeza tem seu prÃ³prio finally para nÃ£o impedir a prÃ³xima em caso de erro.
+            try
+            {
+                try { RemoverTemporarios(moveis[0]); }
+                finally { RemoverTemporarios(moveis[1]); }
+            }
+            finally
+            {
+                Physics.simulationMode = modoOriginal;
+                try
+                {
+                    foreach (Movel movel in moveis)
+                    {
+                        if (!concluiu)
+                            movel.Transform.SetPositionAndRotation(movel.PosicaoOriginal, movel.RotacaoOriginal);
+                        PrefabUtility.RecordPrefabInstancePropertyModifications(movel.Transform);
+                    }
+                }
+                finally
+                {
+                    Physics.SyncTransforms();
+                    // Fecha os registros dos transforms antes de acrescentar componentes via Undo.
+                    Undo.FlushUndoRecordObjects();
+                    Undo.CollapseUndoOperations(grupo);
+                    EditorSceneManager.MarkSceneDirty(cena);
+                }
+            }
+        }
+
+        if (!concluiu)
+            return;
+
+        try
+        {
+            foreach (Movel movel in moveis)
+            {
+                if (movel.Transform.GetComponentInChildren<Collider>(true) != null)
+                    continue;
+                BoxCollider caixa = Undo.AddComponent<BoxCollider>(movel.Transform.gameObject);
+                // Usa os bounds locais da malha; o transform aplica escala e rotaÃ§Ã£o.
+                Undo.RecordObject(caixa, Grupo);
+                caixa.center = movel.Mesh.bounds.center;
+                caixa.size = movel.Mesh.bounds.size;
+                PrefabUtility.RecordPrefabInstancePropertyModifications(caixa);
+            }
+            Debug.Log("[Vila Queimada] Mesa e cadeira assentadas, com colliders permanentes. Cena alterada, sem 
+salvar.");
+        }
+        finally
+        {
+            Physics.SyncTransforms();
+            Undo.CollapseUndoOperations(grupo);
+            EditorSceneManager.MarkSceneDirty(cena);
+        }
+    }
+
+    static Movel Encontrar(Scene cena, string nome)
+    {
+        string caminho = Vila + nome;
+        Transform alvo = null;
+        foreach (GameObject raiz in cena.GetRootGameObjects())
+        {
+            if (raiz.name != "HistÃ³ria da Demo")
+                continue;
+            Transform encontrado = raiz.transform.Find("Vila Queimada/" + nome);
+            if (encontrado == null)
+                continue;
+            if (alvo != null)
+                throw new InvalidOperationException($"Caminho duplicado: '{caminho}'.");
+            alvo = encontrado;
+        }
+        MeshFilter filtro = alvo != null ? alvo.GetComponent<MeshFilter>() : null;
+        if (filtro == null || filtro.sharedMesh == null || !alvo.gameObject.activeInHierarchy)
+            throw new InvalidOperationException($"MÃ³vel ativo com MeshFilter prÃ³prio nÃ£o encontrado: '{caminho}'.");
+        if (alvo.GetComponentInParent<Rigidbody>() != null || alvo.GetComponentInChildren<Rigidbody>(true) != null ||
+            alvo.GetComponentInParent<ArticulationBody>() != null || 
+alvo.GetComponentInChildren<ArticulationBody>(true) != null)
+            throw new InvalidOperationException($"'{caminho}' jÃ¡ pertence a um corpo fÃsico; componentes 
+preservados.");
+        return new Movel { Transform = alvo, Mesh = filtro.sharedMesh,
+            PosicaoOriginal = alvo.position, RotacaoOriginal = alvo.rotation };
+    }
+
+    static float AcharChao(Vector3 ponto, Movel[] moveis, Scene cena)
+    {
+        // A altura fixa de origem impede que um mÃ³vel jÃ¡ penetrado esconda o piso.
+        float topo = Mathf.Max(moveis[0].PosicaoOriginal.y, moveis[1].PosicaoOriginal.y) + 20f;
+        RaycastHit[] hits = Physics.RaycastAll(new Vector3(ponto.x, topo, ponto.z),
+            Vector3.down, 100f, Physics.AllLayers, QueryTriggerInteraction.Ignore);
+        float distancia = float.PositiveInfinity;
+        float altura = 0f;
+        foreach (RaycastHit hit in hits)
+        {
+            Transform t = hit.collider.transform;
+            if (hit.collider.gameObject.scene != cena ||
+                t == moveis[0].Transform || t.IsChildOf(moveis[0].Transform) ||
+                t == moveis[1].Transform || t.IsChildOf(moveis[1].Transform))
+                continue;
+            if (hit.distance < distancia)
+            {
+                distancia = hit.distance;
+                altura = hit.point.y;
+            }
+        }
+        if (float.IsPositiveInfinity(distancia))
+            throw new InvalidOperationException($"ChÃ£o nÃ£o encontrado sob ({ponto.x:F3}, {ponto.z:F3}).");
+        return altura;
+    }
+
+    static void RegistrarResultado(Movel movel, Movel[] moveis, Scene cena)
+    {
+        Bounds b = movel.Casco.bounds;
+        Vector3[] pontos = { b.center,
+            b.center + new Vector3(-b.extents.x * 0.35f, 0f, -b.extents.z * 0.35f),
+            b.center + new Vector3(-b.extents.x * 0.35f, 0f, b.extents.z * 0.35f),
+            b.center + new Vector3(b.extents.x * 0.35f, 0f, -b.extents.z * 0.35f),
+            b.center + new Vector3(b.extents.x * 0.35f, 0f, b.extents.z * 0.35f) };
+        float minimo = float.PositiveInfinity;
+        int amostras = 0;
+        foreach (Vector3 ponto in pontos)
+        {
+            // Consulta sÃ³ o casco por baixo: mede a face inferior sem atingir outros objetos.
+            Vector3 amostra = ponto;
+            RaycastHit baseMovel = default;
+            bool atingiu = false;
+            for (int tentativa = 0; tentativa < 6; tentativa++)
+            {
+                var raio = new Ray(new Vector3(amostra.x, b.min.y - 1f, amostra.z), Vector3.up);
+                if (movel.Casco.Raycast(raio, out baseMovel, b.size.y + 2f))
+                {
+                    atingiu = true;
+                    break;
+                }
+                // Aproxima a amostra do centro quando ela sai da projeÃ§Ã£o do casco girado.
+                amostra = Vector3.Lerp(amostra, b.center, 0.5f);
+            }
+            if (!atingiu)
+                throw new InvalidOperationException($"NÃ£o foi possÃvel medir os 5 pontos sob 
+'{movel.Transform.name}'.");
+            float chao = AcharChao(amostra, moveis, cena);
+            minimo = Mathf.Min(minimo, baseMovel.point.y - chao);
+            amostras++;
+        }
+        string medida = $"{minimo:F4} m";
+        Debug.Log($"[Vila Queimada] {movel.Transform.name}: pos {movel.Transform.position.ToString("F3")}, " +
+            $"rot {movel.Transform.eulerAngles.ToString("F2")}; vÃ£o mÃ­nimo assinado do casco convexo {medida} " +
+            $"({amostras}/5 raios vÃ¡lidos; positivo = vÃ£o, negativo = penetraÃ§Ã£o).", movel.Transform);
+    }
+
+    static void RemoverTemporarios(Movel movel)
+    {
+        try
+        {
+            if (movel.Corpo != null)
+                UnityEngine.Object.DestroyImmediate(movel.Corpo);
+        }
+        finally
+        {
+            if (movel.Casco != null)
+                UnityEngine.Object.DestroyImmediate(movel.Casco);
+        }
+    }
+}
+#endif
+
+
+2026-12-02T01:47:08.081223Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when 
+Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (http://127.0.0.1:7337/mcp)")))
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$p = 
+'"'Assets/Scripts/Editor/AssentarMoveisVilaQueimada.cs'; "'$c = Get-Content -Raw $p; $c = $c.Replace('"'static void 
+Menu() => Assentar(seed: 7);', 'static void Menu() => Assentar(seed: 7, direcaoCadeira: new Vector3(-1f, 0f, -1f));'); 
+"'$c = $c.Replace('"'public static void Assentar(int seed)', 'public static void Assentar(int seed, Vector3? 
+direcaoCadeira = null)'); "'$c = $c.Replace('"'            Vector3 direcao = cadeira.PosicaoOriginal - 
+mesa.PosicaoOriginal;"'`r`n            direcao.y = 0f;'"', '            Vector3 direcao = 
+direcaoCadeira.HasValue"'`r`n                ? new Vector3(direcaoCadeira.Value.x, 0f, direcaoCadeira.Value.z)`r`n     
+           : cadeira.PosicaoOriginal - mesa.PosicaoOriginal;`r`n            direcao.y = 0f;'"'); "'$c = $c.Replace('"' 
+           float yaw = 38f + (float)new System.Random(seed).NextDouble() * 30f - 15f;', '            float yaw = 
+Quaternion.LookRotation(direcao).eulerAngles.y +"'`r`n                (float)new System.Random(seed).NextDouble() * 
+30f - 15f;'"'); "'$c = $c.Replace('"'static void Menu() => Assentar(seed: 7, direcaoCadeira: new Vector3(-1f, 0f, 
+-1f));', '// A cadeira cai do lado oposto aos \"Frascos abandonados\" e ao \"Vestigio de Eter\" (a nordeste da mesa), 
+para nao cobrir os itens da historia."'`r`n    static void Menu() => Assentar(seed: 7, direcaoCadeira: new 
+Vector3(-1f, 0f, -1f));'"'); Set-Content -NoNewline -Path "'$p -Value $c; git diff -- $p' in D:\Programacao\BrassSouls
+ succeeded in 167ms:
+codex
+A primeira substituição não encontrou o trecho por diferenças de fim de linha, então vou aplicar as edições 
+pontualmente e conferir o diff do arquivo para garantir que só ele mudou nesta tarefa.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$p = 
+'"'Assets/Scripts/Editor/AssentarMoveisVilaQueimada.cs'; "'$c = Get-Content -Raw $p; $c = $c -replace '"'static void 
+Menu\\(\\) => Assentar\\(seed: 7\\);', '// A cadeira cai do lado oposto aos \"Frascos abandonados\" e ao \"Vestigio de 
+Eter\" (a nordeste da mesa), para nao cobrir os itens da historia."'`r`n    static void Menu() => Assentar(seed: 7, 
+direcaoCadeira: new Vector3(-1f, 0f, -1f));'"'; "'$c = $c -replace '"'public static void Assentar\\(int seed\\)', 
+'public static void Assentar(int seed, Vector3? direcaoCadeira = null)'; "'$c = $c -replace '"'Vector3 direcao = 
+cadeira\\.PosicaoOriginal - mesa\\.PosicaoOriginal;\\s*direcao\\.y = 0f;', 'Vector3 direcao = 
+direcaoCadeira.HasValue"'`r`n                ? new Vector3(direcaoCadeira.Value.x, 0f, direcaoCadeira.Value.z)`r`n     
+           : cadeira.PosicaoOriginal - mesa.PosicaoOriginal;`r`n            direcao.y = 0f;'"'; "'$c = $c -replace 
+'"'float yaw = 38f \\+ \\(float\\)new System\\.Random\\(seed\\)\\.NextDouble\\(\\) \\* 30f - 15f;', 'float yaw = 
+Quaternion.LookRotation(direcao).eulerAngles.y +"'`r`n                (float)new System.Random(seed).NextDouble() * 
+30f - 15f;'"'; Set-Content -NoNewline -Path "'$p -Value $c; git diff -- $p; rg -n '"'Menu\\(|Assentar\\(|Vector3 
+direcao|float yaw' "'$p' in D:\Programacao\BrassSouls
+ succeeded in 157ms:
+28:    // A cadeira cai do lado oposto aos "Frascos abandonados" e ao "Vestigio de Eter" (a nordeste da mesa), para 
+nao cobrir os itens da historia.`r`n    static void Menu() => Assentar(seed: 7, direcaoCadeira: new Vector3(-1f, 0f, 
+-1f));
+30:    public static void Assentar(int seed, Vector3? direcaoCadeira = null)
+80:            Vector3 direcao = direcaoCadeira.HasValue`r`n                ? new Vector3(direcaoCadeira.Value.x, 0f, 
+direcaoCadeira.Value.z)`r`n                : cadeira.PosicaoOriginal - mesa.PosicaoOriginal;`r`n            direcao.y 
+= 0f;
+87:            float yaw = Quaternion.LookRotation(direcao).eulerAngles.y +`r`n                (float)new 
+System.Random(seed).NextDouble() * 30f - 15f;
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$p = 
+'"'Assets/Scripts/Editor/AssentarMoveisVilaQueimada.cs'; "'$c = Get-Content -Raw $p; $c = $c.Replace('"'"'`r`n'"', 
+\""'`r`n"); Set-Content -NoNewline -Path $p -Value $c; git diff -- $p; git status --short -- $p' in 
+D:\Programacao\BrassSouls
+ succeeded in 240ms:
+warning: unable to access 'C:\Users\Rick/.config/git/ignore': Permission denied
+warning: unable to access 'C:\Users\Rick/.config/git/ignore': Permission denied
+?? Assets/Scripts/Editor/AssentarMoveisVilaQueimada.cs
+
+codex
+Alterei somente 
+[AssentarMoveisVilaQueimada.cs](/D:/Programacao/BrassSouls/Assets/Scripts/Editor/AssentarMoveisVilaQueimada.cs): 
+adicionei o parâmetro opcional `direcaoCadeira`, configurei a direção pelo menu e usei o ângulo dessa direção como 
+base do yaw, preservando a variação de ±15° com a seed.
+
+O arquivo aparece como não rastreado no Git. Não fiz commit nem usei Unity MCP.
+tokens used
+29,150
+Alterei somente [AssentarMoveisVilaQueimada.cs](/D:/Programacao/BrassSouls/Assets/Scripts/Editor/AssentarMoveisVilaQueimada.cs): adicionei o parâmetro opcional `direcaoCadeira`, configurei a direção pelo menu e usei o ângulo dessa direção como base do yaw, preservando a variação de ±15° com a seed.
+
+O arquivo aparece como não rastreado no Git. Não fiz commit nem usei Unity MCP.

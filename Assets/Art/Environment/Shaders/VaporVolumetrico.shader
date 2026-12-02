@@ -37,6 +37,7 @@ Shader "BrassSouls/Environment/Vapor Volumetrico"
         _RingMergeStart ("Inicio da convergencia (metros)", Float) = 0.12
         _RingMergeEnd ("Fim da convergencia (metros)", Float) = 0.42
         [Header(Puffs)]
+        _PuffTex ("Puffs 3D", 3D) = "black" {}
         _PuffScale ("Escala dos puffs", Float) = 3.2
         _RiseSpeed ("Velocidade de subida", Float) = 0.55
         _DetailWeight ("Detalhe fino", Range(0,1)) = 0.35
@@ -97,6 +98,7 @@ Shader "BrassSouls/Environment/Vapor Volumetrico"
             #pragma target 3.5
             #pragma vertex Vert
             #pragma fragment Frag
+            #pragma shader_feature_local _ _VAPOR_RUIDO_PROCEDURAL
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
@@ -104,6 +106,9 @@ Shader "BrassSouls/Environment/Vapor Volumetrico"
 
             TEXTURE2D(_DistortTex);
             SAMPLER(sampler_DistortTex);
+            TEXTURE3D(_PuffTex);
+            SAMPLER(sampler_PuffTex);
+            static const float _PuffPeriod = 8.0;
 
             CBUFFER_START(UnityPerMaterial)
                 float4 _Lean;
@@ -195,6 +200,7 @@ Shader "BrassSouls/Environment/Vapor Volumetrico"
                 return exitDistance >= max(entryDistance, 0.0);
             }
 
+            #if defined(_VAPOR_RUIDO_PROCEDURAL)
             float3 PuffHash(float3 cell)
             {
                 float3 hashed = float3(
@@ -222,6 +228,16 @@ Shader "BrassSouls/Environment/Vapor Volumetrico"
                     }
                 }
                 return sqrt(nearestSquared);
+            }
+            #endif
+
+            float WorleyTex(float3 q)
+            {
+                #if defined(_VAPOR_RUIDO_PROCEDURAL)
+                    return WorleyF1(q);
+                #else
+                    return SAMPLE_TEXTURE3D_LOD(_PuffTex, sampler_PuffTex, q / _PuffPeriod, 0).r;
+                #endif
             }
 
             float VaporDensity(float3 posOS, float3 boxSize, bool detail, out float billow)
@@ -273,10 +289,10 @@ Shader "BrassSouls/Environment/Vapor Volumetrico"
                         posWS.xz * _DistortScale + float2(0.0, -t * _RiseSpeed * 0.5), 0).r;
                     q += (d - 0.5) * _Distort;
                 }
-                billow = 1.0 - saturate(WorleyF1(q));
+                billow = 1.0 - saturate(WorleyTex(q));
                 if (detail)
                 {
-                    float fineBillow = 1.0 - saturate(WorleyF1(q * 2.3));
+                    float fineBillow = 1.0 - saturate(WorleyTex(q * 2.3));
                     billow = (billow + fineBillow * _DetailWeight) / (1.0 + _DetailWeight);
                 }
 
@@ -364,6 +380,7 @@ Shader "BrassSouls/Environment/Vapor Volumetrico"
                     if (shadowWeight > 0.0)
                     {
                         float lightBillow;
+                        // Each probe keeps the puff silhouette with one 3D lookup, without fine detail.
                         float d1 = VaporDensity(p + ldOS * _ShadowDistance, boxSize, false, lightBillow);
                         float d2 = VaporDensity(p + ldOS * _ShadowDistance * 2.5, boxSize, false, lightBillow);
                         lit = lerp(_ShadowFallbackLit, exp(-(d1 + d2) * _ShadowStrength), shadowWeight);

@@ -1,0 +1,602 @@
+﻿codex : OpenAI Codex v0.169.0
+At line:1 char:355
++ ... r.md -Raw | codex exec -m gpt-6.1-terra -c model_reasoning_effort=med ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (OpenAI Codex v0.169.0:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+--------
+workdir: D:\Programacao\BrassSouls
+model: gpt-6.1-terra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a233ee-bf80-7c10-9b8b-a2a9bdd7c633
+--------
+user
+Contexto: branch feat/renascimento-na-caldeira. HÃ¡ alteraÃ§Ãµes nÃ£o commitadas de outras tarefas e do usuÃ¡rio: NÃƒO 
+toque nelas. NÃƒO use o unityMCP (estÃ¡ bloqueado para vocÃª); sÃ³ escreva o script. O Claude vai rodar o menu.
+
+Goal: script de Editor que troca as chamas laranja da Scene_World_02 pelo "CFXR Fire" (Cartoon FX Remaster) e acende 
+os dois braseiros apagados do portÃ£o da arena.
+
+Files (sÃ³ este):
+- NOVO: Assets/Scripts/Editor/TrocarFogoPorCFXR.cs
+
+Interface:
+- `[MenuItem("Tools/Brass Souls/VFX/Trocar fogos da Scene_World_02 por CFXR")] static void Trocar()`
+- PÃºblico e estÃ¡tico tambÃ©m: `public static void Aplicar(float escalaBraseiro, float escalaFogueira, float 
+escalaResidual)` (o menu chama com 0.35f, 0.6f, 0.3f). Escalas ficam em constantes no topo para ajuste.
+- PrÃ©-condiÃ§Ã£o: a cena ativa tem de ser Assets/Scenes/Scene_World_02.unity; senÃ£o LogError e sai. NÃ£o abre cena.
+- Prefab: `Assets/Addons/JMO Assets/Cartoon FX Remaster/CFXR Prefabs/Fire/CFXR Fire.prefab` 
+(PrefabUtility.InstantiatePrefab; nunca editar o prefab do addon).
+- Idempotente: se o alvo jÃ¡ tiver um filho/irmÃ£o "Fogo CFXR", apenas reaplica escala/posiÃ§Ã£o, nÃ£o duplica.
+- Undo: registre tudo com Undo (Undo.RegisterCreatedObjectUndo, Undo.RecordObject, Undo.SetTransformParent) sob o nome 
+"Trocar fogos por CFXR"; no fim, EditorSceneManager.MarkSceneDirty (NÃƒO salvar; o Claude revisa e salva).
+
+Alvos (achar por caminho com GameObject.Find nos roots / Transform.Find; se nÃ£o achar, LogWarning e segue):
+1. Braseiros: todo Transform cujo nome comeÃ§a com "Socket_Fogo" e que esteja sob "Mapa Novo/Vila Steampunk/Arena" 
+(inclui SM_Arena_Guardiao/Socket_Fogo_01.001, _02.001, _03, _04, _05, _06 e SM_Arena_Portao_Grande/Socket_Fogo_01, 
+_02).
+   - Se tiver filho "FX_Fire_01": SetActive(false) e renomear "FX_Fire_01 (antigo)".
+   - Criar filho "Fogo CFXR" em localPosition (0,0,0), rotaÃ§Ã£o identidade, localScale = escalaBraseiro.
+   - Manter o filho "Luz do braseiro" como estÃ¡.
+2. Fogueira do acampamento: "Mapa Novo/Estruturas/Acampamento Orc/Fogueira".
+   - Filho "Fogo" (FX_Fire_01 da Synty): SetActive(false), renomear "Fogo (antigo)".
+   - Criar filho "Fogo CFXR" em localPosition (0,0,0), escala escalaFogueira. Manter "Brasas", "Fumaca", "Point 
+Light". NÃ£o tocar no "Fire_Yellow" jÃ¡ inativo.
+3. Vila Queimada: "HistÃ³ria da Demo/Vila Queimada/Fogo residual 1", "2", "3" (sÃ£o o prÃ³prio ParticleSystem raiz).
+   - Criar IRMÃƒO "Fogo CFXR" com mesmo parent, mesma posiÃ§Ã£o/rotaÃ§Ã£o mundo do Fogo residual, escala 
+escalaResidual (mundo).
+   - SetActive(false) o "Fogo residual N" e renomear "Fogo residual N (antigo)" â€” o filho "Luz do fogo N" Ã© irmÃ£o, 
+nÃ£o filho; confirme por cÃ³digo: sÃ³ desative o objeto do fogo; se alguma Light estiver como filha dele, re-parent a 
+luz para o parent antes de desativar.
+4. Em cada instÃ¢ncia nova: em todos os ParticleSystem filhos, main.loop = true e playOnAwake = true (Ã© instÃ¢ncia; 
+ok usar override). Em componentes do tipo CFXR_Effect (achar pelo nome do tipo, por reflexÃ£o, sem referenciar o 
+assembly diretamente se nÃ£o precisar), garantir clearBehavior que nÃ£o destrua/desative: se o enum tiver "None", usar 
+None.
+5. Log final em portuguÃªs com a lista de alvos alterados e os pulados.
+
+Rules: comentÃ¡rios em portuguÃªs; nada alÃ©m do arquivo listado; nÃ£o commitar.
+
+Done when: o arquivo compila (verifique sintaxe com cuidado: Unity 6, C# 9; using UnityEditor, 
+UnityEditor.SceneManagement, UnityEngine). NÃ£o precisa rodar.
+
+
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (C:\Users\Rick\.codex\config.toml): `features.rmcp_client` is ignored.
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (C:\Users\Rick\.codex\config.toml): `features.rmcp_client` is ignored.
+2026-12-01T23:26:56.637422Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when 
+Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (http://127.0.0.1:7337/mcp)")))
+codex
+Vou conferir a branch, o estado do repositório e os scripts de Editor relacionados. Depois criarei somente o arquivo 
+solicitado, sem usar o Unity MCP nem executar o menu.
+2026-12-01T23:26:58.947278Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when 
+Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (http://127.0.0.1:7337/mcp)")))
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'git branch --show-current' in 
+D:\Programacao\BrassSouls
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'git status --short --branch' in 
+D:\Programacao\BrassSouls
+ succeeded in 177ms:
+feat/renascimento-na-caldeira
+
+ succeeded in 197ms:
+## feat/renascimento-na-caldeira
+ M "Assets/Addons/Sherbbs Particle Collection/Materials/VertexUnlitGlowCircle.mat"
+ M "Assets/Art/UI/BrassSouls/Fonts/Cinzel HUD SDF.asset"
+ M Assets/CaldeiraDaOrdemInteractable.cs
+ M "Assets/Data/AI Attack Actions/Enemy/Attack 01.asset"
+ M "Assets/Data/AI Attack Actions/Enemy/Attack 02.asset"
+ M "Assets/Data/AI States/Enemy/Enemy Combat Stance State.asset"
+ M "Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab"
+ M "Assets/Prefabs/Visual FX/HitBlood Critical.prefab"
+ M "Assets/Prefabs/Visual FX/HitBlood.prefab"
+ M "Assets/Prefabs/World Managers/World Character Effects Manager.prefab"
+ M Assets/Scripts/Character/CharacterEffectsManager.cs
+ M Assets/Scripts/Character/Player/PlayerManager.cs
+ M Assets/Scripts/Character/Player/PlayerNetworkManager.cs
+ M Assets/Scripts/Effects/TakeBlockedDamageEffect.cs
+ M Assets/Scripts/Environment/CaldeiraVisual.cs
+ M "Assets/Scripts/World Managers/WorldCharacterEffectsManager.cs"
+ M Assets/Settings/PC_RPAsset.asset
+ M Assets/Settings/PC_RPAsset_Baixo.asset
+ M Assets/Settings/PC_RPAsset_Medio.asset
+ M Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
+ M ProjectSettings/GraphicsSettings.asset
+ M ProjectSettings/ProjectSettings.asset
+?? .boss/02-stamina.log
+?? .boss/10-codigo.log
+?? .boss/11-assets.log
+?? .boss/12-parry.log
+?? .boss/20-renascer.log
+?? .boss/21-sangue.log
+?? .boss/22-fogos.log
+?? .boss/23-fogueiras.log
+?? .boss/24-vapor.log
+?? .boss/briefs/01-props-e-mina.md
+?? .boss/briefs/10-stance-riposte-codigo.md
+?? .boss/briefs/11-stance-riposte-assets.md
+?? .boss/briefs/12-parry.md
+?? .boss/briefs/20-renascer-fade-vapor.md
+?? .boss/briefs/21-sangue-e-faiscas.md
+?? .boss/briefs/22-comparar-fogos.md
+?? .boss/briefs/23-fogueiras-cfxr.md
+?? .boss/briefs/24-vapor-performance.md
+?? .boss/briefs/build-v0.18.4.md
+?? .boss/build-v0.18.4.log
+?? .boss/props/01-props-mina.log
+?? ArtSource/Pincel/__pycache__/
+?? Assets/Art/Environment/Textures/__pycache__.meta
+?? Assets/Art/Environment/Textures/__pycache__/
+?? Assets/Art/Models/Vilarejo/Fonte~/__pycache__/
+?? Assets/Scenes/Testes.meta
+?? Assets/Scenes/Testes/
+?? "Assets/Scripts/Character/Player/Player UI/TelaDeRenascimento.cs"
+?? "Assets/Scripts/Character/Player/Player UI/TelaDeRenascimento.cs.meta"
+?? Assets/Scripts/Editor.meta
+?? Assets/Scripts/Editor/
+?? Captures/screenshot-20261201-202022.png
+
+2026-12-01T23:27:01.998175Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when 
+Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (http://127.0.0.1:7337/mcp)")))
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg --files Assets/Scripts/Editor Assets | 
+rg '("'^|/)(AGENTS'"\\.md|.*Editor.*\\.cs|CFXR_Effect\\.cs|CFXR Fire\\.prefab)"'$'"'" in D:\Programacao\BrassSouls
+ exited 1 in 754ms:
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Test-Path -LiteralPath 'Assets/Addons/JMO 
+Assets/Cartoon FX Remaster/CFXR Prefabs/Fire/CFXR Fire.prefab'" in D:\Programacao\BrassSouls
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg --files -g AGENTS.md -g CFXR_Effect.cs 
+-g '*.asmdef' Assets/Scripts Assets/Addons" in D:\Programacao\BrassSouls
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem -LiteralPath 
+'Assets/Scripts/Editor' -Force | Select-Object Name" in D:\Programacao\BrassSouls
+ succeeded in 146ms:
+Assets/Addons\JMO Assets\Welcome Screen\CFXR.WelcomeScreen.asmdef
+Assets/Addons\JMO Assets\Cartoon FX Remaster\Demo Assets\Kino Bloom\KinoBloom.Runtime.asmdef
+Assets/Addons\JMO Assets\Cartoon FX Remaster\Demo Assets\Kino Bloom\Editor\KinoBloom.Editor.asmdef
+Assets/Addons\JMO Assets\Cartoon FX Remaster\Demo Assets\CFXR Demo.asmdef
+Assets/Addons\Feel\NiceVibrations\Scripts\Editor\Lofelt.NiceVibrations.Editor.asmdef
+Assets/Addons\Stylized Water 3\Runtime\sc.stylizedwater3.runtime.asmdef
+Assets/Addons\Feel\NiceVibrations\Lofelt.NiceVibrations.asmdef
+Assets/Addons\Feel\NiceVibrations\Demo\Lofelt.NiceVibrations.Demo.asmdef
+Assets/Addons\JMO Assets\Cartoon FX Remaster\CFXR Assets\Scripts\CFXR_Effect.cs
+Assets/Addons\JMO Assets\Cartoon FX Remaster\CFXR Assets\Scripts\CFXR Runtime.asmdef
+Assets/Addons\Feel\MMTools\Core\MoreMountains.Tools.asmdef
+Assets/Addons\Stylized Water 3\Editor\sc.stylizedwater3.editor.asmdef
+Assets/Addons\JMO Assets\Cartoon FX Remaster\CFXR Assets\Editor\CFXR Editor.asmdef
+Assets/Addons\Feel\MMTools\Core\Editor\MoreMountains.Tools.Editor.asmdef
+
+ succeeded in 162ms:
+True
+
+ succeeded in 342ms:
+
+Name                     
+----                     
+ComparadorDeFogos.cs     
+ComparadorDeFogos.cs.meta
+
+
+
+codex
+A branch está correta, e há alterações preexistentes, inclusive um script no diretório de Editor; vou preservá-las. O 
+prefab indicado existe. Vou verificar a configuração do componente CFXR antes de implementar a troca.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n -C 3 'clearBehavior|enum.*Clear|class 
+CFXR_Effect' 'Assets/Addons/JMO Assets/Cartoon FX Remaster/CFXR Assets/Scripts/CFXR_Effect.cs'" in 
+D:\Programacao\BrassSouls
+ succeeded in 78ms:
+23-{
+24-	[RequireComponent(typeof(ParticleSystem))]
+25-	[DisallowMultipleComponent]
+26:	public partial class CFXR_Effect : MonoBehaviour
+27-	{
+28-		// Change this value to easily tune the camera shake strength for all effects
+29-		const float GLOBAL_CAMERA_SHAKE_MULTIPLIER = 1.0f;
+--
+39-		}
+40-#endif
+41-
+42:		public enum ClearBehavior
+43-		{
+44-			None,
+45-			Disable,
+--
+444-		// ==============================================================================================================
+==================
+445-
+446-		[Tooltip("Defines an action to execute when the Particle System has completely finished playing and emitting 
+particles.")]
+447:		public ClearBehavior clearBehavior = ClearBehavior.Destroy;
+448-		[Space]
+449-		public CameraShake cameraShake;
+450-		[Space]
+--
+541-			}
+542-#endif
+543-#if !DISABLE_CLEAR_BEHAVIOR
+544:			if (clearBehavior != ClearBehavior.None)
+545-			{
+546-				if (rootParticleSystem == null)
+547-				{
+--
+553-				{
+554-					if (!rootParticleSystem.IsAlive(true))
+555-					{
+556:						if (clearBehavior == ClearBehavior.Destroy)
+557-						{
+558-							GameObject.Destroy(this.gameObject);
+559-						}
+--
+758-#if UNITY_EDITOR
+759-	[CustomEditor(typeof(CFXR_Effect))]
+760-	[CanEditMultipleObjects]
+761:	public class CFXR_Effect_Editor : Editor
+762-	{
+763-		bool? lightEditorPreview;
+764-		bool? shakeEditorPreview;
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'rg --files Assets/Scripts -g AGENTS.md' in 
+D:\Programacao\BrassSouls
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -LiteralPath 
+'Assets/Scripts/Editor/ComparadorDeFogos.cs' -TotalCount 70" in D:\Programacao\BrassSouls
+ exited 1 in 88ms:
+ succeeded in 136ms:
+using System;
+using System.IO;
+using System.Reflection;
+using TMPro;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+
+public static class ComparadorDeFogos
+{
+    private const string PastaCFXR = "Assets/Addons/JMO Assets/Cartoon FX Remaster/CFXR Prefabs/Fire/";
+    private const string PastaPolygonal = "Assets/Addons/Polygonal Particles/Assets/Prefabs/Fire/";
+    private const string PastaLowPoly = "Assets/Addons/Low Poly Fire Particles/Prefabs/";
+    private const string Cena = "Assets/Scenes/Testes/Comparar_Fogos.unity";
+
+    private struct Candidato
+    {
+        public string Nome, Caminho;
+        public Candidato(string nome, string caminho) { Nome = nome; Caminho = caminho; }
+    }
+
+    [MenuItem("Tools/Brass Souls/VFX/Montar comparaÃ§Ã£o de fogos")]
+    private static void Montar()
+    {
+        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+
+        var fileiras = new[]
+        {
+            new[] {
+                new Candidato("ATUAL: Fogo 1", AssetDatabase.GUIDToAssetPath("cc46b771562eb3e4793292607fc3f72b")),
+                new Candidato("ATUAL: Fogo 2", AssetDatabase.GUIDToAssetPath("10c4920ca2e71004db91ab714d902b66")),
+                new Candidato("CFXR: Fire", PastaCFXR + "CFXR Fire.prefab"),
+                new Candidato("CFXR: Fire Plain", PastaCFXR + "CFXR Fire Plain.prefab"),
+                new Candidato("CFXR: Fire Crisp", PastaCFXR + "CFXR Fire Crisp.prefab"),
+                new Candidato("CFXR: Fire (circle)", PastaCFXR + "Variants/CFXR Fire (circle).prefab"),
+                new Candidato("CFXR: Flame", PastaCFXR + "CFXR Flame.prefab"),
+                new Candidato("CFXR: Flame Plain", PastaCFXR + "CFXR Flame Plain.prefab"),
+                new Candidato("CFXR: Flame Crisp", PastaCFXR + "CFXR Flame Crisp.prefab"),
+                new Candidato("CFXR: Flame (calm)", PastaCFXR + "Variants/CFXR Flame (calm).prefab"),
+                new Candidato("CFXR: Flame Crisp (calm)", PastaCFXR + "Variants/CFXR Flame Crisp (calm).prefab"),
+                new Candidato("CFXR: Flame (unstable)", PastaCFXR + "Variants/CFXR Flame (unstable).prefab")
+            },
+            new[] {
+                new Candidato("Polygonal: Fire01", PastaPolygonal + "Fire01.prefab"),
+                new Candidato("Polygonal: Fire02", PastaPolygonal + "Fire02.prefab"),
+                new Candidato("Polygonal: Fire03", PastaPolygonal + "Fire03.prefab"),
+                new Candidato("Polygonal: Flame", PastaPolygonal + "Flame.prefab"),
+                new Candidato("Low Poly: Yellow-FireWood", PastaLowPoly + "Yellow-FireWood.prefab"),
+                new Candidato("Low Poly: Blue-FireWood", PastaLowPoly + "Blue-FireWood.prefab"),
+                new Candidato("SimpleFX: FX_Fire", "Assets/Addons/SimpleFX/Prefabs/FX_Fire.prefab"),
+                new Candidato("48 Effects: Flame", "Assets/Addons/48 Particle Effect Pack/Effect/Flame.prefab"),
+                new Candidato("48 Effects: Flame2", "Assets/Addons/48 Particle Effect Pack/Effect/Flame2.prefab"),
+                new Candidato("48 Effects: FlameEmission", "Assets/Addons/48 Particle Effect 
+Pack/Effect/FlameEmission.prefab"),
+                new Candidato("Sherbbs: Ground Embers", "Assets/Addons/Sherbbs Particle 
+Collection/Particles/Atmosphere/Ground Embers.prefab")
+            }
+        };
+
+        var cena = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
+        var chao = GameObject.CreatePrimitive(PrimitiveType.Plane);
+        chao.name = "ChÃ£o";
+        chao.transform.localScale = new Vector3(6, 1, 3);
+        AplicarMaterial(chao, "Assets/Synty/PolygonGeneric/Materials/Generic_Dirt.mat");
+
+        var luz = UnityEngine.Object.FindFirstObjectByType<Light>();
+        if (luz != null)
+        {
+            luz.intensity = 0.6f;
+            luz.color = new Color(1f, 0.83f, 0.68f);
+            luz.transform.rotation = Quaternion.Euler(35, -35, 0);
+        }
+
+apply patch
+patch: completed
+D:\Programacao\BrassSouls\Assets\Scripts\Editor\TrocarFogoPorCFXR.cs
+diff --git a/Assets/Scripts/Editor/TrocarFogoPorCFXR.cs b/Assets/Scripts/Editor/TrocarFogoPorCFXR.cs
+new file mode 100644
+index 0000000000000000000000000000000000000000..b83656ed1964a9383737dc42d5b6e1dc8b1785cf
+--- /dev/null
++++ b/Assets/Scripts/Editor/TrocarFogoPorCFXR.cs
+@@ -0,0 +1,226 @@
++using System;
++using System.Collections.Generic;
++using System.Reflection;
++using UnityEditor;
++using UnityEditor.SceneManagement;
++using UnityEngine;
++using UnityEngine.SceneManagement;
++
++public static class TrocarFogoPorCFXR
++{
++    private const float EscalaBraseiro = 0.35f;
++    private const float EscalaFogueira = 0.6f;
++    private const float EscalaResidual = 0.3f;
++    private const string CenaAlvo = "Assets/Scenes/Scene_World_02.unity";
++    private const string CaminhoPrefab = "Assets/Addons/JMO Assets/Cartoon FX Remaster/CFXR Prefabs/Fire/CFXR 
+Fire.prefab";
++    private const string NomeFogo = "Fogo CFXR";
++    private const string NomeUndo = "Trocar fogos por CFXR";
++
++    [MenuItem("Tools/Brass Souls/VFX/Trocar fogos da Scene_World_02 por CFXR")]
++    private static void Trocar()
++    {
++        Aplicar(EscalaBraseiro, EscalaFogueira, EscalaResidual);
++    }
++
++    public static void Aplicar(float escalaBraseiro, float escalaFogueira, float escalaResidual)
++    {
++        Scene cena = SceneManager.GetActiveScene();
++        if (cena.path != CenaAlvo)
++        {
++            Debug.LogError("A cena ativa deve ser " + CenaAlvo + ". Nenhuma alteração foi feita.");
++            return;
++        }
++
++        GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(CaminhoPrefab);
++        if (prefab == null)
++        {
++            Debug.LogError("Prefab de fogo não encontrado: " + CaminhoPrefab);
++            return;
++        }
++
++        Undo.IncrementCurrentGroup();
++        int grupo = Undo.GetCurrentGroup();
++        Undo.SetCurrentGroupName(NomeUndo);
++        var alterados = new List<string>();
++        var pulados = new List<string>();
++
++        Transform arena = Encontrar(cena, "Mapa Novo/Vila Steampunk/Arena");
++        if (arena == null)
++            Pular("Mapa Novo/Vila Steampunk/Arena", pulados);
++        else
++        {
++            int quantidade = 0;
++            foreach (Transform socket in arena.GetComponentsInChildren<Transform>(true))
++            {
++                if (!socket.name.StartsWith("Socket_Fogo", StringComparison.Ordinal)) continue;
++                quantidade++;
++                Transform fogo = ObterFilho(socket, prefab, cena);
++                if (fogo == null) { Pular(Caminho(socket), pulados); continue; }
++                PosicionarLocal(fogo, escalaBraseiro);
++                DesativarAntigo(socket.Find("FX_Fire_01"), "FX_Fire_01 (antigo)");
++                alterados.Add(Caminho(socket));
++            }
++            if (quantidade == 0) Pular("Nenhum Socket_Fogo encontrado na arena", pulados);
++        }
++
++        const string caminhoFogueira = "Mapa Novo/Estruturas/Acampamento Orc/Fogueira";
++        Transform fogueira = Encontrar(cena, caminhoFogueira);
++        if (fogueira == null) Pular(caminhoFogueira, pulados);
++        else
++        {
++            Transform fogo = ObterFilho(fogueira, prefab, cena);
++            if (fogo == null) Pular(caminhoFogueira, pulados);
++            else
++            {
++                PosicionarLocal(fogo, escalaFogueira);
++                DesativarAntigo(fogueira.Find("Fogo"), "Fogo (antigo)");
++                alterados.Add(caminhoFogueira);
++            }
++        }
++
++        var usados = new HashSet<Transform>();
++        for (int i = 1; i <= 3; i++)
++        {
++            string nome = "Fogo residual " + i;
++            string caminho = "História da Demo/Vila Queimada/" + nome;
++            Transform antigo = Encontrar(cena, caminho) ?? Encontrar(cena, caminho + " (antigo)");
++            if (antigo == null) { Pular(caminho, pulados); continue; }
++
++            Transform fogo = EncontrarIrmao(antigo, usados);
++            if (fogo == null) fogo = Criar(prefab, cena, antigo.parent);
++            if (fogo == null) { Pular(caminho, pulados); continue; }
++            usados.Add(fogo);
++            Undo.RecordObject(fogo, NomeUndo);
++            fogo.SetPositionAndRotation(antigo.position, antigo.rotation);
++            Vector3 escalaPai = fogo.parent != null ? fogo.parent.lossyScale : Vector3.one;
++            fogo.localScale = new Vector3(DividirEscala(escalaResidual, escalaPai.x),
++                DividirEscala(escalaResidual, escalaPai.y), DividirEscala(escalaResidual, escalaPai.z));
++            PrefabUtility.RecordPrefabInstancePropertyModifications(fogo);
++            Configurar(fogo);
++
++            // Preserva as luzes mesmo se alguma estiver dentro do fogo antigo.
++            foreach (Light luz in antigo.GetComponentsInChildren<Light>(true))
++            {
++                if (luz.transform == antigo)
++                {
++                    Debug.LogWarning("Luz no próprio objeto de fogo não pode ser preservada ao desativá-lo: " + 
+caminho);
++                    continue;
++                }
++                Undo.SetTransformParent(luz.transform, antigo.parent, NomeUndo);
++            }
++            DesativarAntigo(antigo, nome + " (antigo)");
++            alterados.Add(caminho);
++        }
++
++        EditorSceneManager.MarkSceneDirty(cena);
++        Undo.CollapseUndoOperations(grupo);
++        Debug.Log("Troca de fogos concluída.\nAlterados: " + Listar(alterados) + "\nPulados: " + Listar(pulados));
++    }
++
++    private static Transform Encontrar(Scene cena, string caminho)
++    {
++        string[] partes = caminho.Split('/');
++        foreach (GameObject raiz in cena.GetRootGameObjects())
++            if (raiz.name == partes[0])
++                return partes.Length == 1 ? raiz.transform : raiz.transform.Find(caminho.Substring(partes[0].Length + 
+1));
++        return null;
++    }
++
++    private static Transform ObterFilho(Transform pai, GameObject prefab, Scene cena)
++    {
++        Transform fogo = pai.Find(NomeFogo);
++        return fogo != null ? fogo : Criar(prefab, cena, pai);
++    }
++
++    private static Transform Criar(GameObject prefab, Scene cena, Transform pai)
++    {
++        GameObject instancia = PrefabUtility.InstantiatePrefab(prefab, cena) as GameObject;
++        if (instancia == null) return null;
++        Undo.RegisterCreatedObjectUndo(instancia, NomeUndo);
++        Undo.RecordObject(instancia, NomeUndo);
++        instancia.name = NomeFogo;
++        PrefabUtility.RecordPrefabInstancePropertyModifications(instancia);
++        if (pai != null) Undo.SetTransformParent(instancia.transform, pai, NomeUndo);
++        return instancia.transform;
++    }
++
++    private static void PosicionarLocal(Transform fogo, float escala)
++    {
++        Undo.RecordObject(fogo, NomeUndo);
++        fogo.localPosition = Vector3.zero;
++        fogo.localRotation = Quaternion.identity;
++        fogo.localScale = Vector3.one * escala;
++        PrefabUtility.RecordPrefabInstancePropertyModifications(fogo);
++        Configurar(fogo);
++    }
++
++    private static void Configurar(Transform fogo)
++    {
++        foreach (ParticleSystem particulas in fogo.GetComponentsInChildren<ParticleSystem>(true))
++        {
++            Undo.RecordObject(particulas, NomeUndo);
++            var main = particulas.main;
++            main.loop = true;
++            main.playOnAwake = true;
++            PrefabUtility.RecordPrefabInstancePropertyModifications(particulas);
++        }
++        foreach (Component componente in fogo.GetComponentsInChildren<Component>(true))
++        {
++            if (componente == null || componente.GetType().Name != "CFXR_Effect") continue;
++            FieldInfo campo = componente.GetType().GetField("clearBehavior", BindingFlags.Instance | 
+BindingFlags.Public | BindingFlags.NonPublic);
++            if (campo == null || !campo.FieldType.IsEnum || !Enum.IsDefined(campo.FieldType, "None"))
++            {
++                Debug.LogWarning("Não foi possível configurar clearBehavior em " + Caminho(componente.transform));
++                continue;
++            }
++            Undo.RecordObject(componente, NomeUndo);
++            campo.SetValue(componente, Enum.Parse(campo.FieldType, "None"));
++            PrefabUtility.RecordPrefabInstancePropertyModifications(componente);
++        }
++    }
++
++    private static Transform EncontrarIrmao(Transform antigo, HashSet<Transform> usados)
++    {
++        Transform melhor = null;
++        float distancia = float.PositiveInfinity;
++        foreach (Transform candidato in antigo.parent)
++        {
++            if (candidato.name != NomeFogo || usados.Contains(candidato)) continue;
++            float atual = (candidato.position - antigo.position).sqrMagnitude;
++            if (atual < distancia) { melhor = candidato; distancia = atual; }
++        }
++        return melhor;
++    }
++
++    private static void DesativarAntigo(Transform antigo, string nome)
++    {
++        if (antigo == null) return;
++        Undo.RecordObject(antigo.gameObject, NomeUndo);
++        antigo.gameObject.SetActive(false);
++        antigo.name = nome;
++        PrefabUtility.RecordPrefabInstancePropertyModifications(antigo.gameObject);
++    }
++
++    private static float DividirEscala(float escala, float escalaPai)
++    {
++        return Mathf.Approximately(escalaPai, 0f) ? escala : escala / escalaPai;
++    }
++
++    private static string Caminho(Transform alvo)
++    {
++        string caminho = alvo.name;
++        while (alvo.parent != null) { alvo = alvo.parent; caminho = alvo.name + "/" + caminho; }
++        return caminho;
++    }
++
++    private static void Pular(string alvo, List<string> pulados)
++    {
++        pulados.Add(alvo);
++        Debug.LogWarning("Alvo de fogo não encontrado ou não criado: " + alvo);
++    }
++
++    private static string Listar(List<string> itens)
++    {
++        return itens.Count == 0 ? "nenhum" : "\n- " + string.Join("\n- ", itens);
++    }
++}
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "git status --short -- 
+'Assets/Scripts/Editor/TrocarFogoPorCFXR.cs'" in D:\Programacao\BrassSouls
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Command dotnet, csc, mcs -ErrorAction 
+SilentlyContinue | Select-Object Name, Source' in D:\Programacao\BrassSouls
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'git diff --no-index --check -- /dev/null 
+Assets/Scripts/Editor/TrocarFogoPorCFXR.cs' in D:\Programacao\BrassSouls
+ succeeded in 180ms:
+warning: unable to access 'C:\Users\Rick/.config/git/ignore': Permission denied
+warning: unable to access 'C:\Users\Rick/.config/git/ignore': Permission denied
+?? Assets/Scripts/Editor/TrocarFogoPorCFXR.cs
+
+ exited 1 in 164ms:
+warning: in the working copy of 'Assets/Scripts/Editor/TrocarFogoPorCFXR.cs', LF will be replaced by CRLF the next 
+time Git touches it
+
+ exited 1 in 431ms:
+codex
+Criei [TrocarFogoPorCFXR.cs](D:/Programacao/BrassSouls/Assets/Scripts/Editor/TrocarFogoPorCFXR.cs). O script troca os 
+fogos solicitados, preserva as luzes, configura as partículas, registra Undo e marca a cena como modificada sem 
+salvá-la.
+
+Revisei a sintaxe e a configuração do componente CFXR, mas **não pude confirmar a compilação**: não há compilador C# 
+disponível no ambiente, e a Unity não foi executada. Nenhum commit foi criado.
+
+Para testar, o Claude pode abrir `Scene_World_02`, executar **Tools > Brass Souls > VFX > Trocar fogos da 
+Scene_World_02 por CFXR**, revisar os fogos e as luzes, testar o Undo e salvar a cena após a revisão.
+Criei [TrocarFogoPorCFXR.cs](D:/Programacao/BrassSouls/Assets/Scripts/Editor/TrocarFogoPorCFXR.cs). O script troca os fogos solicitados, preserva as luzes, configura as partículas, registra Undo e marca a cena como modificada sem salvá-la.
+
+Revisei a sintaxe e a configuração do componente CFXR, mas **não pude confirmar a compilação**: não há compilador C# disponível no ambiente, e a Unity não foi executada. Nenhum commit foi criado.
+
+Para testar, o Claude pode abrir `Scene_World_02`, executar **Tools > Brass Souls > VFX > Trocar fogos da Scene_World_02 por CFXR**, revisar os fogos e as luzes, testar o Undo e salvar a cena após a revisão.
+tokens used
+19,267

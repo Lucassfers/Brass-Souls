@@ -27,6 +27,10 @@ Material:
         m_Texture: {fileID: 2800000, guid: 5c64e96f84994fc1922db531c22b3560, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _PuffTex:
+        m_Texture: {fileID: 11700000, guid: 302590019be052944b53f7dc8b3410e8, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
     - _Burst: 0
@@ -52,10 +56,10 @@ Material:
     - _GlowFalloff: 16
     - _HeightErode: 0.8
     - _HeightErodeStart: 0.15
-    - _MinSteps: 10
+    - _MinSteps: 16
     - _MouthRadius: 0.2
-    - _NearFadeEnd: 4
-    - _NearFadeStart: 1.5
+    - _NearFadeEnd: 0.5
+    - _NearFadeStart: 0.15
     - _NoiseAmount: 1.15
     - _PuffScale: 1.1
     - _RadiusBottom: 0.12

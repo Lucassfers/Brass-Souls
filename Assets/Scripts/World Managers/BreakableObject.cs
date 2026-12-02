@@ -23,6 +23,13 @@ public class BreakableObject : MonoBehaviour
     [SerializeField] AudioClip[] sonsDeQuebra;
     [Range(0, 1)] [SerializeField] float volume = .9f;
 
+    // os clipes de madeira têm 4-6 s de detritos: corta cedo e varia para não soar repetido
+    const float DuracaoMaxSomQuebra = 1.1f;
+    const float InicioMaxSomQuebra = .05f;
+    const float VariacaoTomQuebra = .15f;
+    static AudioClip ultimoSomDeQuebra;
+    static float ultimaQuebraComSom = -10f;
+
     [Header("Pedaços")]
     [Tooltip("Vazio = cubos simples com o material do próprio objeto.")]
     [SerializeField] GameObject pedacoPrefab;
@@ -263,7 +270,17 @@ public class BreakableObject : MonoBehaviour
         AudioClip[] clips = sonsDeQuebra != null && sonsDeQuebra.Length > 0
             ? sonsDeQuebra
             : (AudioDoJogo.Sons != null ? AudioDoJogo.Sons.quebraMadeira : null);
-        AudioDoJogo.TocarEm(AudioDoJogo.Sortear(clips), centro, volume, .08f);
+        AudioClip clip = AudioDoJogo.Sortear(clips);
+        if (clips != null && clips.Length > 1 && clip == ultimoSomDeQuebra)
+            clip = clips[(System.Array.IndexOf(clips, clip) + 1) % clips.Length];
+        ultimoSomDeQuebra = clip;
+
+        // várias quebras em sequência não podem somar caudas no volume cheio
+        float desdeAnterior = Time.time - ultimaQuebraComSom;
+        ultimaQuebraComSom = Time.time;
+        float volumeFinal = volume * (desdeAnterior < .25f ? .45f : desdeAnterior < .6f ? .7f : 1f);
+
+        AudioDoJogo.TocarEm(clip, centro, volumeFinal, VariacaoTomQuebra, DuracaoMaxSomQuebra, InicioMaxSomQuebra);
 
         if (quantidadeDePedacos > 0 && isActiveAndEnabled)
             StartCoroutine(SoltarPedacos(limites, origem));

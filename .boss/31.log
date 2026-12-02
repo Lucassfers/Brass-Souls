@@ -1,0 +1,817 @@
+﻿codex : OpenAI Codex v0.169.0
+At line:9 char:6
++ '@ | codex exec -m gpt-6-luna -c model_reasoning_effort=low --skip-gi ...
++      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (OpenAI Codex v0.169.0:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+--------
+workdir: D:\Programacao\BrassSouls
+model: gpt-6-luna
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: low
+reasoning summaries: none
+session id: 01a2347f-52b9-7723-ae7d-3311735d3121
+--------
+user
+Edite SOMENTE Assets/Scripts/Editor/CorrigirVilaQueimada.cs. Nao use unityMCP. Nao commite.
+Em CorrigirQuebraveis():
+1. Os alvos passam a incluir tambem filhos diretos cujo nome comeca com "SM_Gen_Prop_Table" ou "SM_Gen_Prop_Chair" 
+(alem de Crate e Barrel).
+2. Para Table/Chair: se ja tiverem collider, mantem; se nao tiverem, Undo.AddComponent<BoxCollider>().
+3. O resto (BreakableObject copiado da referencia, layer, BatchingStatic, aviso de ID) igual para todos.
+4. Atualize o comentario/log para dizer "caixas, barris, mesas e cadeiras".
+Nada mais.
+
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (C:\Users\Rick\.codex\config.toml): `features.rmcp_client` is ignored.
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (C:\Users\Rick\.codex\config.toml): `features.rmcp_client` is ignored.
+2026-12-02T02:04:52.347513Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when 
+Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (http://127.0.0.1:7337/mcp)")))
+2026-12-02T02:04:54.638002Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when 
+Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (http://127.0.0.1:7337/mcp)")))
+codex
+Vou conferir o estado do arquivo e da branch, depois fazer somente a alteração localizada em 
+`CorrigirVilaQueimada.cs`. Não vou usar Unity MCP nem criar commit.
+2026-12-02T02:04:57.683216Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when 
+Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (http://127.0.0.1:7337/mcp)")))
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'git status --short; git branch 
+--show-current; rg -n -C 8 "CorrigirQuebraveis|Crate|Barrel|caixas|barris" 
+Assets/Scripts/Editor/CorrigirVilaQueimada.cs' in D:\Programacao\BrassSouls
+ succeeded in 311ms:
+ M "Assets/Addons/Sherbbs Particle Collection/Materials/VertexUnlitGlowCircle.mat"
+ M Assets/Art/Environment/Props/Caldeira/Materials/Caldeira_Vapor_Volume.mat
+ M Assets/Art/Environment/Shaders/VaporVolumetrico.shader
+ M Assets/Art/Models/Vilarejo/Fonte~/Vilarejo_Steampunk.blend
+ M Assets/Art/Models/Vilarejo/Fonte~/gerar_vilarejo.py
+ M Assets/Art/Models/Vilarejo/Materiais/Cortina_Tecido_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Fumaca_Cidadela_Volume.mat
+ M Assets/Art/Models/Vilarejo/Materiais/Fumaca_Incendio_Volume.mat
+ M Assets/Art/Models/Vilarejo/Materiais/Pedra_Tanque_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vaso_Madeira_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vaso_Terra_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_BasaltoClaro_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_BasaltoMedio_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Basalto_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_BronzeVelho_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Cera_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Cobre_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Domo_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Estandarte_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_FerroPortao_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Ferro_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Ferrugem_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Folha2_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Folha_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Latao_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Lona_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_MadeiraClara_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_MadeiraQueimada_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Madeira_B_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Madeira_C_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Madeira_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Musgo_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Patina_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_PedraEntalhe_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_PedraEscura_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Pedra_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_PortaEscura_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Porta_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_RebocoSujo_B_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_RebocoSujo_C_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_RebocoSujo_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Reboco_B_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Reboco_C_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Reboco_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Rejunte_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Telhado_B_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Telhado_C_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Telhado_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Terra_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/Materiais/Vil_Tronco_Normal.png.meta
+ M Assets/Art/Models/Vilarejo/SM_Casa_Grande.fbx
+ M Assets/Art/Models/Vilarejo/SM_Casa_Grande_Destruida.fbx
+ M "Assets/Art/UI/BrassSouls/Fonts/Cinzel HUD SDF.asset"
+ M Assets/CaldeiraDaOrdemInteractable.cs
+ M "Assets/Data/AI Attack Actions/Enemy/Attack 01.asset"
+ M "Assets/Data/AI Attack Actions/Enemy/Attack 02.asset"
+ M "Assets/Data/AI States/Enemy/Enemy Combat Stance State.asset"
+ M "Assets/Prefabs/Interactable Objects/Caldeira da Ordem.prefab"
+ M "Assets/Prefabs/Visual FX/HitBlood Critical.prefab"
+ M "Assets/Prefabs/Visual FX/HitBlood.prefab"
+ M "Assets/Prefabs/World Managers/World Character Effects Manager.prefab"
+ M Assets/Scenes/Scene_World_02.unity
+ M Assets/Scripts/Character/CharacterEffectsManager.cs
+ M Assets/Scripts/Character/Player/PlayerManager.cs
+ M Assets/Scripts/Character/Player/PlayerNetworkManager.cs
+ M Assets/Scripts/Effects/TakeBlockedDamageEffect.cs
+ M Assets/Scripts/Environment/CaldeiraVisual.cs
+ D "Assets/Scripts/World Managers/FumacaSomeDePerto.cs"
+ D "Assets/Scripts/World Managers/FumacaSomeDePerto.cs.meta"
+ M "Assets/Scripts/World Managers/WorldCharacterEffectsManager.cs"
+ M Assets/Settings/PC_RPAsset.asset
+ M Assets/Settings/PC_RPAsset_Baixo.asset
+ M Assets/Settings/PC_RPAsset_Medio.asset
+ M Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
+ M BrassSouls.slnx
+ M ProjectSettings/DynamicsManager.asset
+ M ProjectSettings/GraphicsSettings.asset
+ M ProjectSettings/ProjectSettings.asset
+?? .boss/02-stamina.log
+?? .boss/10-codigo.log
+?? .boss/11-assets.log
+?? .boss/12-parry.log
+?? .boss/20-renascer.log
+?? .boss/21-sangue.log
+?? .boss/22-fogos.log
+?? .boss/23-fogueiras.log
+?? .boss/23b-constantes.log
+?? .boss/24-vapor.log
+?? .boss/25-perto.log
+?? .boss/26-fumaca.log
+?? .boss/26b.log
+?? .boss/26c.log
+?? .boss/27b.log
+?? .boss/27c.log
+?? .boss/28-parede.log
+?? .boss/29-props.log
+?? .boss/30-mesa.log
+?? .boss/30b.log
+?? .boss/31.log
+?? .boss/briefs/01-props-e-mina.md
+?? .boss/briefs/10-stance-riposte-codigo.md
+?? .boss/briefs/11-stance-riposte-assets.md
+?? .boss/briefs/12-parry.md
+?? .boss/briefs/20-renascer-fade-vapor.md
+?? .boss/briefs/21-sangue-e-faiscas.md
+?? .boss/briefs/22-comparar-fogos.md
+?? .boss/briefs/23-fogueiras-cfxr.md
+?? .boss/briefs/24-vapor-performance.md
+?? .boss/briefs/25-fumaca-perto-e-normais.md
+?? .boss/briefs/26-fumaca-nas-fogueiras.md
+?? .boss/briefs/27-luz-cfxr-e-fumaca-perto.md
+?? .boss/briefs/28-parede-dupla-casa-grande.md
+?? .boss/briefs/29-props-vila-queimada.md
+?? .boss/briefs/30-mesa-cadeira.md
+?? .boss/briefs/build-v0.18.4.md
+?? .boss/build-v0.18.4.log
+?? .boss/parede_casa_grande/
+?? .boss/props/01-props-mina.log
+?? ArtSource/Pincel/__pycache__/
+?? Assets/Art/Environment/Shaders/Textures.meta
+?? Assets/Art/Environment/Shaders/Textures/
+?? Assets/Art/Environment/Textures/__pycache__.meta
+?? Assets/Art/Environment/Textures/__pycache__/
+?? Assets/Art/Models/Vilarejo/Fonte~/__pycache__/
+?? Assets/Art/Models/Vilarejo/Materiais/Fumaca_Fogueira_Volume.mat
+?? Assets/Art/Models/Vilarejo/Materiais/Fumaca_Fogueira_Volume.mat.meta
+?? Assets/Scenes/Testes.meta
+?? Assets/Scenes/Testes/
+?? "Assets/Scripts/Character/Player/Player UI/TelaDeRenascimento.cs"
+?? "Assets/Scripts/Character/Player/Player UI/TelaDeRenascimento.cs.meta"
+?? Assets/Scripts/Editor.meta
+?? Assets/Scripts/Editor/
+?? Captures/divisa_1.png
+?? Captures/divisa_2.png
+?? Captures/divisa_arco.png
+?? Captures/fogo_acampamento.png
+?? Captures/fogo_braseiro_arena.png
+?? Captures/fogo_portao.png
+?? Captures/fogo_residual.png
+?? Captures/fumaca_acampamento.png
+?? Captures/fumaca_braseiro_arena.png
+?? Captures/fumaca_braseiro_arena2.png
+?? Captures/fumaca_portao.png
+?? Captures/fumaca_portao2.png
+?? Captures/fumaca_residual.png
+?? Captures/fumaca_v2_acampamento.png
+?? Captures/fumaca_v2_portao.png
+?? Captures/fumaca_v2_residual.png
+?? Captures/moveis_a.png
+?? Captures/moveis_b.png
+?? Captures/moveis_c.png
+?? Captures/moveis_d.png
+?? Captures/parede_a.png
+?? Captures/parede_diff.png
+?? Captures/parede_q1.png
+?? Captures/parede_q2.png
+?? Captures/parede_q3.png
+?? Captures/parede_s1.png
+?? Captures/parede_sem_normal.png
+?? Captures/pedra_lado.png
+?? Captures/pedra_rio.png
+?? Captures/screenshot-20261201-202022.png
+?? Captures/vapor_Caldeira_Vapor_Volume_0.9m_antigo.png
+?? Captures/vapor_Caldeira_Vapor_Volume_0.9m_novo.png
+?? Captures/vapor_Caldeira_Vapor_Volume_2.5m_antigo.png
+?? Captures/vapor_Caldeira_Vapor_Volume_2.5m_novo.png
+?? Captures/vapor_Caldeira_Vapor_Volume_8m_antigo.png
+?? Captures/vapor_Caldeira_Vapor_Volume_8m_novo.png
+?? Captures/vapor_Fumaca_Incendio_Volume_0.9m_antigo.png
+?? Captures/vapor_Fumaca_Incendio_Volume_0.9m_novo.png
+?? Captures/vapor_Fumaca_Incendio_Volume_2.5m_antigo.png
+?? Captures/vapor_Fumaca_Incendio_Volume_2.5m_novo.png
+?? Captures/vapor_Fumaca_Incendio_Volume_8m_antigo.png
+?? Captures/vapor_Fumaca_Incendio_Volume_8m_novo.png
+feat/renascimento-na-caldeira
+6-using UnityEngine;
+7-using UnityEngine.SceneManagement;
+8-
+9-public static class CorrigirVilaQueimada
+10-{
+11-    const string Cena = "Assets/Scenes/Scene_World_02.unity";
+12-    const string Grupo = "Corrigir props da Vila Queimada";
+13-    const string Vila = "História da Demo/Vila Queimada";
+14:    const string Referencia = "Mapa Novo/Estruturas/Acampamento Orc/SM_Gen_Prop_Crate_01";
+15-    const string Pedra = "Mapa Novo/Vila Steampunk/Distrito Queimado/SM_Pedras";
+16-
+17-    [MenuItem("Tools/Brass Souls/Cena/Corrigir props da Vila Queimada")]
+18-    static void Menu()
+19-    {
+20-        if (!ValidarCena())
+21-            return;
+22-
+23-        Undo.IncrementCurrentGroup();
+24-        int grupo = Undo.GetCurrentGroup();
+25-        Undo.SetCurrentGroupName(Grupo);
+26-        try
+27-        {
+28:            int quantidade = CorrigirQuebraveis();
+29-            AssentarPedra(Pedra, 0.9f, 0.03f);
+30-            Debug.Log($"[Vila Queimada] Correção concluída: {quantidade} quebráveis configurados. " +
+31-                "Confira os registros da pedra e eventuais erros. Cena marcada como alterada, sem salvar.");
+32-        }
+33-        finally
+34-        {
+35-            EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+36-            Undo.CollapseUndoOperations(grupo);
+37-        }
+38-    }
+39-
+40:    public static int CorrigirQuebraveis()
+41-    {
+42-        if (!ValidarCena())
+43-            return 0;
+44-
+45-        Transform vila = Encontrar(Vila);
+46-        Transform origem = Encontrar(Referencia);
+47-        BreakableObject referencia = origem != null ? origem.GetComponent<BreakableObject>() : null;
+48-        if (vila == null || referencia == null)
+49-        {
+50-            Debug.LogError($"[Vila Queimada] Vila ou BreakableObject de referência ausente: '{Vila}', 
+'{Referencia}'. Nenhum quebrável adicionado.");
+51-            return 0;
+52-        }
+53-
+54-        var alvos = new List<Transform>();
+55-        foreach (Transform filho in vila)
+56-        {
+57:            if (filho.name.StartsWith("SM_Gen_Prop_Crate", StringComparison.Ordinal) ||
+58:                filho.name.StartsWith("SM_Gen_Prop_Barrel", StringComparison.Ordinal))
+59-                alvos.Add(filho);
+60-        }
+61-
+62-        // Inclui os já configurados no aviso para também detectar colisões numa segunda execução.
+63-        for (int i = 0; i < alvos.Count; i++)
+64-        for (int j = i + 1; j < alvos.Count; j++)
+65-        {
+66-            if ((alvos[i].position - alvos[j].position).sqrMagnitude < 0.0001f)
+--
+71-        foreach (Transform alvo in alvos)
+72-        {
+73-            GameObject objeto = alvo.gameObject;
+74-            if (objeto.GetComponent<BreakableObject>() != null)
+75-                continue;
+76-
+77-            if (objeto.GetComponentInChildren<Collider>(true) == null)
+78-            {
+79:                if (objeto.name.StartsWith("SM_Gen_Prop_Crate", StringComparison.Ordinal))
+80-                    Undo.AddComponent<BoxCollider>(objeto);
+81-                else
+82-                {
+83-                    MeshCollider collider = Undo.AddComponent<MeshCollider>(objeto);
+84-                    Undo.RecordObject(collider, Grupo);
+85-                    collider.convex = true;
+86-                    RegistrarPrefab(collider);
+87-                }
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -LiteralPath 
+'Assets/Scripts/Editor/CorrigirVilaQueimada.cs'" in D:\Programacao\BrassSouls
+ succeeded in 245ms:
+#if UNITY_EDITOR
+using System;
+using System.Collections.Generic;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public static class CorrigirVilaQueimada
+{
+    const string Cena = "Assets/Scenes/Scene_World_02.unity";
+    const string Grupo = "Corrigir props da Vila Queimada";
+    const string Vila = "HistÃ³ria da Demo/Vila Queimada";
+    const string Referencia = "Mapa Novo/Estruturas/Acampamento Orc/SM_Gen_Prop_Crate_01";
+    const string Pedra = "Mapa Novo/Vila Steampunk/Distrito Queimado/SM_Pedras";
+
+    [MenuItem("Tools/Brass Souls/Cena/Corrigir props da Vila Queimada")]
+    static void Menu()
+    {
+        if (!ValidarCena())
+            return;
+
+        Undo.IncrementCurrentGroup();
+        int grupo = Undo.GetCurrentGroup();
+        Undo.SetCurrentGroupName(Grupo);
+        try
+        {
+            int quantidade = CorrigirQuebraveis();
+            AssentarPedra(Pedra, 0.9f, 0.03f);
+            Debug.Log($"[Vila Queimada] CorreÃ§Ã£o concluÃ­da: {quantidade} quebrÃ¡veis configurados. " +
+                "Confira os registros da pedra e eventuais erros. Cena marcada como alterada, sem salvar.");
+        }
+        finally
+        {
+            EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+            Undo.CollapseUndoOperations(grupo);
+        }
+    }
+
+    public static int CorrigirQuebraveis()
+    {
+        if (!ValidarCena())
+            return 0;
+
+        Transform vila = Encontrar(Vila);
+        Transform origem = Encontrar(Referencia);
+        BreakableObject referencia = origem != null ? origem.GetComponent<BreakableObject>() : null;
+        if (vila == null || referencia == null)
+        {
+            Debug.LogError($"[Vila Queimada] Vila ou BreakableObject de referÃªncia ausente: '{Vila}', '{Referencia}'. 
+Nenhum quebrÃ¡vel adicionado.");
+            return 0;
+        }
+
+        var alvos = new List<Transform>();
+        foreach (Transform filho in vila)
+        {
+            if (filho.name.StartsWith("SM_Gen_Prop_Crate", StringComparison.Ordinal) ||
+                filho.name.StartsWith("SM_Gen_Prop_Barrel", StringComparison.Ordinal))
+                alvos.Add(filho);
+        }
+
+        // Inclui os jÃ¡ configurados no aviso para tambÃ©m detectar colisÃµes numa segunda execuÃ§Ã£o.
+        for (int i = 0; i < alvos.Count; i++)
+        for (int j = i + 1; j < alvos.Count; j++)
+        {
+            if ((alvos[i].position - alvos[j].position).sqrMagnitude < 0.0001f)
+                Debug.LogWarning($"[Vila Queimada] '{alvos[i].name}' e '{alvos[j].name}' estÃ£o a menos de 1 cm: risco 
+de ID duplicado no multiplayer.", alvos[i]);
+        }
+
+        int quantidade = 0;
+        foreach (Transform alvo in alvos)
+        {
+            GameObject objeto = alvo.gameObject;
+            if (objeto.GetComponent<BreakableObject>() != null)
+                continue;
+
+            if (objeto.GetComponentInChildren<Collider>(true) == null)
+            {
+                if (objeto.name.StartsWith("SM_Gen_Prop_Crate", StringComparison.Ordinal))
+                    Undo.AddComponent<BoxCollider>(objeto);
+                else
+                {
+                    MeshCollider collider = Undo.AddComponent<MeshCollider>(objeto);
+                    Undo.RecordObject(collider, Grupo);
+                    collider.convex = true;
+                    RegistrarPrefab(collider);
+                }
+            }
+
+            BreakableObject novo = Undo.AddComponent<BreakableObject>(objeto);
+            Undo.RecordObject(novo, Grupo);
+            EditorUtility.CopySerialized(referencia, novo);
+            RegistrarPrefab(novo);
+
+            Undo.RecordObject(objeto, Grupo);
+            objeto.layer = origem.gameObject.layer;
+            StaticEditorFlags flags = GameObjectUtility.GetStaticEditorFlags(objeto);
+            if ((flags & StaticEditorFlags.BatchingStatic) != 0)
+            {
+                GameObjectUtility.SetStaticEditorFlags(objeto, flags & ~StaticEditorFlags.BatchingStatic);
+                Debug.Log($"[Vila Queimada] BatchingStatic removido de '{objeto.name}'; demais flags preservadas.", 
+objeto);
+            }
+            RegistrarPrefab(objeto);
+            quantidade++;
+        }
+
+        if (quantidade > 0)
+            EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+        return quantidade;
+    }
+
+    public static void AssentarPedra(string caminho = Pedra, float raioAmostra = 0.9f, float folga = 0.03f)
+    {
+        if (!ValidarCena())
+            return;
+        if (!(raioAmostra > 0f) || float.IsInfinity(raioAmostra) ||
+            float.IsNaN(folga) || float.IsInfinity(folga) || folga < 0f)
+        {
+            Debug.LogError("[Vila Queimada] Raio deve ser positivo e finito; folga deve ser finita e nÃ£o negativa.");
+            return;
+        }
+
+        Transform pedra = Encontrar(caminho);
+        MeshCollider mesh = pedra != null ? pedra.GetComponent<MeshCollider>() : null;
+        if (mesh == null || mesh.sharedMesh == null || !mesh.enabled || !mesh.gameObject.activeInHierarchy || 
+mesh.isTrigger)
+        {
+            Debug.LogError($"[Vila Queimada] '{caminho}' precisa de MeshCollider ativo, com mesh e sem trigger.");
+            return;
+        }
+
+        Physics.SyncTransforms();
+        Bounds limites = mesh.bounds;
+        List<Vector2> grade = CriarGrade(limites, raioAmostra);
+        var chao = new List<Vector3>();
+        foreach (Vector2 ponto in grade)
+        {
+            // Descarta pontos fora da projeÃ§Ã£o real do mesh, mesmo dentro de seus bounds.
+            if (AcharBase(mesh, limites, ponto, out _) && AcharChao(pedra, limites, ponto, out float altura))
+                chao.Add(new Vector3(ponto.x, altura, ponto.y));
+        }
+
+        if (!AjustarPlano(chao, out Vector3 normal) ||
+            !MedirVao(pedra, mesh, grade, out float vaoAntes, out _))
+        {
+            Debug.LogError("[Vila Queimada] Amostras insuficientes de chÃ£o/base ou plano degenerado; pedra 
+preservada.", pedra);
+            return;
+        }
+
+        normal = Vector3.RotateTowards(Vector3.up, normal, 25f * Mathf.Deg2Rad, 0f).normalized;
+        float inclinacao = Vector3.Angle(Vector3.up, normal);
+        Vector3 posicaoOriginal = pedra.position;
+        Quaternion rotacaoOriginal = pedra.rotation;
+        float yaw = pedra.eulerAngles.y;
+
+        // A ordem Z-X-Y dos Ã¢ngulos da Unity permite manter exatamente o yaw atual.
+        Vector3 normalLocal = Quaternion.Inverse(Quaternion.Euler(0f, yaw, 0f)) * normal;
+        float roll = Mathf.Asin(Mathf.Clamp(-normalLocal.x, -1f, 1f)) * Mathf.Rad2Deg;
+        float pitch = Mathf.Atan2(normalLocal.z, normalLocal.y) * Mathf.Rad2Deg;
+        Quaternion rotacao = Quaternion.Euler(pitch, yaw, roll);
+        Quaternion delta = rotacao * Quaternion.Inverse(rotacaoOriginal);
+
+        Undo.RecordObject(pedra, Grupo);
+        pedra.SetPositionAndRotation(limites.center + delta * (posicaoOriginal - limites.center), rotacao);
+        Physics.SyncTransforms();
+
+        // Recalcula o contorno apÃ³s girar; raios ascendentes atingem a face inferior do mesh.
+        grade = CriarGrade(mesh.bounds, raioAmostra);
+        if (!MedirVao(pedra, mesh, grade, out float vaoInclinado, out int amostras))
+        {
+            RestaurarPedra(pedra, posicaoOriginal, rotacaoOriginal);
+            Debug.LogError("[Vila Queimada] Sem cobertura suficiente apÃ³s inclinar; posiÃ§Ã£o e rotaÃ§Ã£o 
+restauradas.", pedra);
+            return;
+        }
+
+        float descida = Mathf.Max(0f, vaoInclinado + folga);
+        pedra.position += Vector3.down * descida;
+        Physics.SyncTransforms();
+        if (!MedirVao(pedra, mesh, grade, out float vaoDepois, out _) || vaoDepois > 0.001f)
+        {
+            RestaurarPedra(pedra, posicaoOriginal, rotacaoOriginal);
+            Debug.LogError("[Vila Queimada] Falha na conferÃªncia final; posiÃ§Ã£o e rotaÃ§Ã£o restauradas.", pedra);
+            return;
+        }
+
+        RegistrarPrefab(pedra);
+        EditorSceneManager.MarkSceneDirty(pedra.gameObject.scene);
+        Debug.Log($"[Vila Queimada] Pedra assentada ({amostras} amostras): vÃ£o mÃ¡ximo antes {vaoAntes:F3} m, " +
+            $"apÃ³s inclinar {vaoInclinado:F3} m, depois {vaoDepois:F3} m; " +
+            $"inclinaÃ§Ã£o aplicada {inclinacao:F2}Â° (limite 25Â°), yaw {yaw:F2}Â°, descida {descida:F3} m.", pedra);
+    }
+
+    static List<Vector2> CriarGrade(Bounds limites, float raio)
+    {
+        // Raio relativo aos semieixos dos bounds: 0,9 cobre 90% do contorno XZ.
+        // Assim a grade acompanha o tamanho da pedra, evitando a borda exata do mesh.
+        float fracao = Mathf.Min(raio, 0.99f);
+        float rx = limites.extents.x * fracao;
+        float rz = limites.extents.z * fracao;
+        var pontos = new List<Vector2>(25);
+        for (int x = 0; x < 5; x++)
+        for (int z = 0; z < 5; z++)
+            pontos.Add(new Vector2(limites.center.x + (x - 2) * rx / 2f,
+                limites.center.z + (z - 2) * rz / 2f));
+        return pontos;
+    }
+
+    static bool AcharChao(Transform pedra, Bounds limites, Vector2 ponto, out float altura)
+    {
+        float margem = Mathf.Max(10f, limites.size.y * 2f);
+        Vector3 origem = new Vector3(ponto.x, limites.max.y + margem, ponto.y);
+        RaycastHit[] hits = Physics.RaycastAll(origem, Vector3.down, limites.size.y + margem * 2f,
+            Physics.AllLayers, QueryTriggerInteraction.Ignore);
+        float distancia = float.PositiveInfinity;
+        altura = 0f;
+        foreach (RaycastHit hit in hits)
+        {
+            Transform alvo = hit.collider.transform;
+            if (alvo == pedra || alvo.IsChildOf(pedra) || hit.collider.gameObject.scene != pedra.gameObject.scene)
+                continue;
+            if (hit.distance < distancia)
+            {
+                distancia = hit.distance;
+                altura = hit.point.y;
+            }
+        }
+        return !float.IsPositiveInfinity(distancia);
+    }
+
+    static bool MedirVao(Transform pedra, MeshCollider mesh, List<Vector2> grade, out float maior, out int quantidade)
+    {
+        Bounds limites = mesh.bounds;
+        maior = float.NegativeInfinity;
+        quantidade = 0;
+        foreach (Vector2 ponto in grade)
+        {
+            if (!AcharBase(mesh, limites, ponto, out RaycastHit basePedra))
+                continue;
+            if (!AcharChao(pedra, limites, ponto, out float chao))
+                return false;
+            maior = Mathf.Max(maior, basePedra.point.y - chao);
+            quantidade++;
+        }
+        return quantidade >= 3;
+    }
+
+    static bool AcharBase(MeshCollider mesh, Bounds limites, Vector2 ponto, out RaycastHit hit)
+    {
+        float margem = Mathf.Max(10f, limites.size.y * 2f);
+        var raio = new Ray(new Vector3(ponto.x, limites.min.y - margem, ponto.y), Vector3.up);
+        // Collider.Raycast consulta somente a pedra, sem alterar o estado global de backfaces.
+        return mesh.Raycast(raio, out hit, limites.size.y + margem * 2f);
+    }
+
+    static bool AjustarPlano(List<Vector3> pontos, out Vector3 normal)
+    {
+        normal = Vector3.up;
+        if (pontos.Count < 3)
+            return false;
+
+        // Centralizar as coordenadas evita perda de precisÃ£o longe da origem do mundo.
+        double mx = 0, my = 0, mz = 0;
+        foreach (Vector3 p in pontos) { mx += p.x; my += p.y; mz += p.z; }
+        mx /= pontos.Count; my /= pontos.Count; mz /= pontos.Count;
+        double xx = 0, xz = 0, zz = 0, xy = 0, zy = 0;
+        foreach (Vector3 p in pontos)
+        {
+            double x = p.x - mx, y = p.y - my, z = p.z - mz;
+            xx += x * x; xz += x * z; zz += z * z;
+            xy += x * y; zy += z * y;
+        }
+        double determinante = xx * zz - xz * xz;
+        if (xx <= 0 || zz <= 0 || determinante <= 1e-8 * xx * zz)
+            return false;
+        double a = (xy * zz - zy * xz) / determinante;
+        double b = (zy * xx - xy * xz) / determinante;
+        normal = new Vector3((float)-a, 1f, (float)-b).normalized;
+        return true;
+    }
+
+    static void RestaurarPedra(Transform pedra, Vector3 posicao, Quaternion rotacao)
+    {
+        pedra.SetPositionAndRotation(posicao, rotacao);
+        Physics.SyncTransforms();
+    }
+
+    static Transform Encontrar(string caminho)
+    {
+        // Restringe a busca Ã  cena ativa e tambÃ©m encontra objetos inativos.
+        string[] partes = caminho.Split('/');
+        foreach (GameObject raiz in SceneManager.GetActiveScene().GetRootGameObjects())
+        {
+            if (raiz.name != partes[0])
+                continue;
+            return partes.Length == 1 ? raiz.transform : raiz.transform.Find(caminho.Substring(partes[0].Length + 1));
+        }
+        return null;
+    }
+
+    static bool ValidarCena()
+    {
+        if (EditorApplication.isPlaying || EditorApplication.isPlayingOrWillChangePlaymode)
+        {
+            Debug.LogError("[Vila Queimada] Saia do Play antes de executar a correÃ§Ã£o.");
+            return false;
+        }
+        if (SceneManager.GetActiveScene().path != Cena || PrefabStageUtility.GetCurrentPrefabStage() != null)
+        {
+            Debug.LogError($"[Vila Queimada] Abra a cena '{Cena}' como cena ativa, fora do modo Prefab.");
+            return false;
+        }
+        return true;
+    }
+
+    static void RegistrarPrefab(UnityEngine.Object objeto)
+    {
+        if (PrefabUtility.IsPartOfPrefabInstance(objeto))
+            PrefabUtility.RecordPrefabInstancePropertyModifications(objeto);
+    }
+}
+#endif
+
+codex
+O arquivo está dentro da pasta não rastreada `Assets/Scripts/Editor/`, e há muitas outras alterações locais 
+preexistentes. Vou preservar tudo isso e limitar o diff a esse script. Para os novos alvos, o collider é adicionado no 
+próprio objeto somente quando ele não possui collider; os demais passos seguem a lógica existente.
+apply patch
+patch: completed
+D:\Programacao\BrassSouls\Assets\Scripts\Editor\CorrigirVilaQueimada.cs
+diff --git a/Assets/Scripts/Editor/CorrigirVilaQueimada.cs b/Assets/Scripts/Editor/CorrigirVilaQueimada.cs
+index d361ef01e0587d9e97384e8478309ca5716fd45c..92b5d74fcc959d4171b79f2b580483aaf0aec1dc
+--- a/Assets/Scripts/Editor/CorrigirVilaQueimada.cs
++++ b/Assets/Scripts/Editor/CorrigirVilaQueimada.cs
+@@ -27,7 +27,7 @@
+         {
+             int quantidade = CorrigirQuebraveis();
+             AssentarPedra(Pedra, 0.9f, 0.03f);
+-            Debug.Log($"[Vila Queimada] Correção concluída: {quantidade} quebráveis configurados. " +
++            Debug.Log($"[Vila Queimada] Correção concluída: {quantidade} caixas, barris, mesas e cadeiras 
+configurados. " +
+                 "Confira os registros da pedra e eventuais erros. Cena marcada como alterada, sem salvar.");
+         }
+         finally
+@@ -55,7 +55,9 @@
+         foreach (Transform filho in vila)
+         {
+             if (filho.name.StartsWith("SM_Gen_Prop_Crate", StringComparison.Ordinal) ||
+-                filho.name.StartsWith("SM_Gen_Prop_Barrel", StringComparison.Ordinal))
++                filho.name.StartsWith("SM_Gen_Prop_Barrel", StringComparison.Ordinal) ||
++                filho.name.StartsWith("SM_Gen_Prop_Table", StringComparison.Ordinal) ||
++                filho.name.StartsWith("SM_Gen_Prop_Chair", StringComparison.Ordinal))
+                 alvos.Add(filho);
+         }
+ 
+@@ -76,7 +78,9 @@
+ 
+             if (objeto.GetComponentInChildren<Collider>(true) == null)
+             {
+-                if (objeto.name.StartsWith("SM_Gen_Prop_Crate", StringComparison.Ordinal))
++                if (objeto.name.StartsWith("SM_Gen_Prop_Crate", StringComparison.Ordinal) ||
++                    objeto.name.StartsWith("SM_Gen_Prop_Table", StringComparison.Ordinal) ||
++                    objeto.name.StartsWith("SM_Gen_Prop_Chair", StringComparison.Ordinal))
+                     Undo.AddComponent<BoxCollider>(objeto);
+                 else
+                 {
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'git diff --no-index -- /dev/null 
+Assets/Scripts/Editor/CorrigirVilaQueimada.cs | Select-Object -First 115; git status --short -- 
+Assets/Scripts/Editor/CorrigirVilaQueimada.cs' in D:\Programacao\BrassSouls
+ succeeded in 609ms:
+warning: in the working copy of 'Assets/Scripts/Editor/CorrigirVilaQueimada.cs', LF will be replaced by CRLF the next 
+time Git touches it
+diff --git a/Assets/Scripts/Editor/CorrigirVilaQueimada.cs b/Assets/Scripts/Editor/CorrigirVilaQueimada.cs
+new file mode 100644
+index 00000000..92b5d74f
+--- /dev/null
++++ b/Assets/Scripts/Editor/CorrigirVilaQueimada.cs
+@@ -0,0 +1,324 @@
++#if UNITY_EDITOR
++using System;
++using System.Collections.Generic;
++using UnityEditor;
++using UnityEditor.SceneManagement;
++using UnityEngine;
++using UnityEngine.SceneManagement;
++
++public static class CorrigirVilaQueimada
++{
++    const string Cena = "Assets/Scenes/Scene_World_02.unity";
++    const string Grupo = "Corrigir props da Vila Queimada";
++    const string Vila = "História da Demo/Vila Queimada";
++    const string Referencia = "Mapa Novo/Estruturas/Acampamento Orc/SM_Gen_Prop_Crate_01";
++    const string Pedra = "Mapa Novo/Vila Steampunk/Distrito Queimado/SM_Pedras";
++
++    [MenuItem("Tools/Brass Souls/Cena/Corrigir props da Vila Queimada")]
++    static void Menu()
++    {
++        if (!ValidarCena())
++            return;
++
++        Undo.IncrementCurrentGroup();
++        int grupo = Undo.GetCurrentGroup();
++        Undo.SetCurrentGroupName(Grupo);
++        try
++        {
++            int quantidade = CorrigirQuebraveis();
++            AssentarPedra(Pedra, 0.9f, 0.03f);
++            Debug.Log($"[Vila Queimada] Correção concluída: {quantidade} caixas, barris, mesas e cadeiras 
+configurados. " +
++                "Confira os registros da pedra e eventuais erros. Cena marcada como alterada, sem salvar.");
++        }
++        finally
++        {
++            EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
++            Undo.CollapseUndoOperations(grupo);
++        }
++    }
++
++    public static int CorrigirQuebraveis()
++    {
++        if (!ValidarCena())
++            return 0;
++
++        Transform vila = Encontrar(Vila);
++        Transform origem = Encontrar(Referencia);
++        BreakableObject referencia = origem != null ? origem.GetComponent<BreakableObject>() : null;
++        if (vila == null || referencia == null)
++        {
++            Debug.LogError($"[Vila Queimada] Vila ou BreakableObject de referência ausente: '{Vila}', '{Referencia}'. 
+Nenhum quebrável adicionado.");
++            return 0;
++        }
++
++        var alvos = new List<Transform>();
++        foreach (Transform filho in vila)
++        {
++            if (filho.name.StartsWith("SM_Gen_Prop_Crate", StringComparison.Ordinal) ||
++                filho.name.StartsWith("SM_Gen_Prop_Barrel", StringComparison.Ordinal) ||
++                filho.name.StartsWith("SM_Gen_Prop_Table", StringComparison.Ordinal) ||
++                filho.name.StartsWith("SM_Gen_Prop_Chair", StringComparison.Ordinal))
++                alvos.Add(filho);
++        }
++
++        // Inclui os já configurados no aviso para também detectar colisões numa segunda execução.
++        for (int i = 0; i < alvos.Count; i++)
++        for (int j = i + 1; j < alvos.Count; j++)
++        {
++            if ((alvos[i].position - alvos[j].position).sqrMagnitude < 0.0001f)
++                Debug.LogWarning($"[Vila Queimada] '{alvos[i].name}' e '{alvos[j].name}' estão a menos de 1 cm: risco 
+de ID duplicado no multiplayer.", alvos[i]);
++        }
++
++        int quantidade = 0;
++        foreach (Transform alvo in alvos)
++        {
++            GameObject objeto = alvo.gameObject;
++            if (objeto.GetComponent<BreakableObject>() != null)
++                continue;
++
++            if (objeto.GetComponentInChildren<Collider>(true) == null)
++            {
++                if (objeto.name.StartsWith("SM_Gen_Prop_Crate", StringComparison.Ordinal) ||
++                    objeto.name.StartsWith("SM_Gen_Prop_Table", StringComparison.Ordinal) ||
++                    objeto.name.StartsWith("SM_Gen_Prop_Chair", StringComparison.Ordinal))
++                    Undo.AddComponent<BoxCollider>(objeto);
++                else
++                {
++                    MeshCollider collider = Undo.AddComponent<MeshCollider>(objeto);
++                    Undo.RecordObject(collider, Grupo);
++                    collider.convex = true;
++                    RegistrarPrefab(collider);
++                }
++            }
++
++            BreakableObject novo = Undo.AddComponent<BreakableObject>(objeto);
++            Undo.RecordObject(novo, Grupo);
++            EditorUtility.CopySerialized(referencia, novo);
++            RegistrarPrefab(novo);
++
++            Undo.RecordObject(objeto, Grupo);
++            objeto.layer = origem.gameObject.layer;
++            StaticEditorFlags flags = GameObjectUtility.GetStaticEditorFlags(objeto);
++            if ((flags & StaticEditorFlags.BatchingStatic) != 0)
++            {
++                GameObjectUtility.SetStaticEditorFlags(objeto, flags & ~StaticEditorFlags.BatchingStatic);
++                Debug.Log($"[Vila Queimada] BatchingStatic removido de '{objeto.name}'; demais flags preservadas.", 
+objeto);
++            }
++            RegistrarPrefab(objeto);
++            quantidade++;
++        }
+warning: unable to access 'C:\Users\Rick/.config/git/ignore': Permission denied
+warning: unable to access 'C:\Users\Rick/.config/git/ignore': Permission denied
+?? Assets/Scripts/Editor/CorrigirVilaQueimada.cs
+
+codex
+Alterei somente `Assets/Scripts/Editor/CorrigirVilaQueimada.cs`: a busca agora inclui mesas e cadeiras entre os filhos 
+diretos, e a lógica existente adiciona `BoxCollider` se o objeto não tiver collider. Também atualizei a mensagem para 
+mencionar “caixas, barris, mesas e cadeiras”.
+
+Não usei Unity MCP nem criei commit. Não rodei testes.
+tokens used
+20,286
+Alterei somente `Assets/Scripts/Editor/CorrigirVilaQueimada.cs`: a busca agora inclui mesas e cadeiras entre os filhos diretos, e a lógica existente adiciona `BoxCollider` se o objeto não tiver collider. Também atualizei a mensagem para mencionar “caixas, barris, mesas e cadeiras”.
+
+Não usei Unity MCP nem criei commit. Não rodei testes.
