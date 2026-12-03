@@ -142,33 +142,71 @@ mc.remove()
 
 # -------------------------------------------------------------------------- Parried_01
 e_keys = [
-    # fim do golpe do inimigo, aparado no escudo: braço da espada estendido à frente
+    # arma jogada para CIMA e um pouco à frente (por cima da cabeça), não para trás: de trás até a espada pendurada
+    # a mão tinha de rolar 218° em volta do antebraço (estalo de 150° no cotovelo, Forearm Twist invertendo)
+    # fim do golpe do inimigo, aparado no escudo: braço da espada estendido à frente, peso na frente
     (0, dict(VS, hips=V(0, -0.20, 0.82), pel=(14, 10, 0), spine=(10, 12, 0), neck=(-10, -4, 0), clavL=(0, 2), clavR=(2, 10),
              armR=dict(grip=V(-0.16, -0.60, 1.18), blade=V(0.12, -0.95, 0.20), edge=V(0, 0, 1), pole=V(-0.6, 0.3, -0.6)),
              armL=dict(wrist=V(0.26, -0.18, 0.95), aim=V(0, -0.5, -1), back=V(1, 0, 0), pole=V(0.5, 1, 0)),
              footL=dict(pos=V(0.15, -0.32, ank), yaw=10), footR=dict(pos=V(-0.16, -0.06, ank), yaw=-14), gripL=0.5)),
-    # arremesso: o escudo joga a arma PARA O LADO DIREITO do inimigo e para cima; tronco gira e arqueia
-    # segura o golpe no escudo até o contato do empurrão (Parry_Land_01 encosta no q5)
-    (4, dict(hips=V(0, -0.19, 0.82), spine=(8, 12, 0))),
-    (6, dict(pel=(-6, 0, -2), spine=(-10, -6, -6), neck=(6, -14, 0), hips=V(0, -0.17, 0.83),
-             armR=dict(grip=V(-0.44, -0.30, 1.42), blade=V(-0.75, -0.25, 0.60), edge=V(0, 0, 1), pole=V(-0.6, 0.4, -0.5))), 'snap'),
-    (9, dict(pel=(-14, -10, -6), spine=(-16, -18, -8), neck=(10, -22, 0), hips=V(0, -0.10, 0.85), clavR=(12, -6), clavL=(6, 0),
-             armR=dict(grip=V(-0.55, -0.02, 1.52), blade=V(-0.70, 0.30, 0.65), edge=V(0, 0, 1), pole=V(-0.5, 0.6, -0.4)),
-             armL=dict(wrist=V(0.46, -0.06, 1.16), aim=V(0.8, 0, 0.3), back=V(0, 0.3, 1), pole=V(0.3, 1, -0.2)),
-             footR=dict(pos=V(-0.17, 0.00, ank + 0.08), pitch=-8)), 'out'),
-    # passo cambaleante para trás (direito, depois esquerdo)
-    (11, dict(hips=V(0, -0.03, 0.83), pel=(-4, -10, -2), spine=(-4, -18, 0), footR=dict(pos=V(-0.16, 0.10, ank), pitch=0))),
-    (14, dict(armR=dict(grip=V(-0.46, 0.02, 1.34), blade=V(-0.60, 0.20, 0.70)), pel=(-6, -6, -2), spine=(-8, -10, -2),
-              footL=dict(pos=V(0.15, -0.18, ank + 0.07), pitch=-6), hips=V(0, 0.0, 0.82))),
-    (17, dict(footL=dict(pos=V(0.15, -0.05, ank), pitch=0), pel=(-2, 2, 0), spine=(-2, 0, 0), neck=(0, -10, 0),
-              hips=V(0, 0.03, 0.81))),
-    # desaba na guarda aberta, curvado (passa um pouco do ponto e assenta)
-    (24, dict(hips=V(0, 0.06, 0.78), pel=(0, 18, 0), spine=(0, 30, 2), neck=(0, -4, 0), clavL=(-2, 5), clavR=(-2, 5),
-              armR=VS['armR'], armL=VS['armL'], gripL=0.35), 'out'),
-    (30, VS),
+    # o golpe trava no escudo até o empurrão do Parry_Land_01 (contato no q5): o corpo comprime um pouco
+    (4, dict(hips=V(0, -0.19, 0.81), spine=(8, 14, 0), armR=dict(grip=V(-0.18, -0.56, 1.16)))),
+    # mão arremessada a ~0,5 m do ombro: esticado no limite o antebraço não tinha torção definida e girava 149° no q14
+    # TRANCO (q5->8, 'out': o grosso no 1º quadro, sem estalar o punho): a arma é jogada para cima e para fora da direita; o peito abre e arqueia forte,
+    # a cabeça chicoteia para trás, os joelhos cedem; a mão livre é jogada para fora e para cima (cotovelo dobrado)
+    (8, dict(hips=V(0.02, -0.08, 0.80), pel=(-14, -14, -5), spine=(-20, -30, -8), neck=(10, -30, 0), clavR=(18, -10), clavL=(14, -4),
+             armR=dict(grip=V(-0.42, -0.06, 1.38), blade=V(-0.30, -0.45, 0.85), edge=V(0, -1, 0), pole=V(-0.5, 0.6, -0.4)),
+             armL=dict(wrist=V(0.50, 0.02, 1.12), aim=V(0.7, 0.3, 0.6), back=V(0.1, 0.6, 0.8), pole=V(0.5, 0.8, -0.4)),
+             footL=dict(pos=V(0.15, -0.32, ank), yaw=10, pitch=6),
+             gripL=0.15), 'out'),
+    # pico do arco, desequilibrado: peso no calcanhar de trás, pé direito sai do chão, quadril tomba para a esquerda
+    (11, dict(hips=V(0.05, -0.02, 0.81), pel=(-16, -18, -8), spine=(-22, -32, -10), neck=(14, -32, 4),
+              armR=dict(grip=V(-0.45, 0.0, 1.38), blade=V(-0.35, -0.40, 0.85)),
+              armL=dict(wrist=V(0.54, 0.08, 1.18)),
+              footR=dict(pos=V(-0.18, 0.12, ank + 0.12), pitch=-14)), 'out'),
+    # 1º passo para trás (direito, largo) e o peso desaba sobre ele; a arma cai pelo lado, o tronco volta
+    (13, dict(hips=V(-0.03, 0.10, 0.76), pel=(-8, -4, 6), spine=(-8, -6, 6), neck=(4, -16, -4),
+              armR=dict(grip=V(-0.44, 0.04, 1.12), blade=V(-0.60, -0.60, 0.20), edge=V(-1, 0, 0), pole=V(-0.5, 0.7, -0.3)),
+              armL=dict(wrist=V(0.44, 0.02, 0.96), aim=V(0.5, 0.1, -0.6)),
+              footR=dict(pos=V(-0.19, 0.30, ank), pitch=0),
+              footL=dict(pos=V(0.15, -0.24, ank + 0.06), pitch=-10))),
+    # 2º passo (esquerdo arrastado), peso volta para a esquerda e o tronco dobra para a frente
+    (16, dict(hips=V(0.03, 0.14, 0.76), pel=(-2, 12, -2), spine=(-2, 18, -3), neck=(0, -6, 2),
+              armR=dict(grip=V(-0.36, -0.02, 0.90), blade=V(-0.30, -0.30, -0.90), edge=V(-1, 0, 0), pole=V(-0.4, 1, 0)),
+              armL=dict(wrist=V(0.30, -0.06, 0.80), aim=V(0.1, -0.2, -1), back=V(1, 0, 0.1), pole=V(0.4, 1, 0)),
+              footL=dict(pos=V(0.15, 0.02, ank), pitch=0)), 'in'),
+    # desaba e passa do ponto (joelhos cedem, cabeça pende), braços largados
+    (20, dict(hips=V(0, 0.07, 0.75), pel=(0, 20, 0), spine=(0, 32, 2), neck=(0, -2, 0), clavL=(-4, 6), clavR=(-4, 6),
+              armR=dict(grip=V(-0.27, -0.14, 0.68), blade=V(-0.15, -0.70, -0.70)),
+              armL=dict(wrist=V(0.25, -0.12, 0.74)), gripL=0.35), 'out'),
+    (27, dict(hips=V(0, 0.055, 0.81), spine=(0, 22, 0), neck=(0, -11, 0))),
+    (32, VS),
 ]
+# passos largos que TERMINAM nos pés da pose de atordoado (fixa: = q0 do Riposted_01): o começo do clipe vem
+# 12 cm à frente (o centro de massa do q0 é recentrado; vira só mais recuo por root motion) e o pé direito
+# pousa no q13 / o esquerdo no q16 exatamente onde o atordoado os quer, sem escorregar depois
+_AVANCO = {0: -0.12, 4: -0.12, 8: -0.12, 11: -0.12, 13: -0.12, 16: -0.10}
+for _i, _k in enumerate(e_keys):
+    _dy = _AVANCO.get(_k[0])
+    if _dy is None:
+        continue
+    _d = dict(_k[1])
+    for _n, _sub in (('hips', None), ('armR', 'grip'), ('armL', 'wrist'), ('footL', 'pos'), ('footR', 'pos')):
+        if _n not in _d:
+            continue
+        if _sub is None:
+            _d[_n] = _d[_n] + V(0, _dy, 0)
+        elif _sub in _d[_n]:
+            _d[_n] = dict(_d[_n], **{_sub: _d[_n][_sub] + V(0, _dy, 0)})
+    if _k[0] == 13:
+        _d['footR'] = dict(_d['footR'], pos=VS['footR']['pos'].copy(), yaw=VS['footR']['yaw'])
+        _d['footL'] = dict(_d['footL'], pos=V(0.15, -0.26, ank + 0.07))
+    if _k[0] == 16:
+        _d['footL'] = dict(_d['footL'], pos=VS['footL']['pos'].copy(), yaw=VS['footL']['yaw'])
+    e_keys[_i] = (_k[0], _d) + tuple(_k[2:])
+
 # respiração pesada: ombros e tronco sobem e descem (~0,8 s por ciclo), sempre perto da pose de atordoado
-f, up = 30, True
+f, up = 32, True
 while f + 12 <= E_END:
     f += 12
     k = dict(VS)
@@ -180,15 +218,105 @@ if e_keys[-1][0] < E_END:
     e_keys.append((E_END, VS))
 
 
+def _torcao(kit_, rig_, c, side):
+    """Torção (graus, com sinal) que o antebraço precisaria para chegar na orientação da mão pedida."""
+    D, hips, _ = kit_.build(c)
+    h0 = rig_.h0
+    S, E_, W_ = (rig_.head_of(D, hips, b + side) for b in ('Shoulder_', 'Elbow_', 'Hand_'))
+    v0 = (h0['Hand_' + side] - h0['Elbow_' + side]).normalized()
+    u1, v1 = (E_ - S).normalized(), (W_ - E_).normalized()
+    n1 = u1.cross(v1)
+    if n1.length < 1e-5:
+        return 0.0
+    Dlo = frame_rot(v0, v0.cross(FWD).normalized(), v1, n1.normalized())
+    _, tw = swing_twist(Dlo.inverted() @ D['Hand_' + side], v0)
+    sg = 1 if Vector((tw.x, tw.y, tw.z)).dot(v0) * (1 if tw.w >= 0 else -1) >= 0 else -1
+    return sg * math.degrees(2 * math.acos(max(-1.0, min(1.0, abs(tw.w)))))
+
+
+TORCAO_LIM = 100.0
+
+
+def _antebraco(kit_, rig_, c, side):
+    D, hips, _ = kit_.build(c)
+    return (rig_.head_of(D, hips, 'Hand_' + side) - rig_.head_of(D, hips, 'Elbow_' + side)).normalized()
+
+
+def _gira_mao(c, side, axis, graus):
+    """Gira a orientação pedida da mão em torno do antebraço (pronação/supinação)."""
+    q = Quaternion(axis, math.radians(graus))
+    c = dict(c)
+    if side == 'R':
+        a = c['armR']
+        c['armR'] = dict(a, blade=q @ a['blade'], edge=q @ a['edge'])
+    else:
+        a = c['armL']
+        c['armL'] = dict(a, aim=q @ a['aim'], back=q @ a['back'])
+    return c
+
+
+def plano_torcao(kit_, rig_, poses):
+    """Correção (graus por quadro e lado) da torção do antebraço. As chaves faziam a mão rolar +218° em volta do
+    antebraço entre o arremesso e o atordoado: passando de 180° o antebraço estalava (150°/q no q14) e na Unity
+    o músculo Forearm Twist inverteria. Desembrulha a torção no tempo, tira 360° (= mesma pose) aos poucos onde
+    ela passa do limite, para a mão rolar pelo outro lado, o físico; e suaviza os saltos que sobram."""
+    plano = {}
+    for side in 'RL':
+        u, prev = [], None
+        for c in poses:
+            t = _torcao(kit_, rig_, c, side)
+            if prev is not None:
+                t += 360.0 * round((prev - t) / 360.0)
+            u.append(t)
+            prev = t
+        n = len(u)
+        k = round(u[-1] / 360.0)   # voltas a mais que o caminho das chaves deu até o fim
+        if k:
+            # do fim do contato (q4) até a torção das chaves voltar ao limite: caminho direto e suave entre as
+            # duas pontas, ignorando o meio (que é justamente o rolamento que dá a volta errada)
+            fa = 4
+            fb = min(n - 1, max(f for f in range(n) if abs(u[f] - 360.0 * k) > TORCAO_LIM) + 3)
+            ua, ub = u[fa], u[fb] - 360.0 * k
+            u = [u[f] if f <= fa else (u[f] - 360.0 * k if f >= fb else ua + (ub - ua) * smooth((f - fa) / (fb - fa)))
+                 for f in range(n)]
+        # suaviza (gaussiana, sigma 1,5 q) sem mexer nas pontas: q0 emenda com o golpe, o fim com o Riposted_01
+        d = []
+        for f in range(n):
+            acc = ws = 0.0
+            for o in range(-4, 5):
+                g = min(max(f + o, 0), n - 1)
+                w = math.exp(-(o * o) / (2 * 1.5 ** 2))
+                acc += u[g] * w
+                ws += w
+            ramp = smooth(min(1.0, f / 4.0)) * smooth(min(1.0, (n - 1 - f) / 8.0))
+            d.append(u[f] + (acc / ws - u[f]) * ramp)
+        bruto = []
+        prev = None
+        for c in poses:
+            t = _torcao(kit_, rig_, c, side)
+            if prev is not None:
+                t += 360.0 * round((prev - t) / 360.0)
+            bruto.append(t)
+            prev = t
+        plano[side] = [d[f] - bruto[f] for f in range(n)]
+    return plano
+
+
 def bake(arm_, rig_, kit_, clip, end, name, shift=None):
     arm_.animation_data_create()
     act = bpy.data.actions.new(name)
     arm_.animation_data.action = act
     rig_.prev_q = {}
+    poses = [shifted(clip.at(fr), shift) if shift is not None else clip.at(fr) for fr in range(end + 1)]
+    plano = plano_torcao(kit_, rig_, poses)
+    print('TORCAO correção R máx %.0f° L máx %.0f°' % (max(map(abs, plano['R'])), max(map(abs, plano['L']))))
     for fr in range(end + 1):
         c = clip.at(fr)
         if shift is not None:
             c = shifted(c, shift)
+        for side in 'RL':
+            if abs(plano[side][fr]) > 0.05:
+                c = _gira_mao(c, side, _antebraco(kit_, rig_, c, side), plano[side][fr])
         D, hips, out = kit_.build(c)
         rig_.apply(D, hips, frame=fr)
     act.use_fake_user = True
@@ -222,7 +350,42 @@ def bake_frames(frames, name):
 act_p = bake_frames(p_frames, 'Parry_01')
 act_l = bake_frames(l_frames, 'Parry_Land_01')
 TRAJ = {'Parry_01': [o['shield_center'] for _, _, o in p_frames], 'Parry_Land_01': [o['shield_center'] for _, _, o in l_frames]}
-clip_e = KeyClip(e_keys)
+
+
+class Solto:
+    """Tira a rigidez do Parried_01: cada parte chega na chave num tempo (cabeça e braços atrasam o tronco),
+    os braços largados balançam como pêndulo ao desabar e o atordoado oscila em vez de ficar parado."""
+    ATRASO = {'neck': 1.5, 'armR': 1.0, 'armL': 2.5, 'clavL': 1.0, 'clavR': 0.7, 'gripL': 2.0}
+
+    def __init__(self, base):
+        self.base = base
+
+    def at(self, f):
+        c = self.base.at(f)
+        for k, d in self.ATRASO.items():
+            if k in c and f > 4:  # 0..4 intacto: emenda com o golpe do inimigo
+                c[k] = self.base.at(f - d * min(1.0, (f - 4) / 2.0))[k]
+        # pêndulo dos braços depois que desaba (q18+), amortecido; o esquerdo atrasado meio ciclo
+        if f > 18:
+            t = f - 18
+            amp = math.exp(-t / 10.0)
+            sw = amp * math.sin(t * 2 * math.pi / 16.0)
+            c['armR'] = dict(c['armR'], grip=c['armR']['grip'] + V(0.015 * sw, -0.05 * sw, 0.01 * abs(sw)))
+            sl = amp * math.sin((t - 4) * 2 * math.pi / 16.0)
+            c['armL'] = dict(c['armL'], wrist=c['armL']['wrist'] + V(0.01 * sl, -0.045 * sl, 0.01 * abs(sl)))
+        # atordoado: balança de lado e a cabeça pende atrasada (ciclo ~2,2 s); some no fim para emendar
+        if f > 26:
+            env = smooth(min(1.0, (f - 26) / 10.0)) * smooth(min(1.0, (E_END - f) / 10.0))
+            ph = (f - 26) * 2 * math.pi / 66.0
+            c['hips'] = c['hips'] + V(0.022 * math.sin(ph) * env, 0, 0)
+            p, s_, n = c['pel'], c['spine'], c['neck']
+            c['pel'] = (p[0], p[1], p[2] + 3.0 * math.sin(ph) * env)
+            c['spine'] = (s_[0] + 3.0 * math.sin(ph - 0.5) * env, s_[1], s_[2] - 4.0 * math.sin(ph - 0.4) * env)
+            c['neck'] = (n[0] + 5.0 * math.sin(ph - 1.0) * env, n[1] + 3.0 * math.sin(2 * ph) * env, n[2] - 6.0 * math.sin(ph - 1.1) * env)
+        return c
+
+
+clip_e = Solto(KeyClip(e_keys))
 D0, h0, _ = kit_e.build(clip_e.at(0))
 com0 = center_of_mass(rig_e.heads(D0, h0)[1])
 SHIFT_E = Vector((-com0.x, -com0.y, 0))
@@ -232,10 +395,7 @@ print('PARRIED recentrado por', tuple(round(x, 3) for x in SHIFT_E), '| recuo do
       tuple(round(x, 3) for x in (comN - Vector((0, 0, comN.z)))))
 act_e = bake(arm_e, rig_e, kit_e, clip_e, E_END, 'Parried_01', SHIFT_E)
 
-if DO_EXPORT:
-    export_clip(arm, act_p, OUT_PLAYER / 'Parry_01.fbx', P_END)
-    export_clip(arm, act_l, OUT_PLAYER / 'Parry_Land_01.fbx', L_END)
-    export_clip(arm_e, act_e, OUT_ENEMY / 'Parried_01.fbx', E_END)
+# Parried_01 agora sai de build_parried_mocap.py (mocap do Elden Ring); este só gera o .blend de comparação.
 arm_e.matrix_world = E_PLACE @ A_CANON
 
 sc = bpy.context.scene

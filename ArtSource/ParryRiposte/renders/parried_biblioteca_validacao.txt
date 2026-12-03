@@ -1,0 +1,13 @@
+Fonte: Assets/Addons/Nephilite Studios/Straight Sword Animation Set/Animations/off/straight_sword_off_guard_break_01.fbx, q0–18, espelhado em Humanoid.
+Retiming: fonte q0/q2/q10/q18 -> saída q0/q8/q20/q28.
+Atordoado: Assets/Addons/Blink/Art/Animations/Animations_Starter_Pack/Combat/StunnedLoop.fbx, q0–58; mistura q20–38; emenda final q54–78; retenção q78–84.
+Biblioteca (saída q0–54): maior delta/quadro 0.144016900; maior |músculo| 1.000000000.
+Clipe todo (q0–84): maior delta/quadro 0.144016900; maior |músculo| 2.271622000.
+Diferença máxima q84/Riposted q0: 0.000000000; componentes RootT/RootQ: 0.000000000; RootQ: 0.000000000 graus; altura: 0.000000000.
+Recuo XZ no Enemy: 0.500000000 m ((0.00, 0.03, -0.50)); yaw líquido: 0.000000875 graus.
+Duração: 2.800000 s; evento: 0,5 s (q15); saída: 0,97.
+Folhas: ArtSource/ParryRiposte/renders/parried_biblioteca.png; ArtSource/ParryRiposte/renders/parried_biblioteca_emenda.png.
+Estado Enemy.controller/Parried_01: Assets/Art/Animations/Humanoid/Enemy/Parried_01.anim; speed=1
+Transição: hasExitTime=True; exitTime=0.97
+Evento lido do ANIM: EnableIsRipostable @ 0.5 s
+Origem da validação e das folhas: ANIM salvo e reimportado do disco em chamada anterior.

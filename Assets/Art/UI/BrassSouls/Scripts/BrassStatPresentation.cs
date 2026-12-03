@@ -20,6 +20,7 @@ namespace BrassSouls.UI
         [Min(.01f)] public float consumptionResponse = 24;
         [Min(.01f)] public float recoveryResponse = 18;
         Slider source;
+        Image fill, trailImage;
         float target, displayed, holdUntil, previousMax, staminaTrail;
 
         void Awake() { source = GetComponent<Slider>(); }
@@ -31,6 +32,15 @@ namespace BrassSouls.UI
             previousMax=source.maxValue;
             holdUntil=0;
             if(!health && !damageTrail) CreateStaminaTrail();
+            // CORTA A TEXTURA EM VEZ DE ESPREMER: O SLIDER USA fillAmount QUANDO A IMAGEM É Filled
+            fill=source.fillRect ? source.fillRect.GetComponent<Image>() : null;
+            if(fill)
+            {
+                MakeCut(fill);
+                fill.fillAmount=displayed;
+            }
+            trailImage=damageTrail ? damageTrail.GetComponent<Image>() : null;
+            if(trailImage) MakeCut(trailImage);
             DrawTrail();
         }
         void OnDisable() { if(source) source.onValueChanged.RemoveListener(ValueChanged); }
@@ -66,8 +76,7 @@ namespace BrassSouls.UI
             // Suaviza apenas a apresentacao; o Slider continua autoritativo.
             displayed=Mathf.Lerp(displayed,target,1-Mathf.Exp(-recoveryResponse*deltaTime));
             if(Mathf.Abs(displayed-target)<.0005f) displayed=target;
-            Vector2 end=source.fillRect.anchorMax;
-            if(!Mathf.Approximately(end.x,displayed)) source.fillRect.anchorMax=new Vector2(displayed,end.y);
+            if(fill) fill.fillAmount=displayed;
             if(Time.unscaledTime>=holdUntil)
                 staminaTrail=Mathf.MoveTowards(staminaTrail,displayed,deltaTime*staminaCatchUp);
             staminaTrail=Mathf.Max(staminaTrail,displayed);
@@ -106,10 +115,18 @@ namespace BrassSouls.UI
             image.color=staminaTrailColor;
             image.raycastTarget=false;
         }
+        static void MakeCut(Image image)
+        {
+            image.type=Image.Type.Filled;
+            image.fillMethod=Image.FillMethod.Horizontal;
+            image.fillOrigin=(int)Image.OriginHorizontal.Left;
+            RectTransform rect=image.rectTransform;
+            rect.anchorMin=Vector2.zero;
+            rect.anchorMax=Vector2.one;
+        }
         void DrawTrail()
         {
-            if(!damageTrail) return;
-            damageTrail.anchorMax=new Vector2(Mathf.Clamp01(health ? displayed : staminaTrail),1);
+            if(trailImage) trailImage.fillAmount=Mathf.Clamp01(health ? displayed : staminaTrail);
         }
     }
 }

@@ -81,6 +81,8 @@ public class CharacterCombatManager : NetworkBehaviour
     {
         character.characterEffectsManager.PlayCriticalBloodSplatterVFX(lockOnTransform != null ? lockOnTransform.position : transform.position);
         character.characterSoundFXManager.PlayCriticalStrikeSoundFX();
+        // tranco da cravada: sem ele o crítico só tinha sangue e som, sem peso
+        PlayerCamera.instance?.Shake(transform.position, 0.3f, 0.3f);
 
         if (character.IsOwner)
         {
