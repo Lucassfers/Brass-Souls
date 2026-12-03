@@ -52,7 +52,7 @@ MonoBehaviour:
   fireBaseDamageAbsorption: 40
   eterBaseDamageAbsorption: 40
   lightningBaseDamageAbsorption: 40
-  stability: 50
+  stability: 52
   oh_M1_Action: {fileID: 11400000, guid: df50ad9b96675ba4987084fde133a087, type: 2}
   oh_M1Heavy_Action: {fileID: 11400000, guid: f0ccf71fed5da0442be944c223597410, type: 2}
   oh_M2_Action: {fileID: 11400000, guid: 84974dfd916094c4e9f573a65176da42, type: 2}
