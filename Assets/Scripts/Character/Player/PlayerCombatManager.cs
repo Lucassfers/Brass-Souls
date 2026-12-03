@@ -78,12 +78,11 @@ public class PlayerCombatManager : CharacterCombatManager
         PlayerCamera.instance?.Shake(transform.position, 0.12f, 0.2f);
     }
 
-    public override void AttemptRiposte(RaycastHit hit)
+    public override void AttemptRiposte(CharacterManager target)
     {
         if (!player.IsOwner || player.isPerformingAction || player.isDead.Value || player.playerNetworkManager.currentStamina.Value <= 0)
             return;
 
-        CharacterManager target = hit.collider.GetComponentInParent<CharacterManager>();
         if (target == null || target == player || target.isDead.Value ||
             !target.characterNetworkManager.isRipostable.Value || target.characterNetworkManager.isBeingCriticallyDamaged.Value ||
             target.characterNetworkManager.isInvulnerable.Value)
