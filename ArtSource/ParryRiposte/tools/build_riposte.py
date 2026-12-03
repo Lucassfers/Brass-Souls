@@ -31,7 +31,7 @@ F_CHAMBER = 8                # fim do preparo (lâmina recolhida, apontada)
 APPROACH = 0.24              # distância da ponta até o peito no fim do preparo
 F_PULL0, F_OUT = 28, 32      # começa a puxar / ponta sai do peito
 F_BASH = 35                  # escudo encontra a vítima
-DEPTH = 0.36                 # quanto a ponta entra além do ponto de entrada
+DEPTH = 0.44                 # quanto a ponta entra além do ponto de entrada
 A_END = 60                   # Riposte_01: 0..60 (2,0 s)
 V_END = 66                   # Riposted_01: 0..66 (2,2 s)
 G_END = 72                   # Get_Up_01: 0..72 (2,4 s)
@@ -230,8 +230,9 @@ def victim_chest(f):
     return q, p
 
 
-# direção da lâmina no impacto (espaço da vítima): de frente-esquerda para trás, subindo um pouco
-B_V = Vector((-0.10, 1.0, 0.16)).normalized()
+# direção da lâmina no impacto (espaço da vítima): de frente-esquerda para trás, subindo um pouco. A diagonal em X
+# é o que leva a empunhadura para FORA do corpo do atacante (com -0.10 a mão ficava colada no quadril dele)
+B_V = Vector((-0.30, 1.0, 0.16)).normalized()
 E_V = B_V.cross(UPV).normalized()          # gume na horizontal (estocada com a palma para baixo)
 q_imp, p_imp = victim_chest(F_IMPACT)
 B_LOCAL = q_imp.inverted() @ B_V
@@ -322,26 +323,26 @@ a_keys = [
                     armR=dict(pole=V(-0.7, 0.2, -0.8)),
                     armL=dict(grip=V(0.30, -0.42, 1.02), normal=V(0.25, -0.95, 0.0))), 'in'),
     # avança o peso e empurra a lâmina até o fundo
-    (F_DEEP, dict(hips=V(0, -0.22, 0.795), pel=(14, 6, 0), spine=(14, 6, 0), neck=(-20, -4, 0),
+    (F_DEEP, dict(hips=V(0, -0.07, 0.795), pel=(14, 6, 0), spine=(14, 6, 0), neck=(-20, -4, 0),
                   footL=dict(pos=V(0.20, -0.40, ankA), pitch=0),
                   footR=dict(pos=heelR, pitch=pitR)), 'out'),
-    (F_PULL0, dict(hips=V(0, -0.22, 0.79), pel=(12, 6, 0), spine=(10, 6, 0), neck=(-18, -4, 0),
+    (F_PULL0, dict(hips=V(0, -0.07, 0.79), pel=(12, 6, 0), spine=(10, 6, 0), neck=(-18, -4, 0),
                    armL=dict(grip=V(0.34, -0.30, 1.05), normal=V(0.35, -0.9, 0.0)))),
-    (F_OUT, dict(hips=V(0, -0.17, 0.80), pel=(-8, 4, 0), spine=(-14, 4, 0), neck=(18, -4, 0), clavR=(3, -8),
+    (F_OUT, dict(hips=V(0, -0.08, 0.80), pel=(-8, 4, 0), spine=(-14, 4, 0), neck=(18, -4, 0), clavR=(3, -8),
                  armL=dict(grip=V(0.30, -0.36, 1.10), normal=V(0.3, -0.95, 0.0))), 'snap'),
     # escudo empurra o ombro direito da vítima enquanto a espada é arrancada ('in': acelera até o contato em
     # F_BASH; com 'snap' o tronco explodia no quadro 33 com o braço da espada esticado e a mão dava tranco)
     # o ombro ESQUERDO (do escudo) vai à frente; antes o tronco girava ao contrário e prendia a mão da espada atrás
     (F_BASH, dict(hips=V(0, -0.28, 0.80), pel=(-16, 8, 0), spine=(-18, 10, 0), neck=(28, -4, 0), clavL=(4, 12),
                   armL=dict(grip=V(0.10, -0.74, 1.22), normal=V(-0.05, -1, 0.05), pole=V(0.8, 0.3, -0.5)),
-                  armR=dict(grip=V(-0.34, -0.06, 0.96), blade=V(-0.08, -0.98, 0.08), pole=V(-0.6, 0.6, -0.3))), 'in'),
+                  armR=dict(grip=V(-0.44, -0.06, 0.98), blade=V(-0.08, -0.98, 0.08), pole=V(-0.6, 0.6, -0.3))), 'in'),
     # a espada NÃO fica parada de 35 a 37 (antes herdava a chave 35 e depois chicoteava até 41): segue andando
     (F_BASH + 2, dict(hips=V(0, -0.26, 0.81), pel=(-14, 6, 0), spine=(-16, 8, 0), neck=(24, -4, 0),
                      armL=dict(grip=V(0.18, -0.62, 1.15)),
-                     armR=dict(grip=V(-0.35, -0.08, 0.95), blade=V(-0.12, -0.97, -0.05), pole=V(-0.6, 0.6, -0.35))), 'lin'),
+                     armR=dict(grip=V(-0.43, -0.10, 0.97), blade=V(-0.12, -0.97, -0.05), pole=V(-0.6, 0.6, -0.35))), 'lin'),
     # baixa a lâmina para a guarda, sem floreio lateral (entortava a espada logo depois de sair do peito)
     (41, dict(pel=(-10, 5, 0), spine=(-14, 8, 0), neck=(16, -4, 0),
-              armR=dict(grip=V(-0.34, -0.12, 0.92), blade=V(-0.20, -0.88, -0.35), pole=V(-0.6, 0.7, -0.3)),
+              armR=dict(grip=V(-0.39, -0.14, 0.93), blade=V(-0.20, -0.88, -0.35), pole=V(-0.6, 0.7, -0.3)),
               armL=dict(grip=V(0.24, -0.38, 1.06), normal=V(0.25, -0.95, 0.1), pole=V(0.7, 0.5, -0.4))), 'out'),
     # recua o pé esquerdo e volta à guarda
     (45, dict(footL=dict(pos=V(0.18, -0.26, ankA + 0.07), pitch=5), hips=V(0, -0.16, 0.83),
@@ -355,6 +356,12 @@ clip_a = KeyClip(a_keys)
 
 def _deg(q):
     return math.degrees(2 * math.acos(min(1.0, abs(q.w))))
+
+
+ELBOW_OUT = 0.20             # afastamento lateral mínimo desejado do cotovelo em relação ao ombro (m)
+ELBOW_POLE = V(-0.85, 0.50, -0.10).normalized()
+BODY_KEYS = ('hips', 'pel', 'spine', 'neck', 'clavR')
+BODY_SIGMA = 1.4
 
 
 def natural_wrist(frames):
@@ -399,7 +406,7 @@ def natural_wrist(frames):
             for j, sv in enumerate(swivels):
                 _, _, bend, twist, el, miss = pose(f, ro, sv)
                 cost[f, i, j] = ((max(0, bend - 20) / 15) ** 2 + (max(0, twist - 60) / 15) ** 2 + (sv / 1.0) ** 2
-                                 + (max(0, el.x + 0.02) / 0.04) ** 2 + (max(0, el.z - 0.02) / 0.05) ** 2 + (miss / 0.02) ** 2)
+                                 + (max(0, el.x + ELBOW_OUT) / 0.05) ** 2 + (max(0, el.z - 0.02) / 0.05) ** 2 + (miss / 0.02) ** 2)
     di = np.abs(np.subtract.outer(np.arange(len(rolls)), np.arange(len(rolls))))
     di = np.minimum(di, len(rolls) - di) * 10.0
     dj = np.abs(np.subtract.outer(np.arange(len(swivels)), np.arange(len(swivels)))) * 15.0
@@ -476,6 +483,23 @@ def solve_attacker():
                 acc += raw[g][k] * wg
                 ws += wg
             r[k] = raw[f][k].lerp(acc / ws, ramp)
+
+    # TRONCO: as chaves 'in'/'snap'/'out' giravam ombro e quadril quase tudo num quadro (12 e 29) e o cotovelo pulava
+    # junto. A espada é presa à vítima, então suavizar só o corpo não muda o tempo do golpe.
+    body = {f: {k: V(cs[f][0][k]) for k in BODY_KEYS} for f in cs}
+    for f in range(A_END + 1):
+        c = cs[f][0]
+        ramp = smooth(f / 5.0) * smooth((A_END - f) / 10.0)
+        for k in BODY_KEYS:
+            acc, ws = V(body[f][k]) * 0, 0.0
+            for d in range(-5, 6):
+                wg = math.exp(-(d * d) / (2 * BODY_SIGMA ** 2))
+                acc += body[min(max(f + d, 0), A_END)][k] * wg
+                ws += wg
+            c[k] = body[f][k].lerp(acc / ws, ramp)
+        # cotovelo aponta sempre para fora e para trás; os polos das chaves passavam perto da linha ombro-punho e
+        # o cotovelo trocava de lado num quadro só
+        c['armR']['pole'] = c['armR']['pole'].normalized().lerp(ELBOW_POLE, ramp)
 
     for f in range(A_END + 1):
         c, w = cs[f]
