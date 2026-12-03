@@ -8,7 +8,8 @@ using UnityEditor.Animations;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-// Aplica as animações definitivas de Parry/Riposte geradas em ArtSource/ParryRiposte/tools.
+// Aplica as animações de Parry/Riposte do pacote "Souls-like Essential Animations" (Parry_Parry, Parry_Stab,
+// Parry_Parried, Parry_Stabbed); as versões anteriores ficaram como *_antiga.
 // Rodar DEPOIS de "Brass Souls/Combate/Configurar Stance e Riposte" (que cria os estados e troca
 // o Get_Up_01 pelo clipe provisório). É idempotente: pode ser rodado de novo sem duplicar nada.
 public static class ParryRiposteAnimationSetup
@@ -18,40 +19,47 @@ public static class ParryRiposteAnimationSetup
     const string EnemyFolder = "Assets/Art/Animations/Humanoid/Enemy/";
     const string OverrideFolder = "Assets/Art/Animations/_Controller";
     const string AvatarModel = "Assets/Synty/PolygonFantasyHeroCharacters/Models/ModularCharacters.fbx";
+    // FBX do pacote importado pelo usuário; usam o avatar do próprio pacote (ADC), não o do ModularCharacters.
+    const string SoulsFolder = "Assets/animations/Souls-like Essentials/";
+    const string SoulsAvatar = SoulsFolder + "ADC.fbx";
     const string UpperBodyLayer = "Upperbody Override";
     const string UndoName = "Aplicar Animações Parry e Riposte";
 
-    // Quadro (30 fps) em que a ponta da lâmina entra no peito da vítima: ver build_riposte.py (F_IMPACT).
-    const int ImpactFrame = 12;
-    // Parried_01: fim do arremesso da arma; a partir daqui o inimigo pode sofrer riposte (build_parry.py).
-    const int RipostableFrame = 15;
-    // Parried_01 dura 2,8 s; volta para o retorno do Stance_Break_01 perto do fim do clipe.
+    // Quadro (30 fps) em que a lâmina do Parry_Stab entra na vítima (o Parry_Stabbed dá o tranco no mesmo quadro).
+    const int ImpactFrame = 20;
+    // Parry_Parried: recua até o q16 e fica atordoado até ~q56; a partir daqui pode sofrer riposte.
+    const int RipostableFrame = 12;
+    // O Parry_Parried já se recompõe sozinho (q64–80); sai para o Empty no fim.
     const float ParriedExitTime = 0.97f;
+    // Parry_Stabbed: cai no q87, fica no chão até q135 e levanta até q205. Riposted_01 = 0–135
+    // (se morrer, fica caído); Get_Up_01 = 135–205 do mesmo FBX (só toca se estiver vivo).
+    const int StabbedDownFrame = 135;
 
     sealed class ClipSpec
     {
         public string path, name;
-        public int lastFrame;
+        public int firstFrame, lastFrame;
         public bool bakeXZ;
+        public string avatarModel = AvatarModel;
         public AnimationEvent[] events = Array.Empty<AnimationEvent>();
     }
 
     static readonly ClipSpec Parry = new ClipSpec { path = PlayerFolder + "Parry_01.fbx", name = "Parry_01", lastFrame = 26, bakeXZ = true };
-    static readonly ClipSpec ParryLand = new ClipSpec { path = PlayerFolder + "Parry_Land_01.fbx", name = "Parry_Land_01", lastFrame = 18, bakeXZ = true };
-    static readonly ClipSpec Riposte = new ClipSpec { path = PlayerFolder + "Riposte_01.fbx", name = "Riposte_01", lastFrame = 60, bakeXZ = true };
+    static readonly ClipSpec ParryLand = new ClipSpec { path = SoulsFolder + "Parry_Parry.FBX", avatarModel = SoulsAvatar, name = "Parry_Land_01", lastFrame = 30, bakeXZ = true };
+    static readonly ClipSpec Riposte = new ClipSpec { path = SoulsFolder + "Parry_Stab.FBX", avatarModel = SoulsAvatar, name = "Riposte_01", lastFrame = 115, bakeXZ = true };
     static readonly ClipSpec Riposted = new ClipSpec
     {
-        path = EnemyFolder + "Riposted_01.fbx", name = "Riposted_01", lastFrame = 66, bakeXZ = false,
-        events = new[] { new AnimationEvent { functionName = "ApplyCriticalDamage", time = ImpactFrame / 66f } }
+        path = SoulsFolder + "Parry_Stabbed.FBX", avatarModel = SoulsAvatar, name = "Riposted_01", lastFrame = StabbedDownFrame, bakeXZ = false,
+        events = new[] { new AnimationEvent { functionName = "ApplyCriticalDamage", time = ImpactFrame / (float)StabbedDownFrame } }
     };
     // Clipe próprio (o Stance_Break_01 continua no StunnedLoop com o som de quebra de postura).
     // Sem PlayStanceBreakSoundFX: no parry quem toca o som é o jogador (PlayParrySoundFX).
     static readonly ClipSpec Parried = new ClipSpec
     {
-        path = EnemyFolder + "Parried_01.fbx", name = "Parried_01", lastFrame = 84, bakeXZ = false,
-        events = new[] { new AnimationEvent { functionName = "EnableIsRipostable", time = RipostableFrame / 84f } }
+        path = SoulsFolder + "Parry_Parried.FBX", avatarModel = SoulsAvatar, name = "Parried_01", lastFrame = 80, bakeXZ = false,
+        events = new[] { new AnimationEvent { functionName = "EnableIsRipostable", time = RipostableFrame / 80f } }
     };
-    static readonly ClipSpec GetUp = new ClipSpec { path = EnemyFolder + "Get_Up_01.fbx", name = "Get_Up_01", lastFrame = 72, bakeXZ = false };
+    static readonly ClipSpec GetUp = new ClipSpec { path = EnemyFolder + "Get_Up_01.fbx", avatarModel = SoulsAvatar, name = "Get_Up_01", firstFrame = StabbedDownFrame, lastFrame = 205, bakeXZ = false };
 
     sealed class Location
     {
@@ -65,6 +73,7 @@ public static class ParryRiposteAnimationSetup
     {
         Run();
     }
+
 
     // Usado pelo menu e por ParryRiposteAutoApply. Sem diálogos; devolve true se aplicou tudo.
     public static bool Run()
@@ -92,11 +101,12 @@ public static class ParryRiposteAnimationSetup
             var upperMachine = humanoid.layers[upperIndex].stateMachine;
             var upperEmpty = upperMachine.defaultState;
             Require(upperEmpty != null && upperEmpty.motion == null, "O estado padrão de " + UpperBodyLayer + " deve ser vazio.");
-            var avatar = AssetDatabase.LoadAllAssetsAtPath(AvatarModel).OfType<Avatar>().FirstOrDefault();
-            Require(avatar != null && avatar.isHuman, "Avatar humanoide ausente: " + AvatarModel);
-
             foreach (var spec in new[] { Parry, ParryLand, Riposte, Riposted, GetUp, Parried })
+            {
+                var avatar = AssetDatabase.LoadAllAssetsAtPath(spec.avatarModel).OfType<Avatar>().FirstOrDefault();
+                Require(avatar != null && avatar.isHuman, "Avatar humanoide ausente: " + spec.avatarModel);
                 ImportClip(spec, avatar, report);
+            }
 
             var riposteClip = LoadMotion(Riposte);
             var ripostedClip = LoadMotion(Riposted);
@@ -120,9 +130,9 @@ public static class ParryRiposteAnimationSetup
             EditorUtility.SetDirty(humanoid);
             EditorUtility.SetDirty(enemy);
             AssetDatabase.SaveAssets();
-            report.AppendLine($"EnableIsRipostable em Parried_01: quadro {RipostableFrame}/84 ({RipostableFrame / 30f:F2} s); sem som de quebra de postura.");
-            report.AppendLine($"ApplyCriticalDamage em Riposted_01: quadro {ImpactFrame}/66 (normalizado {ImpactFrame / 66f:F4}, {ImpactFrame / 30f:F2} s).");
-            report.AppendLine("Posição de riposte no código: (0,1; 0; 1,1) — WorldUtilityManager.GetRipostingPositionBasedOnWeaponClass.");
+            report.AppendLine($"EnableIsRipostable em Parried_01: quadro {RipostableFrame}/80 ({RipostableFrame / 30f:F2} s); sem som de quebra de postura.");
+            report.AppendLine($"ApplyCriticalDamage em Riposted_01: quadro {ImpactFrame}/{StabbedDownFrame} (normalizado {ImpactFrame / (float)StabbedDownFrame:F4}, {ImpactFrame / 30f:F2} s).");
+            report.AppendLine("Posição de riposte no código: (0,1; 0; 1,2) — WorldUtilityManager.GetRipostingPositionBasedOnWeaponClass.");
             report.AppendLine("Concluído. Reimportações não têm reversão completa pelo Undo; estados e transições foram registrados.");
             Debug.Log(report.ToString());
             return true;
@@ -228,7 +238,7 @@ public static class ParryRiposteAnimationSetup
         string before = Signature(importer, clip);
 
         clip.name = spec.name;
-        clip.firstFrame = 0;
+        clip.firstFrame = spec.firstFrame;
         clip.lastFrame = spec.lastFrame;
         clip.loopTime = false;
         clip.loopPose = false;
@@ -258,7 +268,7 @@ public static class ParryRiposteAnimationSetup
         importer.clipAnimations = new[] { clip };
         EditorUtility.SetDirty(importer);
         importer.SaveAndReimport();
-        report.AppendLine($"FBX: {spec.path}; clipe {spec.name} 0–{spec.lastFrame}, root XZ {(spec.bakeXZ ? "baked" : "root motion")}, eventos [{string.Join(", ", clip.events.Select(e => e.functionName + "@" + e.time.ToString("F3")))}].");
+        report.AppendLine($"FBX: {spec.path}; clipe {spec.name} {spec.firstFrame}–{spec.lastFrame}, root XZ {(spec.bakeXZ ? "baked" : "root motion")}, eventos [{string.Join(", ", clip.events.Select(e => e.functionName + "@" + e.time.ToString("F3")))}].");
     }
 
     static AnimationClip LoadMotion(ClipSpec spec)

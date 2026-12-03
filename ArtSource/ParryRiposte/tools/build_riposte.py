@@ -1,6 +1,6 @@
 """Gera Riposte_01 (jogador), Riposted_01 e Get_Up_01 (inimigo) autorados JUNTOS.
 
-Uso: blender.exe -b --factory-startup --python-exit-code 1 --python build_riposte.py [-- --no-export] [-- --render]
+Uso: blender.exe -b --factory-startup --python-exit-code 1 --python build_riposte.py [-- --no-export] [-- --only-player] [-- --render]
 
 Encaixe (mesmo do jogo): o atacante fica no ponto local (DX, 0, DZ) da vítima (Unity), girado para
 encará-la (LookRotation(-victim.forward)). Ver WorldUtilityManager.GetRipostingPositionBasedOnWeaponClass.
@@ -25,17 +25,23 @@ DO_RENDER = '--render' in ARGS or '--only-render' in ARGS
 
 # ------------------------------------------------------------------ encaixe / tempos
 DX, DZ = 0.1, 1.1            # posição do atacante no espaço local da vítima (Unity)
-F_IMPACT = 12                # quadro em que a ponta toca o peito (vítima reage aqui)
-F_DEEP = 18                  # lâmina no fundo
-F_CHAMBER = 8                # fim do preparo (lâmina recolhida, apontada)
-APPROACH = 0.24              # distância da ponta até o peito no fim do preparo
-F_PULL0, F_OUT = 28, 32      # começa a puxar / ponta sai do peito
-F_BASH = 35                  # escudo encontra a vítima
-DEPTH = 0.44                 # quanto a ponta entra além do ponto de entrada
-A_END = 60                   # Riposte_01: 0..60 (2,0 s)
-V_END = 66                   # Riposted_01: 0..66 (2,2 s)
+# Ritmo do riposte de espada reta do Elden Ring: entrada relâmpago (~0,2 s), lâmina cravada e sustentada enquanto
+# a vítima cede até ajoelhar pendurada nela, arrancada num arco largo com sangue, pose de "zanshin" e volta à guarda.
+F_CHAMBER = 4                # fim do preparo (lâmina recolhida, apontada)
+F_IMPACT = 7                 # ponta toca o peito (vítima reage aqui; evento ApplyCriticalDamage)
+F_DEEP = 11                  # lâmina no fundo
+APPROACH = 0.14              # distância da ponta até o peito no fim do preparo (mais que isso joga a mão para trás do corpo)
+F_PULL0, F_OUT = 28, 31      # começa a arrancar / ponta sai do peito (evento PlayCriticalRipOutFX)
+DEPTH = 0.62                 # quanto a ponta entra além do ponto de entrada (atravessa: estende o braço)
+V_TOQUE = APPROACH / (F_IMPACT - F_CHAMBER) * 3  # máx. sem a aproximação voltar para trás
+GRIND = 0.05                 # empurra mais um pouco enquanto a vítima cede
+A_END = 84                   # Riposte_01: 0..84 (2,8 s)
+V_END = 90                   # Riposted_01: 0..90 (3,0 s)
 G_END = 72                   # Get_Up_01: 0..72 (2,4 s)
 COM_LOCK_END = 15            # 0,5 s de ForceMoveEnemyCharacterToRipostePosition
+# a vítima termina deitada mais perto (cai do ajoelhado, não cambaleia para trás): a pose final antiga deslocada;
+# o Get_Up_01 desloca as chaves dele igual
+S_END = V(0, -0.38, 0)
 
 OUT_PLAYER = ROOT / 'Assets/Art/Animations/Player/Combat'
 OUT_ENEMY = ROOT / 'Assets/Art/Animations/Humanoid/Enemy'
@@ -81,112 +87,85 @@ UPV = Vector((0, 0, 1))
 # ------------------------------------------------------------------------- VÍTIMA
 VS = stunned(ank)  # atordoado (fim do Parried_01)
 
-v_keys = [
-    (0, VS),
-    (6, dict(hips=V(0, 0.05, 0.79), spine=(0, 26, 2), neck=(3, -8, 0))),
-    (F_IMPACT, dict(hips=V(0, 0.05, 0.80), spine=(0, 24, 0), neck=(0, -10, 0))),
-    # tranco: a lâmina entra, o tronco ergue de uma vez, cabeça vai para trás
-    (F_IMPACT + 2, dict(hips=V(0, 0.03, 0.83), pel=(0, 6, 0), spine=(0, 2, -3), neck=(0, -28, 0),
-                        clavL=(8, 0), clavR=(8, 0),
-                        armR=dict(grip=V(-0.42, -0.06, 0.86), blade=V(-0.45, -0.55, -0.70), pole=V(-0.5, 1, 0.2)),
-                        armL=dict(wrist=V(0.24, -0.26, 1.02), aim=V(-0.3, -0.7, 0.4), back=V(0.4, -0.3, 0.8), pole=V(0.8, 0.6, -0.3)),
-                        gripL=0.1), 'snap'),
-    # curva-se sobre a lâmina e agarra a espada do atacante
-    (F_IMPACT + 8, dict(hips=V(0, 0.10, 0.77), pel=(0, 12, 0), spine=(0, 22, 4), neck=(-4, 24, 0),
-                        clavL=(2, 8), clavR=(-2, 6),
-                        armR=dict(grip=V(-0.30, -0.04, 0.74), blade=V(-0.25, -0.75, -0.55), pole=V(-0.4, 1, 0)),
-                        armL=dict(wrist=V(0.10, -0.37, 1.02), aim=V(-0.35, -0.85, 0.1), back=V(0.1, -0.2, 1), pole=V(0.7, 0.4, -0.6)),
-                        gripL=0.75), 'out'),
-    (F_PULL0, dict(hips=V(0, 0.11, 0.745), pel=(0, 14, 0), spine=(0, 26, 4), neck=(-4, 28, 0),
-                   armR=dict(grip=V(-0.30, -0.03, 0.72)))),
-    (F_OUT, dict(hips=V(0, 0.09, 0.76), pel=(0, 18, 0), spine=(0, 30, 2), neck=(-4, 30, 0)), 'snap'),
-    # empurrão do escudo + lâmina sai: tronco joga para trás
-    (F_BASH + 1, dict(hips=V(0, 0.16, 0.80), pel=(0, -8, -4), spine=(0, -14, -6), neck=(6, -26, 0),
-                      clavL=(10, -4), clavR=(10, -4),
-                      armR=dict(grip=V(-0.45, -0.22, 1.02), blade=V(-0.35, -0.55, 0.40), edge=V(0, 0, 1), pole=V(-0.6, 0.6, -0.4)),
-                      armL=dict(wrist=V(0.38, -0.25, 1.22), aim=V(0.3, -0.8, 0.3), back=V(0.2, 0.3, 1), pole=V(0.7, 0.6, -0.3)),
-                      gripL=0.2), 'snap'),
-    # passo para trás com o pé direito
-    (38, dict(footR=dict(pos=V(-0.18, 0.30, ank + 0.11), pitch=-10), hips=V(0, 0.28, 0.80))),
-    (40, dict(footR=dict(pos=V(-0.19, 0.50, ank), pitch=0), hips=V(0, 0.38, 0.77), pel=(0, -12, -2),
-              spine=(0, -10, -2), neck=(0, -12, 0)), 'out'),
-    # passo com o esquerdo, joelhos cedendo
-    (43, dict(footL=dict(pos=V(0.16, 0.20, ank + 0.10), pitch=-8), hips=V(0, 0.48, 0.72))),
-    (46, dict(footL=dict(pos=V(0.16, 0.42, ank), pitch=0), hips=V(0, 0.58, 0.64), pel=(0, -16, 2),
-              spine=(0, -2, 0), neck=(0, 6, 0),
-              armR=dict(grip=V(-0.50, 0.10, 0.82), blade=V(-0.55, -0.70, 0.0), edge=V(0, 0, 1), pole=V(-0.4, 0.4, -0.8)),
-              armL=dict(wrist=V(0.48, 0.05, 0.92), aim=V(0.6, -0.4, -0.2), back=V(0.3, 0.2, 1), pole=V(0.5, 0.8, -0.2))), 'out'),
-    # cai sentado
-    (51, dict(hips=V(0, 0.74, 0.30), pel=(0, -32, 0), spine=(0, 14, 0), neck=(0, 22, 0),
-              armR=dict(grip=V(-0.55, 0.55, 0.40), blade=V(-0.6, -0.8, 0.05), pole=V(-0.4, 1, 0.2)),
-              armL=dict(wrist=V(0.52, 0.65, 0.42), aim=V(0.5, 0.4, -0.6), back=V(0.3, 0.6, 0.6), pole=V(0.5, 1, 0.2))), 'in'),
-    (54, dict(hips=V(0, 0.82, 0.13), pel=(0, -58, 0), spine=(0, 16, 0), neck=(0, 28, 0),
-              footL=dict(pos=V(0.17, 0.36, ank)), footR=dict(pos=V(-0.20, 0.42, ank))), 'in'),
-    # costas no chão
-    (58, dict(hips=V(0, 0.88, 0.11), pel=(0, -88, 0), spine=(0, 6, 0), neck=(0, 8, 0),
-              armR=dict(grip=V(-0.58, 1.10, 0.075), blade=V(-0.62, -0.78, 0.0), edge=V(0.78, -0.62, 0), pole=V(-0.2, 0.3, 1)),
-              armL=dict(wrist=V(0.58, 1.12, 0.06), aim=V(0.9, 0.4, 0), back=V(0, 0, -1), pole=V(0.2, 0.3, 1)),
-              footL=dict(pos=V(0.18, 0.28, 0.075), pitch=35), footR=dict(pos=V(-0.21, 0.20, 0.075), pitch=40),
-              gripL=0.3), 'in'),
-    # quique
-    (61, dict(hips=V(0, 0.88, 0.13), spine=(0, 10, 0), neck=(0, -6, 0),
-              armL=dict(wrist=V(0.60, 1.08, 0.12)), armR=dict(grip=V(-0.59, 1.06, 0.12))), 'out'),
-    (V_END, dict(hips=V(0, 0.88, 0.11), spine=(0, 5, 0), neck=(6, 4, 0),
-                 armL=dict(wrist=V(0.58, 1.14, 0.06)), armR=dict(grip=V(-0.58, 1.10, 0.075)),
-                 footL=dict(pos=V(0.19, 0.24, 0.075), pitch=40), footR=dict(pos=V(-0.22, 0.12, 0.075), pitch=55)), 'smooth'),
-]
-clip_v_poses = KeyClip(v_keys)
+class ChannelClip:
+    """Cada canal (folha da pose: 'hips', 'armR.grip', 'footL.pitch'...) tem as PRÓPRIAS chaves. Com uma pose
+    inteira por chave o corpo todo chegava e saía junto de cada chave (robótico); aqui cabeça e braços atrasam o
+    tronco e cada parte tem o seu tempo. Canal sem chaves fica na pose base; antes da 1ª chave, também."""
 
-# ------------------------------------------------------------------- QUEDA CONTÍNUA
-# De F_OUT ao fim as chaves acima só dão a pose inicial e a final. Com uma pose inteira por chave e easing em cada
-# uma, o corpo parava 6 vezes na queda (36, 40, 46, 52, 55, 61). Aqui cada canal tem as próprias chaves, em tempos
-# diferentes (sobreposição), e a curva atravessa as chaves sem zerar a velocidade; só pé plantado fica parado.
-FALL = {
-    'hips': [(36, V(0, 0.17, 0.80)), (40, V(0, 0.36, 0.775)), (44, V(0, 0.52, 0.72)), (47, V(0, 0.63, 0.62)),
-             (50, V(0, 0.72, 0.44)), (53, V(0, 0.80, 0.21)), (55, V(0, 0.84, 0.135)), (59, V(0, 0.875, 0.115))],
-    'pel': [(36, V(0, -7, -4)), (40, V(0, -11, -2)), (44, V(0, -14, 1)), (47, V(0, -19, 2)), (50, V(0, -28, 1)),
-            (53, V(0, -43, 0)), (56, V(0, -65, 0)), (59, V(0, -83, 0)), (62, V(0, -88, 0))],
-    'spine': [(37, V(0, -14, -6)), (41, V(0, -9, -3)), (46, V(0, 3, 0)), (51, V(0, 14, 0)), (55, V(0, 17, 0)),
-              (60, V(0, 8, 0))],
-    'neck': [(37, V(6, -25, 0)), (41, V(4, -14, 0)), (46, V(1, 4, 0)), (51, V(0, 19, 0)), (55, V(0, 27, 0)),
-             (59, V(2, 10, 0)), (61, V(4, 0, 0))],
-    'clavL': [(37, V(10, -4))], 'clavR': [(37, V(10, -4))],
-    'armR.grip': [(37, V(-0.45, -0.20, 1.02)), (42, V(-0.50, -0.02, 0.93)), (47, V(-0.53, 0.26, 0.72)),
-                  (51, V(-0.55, 0.57, 0.43)), (55, V(-0.57, 0.88, 0.19)), (59, V(-0.58, 1.08, 0.085))],
-    'armR.blade': [(37, V(-0.35, -0.55, 0.40)), (45, V(-0.52, -0.70, 0.05)), (52, V(-0.60, -0.80, 0.05))],
-    # o gume vira 180 graus entre a pose inicial e a final: passa pela vertical, senão inverte num quadro só
-    'armR.edge': [(38, V(-0.70, 0, 0.70)), (46, V(0, 0, 1)), (53, V(0.50, -0.40, 0.75))],
-    'armR.pole': [(37, V(-0.6, 0.6, -0.4)), (45, V(-0.4, 0.5, -0.7)), (52, V(-0.4, 1, 0.2))],
-    'armL.wrist': [(37, V(0.40, -0.13, 1.20)), (42, V(0.45, -0.04, 1.04)), (47, V(0.50, 0.30, 0.74)),
-                   (51, V(0.53, 0.66, 0.42)), (55, V(0.56, 0.94, 0.18)), (59, V(0.58, 1.10, 0.075)),
-                   (62, V(0.585, 1.12, 0.08))],
-    'armL.aim': [(37, V(0.3, -0.8, 0.3)), (45, V(0.6, -0.3, -0.2)), (51, V(0.5, 0.4, -0.6))],
-    'armL.back': [(37, V(0.2, 0.3, 1)), (45, V(0.3, 0.2, 1)), (51, V(0.4, 0.5, 0.4)), (55, V(-0.2, 0.9, 0.0)), (59, V(-0.2, 0.6, -0.7))],
-    'armL.pole': [(37, V(0.7, 0.6, -0.3)), (45, V(0.5, 0.8, -0.2)), (51, V(0.5, 1, 0.2))],
-    'gripL': [(37, 0.2), (58, 0.3)],
-    # passo atrás com o direito, depois com o esquerdo; os dois deslizam quando as costas descem
-    'footR.pos': [(34, V(-0.16, 0.10, ank)), (37, V(-0.18, 0.29, ank + 0.10)), (40, V(-0.19, 0.50, ank)),
-                  (51, V(-0.19, 0.50, ank)), (56, V(-0.20, 0.36, ank)), (61, V(-0.21, 0.19, 0.078))],
-    'footR.pitch': [(34, 0.0), (37, -10.0), (40, 0.0), (51, 0.0), (56, 15.0), (61, 43.0)],
-    'footL.pos': [(40, V(0.15, -0.05, ank)), (43, V(0.16, 0.18, ank + 0.09)), (46, V(0.16, 0.42, ank)),
-                  (51, V(0.16, 0.42, ank)), (56, V(0.17, 0.34, ank)), (61, V(0.18, 0.27, 0.078))],
-    'footL.pitch': [(40, 0.0), (43, -8.0), (46, 0.0), (51, 0.0), (56, 12.0), (61, 33.0)],
-}
-
-
-class FallClip:
-    def __init__(self):
-        a, b = _flatten(clip_v_poses.at(F_OUT)), _flatten(clip_v_poses.at(V_END))
-        assert set(FALL) <= set(a), set(FALL) - set(a)
-        self.tracks = {k: Track([(F_OUT, a[k])] + FALL.get(k, []) + [(V_END, b[k])]) for k in a}
+    def __init__(self, base, channels):
+        self.base = _flatten(base)
+        missing = set(channels) - set(self.base)
+        assert not missing, missing
+        self.tracks = {}
+        for k, ks in channels.items():
+            keys = [(0, self.base[k])]
+            for item in ks:
+                f, v = item[0], item[1]
+                v = V(v) if isinstance(v, (tuple, list)) else v
+                keys.append((f, v) + tuple(item[2:]))
+            self.tracks[k] = Track(keys)
 
     def at(self, f):
-        if f <= F_OUT:
-            return clip_v_poses.at(f)
-        return _unflatten({k: t(f) for k, t in self.tracks.items()})
+        out = {}
+        for k, v in self.base.items():
+            t = self.tracks.get(k)
+            out[k] = t(f) if t else (v.copy() if hasattr(v, 'copy') else v)
+        return _unflatten(out)
 
-
-clip_v = FallClip()
+# pose final antiga (deitada de costas) deslocada por S_END: o Get_Up_01 parte dela
+V_LIE = dict(hips=V(0, 0.88, 0.11) + S_END, pel=(0, -88, 0), spine=(0, 5, 0), neck=(6, 4, 0),
+             armR=dict(grip=V(-0.58, 1.10, 0.075) + S_END, blade=V(-0.62, -0.78, 0.0), edge=V(0.78, -0.62, 0),
+                       pole=V(-0.2, 0.3, 1)),
+             armL=dict(wrist=V(0.58, 1.14, 0.06) + S_END, aim=V(0.9, 0.4, 0), back=V(0, 0, -1), pole=V(0.2, 0.3, 1)),
+             footL=dict(pos=V(0.19, 0.24, 0.075) + S_END, pitch=40), footR=dict(pos=V(-0.22, 0.12, 0.075) + S_END, pitch=55))
+L = V_LIE
+VC = {
+    # tranco da lâmina (sobe e vai para trás), dobra sobre ela, as pernas cedem até ajoelhar pendurado na espada;
+    # na arrancada é puxado junto e desaba de costas
+    'hips': [(4, (0, .04, .80)), (F_IMPACT, (0, .05, .80)), (9, (0, .11, .85), 'snap'), (12, (0, .12, .79)),
+             (16, (0, .10, .67)), (20, (0, .07, .55)), (25, (0, .05, .49)), (F_OUT, (0, .05, .47)),
+             (33, (0, .09, .46), 'snap'), (37, (0, .20, .37)), (41, (0, .34, .22)), (44, (0, .46, .12)),
+             (47, L['hips'] + V(0, -0.01, 0.04)), (51, L['hips'])],
+    'pel': [(F_IMPACT, (0, 12, 0)), (9, (0, -4, -4), 'snap'), (12, (0, 18, 2)), (16, (0, 26, 0)), (22, (0, 32, 0)),
+            (F_OUT, (0, 34, 0)), (33, (8, 28, 4), 'snap'), (37, (4, -6, 2)), (41, (0, -46, 0)), (44, (0, -78, 0)),
+            (48, L['pel'])],
+    'spine': [(F_IMPACT, (0, 20, 0)), (9, (0, -16, -4), 'snap'), (11, (0, 4, 0)), (14, (0, 26, 4)), (20, (0, 32, 2)),
+              (F_OUT, (0, 34, 0)), (33, (10, 22, 6), 'snap'), (37, (6, -4, 4)), (42, (0, 12, 0)), (47, (0, 6, 0)),
+              (56, L['spine'])],
+    'neck': [(F_IMPACT, (0, -12, 0)), (9, (0, -36, 0), 'snap'), (12, (0, -2, 0)), (15, (-4, 24, 0)), (22, (-4, 34, 0)),
+             (30, (-2, 36, 0)), (33, (10, 8, 0), 'snap'), (37, (6, -26, 0)), (42, (2, 18, 0)), (46, (4, 8, 0)),
+             (52, L['neck'])],
+    'clavL': [(F_IMPACT, (-2, 5)), (9, (10, -6), 'snap'), (14, (4, 10)), (F_OUT, (0, 10)), (37, (10, -4))],
+    'clavR': [(F_IMPACT, (-2, 5)), (9, (10, -6), 'snap'), (14, (4, 10)), (F_OUT, (0, 10)), (37, (10, -4))],
+    # mão da espada: abre no tranco, cai mole com a lâmina para a frente, vai ao chão na queda
+    'armR.grip': [(F_IMPACT, (-0.27, -0.12, 0.74)), (9, (-0.46, -0.02, 0.92), 'snap'), (13, (-0.40, -0.06, 0.78)),
+                  (18, (-0.38, -0.10, 0.60)), (24, (-0.36, -0.12, 0.48)), (30, (-0.36, -0.12, 0.46)),
+                  (34, (-0.44, -0.02, 0.50)), (39, (-0.52, 0.22, 0.30)), (44, (-0.56, 0.52, 0.12)),
+                  (48, L['armR']['grip'])],
+    'armR.blade': [(F_IMPACT, (-0.15, -0.77, -0.62)), (9, (-0.5, -0.45, -0.7)), (16, (-0.45, -0.85, -0.25)),
+                   (30, (-0.45, -0.85, -0.25)), (40, (-0.6, -0.8, 0.05)), (48, L['armR']['blade'])],
+    'armR.edge': [(F_IMPACT, (-1, 0, 0)), (20, (0, 0, 1)), (40, (0.5, -0.4, 0.75)), (48, L['armR']['edge'])],
+    'armR.pole': [(F_IMPACT, (-0.4, 1, 0)), (9, (-0.6, 0.6, -0.3)), (20, (-0.5, 0.6, -0.6)), (40, (-0.4, 1, 0.2)),
+                  (48, L['armR']['pole'])],
+    # mão livre: voa no tranco e agarra a lâmina perto do punho do atacante enquanto afunda
+    'armL.wrist': [(F_IMPACT, (0.25, -0.10, 0.80)), (9, (0.42, -0.05, 1.00), 'snap'), (12, (0.16, -0.36, 0.98)),
+                   (16, (0.10, -0.40, 0.88)), (20, (0.10, -0.42, 0.76)), (25, (0.10, -0.42, 0.68)),
+                   (30, (0.10, -0.42, 0.66)), (34, (0.24, -0.30, 0.70)), (39, (0.46, 0.10, 0.45)),
+                   (44, (0.56, 0.42, 0.12)), (48, L['armL']['wrist'])],
+    'armL.aim': [(9, (0.5, -0.6, 0.4)), (12, (-0.35, -0.85, 0.1)), (30, (-0.35, -0.85, 0.1)), (48, L['armL']['aim'])],
+    'armL.back': [(9, (0.3, -0.2, 0.9)), (12, (0.1, -0.2, 1)), (30, (0.1, -0.2, 1)), (48, L['armL']['back'])],
+    'armL.pole': [(9, (0.8, 0.6, -0.3)), (12, (0.7, 0.4, -0.6)), (30, (0.7, 0.4, -0.6)), (40, (0.5, 1, 0.2)),
+                  (48, L['armL']['pole'])],
+    'gripL': [(9, 0.1), (12, 0.8), (F_OUT, 0.8), (36, 0.3)],
+    # pé direito recua e o joelho vai ao chão (dedos apoiados); na queda as pernas desdobram para a frente
+    'footR.pos': [(14, (-0.16, 0.10, ank)), (17, (-0.17, 0.20, ank + 0.07)), (20, (-0.17, 0.28, ank + 0.05)),
+                  (33, (-0.17, 0.28, ank + 0.05)), (40, (-0.20, 0.0, 0.10)), (46, L['footR']['pos'])],
+    'footR.pitch': [(14, 0.0), (17, -20.0), (20, -55.0), (33, -55.0), (40, 10.0), (46, 55.0)],
+    'footL.pos': [(33, (0.15, -0.05, ank)), (40, (0.17, -0.12, ank + 0.02)), (46, L['footL']['pos'])],
+    'footL.pitch': [(33, 0.0), (40, 15.0), (46, 40.0)],
+}
+del L
+clip_v = ChannelClip(VS, VC)
 
 
 def solve_victim():
@@ -231,31 +210,41 @@ def victim_chest(f):
 
 
 # direção da lâmina no impacto (espaço da vítima): de frente-esquerda para trás, subindo um pouco. A diagonal em X
-# é o que leva a empunhadura para FORA do corpo do atacante (com -0.10 a mão ficava colada no quadril dele)
-B_V = Vector((-0.30, 1.0, 0.16)).normalized()
+# leva a empunhadura para fora do corpo do atacante (com -0.10 a mão ficava colada no quadril dele; com -0.30 a mão
+# ia 34 cm para o lado e o braço abria em "asa" no jogo)
+# sobe ~20°: a estocada sai da altura do quadril; quase horizontal, a mão chegava ao toque colada no ombro (braço dobrado)
+B_V = Vector((-0.16, 1.0, 0.28)).normalized()
 E_V = B_V.cross(UPV).normalized()          # gume na horizontal (estocada com a palma para baixo)
 q_imp, p_imp = victim_chest(F_IMPACT)
 B_LOCAL = q_imp.inverted() @ B_V
 E_LOCAL = q_imp.inverted() @ E_V
 L_TIP = (sw['tip'] - sw['origin']).length
+# cravada a lâmina nivela (o atacante ergue a empunhadura, alavancando no peito): inclinada até o fim, a mão
+# descia com a vítima ajoelhando e saía do alcance na arrancada
+B_V_PLANA = Vector((-0.16, 1.0, 0.0)).normalized()
+B_LOCAL_PLANA = q_imp.inverted() @ B_V_PLANA
+E_LOCAL_PLANA = q_imp.inverted() @ B_V_PLANA.cross(UPV).normalized()
 
 
 def depth_at(f):
     if f <= F_CHAMBER:
         return -APPROACH
+    # Hermite com a MESMA velocidade no toque: as curvas antigas davam 7,8 -> 35,8 cm/quadro em 7->8 (braço quebrava)
     if f <= F_IMPACT:
-        t = (f - F_CHAMBER) / (F_IMPACT - F_CHAMBER)
-        return -APPROACH * (1 - t * t)
+        T = F_IMPACT - F_CHAMBER
+        t = (f - F_CHAMBER) / T
+        return -APPROACH + APPROACH * (-2 * t ** 3 + 3 * t * t) + V_TOQUE * T * (t ** 3 - t * t)
     if f <= F_DEEP:
-        t = (f - F_IMPACT) / (F_DEEP - F_IMPACT)
-        return DEPTH * (1 - (1 - t) ** 2)
+        T = F_DEEP - F_IMPACT
+        t = (f - F_IMPACT) / T
+        return V_TOQUE * T * (t ** 3 - 2 * t * t + t) + DEPTH * (-2 * t ** 3 + 3 * t * t)
+    full = DEPTH + GRIND
     if f <= F_PULL0:
-        return DEPTH + 0.02 * math.sin((f - F_DEEP) / (F_PULL0 - F_DEEP) * math.pi)
+        return DEPTH + GRIND * smooth((f - F_DEEP) / (F_PULL0 - F_DEEP))
     t = (f - F_PULL0) / (F_OUT - F_PULL0)
-    # parte do repouso e SAI do peito ainda em movimento (derivada 1 em t=1), emendando no recuo de depois;
-    # com smooth(t) a lâmina parava exatamente na saída e arrancava de novo (tranco ao tirar).
+    # arrancada: parte do repouso e SAI do peito ainda em movimento (derivada 1 em t=1), emendando no arco de depois
     s = t * t * (2 - t)
-    return DEPTH + (-0.10 - DEPTH) * s if t <= 1 else -0.10 - (f - F_OUT) * 0.06
+    return full + (-0.10 - full) * s if t <= 1 else -0.10 - (f - F_OUT) * 0.08
 
 
 # A lâmina acompanha só parte da rotação do peito da vítima e a posição dele suavizada no tempo.
@@ -297,8 +286,9 @@ def attached_sword(f):
     if f < F_IMPACT:
         # antes do toque: mira no ponto de entrada; emenda sem degrau com a posição suavizada do impacto
         q, p = q_imp, victim_chest(f)[1] + (_chest_p(F_IMPACT) - victim_chest(F_IMPACT)[1]) * smooth(max(0.0, (f - 4) / (F_IMPACT - 4)))
-    B = (q @ B_LOCAL).normalized()
-    E = (q @ E_LOCAL).normalized()
+    k = smooth(min(max((f - F_DEEP) / (F_PULL0 - 4 - F_DEEP), 0.0), 1.0))
+    B = (q @ B_LOCAL.lerp(B_LOCAL_PLANA, k)).normalized()
+    E = (q @ E_LOCAL.lerp(E_LOCAL_PLANA, k)).normalized()
     tip = p + B * depth_at(f)
     pivot = tip - B * L_TIP
     return v2a_p(pivot), v2a_d(B), v2a_d(E), v2a_p(tip)
@@ -308,58 +298,54 @@ def attached_sword(f):
 ankA = rig_a.h0['Ankle_L'].z
 AS = guard(ankA)
 
-piv8, B8, E8, _ = attached_sword(F_CHAMBER)
-heelR, pitR = heel_up_ankle(rig_a, 'R', (-0.20 + 0.0, 0.14 - 0.09), -30, 28)
-a_keys = [
-    (0, AS),
-    # preparo: gira o tronco para a direita e recolhe a espada atrás do quadril
-    (F_CHAMBER, dict(hips=V(0, 0.03, 0.83), pel=(-18, 3, 0), spine=(-20, 4, 0), neck=(22, -4, 0), clavR=(2, -6),
-             armR=dict(grip=piv8 + V(0, 0.02, 0), blade=B8, edge=E8, pole=V(-0.5, 0.9, -0.1)),
-             armL=dict(grip=V(0.26, -0.40, 1.08), normal=V(0.05, -1, 0.1)))),
-    # estocada com avanço do pé esquerdo
-    (10, dict(footL=dict(pos=V(0.19, -0.20, ankA + 0.06), pitch=6), hips=V(0, -0.02, 0.82))),
-    (F_IMPACT, dict(hips=V(0, -0.08, 0.81), pel=(-4, 6, 0), spine=(-6, 6, 0), neck=(10, -4, 0), clavR=(4, 10),
-                    footL=dict(pos=V(0.19, -0.30, ankA + 0.03), pitch=4),
-                    armR=dict(pole=V(-0.7, 0.2, -0.8)),
-                    armL=dict(grip=V(0.30, -0.42, 1.02), normal=V(0.25, -0.95, 0.0))), 'in'),
-    # avança o peso e empurra a lâmina até o fundo
-    (F_DEEP, dict(hips=V(0, -0.07, 0.795), pel=(14, 6, 0), spine=(14, 6, 0), neck=(-20, -4, 0),
-                  footL=dict(pos=V(0.20, -0.40, ankA), pitch=0),
-                  footR=dict(pos=heelR, pitch=pitR)), 'out'),
-    (F_PULL0, dict(hips=V(0, -0.07, 0.79), pel=(12, 6, 0), spine=(10, 6, 0), neck=(-18, -4, 0),
-                   armL=dict(grip=V(0.34, -0.30, 1.05), normal=V(0.35, -0.9, 0.0)))),
-    (F_OUT, dict(hips=V(0, -0.08, 0.80), pel=(-8, 4, 0), spine=(-14, 4, 0), neck=(18, -4, 0), clavR=(3, -8),
-                 armL=dict(grip=V(0.30, -0.36, 1.10), normal=V(0.3, -0.95, 0.0))), 'snap'),
-    # escudo empurra o ombro direito da vítima enquanto a espada é arrancada ('in': acelera até o contato em
-    # F_BASH; com 'snap' o tronco explodia no quadro 33 com o braço da espada esticado e a mão dava tranco)
-    # o ombro ESQUERDO (do escudo) vai à frente; antes o tronco girava ao contrário e prendia a mão da espada atrás
-    (F_BASH, dict(hips=V(0, -0.28, 0.80), pel=(-16, 8, 0), spine=(-18, 10, 0), neck=(28, -4, 0), clavL=(4, 12),
-                  armL=dict(grip=V(0.10, -0.74, 1.22), normal=V(-0.05, -1, 0.05), pole=V(0.8, 0.3, -0.5)),
-                  armR=dict(grip=V(-0.44, -0.06, 0.98), blade=V(-0.08, -0.98, 0.08), pole=V(-0.6, 0.6, -0.3))), 'in'),
-    # a espada NÃO fica parada de 35 a 37 (antes herdava a chave 35 e depois chicoteava até 41): segue andando
-    (F_BASH + 2, dict(hips=V(0, -0.26, 0.81), pel=(-14, 6, 0), spine=(-16, 8, 0), neck=(24, -4, 0),
-                     armL=dict(grip=V(0.18, -0.62, 1.15)),
-                     armR=dict(grip=V(-0.43, -0.10, 0.97), blade=V(-0.12, -0.97, -0.05), pole=V(-0.6, 0.6, -0.35))), 'lin'),
-    # baixa a lâmina para a guarda, sem floreio lateral (entortava a espada logo depois de sair do peito)
-    (41, dict(pel=(-10, 5, 0), spine=(-14, 8, 0), neck=(16, -4, 0),
-              armR=dict(grip=V(-0.39, -0.14, 0.93), blade=V(-0.20, -0.88, -0.35), pole=V(-0.6, 0.7, -0.3)),
-              armL=dict(grip=V(0.24, -0.38, 1.06), normal=V(0.25, -0.95, 0.1), pole=V(0.7, 0.5, -0.4))), 'out'),
-    # recua o pé esquerdo e volta à guarda
-    (45, dict(footL=dict(pos=V(0.18, -0.26, ankA + 0.07), pitch=5), hips=V(0, -0.16, 0.83),
-              footR=dict(pos=V(-0.20, 0.14, ankA), pitch=0))),
-    (48, dict(footL=dict(pos=V(0.17, -0.10, ankA), pitch=0), hips=V(0, -0.04, 0.84), pel=(4, 4, 0), spine=(-6, 6, 0),
-              neck=(2, -6, 0)), 'out'),
-    (A_END, AS),
-]
-clip_a = KeyClip(a_keys)
+pivO, BO, EO, _ = attached_sword(F_PULL0)  # direção em que a mão solta a lâmina
+heelR2, pitR2 = heel_up_ankle(rig_a, 'R', (-0.21, 0.12), -30, 40)
+AC = {
+    # enrola rápido (peso atrás), entra com passo longo e crava no q7; o peso empurra até o fundo e o corpo
+    # acompanha a vítima para baixo; arranca girando para a direita e fica na pose de zanshin; volta à guarda
+    'hips': [(3, (0, 0.04, 0.82)), (5, (0, 0.02, 0.80)), (F_IMPACT, (0, 0.0, 0.77), 'in'), (F_DEEP, (0, -0.15, 0.72)),
+             (17, (0, -0.19, 0.66)), (23, (0, -0.20, 0.61)), (F_PULL0, (0, -0.19, 0.61)), (F_OUT, (0, -0.13, 0.66)),
+             (36, (0, -0.06, 0.73)), (46, (0, -0.05, 0.75)), (56, (0, -0.06, 0.80)), (66, (0, -0.03, 0.84)),
+             (A_END, AS['hips'])],
+    'pel': [(3, (-20, -2, 0)), (5, (-24, -2, 0)), (F_IMPACT, (-6, 6, 0)), (F_DEEP, (14, 14, 0)), (18, (14, 20, 0)),
+            (26, (12, 22, 0)), (F_PULL0 + 1, (16, 20, 0)), (F_OUT, (-10, 8, 0)), (35, (-30, 4, 0)), (42, (-28, 4, 0)),
+            (50, (-20, 4, 0)), (64, (0, 4, 0)), (A_END, AS['pel'])],
+    'spine': [(3, (-26, -4, 2)), (5, (-28, -4, 2)), (F_IMPACT, (-10, 6, -2)), (F_DEEP, (16, 18, -2)), (18, (16, 26, -2)),
+              (26, (14, 28, 0)), (F_PULL0 + 1, (18, 24, 0)), (F_OUT, (-12, 10, 2)), (35, (-34, 4, 4)), (42, (-30, 6, 2)),
+              (50, (-22, 6, 0)), (64, (-8, 6, 0)), (A_END, AS['spine'])],
+    # a cabeça contra-gira e fica na vítima o tempo todo (atrasa o tronco 1-2 quadros)
+    'neck': [(4, (28, -2, 0)), (6, (30, -2, 0)), (F_IMPACT + 1, (10, -6, 0)), (F_DEEP + 1, (-16, -14, 0)),
+             (19, (-16, -18, 0)), (27, (-14, -22, 0)), (F_OUT + 1, (12, -10, 0)), (36, (26, -4, 0)), (46, (24, 0, 0)),
+             (64, (6, -6, 0)), (A_END, AS['neck'])],
+    'clavR': [(3, (2, -6)), (F_IMPACT, (2, -2)), (F_DEEP, (2, 0)), (F_OUT, (2, -4)), (37, (0, 0)), (A_END, AS['clavR'])],
+    'footL.pos': [(3, (0.17, -0.12, ankA + 0.03)), (5, (0.19, -0.28, ankA + 0.09)), (F_IMPACT, (0.20, -0.44, ankA), 'in'),
+                  (48, (0.20, -0.44, ankA)), (51, (0.19, -0.28, ankA + 0.07)), (54, (0.17, -0.10, ankA))],
+    'footL.pitch': [(3, 4.0), (5, 10.0), (F_IMPACT, 0.0), (48, 0.0), (51, 5.0), (54, 0.0)],
+    'footR.pos': [(F_IMPACT, AS['footR']['pos']), (F_DEEP, heelR2), (F_PULL0, heelR2), (F_OUT + 2, AS['footR']['pos'])],
+    'footR.pitch': [(F_IMPACT, 0.0), (F_DEEP, pitR2), (F_PULL0, pitR2), (F_OUT + 2, 0.0)],
+    # zanshin com o cotovelo meio dobrado: com a mão 12 cm mais à frente o braço travava esticado no q37
+    # espada fora do peito: arco largo para a direita e para baixo (tira o sangue), zanshin, volta à guarda
+    'armR.grip': [(2, AS['armR']['grip']), (F_OUT, V(-0.36, -0.34, 0.90)), (35, (-0.44, -0.16, 0.92)),
+                  (44, (-0.45, -0.14, 0.90)), (56, (-0.40, -0.10, 0.92)), (70, AS['armR']['grip'])],
+    # lâmina sacudida para baixo e para a frente (ponta perto do chão, como no Elden Ring); para trás o antebraço
+    # torcia além do limite (Right Forearm Twist 2,1)
+    'armR.blade': [(2, AS['armR']['blade']), (F_OUT, BO), (36, AS['armR']['blade'].lerp(V(-0.30, -0.80, -0.52), 0.55)), (44, AS['armR']['blade'].lerp(V(-0.30, -0.80, -0.52), 0.5)),
+                   (56, AS['armR']['blade'].lerp(V(-0.30, -0.80, -0.52), 0.3)), (70, AS['armR']['blade'])],
+}
+clip_a = ChannelClip(AS, AC)
 
 
 def _deg(q):
     return math.degrees(2 * math.acos(min(1.0, abs(q.w))))
 
 
-ELBOW_OUT = 0.20             # afastamento lateral mínimo desejado do cotovelo em relação ao ombro (m)
-ELBOW_POLE = V(-0.85, 0.50, -0.10).normalized()
+# cotovelo fora do tronco, mas sem abrir em "asa": com 0,20 m e polo quase lateral, no jogo o cotovelo ficava
+# aberto para o lado e para cima. Agora 10..20 cm para fora e abaixo do ombro, polo para baixo/trás.
+ELBOW_OUT = 0.05             # afastamento lateral mínimo do cotovelo em relação ao ombro (m)
+ELBOW_OUT_MAX = 0.24         # afastamento máximo (acima disso vira asa)
+ELBOW_DROP = 0.20            # cotovelo pelo menos isto abaixo do ombro (m)
+ELBOW_POLE = V(-0.35, 0.55, -0.75).normalized()
+POLE_CRAVADO = V(-0.85, 0.45, -0.25).normalized()
 BODY_KEYS = ('hips', 'pel', 'spine', 'neck', 'clavR')
 BODY_SIGMA = 1.4
 
@@ -406,7 +392,8 @@ def natural_wrist(frames):
             for j, sv in enumerate(swivels):
                 _, _, bend, twist, el, miss = pose(f, ro, sv)
                 cost[f, i, j] = ((max(0, bend - 20) / 15) ** 2 + (max(0, twist - 60) / 15) ** 2 + (sv / 1.0) ** 2
-                                 + (max(0, el.x + ELBOW_OUT) / 0.05) ** 2 + (max(0, el.z - 0.02) / 0.05) ** 2 + (miss / 0.02) ** 2)
+                                 + (max(0, el.x + ELBOW_OUT) / 0.05) ** 2 + (max(0, -el.x - ELBOW_OUT_MAX) / 0.05) ** 2
+                                 + (max(0, el.z + ELBOW_DROP) / 0.05) ** 2 + (miss / 0.02) ** 2)
     di = np.abs(np.subtract.outer(np.arange(len(rolls)), np.arange(len(rolls))))
     di = np.minimum(di, len(rolls) - di) * 10.0
     dj = np.abs(np.subtract.outer(np.arange(len(swivels)), np.arange(len(swivels)))) * 15.0
@@ -444,22 +431,160 @@ def natural_wrist(frames):
     print('PULSO dobra máx. %.1f graus no quadro %d' % worst)
 
 
+# BRAÇO DO ESCUDO: a guarda do jogo (Assets/Art/Animations/Player/Shield/Shield_Guard_L.anim, ver ShieldPoseBuilder.cs)
+# tem o antebraço deitado na frente do peito, passado nas alças. O escudo do Blender não tem o pivô novo do prefab,
+# então mirar pelo centro do escudo dava, no jogo, cotovelo 32 cm abaixo do ombro e antebraço inclinado (escudo torto
+# e baixo). Aqui a MÃO segue a guarda do jogo presa ao peito (medida na Unity, ombro -> punho/cotovelo), com empurrão
+# leve no empurrão da cravada. Do q0 ao fim (o parry dispara com o escudo erguido nessa guarda; Parry_01 e Parry_Land_01
+# usam a mesma pose do braço esquerdo: build_parry_jogador.py lê o q0 deste clipe).
+SH_HAND = V(0.055, -0.256, -0.056)          # punho em relação ao ombro esquerdo (tronco em repouso)
+SH_AIM = V(-0.898, -0.430, 0.093)           # antebraço: cruza o peito para a direita e para a frente
+SH_POLE = V(0.299, -0.140, -0.082)          # cotovelo para fora, um pouco à frente e abaixo
+SH_ROLL = -40.0                             # giro da mão em torno do antebraço: face do escudo como na guarda
+SH_BACK = Quaternion(SH_AIM.normalized(), math.radians(SH_ROLL)) @ V(0.0, 0.0, 1.0)  # dorso da mão
+SH_PUSH = Track([(0, 0.0), (F_IMPACT, 0.0), (F_DEEP, 0.05), (F_PULL0, 0.05), (F_OUT + 3, 0.0), (A_END, 0.0)])
+SH_LIFT = Track([(0, 0.0), (A_END, 0.0)])
+
+
+def shield_hold(cs):
+    for f in range(A_END + 1):
+        c = cs[f][0]
+        D, hips, out = kit_a.build(c)
+        qc = D['Spine_03']
+        S = rig_a.head_of(D, hips, 'Shoulder_L')
+        wrist = S + qc @ (SH_HAND + V(0, -SH_PUSH(f), SH_LIFT(f)))
+        aim, back, pole = qc @ SH_AIM, qc @ SH_BACK, qc @ SH_POLE
+        c['armL'] = dict(wrist=wrist, aim=aim, back=back, pole=pole)
+
+
+# ------------------------------------------------------------------ MOCAP (Elden Ring)
+# Quadril e tronco vêm do mocap do riposte de espada reta do Elden Ring (tomada de costas, RGB MoCap / GEM-X;
+# ver ArtSource/ParryRiposte/mocap). Só quadril, coluna, cabeça e clavículas: o braço da espada continua preso à
+# vítima, o do escudo ao peito e os pés procedurais (no mocap os pés flutuam 10-30 cm).
+MOCAP_FBX = ROOT / 'ArtSource/ParryRiposte/mocap/er_riposte_costas_gemx.fbx'
+MOCAP_MAP = {'Hips': 'Hips', 'Spine1': 'Spine_01', 'Spine2': 'Spine_02', 'Chest': 'Spine_03', 'Neck1': 'Neck',
+             'Head': 'Head'}   # clavículas do GEM-X passavam do limite na Unity (Right Shoulder Front-Back 2,0)
+# nosso quadro -> quadro do mocap (0 = 2,0 s da tomada): fim da aproximação (22), agacha e crava (33), segura sobre a
+# vítima (40..100); depois do quadro 120 o GEM-X passa a seguir a vítima
+MOCAP_WARP = Track([(0, 22.0), (4, 28.0), (F_IMPACT, 33.0), (F_DEEP, 40.0), (F_PULL0, 100.0), (F_OUT + 5, 112.0),
+                    (A_END, 112.0)], mode='lin')
+MOCAP_W = Track([(0, 0.0), (3, 1.0), (F_PULL0, 1.0), (F_OUT + 5, 0.0)])
+MOCAP_SCALE = 0.955          # quadril do Synty (0,876 m) / do mocap (0,917 m)
+
+
+def _load_mocap():
+    md = MocapDeltas(MOCAP_FBX, list(MOCAP_MAP), ref_frame=MOCAP_WARP(0) + 1.0)   # quadros do FBX começam em 1
+    sc = bpy.context.scene
+
+    def hips_at(m):
+        i = math.floor(m + 1.0)
+        sc.frame_set(i, subframe=m + 1.0 - i)
+        return (md.arm.matrix_world @ md.arm.pose.bones['Hips'].head).copy()
+
+    # direção da caminhada até a vítima vira a frente do atacante (-Y)
+    walk = hips_at(MOCAP_WARP(0)) - hips_at(0.0)
+    walk.z = 0
+    Rh = walk.normalized().rotation_difference(Vector((0, -1, 0)))
+    h_ref = hips_at(MOCAP_WARP(0))
+    out = {}
+    for f in range(A_END + 1):
+        m = MOCAP_WARP(f)
+        # média gaussiana em +-1,5 quadro do mocap: o GEM-X treme de um quadro para o outro
+        acc_q, acc_h, ws = {}, Vector((0, 0, 0)), 0.0
+        for k in range(-2, 3):
+            mk = m + k * 0.75
+            wk = math.exp(-(k * k) / 2.0)
+            d = md.delta(mk + 1.0)
+            for b, q in d.items():
+                q = q.copy()
+                if b in acc_q:
+                    if acc_q[b].dot(q) < 0:
+                        q.negate()
+                    acc_q[b] = acc_q[b] + q * wk
+                else:
+                    acc_q[b] = q * wk
+            acc_h += hips_at(mk) * wk
+            ws += wk
+        dq = {MOCAP_MAP[b]: (Rh @ q.normalized() @ Rh.inverted()).normalized() for b, q in acc_q.items()}
+        hp = V(AS['hips']) + Rh @ ((acc_h / ws - h_ref) * MOCAP_SCALE)
+        out[f] = (hp, dq)
+    act = md.action
+    md.remove()
+    bpy.data.actions.remove(act)
+    sc.frame_set(0)
+    return out
+
+
+MOCAP = _load_mocap()
+
+
+def _calma_retencao(mc, sigma=4.0):
+    # o mocap do ER mergulha o tronco 8°->37° em 3 quadros no meio da retenção (q20-23: ombro cai 25 cm, punho
+    # vira 50°, "segunda empurrada"). Suaviza no tempo e reduz o resto em F_DEEP..F_PULL0; fora disso, intacto.
+    out = dict(mc)
+    for f in range(F_DEEP - 4, F_PULL0 + 5):
+        hp, dq = mc[f]
+        novo = {}
+        for b, q0 in dq.items():
+            acc, ws = Quaternion((0, 0, 0, 0)), 0.0
+            for d in range(-8, 9):
+                q = mc[min(max(f + d, 0), A_END)][1][b].copy()
+                if q.dot(q0) < 0:
+                    q.negate()
+                w = math.exp(-(d * d) / (2 * sigma ** 2))
+                acc = Quaternion((acc.w + q.w * w, acc.x + q.x * w, acc.y + q.y * w, acc.z + q.z * w))
+                ws += w
+            acc.normalize()
+            k = smooth(min(1.0, (f - F_DEEP + 4) / 4.0)) * smooth(min(1.0, (F_PULL0 + 4 - f) / 4.0))
+            novo[b] = q0.slerp(Quaternion().slerp(acc, 0.55), k)
+        out[f] = (hp, novo)
+    return out
+
+
+MOCAP = _calma_retencao(MOCAP)
+
+
+def mocap_layer(f, c):
+    """Mistura o quadril do mocap e troca o tronco procedural pela guarda + deltas do mocap (peso MOCAP_W)."""
+    w = MOCAP_W(f)
+    if w <= 0:
+        return c
+    hp, dq = MOCAP[f]
+    # altura do quadril fica a procedural: vista de costas o GEM-X erra a altura (0,9 m de pé na sustentação) e a mão
+    # não alcançava a lâmina na vítima ajoelhada
+    hp = V((hp.x, hp.y, c['hips'][2]))
+    c['hips'] = V(c['hips']).lerp(hp, w)
+    for k in ('pel', 'spine', 'neck'):
+        if k in c and k in AS:
+            c[k] = V(c[k]).lerp(V(AS[k]), w)
+    dq = dict(dq)
+    # clavículas seguem o peito do mocap (as do GEM-X são ruidosas; sem isto ficavam paradas e o ombro torcia)
+    dq['Clavicle_L'] = dq['Clavicle_R'] = dq['Spine_03']
+    c['addq'] = {n: Quaternion().slerp(q, w) for n, q in dq.items()}
+    return c
+
+
+# recua o quadril no toque e avança na cravada (+y = para trás): o mocap só andava 9 cm e o braço fazia tudo
+LUNGE = Track([(2, 0.0), (F_CHAMBER, 0.04), (F_IMPACT, 0.08), (F_DEEP, -0.06), (20, -0.12), (F_PULL0, -0.16), (F_OUT + 6, 0.0)])
+
+
 def solve_attacker():
     frames = {}
     worst = (0.0, -1)
     cs = {}
     for f in range(A_END + 1):
-        c = clip_a.at(f)
-        # peso do encaixe: 0 antes de 4, sobe até 1 em 7..8, mantém até F_OUT, solta até F_OUT+6
-        if f <= 4:
+        c = mocap_layer(f, clip_a.at(f))
+        c['hips'] = V(c['hips']) + V((0, LUNGE(f), 0))
+        # peso do encaixe: sobe de 1 a F_CHAMBER (entrada relâmpago), mantém até F_OUT, solta em 5 quadros
+        if f <= 1:
             w = 0.0
-        elif f <= 8:
-            w = smooth((f - 4) / 4.0)
-        elif f <= F_OUT:
+        elif f <= F_CHAMBER:
+            w = smooth((f - 1) / (F_CHAMBER - 1.0))
+        elif f <= F_PULL0:
             w = 1.0
         else:
-            # solta em 6 quadros (antes 3): a lâmina girava 60° num quadro logo depois de sair do peito
-            w = 1.0 - smooth(min(1.0, (f - F_OUT) / 6.0))
+            # a arrancada sai do alcance do braço se a mão seguir a lâmina até a ponta sair: solta já ao puxar
+            w = 1.0 - smooth(min(1.0, (f - F_PULL0) / 5.0))
         if w > 0:
             piv, B, E, tip = attached_sword(f)
             r = c['armR']
@@ -472,13 +597,13 @@ def solve_attacker():
     # vítima com as chaves 'snap' do empurrão; isso dava freada e arrancada (5,4 -> 1,2 -> 3,3 m/s em 33..36).
     # Suaviza no tempo só a mira da mão da espada de F_OUT+1 a 46 (sem contato com a vítima nesse trecho).
     raw = {f: {k: cs[f][0]['armR'][k].copy() for k in ('grip', 'blade', 'edge')} for f in cs}
-    for f in range(F_OUT, 47):
+    for f in range(F_OUT, F_OUT + 16):
         ramp = smooth(min(1.0, (f - F_OUT + 1) / 4.0))
         r = cs[f][0]['armR']
         for k in ('grip', 'blade', 'edge'):
             acc, ws = Vector((0, 0, 0)), 0.0
             for d in range(-5, 6):
-                g = min(max(f + d, F_OUT - 2), 50)
+                g = min(max(f + d, F_OUT - 2), F_OUT + 19)
                 wg = math.exp(-(d * d) / (2 * 2.0 ** 2))
                 acc += raw[g][k] * wg
                 ws += wg
@@ -499,7 +624,11 @@ def solve_attacker():
             c[k] = body[f][k].lerp(acc / ws, ramp)
         # cotovelo aponta sempre para fora e para trás; os polos das chaves passavam perto da linha ombro-punho e
         # o cotovelo trocava de lado num quadro só
-        c['armR']['pole'] = c['armR']['pole'].normalized().lerp(ELBOW_POLE, ramp)
+        # na arrancada o cotovelo saía de "para fora" para "para trás" num quadro (q31-32): vira devagar até q40
+        pole = POLE_CRAVADO.lerp(ELBOW_POLE, smooth(min(max((f - F_PULL0) / 12.0, 0.0), 1.0))).normalized()
+        c['armR']['pole'] = c['armR']['pole'].normalized().lerp(pole, ramp)
+
+    shield_hold(cs)
 
     for f in range(A_END + 1):
         c, w = cs[f]
@@ -510,6 +639,9 @@ def solve_attacker():
                 print('  alcance f%d erro %.3f' % (f, err))
             if err > worst[0]:
                 worst = (err, f)
+        gap = (out['pivotR'] - c['armR']['grip']).length
+        if gap > 0.03:
+            print('  mão fora do alcance f%d %.3f' % (f, gap))
         frames[f] = (c, D, hips, out)
     print('ATACANTE erro máx. do encaixe da lâmina: %.4f m no quadro %d' % worst)
 
@@ -517,10 +649,10 @@ def solve_attacker():
     # corta e a mão é arrastada pelo ombro (pico de velocidade em 33). Suaviza a trajetória ALCANÇADA e refaz.
     for _ in range(3):
         P = {f: frames[f][3]['pivotR'].copy() for f in frames}
-        for f in range(F_OUT, 47):
+        for f in range(F_OUT, F_OUT + 16):
             acc, ws = Vector((0, 0, 0)), 0.0
             for d in range(-4, 5):
-                g = min(max(f + d, F_OUT - 2), 50)
+                g = min(max(f + d, F_OUT - 2), F_OUT + 19)
                 wg = math.exp(-(d * d) / (2 * 1.8 ** 2))
                 acc += P[g] * wg
                 ws += wg
@@ -595,6 +727,8 @@ g_keys = [
               armL=dict(wrist=V(0.26, 0.14, 0.90), aim=V(0.1, -0.4, -1), back=V(1, -0.2, 0.2), pole=V(0.5, 1, 0))), 'out'),
     (G_END, GS),
 ]
+# chaves autoradas para a pose deitada antiga: deslocadas junto com ela (S_END)
+g_keys = [g_keys[0]] + [(k[0], shifted(k[1], S_END)) + tuple(k[2:]) for k in g_keys[1:]]
 clip_g = KeyClip(g_keys)
 gf = {}
 for f in range(G_END + 1):
@@ -609,8 +743,9 @@ arm_v.animation_data.action = act_v
 # ------------------------------------------------------------------------- export / blend
 if DO_EXPORT and '--only-render' not in ARGS:
     export_clip(arm_a, act_a, OUT_PLAYER / 'Riposte_01.fbx', A_END)
-    export_clip(arm_v, act_v, OUT_ENEMY / 'Riposted_01.fbx', V_END)
-    export_clip(arm_v, act_g, OUT_ENEMY / 'Get_Up_01.fbx', G_END)
+    if '--only-player' not in ARGS:
+        export_clip(arm_v, act_v, OUT_ENEMY / 'Riposted_01.fbx', V_END)
+        export_clip(arm_v, act_g, OUT_ENEMY / 'Get_Up_01.fbx', G_END)
     arm_v.animation_data.action = act_v
 
 sc = bpy.context.scene
@@ -627,9 +762,9 @@ bpy.ops.wm.save_as_mainfile(filepath=str(OUT_DIR / 'Riposte_Riposted_01.blend'))
 
 if DO_RENDER:
     RENDER_DIR.mkdir(parents=True, exist_ok=True)
-    render_strip([0, 8, 11, 12, 14, 18, 24, 30], [cam_side, cam_34], RENDER_DIR / 'riposte_par_a.png')
-    render_strip([32, 35, 37, 40, 46, 51, 58, 66], [cam_side, cam_34], RENDER_DIR / 'riposte_par_b.png')
-    render_strip([8, 12, 18, 26, 32, 35], [cam_close], RENDER_DIR / 'riposte_contato.png')
+    render_strip([0, 3, 5, 7, 9, 11, 16, 22], [cam_side, cam_34], RENDER_DIR / 'riposte_par_a.png')
+    render_strip([26, 29, 31, 33, 36, 41, 48, 66], [cam_side, cam_34], RENDER_DIR / 'riposte_par_b.png')
+    render_strip([4, 7, 11, 20, 28, 31], [cam_close], RENDER_DIR / 'riposte_contato.png')
     # get up
     arm_v.animation_data.action = act_g
     arm_v.matrix_world = Matrix.Translation(-SHIFT) @ A_CANON
