@@ -26,7 +26,9 @@ public class CharacterCombatManager : NetworkBehaviour
     public float previousPoiseDamageTaken;
 
     [Header("Critical Attack")]
-    [SerializeField] float criticalAttackDistanceCheck = 0.7f;
+    // ALCANCE GENEROSO COMO NO ELDEN RING; ForceMoveEnemyCharacterToRipostePosition ENCAIXA A POSIÇÃO DEPOIS.
+    [SerializeField] float criticalAttackDistanceCheck = 2.5f;
+    [SerializeField] float criticalAttackAngle = 75f;
     public int pendingCriticalDamage;
     private Transform riposteReceiverTransform;
 
@@ -41,33 +43,55 @@ public class CharacterCombatManager : NetworkBehaviour
             character.characterNetworkManager.currentStamina.Value <= 0 || lockOnTransform == null)
             return;
 
-        RaycastHit[] hits = Physics.RaycastAll(lockOnTransform.position,
-            character.transform.TransformDirection(Vector3.forward), criticalAttackDistanceCheck,
-            WorldUtilityManager.Instance.GetCharacterLayers());
+        // ÁREA À FRENTE EM VEZ DE UM RAIO FINO: NÃO PRECISA COLAR NO INIMIGO.
+        Collider[] colliders = Physics.OverlapSphere(character.transform.position, criticalAttackDistanceCheck,
+            WorldUtilityManager.Instance.GetCharacterLayers(), QueryTriggerInteraction.Ignore);
 
-        foreach (RaycastHit hit in hits)
+        CharacterManager bestTarget = null;
+        float bestDistance = float.MaxValue;
+        foreach (Collider collider in colliders)
         {
-            CharacterManager target = hit.collider.GetComponentInParent<CharacterManager>();
-            if (target == null || target == character || target.isDead.Value)
+            CharacterManager target = collider.GetComponentInParent<CharacterManager>();
+            if (target == null || target == character || target == bestTarget || target.isDead.Value)
                 continue;
 
             if (!WorldUtilityManager.Instance.CanIDamageThisTarget(character.characterGroup, target.characterGroup))
                 continue;
 
+            if (!target.characterNetworkManager.isRipostable.Value)
+                continue;
+
+            Vector3 toTarget = target.transform.position - character.transform.position;
+            toTarget.y = 0;
+            float distance = toTarget.magnitude;
+            if (distance > criticalAttackDistanceCheck)
+                continue;
+            if (distance > 0.01f && Vector3.Angle(character.transform.forward, toTarget) > criticalAttackAngle)
+                continue;
+
             Vector3 directionFromCharacterToTarget = character.transform.position - target.transform.position;
             float targetViewableAngle = Vector3.SignedAngle(directionFromCharacterToTarget, target.transform.forward, Vector3.up);
+            if (targetViewableAngle < -60 || targetViewableAngle > 60)
+                continue; // TODO: CHECAR BACKSTAB
 
-            if (target.characterNetworkManager.isRipostable.Value && targetViewableAngle >= -60 && targetViewableAngle <= 60)
+            // O ALVO TRAVADO TEM PRIORIDADE; SENÃO, O MAIS PRÓXIMO.
+            if (target == currentTarget)
             {
-                AttemptRiposte(hit);
-                return;
+                bestTarget = target;
+                break;
             }
-
-            // TODO: CHECAR BACKSTAB
+            if (distance < bestDistance)
+            {
+                bestDistance = distance;
+                bestTarget = target;
+            }
         }
+
+        if (bestTarget != null)
+            AttemptRiposte(bestTarget);
     }
 
-    public virtual void AttemptRiposte(RaycastHit hit)
+    public virtual void AttemptRiposte(CharacterManager target)
     {
     }
 

@@ -11,6 +11,14 @@ public class OrcAxDamageCollider : DamageCollider
         damageCollider = GetComponent<Collider>();
         bossCharacter = GetComponentInParent<AIBossCharacterManager>();
     }
+    // A POSIÇÃO DO MACHADO NÃO SERVE: NO GOLPE DE CIMA ELE FICA SOBRE O JOGADOR E A DEFESA NUNCA PEGAVA. USA O CORPO DO BOSS, NO PLANO.
+    protected override void GetBlockingDotValue(CharacterManager damageTarget)
+    {
+        directionFromAttackToDamageTarget = bossCharacter.transform.position - damageTarget.transform.position;
+        directionFromAttackToDamageTarget.y = 0;
+        dotValueFromAttackToDamageTarget = Vector3.Dot(directionFromAttackToDamageTarget.normalized, damageTarget.transform.forward);
+    }
+
    protected override void DamageTarget(CharacterManager damageTarget)
     {
         if (charactersDamaged.Contains(damageTarget))
