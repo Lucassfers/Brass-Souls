@@ -46,13 +46,13 @@ public class TakeBlockedDamageEffect : InstantCharacterEffect
             return;
         base.ProcessEffect(character);
 
-        Debug.Log("HIT WAS BLOCKED!");
         if (character.isDead.Value)
             return;
 
         CalculateDamage(character);
         CalculateStaminaDamage(character);
-        //PlayDirectionalBasedDamageAnimation(character);
+        // REAÇÃO DE DEFESA (Block_*, CAMADA Action Override) PELA FORÇA DO GOLPE; A QUEBRA DE GUARDA, SE HOUVER, SOBRESCREVE LOGO ABAIXO
+        PlayDirectionalBasedDamageAnimation(character);
         PlayDamageSFX(character);
         PlayDamageVFX(character);
 
@@ -69,8 +69,6 @@ public class TakeBlockedDamageEffect : InstantCharacterEffect
 
         }
 
-        Debug.Log("ORIGINAL PHYSICAL DAMAGE: " + physicalDamage);
-        
         physicalDamage -= (physicalDamage * (character.characterStatsManager.blockingPhysicalAbsorption / 100));
         magicDamage -= (magicDamage * (character.characterStatsManager.blockingMagicAbsorption / 100));
         fireDamage -= (fireDamage * (character.characterStatsManager.blockingFireAbsorption / 100));
@@ -84,7 +82,6 @@ public class TakeBlockedDamageEffect : InstantCharacterEffect
             finalDamageDealt = 0;
         }
 
-        Debug.Log("FINAL PHYSICAL DAMAGE: " + physicalDamage);
         character.characterNetworkManager.currentHealth.Value -= finalDamageDealt;
 
 

@@ -16,7 +16,6 @@ public class TakeStaminaDamageEffect : InstantCharacterEffect
     {
         if (character.IsOwner)
         {
-            Debug.Log("CHARACTER IS TAKING: " + staminaDamage + " STAMINA DAMAGE");
             character.characterNetworkManager.currentStamina.Value -= staminaDamage;
         }
     }

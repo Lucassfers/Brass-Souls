@@ -34,10 +34,23 @@ public class CharacterEffectsManager : MonoBehaviour
         PlayOneShotVFX(WorldCharacterEffectsManager.instance.hitImpactVFX, contactPoint, WorldCharacterEffectsManager.instance.hitImpactScale);
     }
 
+    [SerializeField] float atrasoDaAlma = 1.8f; // ESPERA O CORPO CAIR ANTES DA ALMA SUBIR
+
     public void PlayDeathVFX()
     {
+        StartCoroutine(SoltarAlma());
+    }
+
+    private IEnumerator SoltarAlma()
+    {
+        yield return new WaitForSeconds(atrasoDaAlma);
+        GameObject prefab = WorldCharacterEffectsManager.instance.deathVFX;
+        if (prefab == null)
+            yield break;
         Transform ponto = character.characterCombatManager.lockOnTransform;
-        PlayOneShotVFX(WorldCharacterEffectsManager.instance.deathVFX, ponto != null ? ponto.position : transform.position + Vector3.up);
+        Vector3 posicao = ponto != null ? ponto.position : transform.position + Vector3.up;
+        // USA A ROTAÇÃO DO PREFAB (CONE APONTADO PARA CIMA); IDENTITY MANDAVA A ALMA PARA O LADO
+        Destroy(Instantiate(prefab, posicao, prefab.transform.rotation), 6f);
     }
 
     public static void PlayOneShotVFX(GameObject prefab, Vector3 position, float scale = 1f)

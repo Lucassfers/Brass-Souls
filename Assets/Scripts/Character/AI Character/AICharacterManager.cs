@@ -21,6 +21,32 @@ public class AICharacterManager : CharacterManager
     [Header("Navmesh Agent")]
     public NavMeshAgent navMeshAgent;
 
+    // DESEMPENHO: O CAMINHO ERA RECALCULADO (CalculatePath, SÍNCRONO) A CADA FixedUpdate EM TODO INIMIGO COM ALVO.
+    // AGORA SÓ A CADA repathInterval, OU NA HORA SE O ALVO ANDOU MAIS QUE repathTargetMoveThreshold OU O AGENTE FICOU SEM CAMINHO.
+    [SerializeField] float repathInterval = 0.25f;
+    [SerializeField] float repathTargetMoveThreshold = 1f;
+    private NavMeshPath cachedPath;
+    private float nextRepathTime;
+    private Vector3 lastRepathDestination;
+
+    public void RepathTo(Vector3 destination)
+    {
+        if (navMeshAgent == null || !navMeshAgent.enabled || !navMeshAgent.isOnNavMesh)
+            return;
+
+        bool targetMoved = (destination - lastRepathDestination).sqrMagnitude > repathTargetMoveThreshold * repathTargetMoveThreshold;
+        if (Time.time < nextRepathTime && navMeshAgent.hasPath && !targetMoved)
+            return;
+
+        if (cachedPath == null)
+            cachedPath = new NavMeshPath();
+
+        navMeshAgent.CalculatePath(destination, cachedPath);
+        navMeshAgent.SetPath(cachedPath);
+        lastRepathDestination = destination;
+        nextRepathTime = Time.time + repathInterval;
+    }
+
     [Header("Current State")]
     [SerializeField] protected AIState currentState;
 

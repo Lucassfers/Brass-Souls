@@ -463,6 +463,8 @@ public class StoryUI : MonoBehaviour
         text.alignment = TextAlignmentOptions.Center;
         text.textWrappingMode = TextWrappingModes.Normal;
         text.raycastTarget = false;
+        // O kerning da Cinzel tem pares com o espaço ("s " -16, "o " +16) que colam ou dobram palavras.
+        text.fontFeatures = new List<UnityEngine.TextCore.OTL_FeatureTag>();
         return text;
     }
 
