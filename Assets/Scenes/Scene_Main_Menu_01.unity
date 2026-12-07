@@ -1613,7 +1613,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!108 &410087040
 Light:
   m_ObjectHideFlags: 0
@@ -2473,6 +2473,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player Camera (Left & Right)
       objectReference: {fileID: 0}
+    - target: {fileID: 5096300866188303722, guid: 526855b1624f11442973e4e36d2625ed, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8306841285704166366, guid: 526855b1624f11442973e4e36d2625ed, type: 3}
       propertyPath: m_LocalPosition.y
       value: 1.5
@@ -2636,7 +2640,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!82 &526232321
 AudioSource:
   m_ObjectHideFlags: 0
@@ -4270,7 +4274,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &823430988
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4397,7 +4401,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &832575518
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11081,7 +11085,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1813311529
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12055,7 +12059,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1998484435
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13519,6 +13523,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: World Save Game Manager
       objectReference: {fileID: 0}
+    - target: {fileID: 1209762175276399275, guid: bb260b8e77d96d44d825b7eb10b45aa7, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8822914963055638279, guid: bb260b8e77d96d44d825b7eb10b45aa7, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1074.1749
@@ -13616,6 +13624,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: World Character Effects Manager
       objectReference: {fileID: 0}
+    - target: {fileID: 5077326462135190614, guid: fd6052f816ca46c47a20966e2533a3f1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -13672,6 +13684,10 @@ PrefabInstance:
     - target: {fileID: 3118271005391909884, guid: c3ffe26dfd07104429462ea9adb194ca, type: 3}
       propertyPath: m_Name
       value: World Network Manager
+      objectReference: {fileID: 0}
+    - target: {fileID: 3118271005391909884, guid: c3ffe26dfd07104429462ea9adb194ca, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3760437786335412308, guid: c3ffe26dfd07104429462ea9adb194ca, type: 3}
       propertyPath: NetworkConfig.PlayerPrefab
@@ -14247,6 +14263,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player UI Manager
       objectReference: {fileID: 0}
+    - target: {fileID: 4794209073598445039, guid: 63bc9fd106d175248b78e6eb2df74760, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5073290309837612231, guid: 63bc9fd106d175248b78e6eb2df74760, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -14493,6 +14513,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: World Utility Manager
       objectReference: {fileID: 0}
+    - target: {fileID: 4551215460859562894, guid: 198bf5cfb093d9c4ba5badacef20c00a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -14527,6 +14551,10 @@ PrefabInstance:
     - target: {fileID: 4025042550404121807, guid: 91ac07f5a44d5a944b984ebb314ee724, type: 3}
       propertyPath: m_Name
       value: World Item Database
+      objectReference: {fileID: 0}
+    - target: {fileID: 4025042550404121807, guid: 91ac07f5a44d5a944b984ebb314ee724, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4637200482335223463, guid: 91ac07f5a44d5a944b984ebb314ee724, type: 3}
       propertyPath: m_LocalPosition.x
@@ -14625,6 +14653,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player Input Manager
       objectReference: {fileID: 0}
+    - target: {fileID: 1789024106937123305, guid: 7b1a3af56f83d5b4ca495d07046096c1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -14681,6 +14713,10 @@ PrefabInstance:
     - target: {fileID: 8825938952471438042, guid: aa67990f8095df74e86a268dbe5100a2, type: 3}
       propertyPath: m_Name
       value: World Action Manager
+      objectReference: {fileID: 0}
+    - target: {fileID: 8825938952471438042, guid: aa67990f8095df74e86a268dbe5100a2, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8875504117329785717, guid: aa67990f8095df74e86a268dbe5100a2, type: 3}
       propertyPath: weaponItemActions.Array.size
@@ -14866,6 +14902,10 @@ PrefabInstance:
     - target: {fileID: 8661193604256237337, guid: 5d8f68bc94c8317499d2b131425865aa, type: 3}
       propertyPath: m_Name
       value: World Sound FX Manager
+      objectReference: {fileID: 0}
+    - target: {fileID: 8661193604256237337, guid: 5d8f68bc94c8317499d2b131425865aa, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
