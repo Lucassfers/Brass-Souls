@@ -1,12 +1,11 @@
 using System.Collections.Generic;
-using StylizedWater3;
 using UnityEngine;
 using UnityEngine.Rendering;
 
 /// <summary>
-/// Anéis de ondulação na água (tutorial "Interactive Water" da Minions Art) em volta de todo CharacterManager dentro dela.
-/// Os anéis são carimbados por CommandBuffer numa RT vista de cima que segue a câmera; o ForwardPass do Stylized Water 3
-/// lê essa RT (WaterRipples.hlsl) e desenha o anel como espuma de interseção. Puramente visual e local; não passa pela rede.
+/// Anéis de ondulação na água em volta de todo CharacterManager dentro dela.
+/// Os anéis são carimbados por CommandBuffer numa RT vista de cima que segue a câmera; o shader da água
+/// lê essa RT e desenha o anel como espuma de interseção. Puramente visual e local; não passa pela rede.
 /// </summary>
 [DisallowMultipleComponent]
 public class WaterRippleSystem : MonoBehaviour
@@ -152,7 +151,7 @@ public class WaterRippleSystem : MonoBehaviour
 
     bool TryGetSurface(Vector3 feet, out float surfaceY)
     {
-        foreach (WaterObject water in WaterObject.Instances)
+        foreach (SuperficieDeAgua water in SuperficieDeAgua.Instancias)
         {
             if (water == null || water.meshFilter == null || water.meshRenderer == null || !water.meshRenderer.enabled) continue;
             Mesh shared = water.meshFilter.sharedMesh;
