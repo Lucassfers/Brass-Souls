@@ -86,10 +86,10 @@ public class WorldUtilityManager : MonoBehaviour
 
     public Vector3 GetRipostingPositionBasedOnWeaponClass(WeaponClass weaponClass)
     {
-        // PROVISÓRIO para Critical Strike remastered: mantém o encaixe antigo até revisar .boss/relatorios/86-medida.txt.
         // A chamada ocorre NA VÍTIMA: este vetor posiciona O ATACANTE nos eixos locais dela (ambos se encaram).
-        // O menu de medição propõe peitoV - Ry(180) * (mãoA + meia lâmina); confirmar com a arma/avatar do jogo.
-        Vector3 position = new Vector3(0.1f, 0, 1.2f);
+        // Medido em Play com a espada reta (Riposte_01 em Center of Mass): no quadro do ApplyCriticalDamage a
+        // lâmina atravessa o peito da vítima (~0,2 m além do centro). X compensa a espada ir para a direita.
+        Vector3 position = new Vector3(-0.12f, 0, 1.2f);
         switch (weaponClass)
         {
             case WeaponClass.StraightSword:

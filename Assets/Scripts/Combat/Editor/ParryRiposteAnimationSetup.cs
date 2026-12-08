@@ -39,13 +39,17 @@ public static class ParryRiposteAnimationSetup
         public string path, name;
         public float firstFrame, lastFrame;
         public bool bakeXZ;
+        // false = "Based Upon: Center of Mass": o corpo começa em cima do transform do personagem.
+        public bool keepOriginalXZ = true;
         public string avatarModel = AvatarModel;
         public AnimationEvent[] events = Array.Empty<AnimationEvent>();
     }
 
     static readonly ClipSpec Parry = new ClipSpec { path = PlayerFolder + "Parry_01.fbx", name = "Parry_01", lastFrame = 26, bakeXZ = true };
     static readonly ClipSpec ParryLand = new ClipSpec { path = SoulsFolder + "Parry_Parry.FBX", avatarModel = SoulsAvatar, name = "Parry_Land_01", lastFrame = 30, bakeXZ = true };
-    static readonly ClipSpec Riposte = new ClipSpec { path = CriticalFolder + "core_main_riposte_01.fbx", name = "Riposte_01", bakeXZ = true };
+    static readonly ClipSpec Riposte = new ClipSpec { path = CriticalFolder + "core_main_riposte_01.fbx", name = "Riposte_01", bakeXZ = true, keepOriginalXZ = false };
+    // Riposte_01: o take foi gravado com o ator ~1 m atrás da origem; com "Original" o corpo era desenhado
+    // 1 m atrás do CharacterController e a espada não alcançava a vítima. Center of Mass recentraliza.
     static readonly ClipSpec Riposted = new ClipSpec { path = CriticalFolder + "core_main_riposte_victim_01.fbx", name = "Riposted_01", bakeXZ = false };
     // Clipe próprio (o Stance_Break_01 continua no StunnedLoop com o som de quebra de postura).
     // Sem PlayStanceBreakSoundFX: no parry quem toca o som é o jogador (PlayParrySoundFX).
@@ -364,7 +368,7 @@ public static class ParryRiposteAnimationSetup
         settings.loopTime = false;
         settings.loopBlend = false;
         settings.keepOriginalOrientation = true;
-        settings.keepOriginalPositionXZ = true;
+        settings.keepOriginalPositionXZ = spec.keepOriginalXZ;
         settings.keepOriginalPositionY = true;
         settings.loopBlendOrientation = true;
         settings.loopBlendPositionY = true;
@@ -525,7 +529,7 @@ public static class ParryRiposteAnimationSetup
             settings.loopTime = false;
             settings.loopBlend = false;
             settings.keepOriginalOrientation = true;
-            settings.keepOriginalPositionXZ = true;
+            settings.keepOriginalPositionXZ = authored || spec.keepOriginalXZ;
             settings.keepOriginalPositionY = true;
             settings.loopBlendOrientation = !authored;
             settings.loopBlendPositionY = !authored;
@@ -768,7 +772,7 @@ public static class ParryRiposteAnimationSetup
         clip.lockRootPositionXZ = spec.bakeXZ;
         clip.keepOriginalOrientation = true;
         clip.keepOriginalPositionY = true;
-        clip.keepOriginalPositionXZ = true;
+        clip.keepOriginalPositionXZ = spec.keepOriginalXZ;
         clip.heightFromFeet = false;
         var names = new HashSet<string>(spec.events.Select(e => e.functionName));
         clip.events = (clip.events ?? Array.Empty<AnimationEvent>())

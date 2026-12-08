@@ -805,7 +805,7 @@ MonoBehaviour:
   isPerformingAction: 0
   characterName: "Gorvak, o Guardi\xE3o Acorrentado"
   dropAoMorrer: {fileID: 0}
-  baseMaxHealth: 4364
+  baseMaxHealth: 1200
   aiCharacterNetworkManager: {fileID: 0}
   aiCharacterCombatManager: {fileID: 0}
   aiCharacterLocomotionManager: {fileID: 0}
