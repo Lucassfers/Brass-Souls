@@ -22,6 +22,7 @@ CORES = {
     "latao": "BE9954", "bronze": "8D633B", "ferro_escuro": "333A43",
     "osso": "DCD3B6", "tecido_verde": "4D6653", "tecido_azul": "344F72",
     "tecido_vermelho": "903F3B", "branco": "EEEDE5", "preto": "13181E",
+    "vermelho_carmim": "A3283F",
 }
 
 
