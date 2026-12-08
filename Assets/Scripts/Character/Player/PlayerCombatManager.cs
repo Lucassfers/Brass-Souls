@@ -119,6 +119,61 @@ public class PlayerCombatManager : CharacterCombatManager
             "Riposted_01", riposteWeapon.itemID, damageEffect.physicalDamage, damageEffect.magicDamage,
             damageEffect.fireDamage, damageEffect.eterDamage, damageEffect.poiseDamage);
         Destroy(damageEffect);
+
+        if (riposteKickRoutine != null)
+            StopCoroutine(riposteKickRoutine);
+        riposteKickRoutine = StartCoroutine(StepIntoRiposteKick());
+    }
+
+    // O ENCAIXE DE 1,2 M SERVE À ESTOCADA; NO CHUTE A VÍTIMA JÁ ESTÁ CURVADA E O PÉ PARAVA ~0,4 M ANTES DO TRONCO.
+    // O JOGADOR AVANÇA ENQUANTO LEVANTA A PERNA (TEMPO NORMALIZADO DO Riposte_01, MEDIDO EM PLAY).
+    [Header("Riposte Kick")]
+    [SerializeField] float riposteKickAdvance = 0.35f;
+    [SerializeField] float riposteKickStepStart = 0.50f;
+    [SerializeField] float riposteKickStepEnd = 0.60f;
+    private Coroutine riposteKickRoutine;
+
+    private System.Collections.IEnumerator StepIntoRiposteKick()
+    {
+        Animator animator = player.animator;
+        float moved = 0;
+        float timeout = 6f;
+        bool seen = false;
+        while (timeout > 0 && moved < riposteKickAdvance && player.IsOwner && !player.isDead.Value)
+        {
+            timeout -= Time.deltaTime;
+            float normalizedTime = -1;
+            for (int layer = 0; layer < animator.layerCount; layer++)
+            {
+                AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(layer);
+                if (state.IsName("Riposte_01")) { normalizedTime = state.normalizedTime; break; }
+            }
+
+            if (normalizedTime < 0)
+            {
+                if (seen) break; // SAIU DO RIPOSTE (INTERROMPIDO): NÃO AVANÇA MAIS
+                yield return null;
+                continue;
+            }
+            seen = true;
+
+            float target = riposteKickAdvance * Mathf.SmoothStep(0, 1,
+                Mathf.InverseLerp(riposteKickStepStart, riposteKickStepEnd, normalizedTime));
+            float step = target - moved;
+            if (step > 0)
+            {
+                Vector3 forward = transform.forward;
+                forward.y = 0;
+                if (player.characterController != null && player.characterController.enabled)
+                    player.characterController.Move(forward.normalized * step);
+                else
+                    transform.position += forward.normalized * step;
+                player.playerNetworkManager.networkPostion.Value = transform.position;
+                moved = target;
+            }
+            yield return null;
+        }
+        riposteKickRoutine = null;
     }
 
     public void PerformWeaponBasedAction(WeaponItemAction weaponAction, WeaponItem weaponPerformingAction)

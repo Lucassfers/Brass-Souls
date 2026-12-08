@@ -125,16 +125,23 @@ public class CharacterCombatManager : NetworkBehaviour
             riposteReceiverTransform.localPosition = Vector3.zero;
         }
 
+        // DESLIZA ATÉ O ENCAIXE EM VEZ DE TELEPORTAR NUM QUADRO; A ESTOCADA DO Riposte_01 SÓ AVANÇA DEPOIS DISSO.
+        const float snapDuration = 0.15f;
+        Vector3 attackerStartPosition = enemyCharacter != null ? enemyCharacter.transform.position : Vector3.zero;
+        Quaternion victimStartRotation = transform.rotation;
+
         float timer = 0;
         while (timer < 0.5f)
         {
             if (enemyCharacter == null || !enemyCharacter.IsSpawned || !character.IsSpawned)
                 yield break;
 
+            float blend = Mathf.SmoothStep(0, 1, timer / snapDuration);
+
             // CADA DONO PUBLICA SOMENTE A TRANSFORMAÇÃO DO SEU PERSONAGEM.
             if (character.IsOwner)
             {
-                transform.rotation = Quaternion.LookRotation(-enemyCharacter.transform.forward);
+                transform.rotation = Quaternion.Slerp(victimStartRotation, Quaternion.LookRotation(-enemyCharacter.transform.forward), blend);
                 character.characterNetworkManager.networkRotation.Value = transform.rotation;
             }
 
@@ -146,7 +153,7 @@ public class CharacterCombatManager : NetworkBehaviour
                 if (wasEnabled)
                     controller.enabled = false;
 
-                enemyCharacter.transform.position = riposteReceiverTransform.position;
+                enemyCharacter.transform.position = Vector3.Lerp(attackerStartPosition, riposteReceiverTransform.position, blend);
 
                 if (wasEnabled)
                     controller.enabled = true;
