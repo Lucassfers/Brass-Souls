@@ -83,6 +83,17 @@ public sealed class CopiarPoseHumanoide : MonoBehaviour
         if (maoDireitaOrigem != null && maoDireitaDestino != null) maoDireitaOrigem.position = maoDireitaDestino.position;
     }
 
+    // Osso do modelo visível equivalente ao osso humanoide pedido (null se o avatar não o tiver).
+    // Quem precisa prender algo no corpo que aparece na tela (ex.: lanterna na cintura) usa este, não o esqueleto de origem.
+    public Transform OssoVisivel(HumanBodyBones osso)
+    {
+        if (avatarDestino == null || osso < 0 || osso >= HumanBodyBones.LastBone) return null;
+        string nomeHumano = HumanTrait.BoneName[(int)osso];
+        foreach (HumanBone humano in avatarDestino.humanDescription.human)
+            if (humano.humanName == nomeHumano) return AcharOsso(transform, humano.boneName);
+        return null;
+    }
+
     private static Transform AcharOsso(Transform raiz, string nome)
     {
         if (raiz.name == nome) return raiz;

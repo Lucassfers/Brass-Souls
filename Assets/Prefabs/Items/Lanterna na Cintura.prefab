@@ -45,15 +45,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9157bd520542b394f954efa6cc7d5e86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ganchoNoCorpo: {x: -0.13, y: -0.04, z: 0.16}
-  yawDoModelo: -35
+  ganchoNoCorpo: {x: -0.16, y: 0.08, z: -0.1}
+  yawDoModelo: -125
   socketDaAlca: Socket_Alca_01
   socketDaChama: Socket_Luz_01
+  escalaExtra: 1
   gravidade: 9.81
   amortecimento: 1.8
   anguloMaximo: 80
   raioDaCoxa: 0.09
-  raioDaPelve: 0.13
+  pelveSemiEixos: {x: 0.19, y: 0.22, z: 0.17}
   raioDoBraco: 0.05
   raioDaLanterna: 0.07
   passo: 0.008333334
