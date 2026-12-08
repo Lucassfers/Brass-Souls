@@ -85,9 +85,14 @@ public sealed class CopiarPoseHumanoide : MonoBehaviour
     private void LateUpdate()
     {
         leitor.GetHumanPose(ref pose);
-        Quaternion rotacaoInversa = Quaternion.Inverse(origem.transform.rotation);
-        pose.bodyRotation = rotacaoInversa * pose.bodyRotation;
-        pose.bodyPosition = rotacaoInversa * (pose.bodyPosition - origem.transform.position);
+        // A pose vem no espaço do pai do Animator de origem e é aplicada no espaço do pai deste esqueleto.
+        // Convertendo pelos pais, o visual acompanha o giro mesmo quando o Animator está dentro de um objeto girado.
+        Transform paiOrigem = origem.transform.parent;
+        Transform paiDestino = transform.parent;
+        Quaternion rotacaoMundo = (paiOrigem != null ? paiOrigem.rotation : Quaternion.identity) * pose.bodyRotation;
+        Vector3 posicaoMundo = paiOrigem != null ? paiOrigem.TransformPoint(pose.bodyPosition) : pose.bodyPosition;
+        pose.bodyRotation = (paiDestino != null ? Quaternion.Inverse(paiDestino.rotation) : Quaternion.identity) * rotacaoMundo;
+        pose.bodyPosition = paiDestino != null ? paiDestino.InverseTransformPoint(posicaoMundo) : posicaoMundo;
         escritor.SetHumanPose(ref pose);
         // A pose vem em escala humana normalizada; o quadril é ancorado no do esqueleto que segura as armas.
         if (quadrilOrigem != null && quadrilDestino != null) quadrilDestino.position = quadrilOrigem.position;
