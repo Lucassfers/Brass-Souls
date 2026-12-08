@@ -86,7 +86,9 @@ public class WorldUtilityManager : MonoBehaviour
 
     public Vector3 GetRipostingPositionBasedOnWeaponClass(WeaponClass weaponClass)
     {
-        // 1,2 m à frente da vítima (0,1 m de lado): medido no par Parry_Stab/Parry_Stabbed (Souls-like Essentials), mão no q20 + meia lâmina no peito.
+        // PROVISÓRIO para Critical Strike remastered: mantém o encaixe antigo até revisar .boss/relatorios/86-medida.txt.
+        // A chamada ocorre NA VÍTIMA: este vetor posiciona O ATACANTE nos eixos locais dela (ambos se encaram).
+        // O menu de medição propõe peitoV - Ry(180) * (mãoA + meia lâmina); confirmar com a arma/avatar do jogo.
         Vector3 position = new Vector3(0.1f, 0, 1.2f);
         switch (weaponClass)
         {
