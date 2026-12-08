@@ -1,0 +1,39 @@
+{
+  "triangulos": 682,
+  "x": [
+    -0.34,
+    0.34
+  ],
+  "y": [
+    -0.591,
+    0.401
+  ],
+  "z": [
+    -0.161,
+    0.104
+  ],
+  "alcas": {
+    "punho": {
+      "x": 0.159,
+      "z_min": -0.098,
+      "y": [
+        -0.089,
+        0.128
+      ]
+    },
+    "cotovelo": {
+      "x": -0.091,
+      "z_min": -0.161,
+      "y": [
+        -0.093,
+        0.132
+      ]
+    }
+  },
+  "frente_para_mais_z": true,
+  "materiais": [
+    "M_Personagens"
+  ],
+  "rebites": 16,
+  "fbx": "Assets/Art/Models/Weapons/SM_Escudo_Latao.fbx"
+}
