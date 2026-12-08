@@ -17,7 +17,7 @@ using UnityEngine.SceneManagement;
 
 public static class GuardBreakBuilder
 {
-    const string SourcePath = "Assets/Addons/Nephilite Studios/Straight Sword Animation Set/Animations/off/straight_sword_off_guard_break_01.fbx";
+    const string SourcePath = "Assets/Addons/Nephilite Studios/Straight Sword Animation Set/Animations/Straight Sword Animations/Nephilim Animations (Remastered)/Straight Sword Off Hand/straight_sword_off_guard_break_01.fbx";
     const string ClipDir = "Assets/Art/Animations/Player/Shield/";
     const string ClipName = "Guard_Break_01";
     const string PlayerPath = "Assets/Prefabs/Characters/Player.prefab";
