@@ -16,7 +16,7 @@ using UnityEngine.SceneManagement;
 
 public static class BlockReactionBuilder
 {
-    const string SourceDir = "Assets/Addons/Nephilite Studios/Straight Sword Animation Set/Animations/off/";
+    const string SourceDir = "Assets/Addons/Nephilite Studios/Straight Sword Animation Set/Animations/Straight Sword Animations/Nephilim Animations (Remastered)/Straight Sword Off Hand/";
     const string ClipDir = "Assets/Art/Animations/Player/Shield/";
     const string PlayerPath = "Assets/Prefabs/Characters/Player.prefab";
     const string WeaponDir = "Assets/Prefabs/Items/Weapons/";
