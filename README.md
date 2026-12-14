@@ -1,5 +1,6 @@
 # Download do game no itch.io 
 https://ricklarroque.itch.io/brass-souls
+senha: 2026
 
 # Brass Souls
 
